@@ -328,7 +328,7 @@ Step 4 applies the same per-key rule one level down. So a version-level `install
 
 ## 3. Site extensions
 
-Everything that fails the core test (§1.1) but a site still wants lives on the site's side. Core does not define these fields; it only reserves the `x-<site>` namespace (§3.1). See [x-altstrument-v1.md](x-altstrument-v1.md) for a complete example.
+Everything that fails the core test (§1.1) but a site still wants lives on the site's side. Core does not define these fields; it only reserves the `x-<site>` namespace (§3.1).
 
 `x-<site>` blocks live in `info.yaml` only; v1 has no separate extension file. In a monorepo, a `.ifw.yaml` may carry `x-<site>` blocks in its `defaults`, and they overlay whole like any other top-level key (§2.5).
 
