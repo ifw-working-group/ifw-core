@@ -1,0 +1,164 @@
+# instrument-firmware
+
+The shared home of `info.yaml`, a metadata file that instrument firmware and tool projects keep in their own repos, so catalog sites, installers and other tools can read facts about a project instead of scraping its README.
+
+This repo is neutral: it belongs to the [Schema Working Group](#governance), not to any one site. It grew out of RFC 0001 §5.7 (repo-native metadata).
+
+> **Status: draft for discussion.** Nothing here is implemented yet.
+
+## What's in this repo
+
+| Path | What it is | Status |
+|---|---|---|
+| [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
+| [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
+| [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
+
+### Planned
+
+These will be added here as the work moves forward:
+
+- **JSON Schema** (`/info/v1.json`), generated from the same source as the validator, with the `features` vocabulary built in so editors autocomplete it offline.
+- **`features` vocabulary and alias table**, governed as described [below](#governance).
+- **Shared device list**: the hardware graph (devices, variants, platforms) that `hosts` and `works_with` resolve against.
+- **`ifw` tooling** (package working name `instrument-firmware`): validator, CLI and GitHub Action. See [Tooling](#tooling).
+- **Author guide**, plus an `llms.txt` and an author skill that point to it. See [Author and AI-assistant support](#author-and-ai-assistant-support).
+- **Crawler**: a scheduled job that crawls repos with the `instrument-firmware` topic, used for vocabulary nominations.
+
+## Validation
+
+Rules that `ifw check` applies, and that every consumer applies the same way. The spec defines the fields; this section defines what happens when they are wrong.
+
+### Errors
+
+The file is invalid (or, for consumers, the affected part is dropped; see [Consumer behaviour](#consumer-behaviour-on-errors)).
+
+**Fields and values**
+- a required key is missing
+- an invalid SPDX licence
+- a value outside the vocabulary
+- no `id` on a file outside a recognised forge
+- `source_status` other than `open` with no `homepage` and no purchase artifact
+- a `media` item with both or neither of `url` and `file`
+- a `<<` merge key
+
+**References**
+- a host, or a `works_with` device or entry, that resolves to nothing
+- a `works_with` item naming both a device and an entry, or neither
+- an `installed_by` that resolves to nothing
+- an entry reference (`based_on`, `installed_by`, `works_with[].entry`, an entry in `superseded_by`) that isn't an `ent_` id
+
+**Artifacts**
+- an artifact with no locator (`file`, `release_asset`, `url` or `parts`) and no `installed_by`, unless its method is `patch-your-own`
+- an artifact with both a locator and `parts`
+- a `download` artifact with a `url` and no `sha256`
+- a missing `file:` or `built_with.environment` path
+- a `release_asset` that matches more than one asset in a release (that artifact, for that release)
+
+**Versions and releases**
+- a `release_tags` without exactly one `*`
+- two entries in one repo whose `release_tags` claim the same tag
+- two `versions` range keys that overlap
+- a `versions` key overriding `recommended_version` or `release_tags`
+
+**Files, defaults and lock**
+- both `info.yaml` and `info.yml` (or `.ifw.yaml` and `.ifw.yml`) in one directory
+- `.ifw.yaml` defaults setting `schema`, `id`, `name`, `versions` or `release_tags`
+- `entries` in a `.ifw.yaml` below the repo root
+- a release asset whose live hash differs from `info-lock.yaml`
+- a lock whose `repo` is not the repo it sits in (a fork's copied lock: `ifw sync` rewrites it)
+
+### Warnings
+
+**Fields and values**
+- an unknown core key
+- an unquoted numeric version (`recommended_version`, a `versions` key, `hosts[].tested.version`, `requires_stock`)
+- `firmware_type` on a tool, or `tool_role` on firmware
+- `superseded_by` without `deprecated: true`
+- evaluative words in `summary` or `tags`
+- a tag that is an alias of a `features` term (`ifw fix` moves it), or looks like a respelling of a common tag
+- an `x-<site>` block that repeats a core field
+
+**Versions and releases**
+- a `recommended_version` that is not a known release
+- a `versions` key that matches no known version
+- a version that doesn't parse (spec §2.6), which no range can match
+- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases)
+
+**Artifacts and install facts**
+- a `release_asset` off a recognised forge, or on one the validator can't read releases from (use `url` + `sha256`)
+- an `install.mechanism` that clashes with `format` (e.g. `syx` over `usb-dfu`) or isn't offered by the host device
+- the same region in `writes` and `preserves`
+- a `versions` key's `install` field that every artifact of that version sets itself, so it has no effect (replace `artifacts` instead)
+
+**Files, defaults and lock**
+- `info-lock.yaml` behind the forge (a release or a changed `file` it doesn't list: run `ifw sync`)
+- a lock that was hand-edited (fails its own schema, or doesn't match a fresh sync of the releases it lists)
+- an `entries` glob that matches no `info.yaml`
+- a `.ifw.yaml` default that every entry below overrides
+
+### Info
+
+- no `id` on a recognised forge (`ifw fix` pins the computed one)
+- no artifacts
+- no `install` facts
+
+### Consumer behaviour on errors
+
+Validation is strict for authors; ingestion is tolerant for consumers. Every site does the same, so a file never shows on one site and not another.
+
+- **Reject the file** on a YAML syntax error, or when a required field is missing or invalid after defaults are applied (spec §2.5). A `.ifw.yaml` with a syntax error rejects every entry below it, since none of them can be resolved. A firmware file whose hosts are all invalid counts as missing `hosts`.
+- **Drop and report** any other invalid value, at the smallest unit that contains it: one artifact (a bad part drops its whole artifact), one host, one media item or one field. Use the rest of the file.
+- **Always drop** an artifact with a missing or malformed `sha256` where one is required. Never offer it as a download.
+- **Never offer** a release asset whose live hash differs from the one in `info-lock.yaml`; report it as possible tampering. A release the lock doesn't list yet is fine: use the forge, and record the hash at crawl time as if there were no lock.
+- **Ignore a broken lock file**, not the entry: a lock that fails its schema, or whose `repo` is another repo, is dropped and reported, and the consumer falls back to the forge.
+- **Keep and ignore** unknown keys (a warning).
+- **Parse safely:** as YAML 1.2, so a `<<` merge key is an ordinary unknown key and every consumer gets the same data, and with a limit on alias expansion (e.g. `maxAliasCount` in the `yaml` npm library), so a small file can't expand into a huge one. A file over the limit is rejected like a syntax error.
+- **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does.
+
+## Tooling
+
+*Planned.* The neutral package (working name `instrument-firmware`, CLI `ifw`) will be published from this repo:
+
+- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. It also validates any public extension against its `schema` URL (spec §3.1).
+- **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
+- **`ifw fix`**: applies the fixes `ifw check` suggests.
+- **`ifw sync`**: writes `info-lock.yaml` from the forge (spec §4.3); at a monorepo root, for every entry.
+- **GitHub Action** for authors' repos: checks on every push and syncs the lock on releases.
+
+Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo.
+
+### Author and AI-assistant support
+
+- **One source of truth:** an author guide in this repo. It states the facts-only rule plainly, with examples of descriptive and evaluative wording.
+- **Thin pointers to it:** an `llms.txt` and an author skill. Each says the guide wins over it, so they never drift from it.
+- **Fix-oriented messages from `ifw check`,** so a person or an assistant can draft, check and repeat. For evaluative words it suggests a concrete rewrite. The recommended path is `ifw init` → `ifw check`.
+- **Editor support** comes from the `# yaml-language-server: $schema=…` comment that `ifw init` writes. The schema is not registered with SchemaStore by filename, because `info.yaml` is too generic and would match unrelated files.
+- **Discovery:** the schema site lists the JSON Schema and vocabulary in an RFC 9727 API catalog, and its robots.txt welcomes AI input.
+- **Polite crawling:** the crawler follows robots.txt, Content-Signal and exclusion lists, even for repos carrying the topic.
+
+## Governance
+
+The core schema and the `features` vocabulary are governed by the **Schema Working Group**. It is meant to represent every party that builds on the schema: a catalog site, an installer, a service, a tool, or anything else that consumes `info.yaml` or wants its own `x-<namespace>` extension. It expands as new parties take part. Members usually also represent their own project, so decisions follow checkable rules rather than judgment calls, and happen in public.
+
+### Process
+
+Proposals and decisions are public issues on this repo, and the vocabulary is versioned with a changelog. This answers RFC rollup question #2 (who governs changes). Once RFC 0001 settles the core, each later change is its own proposal, not a reopening of the whole RFC.
+
+**Spec-defined lists and fields** change through spec versions: additions are minor, renames and removals are major.
+
+### `features` vocabulary
+
+Each term has a one-sentence definition and a list of aliases. The vocabulary is built into the published JSON Schema, and each new term is a minor release.
+
+**Nomination.** A tag is nominated automatically when it appears in `tags` on **10 or more distinct entries**, counted by a scheduled job in this repo that crawls the `instrument-firmware` topic, with obvious respellings folded together (no site data needed). A tag can also be nominated on request from at least 2 sites. Automation opens a public proposal issue for each nomination. The threshold is a single setting, expected to change as the catalog grows.
+
+**Admission.** A nominated tag becomes a feature when it:
+
+1. describes a capability or fact, with nothing evaluative;
+2. has a definition someone could check against the firmware;
+3. isn't a synonym of an existing term. If it is, it becomes an alias of that term, and the nomination is closed.
+
+A nomination that fails criterion 1 or 2 is closed with the reason recorded, so the same tag isn't nominated again unless its usage changes materially.
+
+On promotion, tooling suggests moving matching `tags` (and their aliases) into `features`.
