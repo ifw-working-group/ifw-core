@@ -39,6 +39,19 @@ describe('normalizeRemote', () => {
     assert.equal(normalizeRemote('https://gitlab-ci-token:glcbt-secret@gitlab.example.org/group/sub/project.git'), 'https://gitlab.example.org/group/sub/project'));
   test('drops a token given as the user name alone', () =>
     assert.equal(normalizeRemote('https://ghp_secret@github.com/owner/repo'), 'https://github.com/owner/repo'));
+  test('ssh:// with a port: the SSH port is dropped, not read as part of the path', () =>
+    assert.equal(normalizeRemote('ssh://git@gitlab.example.org:2222/grp/proj.git'), 'https://gitlab.example.org/grp/proj'));
+  test('ssh:// with a user other than git', () =>
+    assert.equal(normalizeRemote('ssh://deploy@git.example.org/grp/proj.git'), 'https://git.example.org/grp/proj'));
+  test('scp form with a user other than git', () =>
+    assert.equal(normalizeRemote('deploy@git.example.org:grp/proj.git'), 'https://git.example.org/grp/proj'));
+  test('git+ssh:// and git://', () => {
+    assert.equal(normalizeRemote('git+ssh://git@github.com/owner/repo.git'), 'https://github.com/owner/repo');
+    assert.equal(normalizeRemote('git://github.com/owner/repo.git'), 'https://github.com/owner/repo');
+  });
+  test('an https port is kept', () =>
+    assert.equal(normalizeRemote('https://gitlab.example.org:8443/grp/proj.git'), 'https://gitlab.example.org:8443/grp/proj'));
+  test('a local path is left alone', () => assert.equal(normalizeRemote('/srv/git/proj.git'), '/srv/git/proj'));
 });
 
 describe('dottedPath: quoting', () => {

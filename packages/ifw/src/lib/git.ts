@@ -30,14 +30,28 @@ export function pathInRepo(path: string): string | undefined {
 
 /**
  * `git@github.com:owner/repo.git` and friends -> `https://github.com/owner/repo`.
- * A user name or token in the URL (`https://user:token@host/…`, as GitLab CI
+ *
+ * SSH and git-protocol URLs (`ssh://`, `git+ssh://`, `git://`) and the scp
+ * form (`user@host:path`) become https URLs on the same host, whatever the
+ * user. Their port is dropped: it is the SSH port, not the web one. A user
+ * name or token in an https URL (`https://user:token@host/…`, as GitLab CI
  * sets up `origin`) is removed: the result is written into locks and sent to
  * sites, so it must never carry credentials.
  */
 export function normalizeRemote(url: string): string {
-  const scp = /^(?:ssh:\/\/)?git@([^:/]+)[:/](.+?)(?:\.git)?\/?$/.exec(url);
-  if (scp) return `https://${scp[1]}/${scp[2]}`;
-  return withoutCredentials(url).replace(/\.git\/?$/, '').replace(/\/$/, '');
+  const trim = (path: string) => path.replace(/\.git\/?$/, '').replace(/\/+$/, '');
+  if (/^(?:git\+ssh|ssh\+git|ssh|git):\/\//i.test(url)) {
+    try {
+      const parsed = new URL(url);
+      return `https://${parsed.hostname}${trim(parsed.pathname)}`;
+    } catch {
+      return url;
+    }
+  }
+  // scp form: a user, then `host:path` (a path, not `//`, so `https://…` never matches).
+  const scp = /^[^@/\s]+@([^:/\s]+):(?!\/)(.+)$/.exec(url);
+  if (scp) return `https://${scp[1]}/${trim(scp[2]!)}`;
+  return trim(withoutCredentials(url));
 }
 
 function withoutCredentials(url: string): string {
