@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://instrument-firmware.example/info/v1.json
+schema: https://instrument-firmware.example/info/v1.json
+id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+name: Example Editor
+kind: tool
+summary: Browser patch editor and librarian for Example Firmware, over WebMIDI.
+tool_role: [editor, librarian]
+runtime: [browser]
+authors:
+  - name: Jane Doe
+license: MIT
+works_with:
+  - device: korg-nts-1
+  - entry: ent_5VRP0NJCM9QH9P6XS69T92HEC4
+    role: [companion]
+artifacts:
+  - method: installer
+    url: https://janedoe.github.io/example-editor/
+install:
+  mechanism: [web-installer]
+  writes: [user-data]
+homepage: https://janedoe.github.io/example-editor/
+
+# An unsupported extension: no `schema`, so nobody checks it.
+x-somesite:
+  anything: goes

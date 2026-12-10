@@ -1,0 +1,11 @@
+# Inherits from ../../.ifw.yaml, and overrides `install` per key: it keeps the
+# inherited mechanism and adds what it preserves.
+schema: https://instrument-firmware.example/info/v1.json
+id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B3E
+name: Tape Looper
+summary: A four-track looper card that records the audio inputs to flash.
+release_tags: "looper-v*"
+install: { writes: [app-region, user-data] }
+artifacts:
+  - release_asset: "looper-*.uf2"
+    format: uf2

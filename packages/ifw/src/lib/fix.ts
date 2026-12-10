@@ -1,0 +1,282 @@
+/**
+ * The changes `ifw fix` makes: the ones with a single right answer. It edits
+ * the YAML document in place, so comments and key order are kept.
+ *
+ * In an entry (`info.yaml`):
+ * - `schema` added when missing, and an `id` pinned (computed from the forge
+ *   when it can be, else minted)
+ * - keys respelled to the field they stand for (`License` -> `license`)
+ * - fields an earlier draft had, renamed: `runs_on` -> `hosts`, and `targets`
+ *   -> `hosts` for firmware or `works_with` for a tool
+ * - unquoted numeric versions quoted, keeping how they were written (`1.50`
+ *   stays `1.50`): `recommended_version`, `superseded_by`, `versions` keys,
+ *   `hosts[].tested.version`, `requires_stock`, `media[].version` and
+ *   `built_with` versions
+ * - `tags` and `features` normalised to kebab-case; once the vocabulary is
+ *   seeded, terms moved between `features` and `tags`
+ * - `schema` added to a block whose public schema `ifw` knows
+ *
+ * In a `.ifw.yaml`, the same inside `defaults`. A lock is written by
+ * `ifw sync`, never fixed by hand.
+ */
+import { Scalar, isMap, isScalar, isSeq, parseDocument, type Document, type Pair, type YAMLMap, type YAMLSeq } from 'yaml';
+import { kindFromName, type FileKind } from './document.js';
+import { pinId } from './identity.js';
+import { currentSchemaUrl, pluginForNamespace } from './plugins.js';
+import { coreSchemaUrl, entryFields, schemaUrl } from './schema.js';
+import { normalizeKey } from './validate.js';
+import { canonicalFeature, kebab, vocabularySeeded } from './vocabulary.js';
+
+export interface FixResult {
+  /** The new file text; the same as the input when nothing changed. */
+  text: string;
+  changes: string[];
+  /** Set when nothing was done because the file can't be fixed. */
+  problem?: string;
+}
+
+export interface FixOptions {
+  /** Directory of the file, for computing the id from its repo. */
+  dir?: string;
+  /** Never ask a forge for the repo id; mint an id instead. */
+  offline?: boolean;
+  /** What the file is. Default: from its name. */
+  kind?: FileKind;
+}
+
+const keyOf = (pair: { key: unknown }): string | undefined =>
+  isScalar(pair.key) && typeof pair.key.value === 'string' ? pair.key.value : undefined;
+
+const findPair = (map: YAMLMap, key: string) => map.items.find((pair) => keyOf(pair) === key);
+
+function insertAfter(doc: Document, map: YAMLMap, after: string | undefined, key: string, value: unknown): void {
+  const index = after === undefined ? -1 : map.items.findIndex((pair) => keyOf(pair) === after);
+  const pair = doc.createPair(key, value);
+  // A comment above the first key is the file's header; keep it at the top.
+  const first = map.items[0]?.key;
+  if (index === -1 && isScalar(first) && isScalar(pair.key) && first.commentBefore) {
+    pair.key.commentBefore = first.commentBefore;
+    pair.key.spaceBefore = first.spaceBefore;
+    first.commentBefore = undefined;
+    first.spaceBefore = false;
+  }
+  map.items.splice(index + 1, 0, pair);
+}
+
+/** Quote a number in place, keeping how it was written. Returns the text, or undefined when it was not a number. */
+function quoteNumber(node: unknown): string | undefined {
+  if (!isScalar(node) || typeof node.value !== 'number') return undefined;
+  const text = node.source ?? String(node.value);
+  node.value = text;
+  node.type = Scalar.QUOTE_DOUBLE;
+  return text;
+}
+
+const strings = (seq: unknown): string[] =>
+  isSeq(seq) ? seq.items.map((item) => (isScalar(item) ? String(item.value) : '')).filter(Boolean) : [];
+
+/** Set a list of strings. A new key goes next to `beside`: before it, or after it. */
+function setList(doc: Document, map: YAMLMap, key: string, values: string[], beside: string, where: 'before' | 'after'): void {
+  const existing = findPair(map, key);
+  if (values.length === 0) {
+    if (existing) map.items.splice(map.items.indexOf(existing), 1);
+    return;
+  }
+  const seq = doc.createNode(values) as YAMLSeq;
+  seq.flow = isSeq(existing?.value) ? existing.value.flow : true;
+  if (existing) {
+    existing.value = seq;
+    return;
+  }
+  const index = map.items.findIndex((pair) => keyOf(pair) === beside);
+  if (index === -1) map.items.push(doc.createPair(key, seq));
+  else map.items.splice(where === 'before' ? index : index + 1, 0, doc.createPair(key, seq));
+}
+
+function fixVocabulary(doc: Document, map: YAMLMap, changes: string[], where: string): void {
+  const features = strings(findPair(map, 'features')?.value);
+  const tags = strings(findPair(map, 'tags')?.value);
+  if (features.length === 0 && tags.length === 0) return;
+  const seeded = vocabularySeeded();
+
+  const nextFeatures: string[] = [];
+  const nextTags: string[] = [];
+  const add = (target: string[], value: string) => {
+    if (value && !target.includes(value)) target.push(value);
+  };
+
+  for (const feature of features) {
+    const term = seeded ? canonicalFeature(feature) : kebab(feature);
+    if (term) {
+      if (term !== feature) changes.push(`${where}features: \`${feature}\` -> \`${term}\``);
+      add(nextFeatures, term);
+    } else {
+      changes.push(`${where}moved \`${feature}\` from features to tags (it is not in the vocabulary)`);
+      add(nextTags, kebab(feature));
+    }
+  }
+  for (const tag of tags) {
+    const term = seeded ? canonicalFeature(tag) : undefined;
+    if (term) {
+      changes.push(`${where}moved \`${tag}\` from tags to features${term === tag ? '' : ` as \`${term}\``}`);
+      add(nextFeatures, term);
+    } else {
+      const normal = kebab(tag);
+      if (normal !== tag) changes.push(`${where}tags: \`${tag}\` -> \`${normal}\``);
+      add(nextTags, normal);
+    }
+  }
+
+  if (nextFeatures.join('\n') !== features.join('\n')) setList(doc, map, 'features', nextFeatures, 'tags', 'before');
+  if (nextTags.join('\n') !== tags.join('\n')) setList(doc, map, 'tags', nextTags, 'features', 'after');
+}
+
+/** Quote the version fields of one layer: an entry, a `versions` override or `defaults`. */
+function quoteVersions(map: YAMLMap, changes: string[], where: string): void {
+  const note = (field: string, text: string | undefined) => {
+    if (text !== undefined) changes.push(`${where}quoted ${field} ("${text}")`);
+  };
+  note('`recommended_version`', quoteNumber(findPair(map, 'recommended_version')?.value));
+  note('`superseded_by`', quoteNumber(findPair(map, 'superseded_by')?.value));
+
+  const hosts = findPair(map, 'hosts')?.value;
+  if (isSeq(hosts)) {
+    for (const host of hosts.items) {
+      const tested = isMap(host) ? findPair(host, 'tested')?.value : undefined;
+      if (!isSeq(tested)) continue;
+      for (const run of tested.items) if (isMap(run)) note('a tested `version`', quoteNumber(findPair(run, 'version')?.value));
+    }
+  }
+  const artifacts = findPair(map, 'artifacts')?.value;
+  if (isSeq(artifacts)) {
+    for (const artifact of artifacts.items) {
+      if (!isMap(artifact)) continue;
+      const stock = findPair(artifact, 'requires_stock')?.value;
+      note('`requires_stock`', quoteNumber(stock));
+      if (isMap(stock)) for (const pair of stock.items) note('`requires_stock`', quoteNumber(pair.value));
+    }
+  }
+  const media = findPair(map, 'media')?.value;
+  if (isSeq(media)) for (const item of media.items) if (isMap(item)) note('a media `version`', quoteNumber(findPair(item, 'version')?.value));
+
+  const builtWith = findPair(map, 'built_with')?.value;
+  if (isMap(builtWith)) {
+    for (const list of ['toolchain', 'dependencies']) {
+      const items = findPair(builtWith, list)?.value;
+      if (isSeq(items)) for (const item of items.items) if (isMap(item)) note(`a ${list === 'toolchain' ? 'toolchain' : 'dependency'} \`version\``, quoteNumber(findPair(item, 'version')?.value));
+    }
+  }
+}
+
+/** Fields an earlier draft had that now have one right replacement. */
+function renameFormer(doc: Document, map: YAMLMap, changes: string[]): void {
+  const kind = findPair(map, 'kind')?.value;
+  const isTool = isScalar(kind) && kind.value === 'tool';
+  const take = (key: string): Pair | undefined => {
+    const pair = findPair(map, key);
+    if (pair) map.items.splice(map.items.indexOf(pair), 1);
+    return pair;
+  };
+
+  const runsOn = findPair(map, 'runs_on');
+  if (runsOn && !findPair(map, 'hosts')) {
+    (runsOn.key as Scalar).value = 'hosts';
+    changes.push('renamed `runs_on` to `hosts`');
+  }
+  const targets = findPair(map, 'targets');
+  if (!targets) return;
+  if (isTool && !findPair(map, 'works_with')) {
+    // For a tool, `targets` was the devices it is for: that is `works_with` now.
+    const devices = isSeq(targets.value)
+      ? targets.value.items.map((item) => (isScalar(item) ? { device: item.value } : isMap(item) ? { device: (item.toJSON() as { device?: unknown }).device } : undefined)).filter(Boolean)
+      : [];
+    const index = map.items.indexOf(targets);
+    take('targets');
+    const pair = doc.createPair('works_with', devices);
+    map.items.splice(index, 0, pair);
+    changes.push('moved `targets` to `works_with` (a tool lists the devices it is for there; `hosts` is for boards it runs on)');
+  } else if (!isTool && !findPair(map, 'hosts')) {
+    (targets.key as Scalar).value = 'hosts';
+    changes.push('renamed `targets` to `hosts`');
+  }
+}
+
+function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string): void {
+  quoteVersions(map, changes, where);
+  fixVocabulary(doc, map, changes, where);
+
+  // Public extensions say so.
+  for (const pair of map.items) {
+    const namespace = keyOf(pair);
+    if (!namespace?.startsWith('x-') || !isMap(pair.value) || findPair(pair.value, 'schema')) continue;
+    const plugin = pluginForNamespace(namespace);
+    const url = plugin && currentSchemaUrl(plugin);
+    if (url) {
+      insertAfter(doc, pair.value, undefined, 'schema', url);
+      changes.push(`${where}added \`schema\` to \`${namespace}\``);
+    }
+  }
+}
+
+export async function fixText(file: string, text: string, options: FixOptions = {}): Promise<FixResult> {
+  const kind = options.kind ?? kindFromName(file);
+  if (kind === 'lock') return { text, changes: [], problem: '`info-lock.yaml` is written by `ifw sync`; run that instead of editing it' };
+
+  const doc = parseDocument(text, { prettyErrors: false, uniqueKeys: true, version: '1.2', merge: false });
+  if (doc.errors.length) return { text, changes: [], problem: doc.errors[0]!.message };
+  const map = doc.contents;
+  if (!isMap(map)) return { text, changes: [], problem: 'the file must contain a mapping of fields at the top level' };
+  const changes: string[] = [];
+
+  if (kind === 'defaults') {
+    if (!findPair(map, 'schema')) {
+      insertAfter(doc, map, undefined, 'schema', schemaUrl('ifw'));
+      changes.push('added `schema`');
+    }
+    const defaults = findPair(map, 'defaults')?.value;
+    if (isMap(defaults)) fixLayer(doc, defaults, changes, 'defaults: ');
+  } else {
+    // Key spelling: only when the respelled key is a field and isn't there already.
+    const known = entryFields();
+    for (const pair of map.items) {
+      const key = keyOf(pair);
+      if (key === undefined || known.includes(key) || key.startsWith('x-')) continue;
+      const spelled = normalizeKey(key);
+      if (known.includes(spelled) && !findPair(map, spelled)) {
+        (pair.key as Scalar).value = spelled;
+        changes.push(`renamed \`${key}\` to \`${spelled}\``);
+      }
+    }
+    renameFormer(doc, map, changes);
+
+    if (!findPair(map, 'schema')) {
+      insertAfter(doc, map, undefined, 'schema', coreSchemaUrl());
+      changes.push('added `schema`');
+    }
+    if (!findPair(map, 'id')) {
+      const pinned = await pinId(options.dir ?? process.cwd(), { offline: options.offline });
+      insertAfter(doc, map, 'schema', 'id', pinned.id);
+      changes.push(
+        pinned.how === 'computed'
+          ? `pinned \`id\` ${pinned.id} (computed from the repo, the same value every consumer would compute)`
+          : `minted \`id\` ${pinned.id} (${pinned.reason})`,
+      );
+    }
+
+    fixLayer(doc, map, changes, '');
+
+    const versions = findPair(map, 'versions')?.value;
+    if (isMap(versions)) {
+      for (const pair of versions.items) {
+        const key = pair.key;
+        const quoted = quoteNumber(key);
+        if (quoted !== undefined) changes.push(`quoted the \`versions\` key "${quoted}"`);
+        const label = isScalar(key) ? String(key.value) : '?';
+        if (isMap(pair.value)) fixLayer(doc, pair.value, changes, `versions."${label}": `);
+      }
+    }
+  }
+
+  if (changes.length === 0) return { text, changes };
+  return { text: doc.toString({ lineWidth: 0, flowCollectionPadding: false }), changes };
+}

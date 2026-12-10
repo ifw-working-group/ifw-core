@@ -1,0 +1,9 @@
+# kind, authors, license, hosts, firmware_type and install come from ../../.ifw.yaml.
+schema: https://instrument-firmware.example/info/v1.json
+id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B2D
+name: Plate Reverb
+summary: A stereo plate reverb card with a wet/dry knob and a freeze switch.
+release_tags: "reverb-v*"
+artifacts:
+  - release_asset: "reverb-*.uf2"
+    format: uf2

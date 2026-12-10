@@ -1,0 +1,62 @@
+# Writing an info.yaml
+
+`info.yaml` sits in a firmware or tool repo and says what the project is. Catalog sites, installers and other tools read it, so you describe the project once instead of once per site.
+
+This guide is for authors and for coding agents. It follows the draft spec in this repo ([info-yaml-v1.md](../../../info-yaml-v1.md)), which is still changing, and the spec wins where they differ. Field names and allowed values are not repeated here: read them from `ifw schema`.
+
+## The steps
+
+1. `ifw init` writes `info.yaml` from what the repo already says (name, licence, author) and pins an entry `id`.
+2. Fill in the `TODO` lines.
+3. `ifw check` reports problems with the line they are on. `ifw fix` makes the changes that have one right answer.
+4. Repeat step 3 until there are no errors. Read the warnings: most are worth acting on.
+5. Commit and push the file.
+6. After each release, `ifw sync` records the release and its asset hashes in `info-lock.yaml`. Commit that too.
+7. `ifw publish` makes the repo findable by adding the `instrument-firmware` topic. `ifw publish <site>` asks one site directly.
+
+## Facts only
+
+Top-level fields hold facts: things anyone reading the repo would write the same way, checkable against the code, the releases or the hardware. Opinions and self-assessments go in a site's `x-<site>` block, or nowhere.
+
+| Write this (a fact) | Not this (a judgment) |
+| --- | --- |
+| "Replaces the stock OS with a four-voice wavetable engine." | "The best wavetable engine for the NTS-1." |
+| `install: { writes: [bootloader] }` | "can brick your device" |
+| `tested: [{ version: "1.3.0", result: works, on: hardware }]` | "stable", "works great" |
+| `features: [midi-clock]` | `tags: [essential]` |
+| `deprecated: true` | "abandoned" |
+
+`summary`, `description` and `tags` describe what the project does or has. They do not say how good it is, who it is for, or how finished it is. Your own word on the state of the project can go in `project_status` (for example `Maintenance mode`), which sites show as yours. A readiness label such as "beta" belongs in a site's `x-<site>` block.
+
+## What you do not write
+
+Consumers read these from the repo and its forge, so writing them by hand only lets them go stale:
+
+- the repo URL (`source` is only for code that lives in another repo)
+- release dates, release history and "last updated"
+- whether the project is active, dormant or archived
+- a risk level: write the `install` facts, and each site works out its own level
+- who the project is for
+- release asset hashes: `ifw sync` writes them to `info-lock.yaml`
+
+## Fields people get wrong
+
+- `kind`: `firmware` runs on the device. `tool` supports a device from somewhere else (a computer, a phone, a web page).
+- `hosts`: what the entry runs on, by shared device slug. Firmware needs it. A tool lists here only boards it runs on as firmware itself. Do not invent a slug. List the device you first wrote for first.
+- `works_with`: devices or entries it works with but doesn't run on: the device an editor is for, a controller a firmware supports, a firmware's companion editor. Each item is `{ device: … }` or `{ entry: ent_… }`.
+- `features` and `tags`: once the `features` vocabulary is published, `features` takes only its terms, and everything else is a tag. Until then, keep both to plain kebab-case descriptions.
+- Versions are strings, in quotes: `"1.3"`, not `1.3`. That includes `versions` keys, `requires_stock` and `tested` versions. `ifw fix` quotes them.
+- `recommended_version`: leave it out to recommend the newest release.
+- `versions`: per-version overrides, keyed by an exact version or a range (`"<1.2"`). Lists replace, so to change one version's files, give that version its own `artifacts`.
+- `id`: written by `ifw init` or `ifw fix`. Never edit it, and do not copy it into a fork.
+- `install`: only what the project's own documentation supports. `writes` lists every region an install overwrites, and `preserves` what is documented to stay. If you don't know, use `writes: [unknown]` or leave it out.
+- `artifacts`: each is one way to get it: a `file` in the repo, a `release_asset` pattern, a `url` (a download needs a `sha256`), several `parts`, or none for `method: patch-your-own`.
+- `hosts[].tested`: only what you ran yourself. Reports from other people are not yours to state.
+
+## Site blocks
+
+A site can read extra fields from its own `x-<site>` block. A block that carries a `schema` URL is a public extension and is checked against that schema. A block without one is unsupported: nothing checks it, and its owner can change what it means at any time. A block can't restate a core field with a different value for one site. `ifw plugins` lists the sites this version knows, and `ifw init --for <site>` adds a commented stub of a site's block.
+
+## Monorepos
+
+Put one `info.yaml` in each project folder; each folder is one entry. A `.ifw.yaml` holds defaults every entry below it inherits (`kind`, `authors`, `license`, `hosts`…), and at the repo root it may list `entries`, the folders to look in. Give each entry a `release_tags` pattern such as `"reverb-v*"`, so it gets only its own releases. `ifw check --resolved` shows each entry as consumers see it, after defaults and `versions` are applied.

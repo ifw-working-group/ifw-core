@@ -6,7 +6,9 @@
   "description": "The info.yaml spec and its JSON Schemas.",
   "scripts": {
     "test": "tsx --test test/*.test.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "ifw": "tsx packages/ifw/src/cli.ts",
+    "test:ifw": "pnpm --filter instrument-firmware test"
   },
   "devDependencies": {
     "@types/node": "^22",
