@@ -71,6 +71,21 @@ describe('loadRepo', () => {
       },
     ));
 
+  test('only files whose schema is the spec\'s are entries; every info.yaml is a candidate', () =>
+    inRepo(
+      { 'info.yaml': entry(), 'docs/info.yaml': 'title: Docs site\n', 'vendor/info.yaml': 'schema: https://elsewhere.example/x.json\n', 'broken/info.yaml': 'a: [\n' },
+      {},
+      async (dir) => {
+        const repo = await loadRepo(dir);
+        // A file that doesn't parse stays an entry, so `check` reports its syntax error.
+        assert.deepEqual(repo.entries.map((e) => e.relDir), ['.', 'broken']);
+        assert.deepEqual(
+          repo.candidates.map((c) => `${c.relDir}:${c.status}`),
+          ['.:entry', 'broken:entry', 'docs:no-schema', 'vendor:foreign'],
+        );
+      },
+    ));
+
   test('does not follow symlinked directories, so a link to a parent cannot loop or leave the repo', () =>
     withTempDir(async (dir) => {
       await writeTree(dir, { 'outside/info.yaml': entry() });
@@ -79,7 +94,7 @@ describe('loadRepo', () => {
       await symlink('..', `${dir}/repo/cards/up`);
       await symlink(`${dir}/outside`, `${dir}/repo/elsewhere`);
       const repo = await loadRepo(`${dir}/repo`);
-      assert.deepEqual(repo.entries.map((e) => e.relDir), ['.', 'cards/a']);
+      assert.deepEqual(repo.candidates.map((c) => c.relDir), ['.', 'cards/a']);
     }));
 
   test('root .ifw.yaml entries restrict discovery, and patterns that match nothing are listed', () =>

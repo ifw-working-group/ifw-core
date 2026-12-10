@@ -328,6 +328,18 @@ describe('ifw fix', () => {
         assert.match(await readFile(join(dir, '.ifw.yaml'), 'utf8'), /recommended_version: "1\.5"/);
       },
     ));
+  test('a walk leaves an unrelated info.yaml with no schema alone, unless a .ifw.yaml covers it', () =>
+    inRepo({ 'info.yaml': CLEAN, 'docs/info.yaml': 'title: Docs site\nversion: 3\n', 'cards/.ifw.yaml': 'defaults: {}\n', 'cards/a/info.yaml': BODY }, {}, async (dir) => {
+      const r = cli(['fix', '--offline'], dir);
+      assert.equal(await readFile(join(dir, 'docs/info.yaml'), 'utf8'), 'title: Docs site\nversion: 3\n', r.stdout + r.stderr);
+      assert.doesNotMatch(r.stdout, /docs\/info\.yaml\n {2}\+/);
+      assert.match(parse(await readFile(join(dir, 'cards/a/info.yaml'), 'utf8')).id, ID_PATTERN);
+    }));
+  test('named outright, or in the folder named, an info.yaml with no schema is fixed', () =>
+    inRepo({ 'info.yaml': CLEAN, 'docs/info.yaml': BODY }, {}, async (dir) => {
+      cli(['fix', '--offline', 'docs'], dir);
+      assert.equal(parse(await readFile(join(dir, 'docs/info.yaml'), 'utf8')).schema, CORE_URL);
+    }));
   test('naming a lock outright refuses to edit it', () =>
     inRepo({ 'info.yaml': CLEAN, 'info-lock.yaml': `schema: ${LOCK_URL}\nreleases: []\n` }, {}, async (dir) => {
       const before = await readFile(join(dir, 'info-lock.yaml'), 'utf8');

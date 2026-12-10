@@ -192,7 +192,7 @@ describe('ifw init with a .ifw.yaml above', () => {
 
 describe('ifw init in a monorepo', () => {
   test('a second entry gets a release_tags TODO, a first one does not', () =>
-    inRepo({ 'a/info.yaml': 'schema: x\n', 'b/.keep': '' }, {}, async (dir) => {
+    inRepo({ 'a/info.yaml': `schema: ${CORE_URL}\n`, 'b/.keep': '' }, {}, async (dir) => {
       const second = cli(['init', '--yes', 'b'], dir);
       assert.equal(second.status, 0, second.stdout + second.stderr);
       assert.match(await read(dir, 'b/info.yaml'), /^# release_tags: "b-v\*" {2}# TODO: this repo has other entries/m);

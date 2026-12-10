@@ -465,12 +465,29 @@ describe('syncPaths', () => {
       assert.equal(result?.basedOn, undefined);
     }));
 
-  test('every lock written validates, and non-entries are skipped', async () =>
+  test('every lock written validates, and a walk leaves non-entries out', async () =>
     withTemp(async (dir) => {
       await makeRepo(dir, { 'info.yaml': entryYaml(), 'other/info.yaml': 'name: not ours\n' });
       const results = await syncPaths([dir], { offline: true, today: TODAY });
-      assert.deepEqual(results.map((r) => r.status).sort(), ['skipped', 'written']);
+      assert.deepEqual(results.map((r) => r.status), ['written']);
       assert.deepEqual(lockProblems(await readFile(lockFile(dir), 'utf8')), []);
+    }));
+
+  test('a non-entry named outright says it was skipped', async () =>
+    withTemp(async (dir) => {
+      await makeRepo(dir, { 'info.yaml': entryYaml(), 'other/info.yaml': 'name: not ours\n' });
+      const [result] = await syncPaths([join(dir, 'other/info.yaml')], { offline: true, today: TODAY });
+      assert.equal(result?.status, 'skipped');
+      assert.match(result?.message ?? '', /not an entry/);
+    }));
+
+  test('an unrelated info.yaml does not make the repo a monorepo: the entry keeps its releases', async () =>
+    withTemp(async (dir) => {
+      await makeRepo(dir, { 'info.yaml': entryYaml(), 'docs/info.yaml': 'title: Docs site\nversion: 3\n' });
+      run(dir, 'tag', 'v1.0.0');
+      const results = await syncPaths([dir], { offline: true, today: TODAY });
+      assert.deepEqual(results.map((r) => r.status), ['written'], results.map((r) => r.message).join('\n'));
+      assert.deepEqual((await readLock(dir)).releases.map((r: { tag: string }) => r.tag), ['v1.0.0']);
     }));
 
   test('credentials in the remote never reach the lock', async () =>

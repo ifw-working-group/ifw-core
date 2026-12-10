@@ -730,9 +730,10 @@ export async function syncPaths(paths: string[], options: SyncOptions = {}): Pro
     const abs = resolve(target);
     const repo = await loadRepo(abs);
     const isDir = statSync(abs).isDirectory();
-    const entries = isDir
+    // A walk syncs entries only. A file named outright is looked at, so a non-entry says why it was skipped.
+    const entries: Entry[] = isDir
       ? repo.entries.filter((entry) => abs === repo.root || entry.dir === abs || entry.dir.startsWith(`${abs}/`))
-      : repo.entries.filter((entry) => entry.path === abs || entry.dir === dirname(abs));
+      : repo.candidates.filter((entry) => entry.path === abs || entry.dir === dirname(abs));
     for (const entry of entries) {
       if (done.has(entry.path)) continue;
       done.add(entry.path);

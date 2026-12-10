@@ -402,6 +402,11 @@ describe('entries discovery', () => {
       assert.ok(r!.diagnostics[0]!.fixable);
       assert.equal(r!.valid, true);
     }));
+  test('an unrelated info.yaml does not count as a second entry for release_tags', () =>
+    inRepo({ 'info.yaml': minimalText({ id: ID }), 'docs/info.yaml': 'title: Docs site\n' }, { tag: 'v1.0' }, async (dir) => {
+      const results = await checkPaths([dir]);
+      assert.ok(results.every((r) => !has(r, 'warning', /more than one entry/)), results.map(messages).join('\n'));
+    }));
   test('an info.yaml whose schema is someone else\'s is left out of a walk', () =>
     inRepo({ 'info.yaml': minimalText({ id: ID }), 'other/info.yaml': 'schema: https://elsewhere.example/x.json\nname: z\n' }, {}, async (dir) => {
       assert.ok(!(await checkPaths([dir])).some((r) => r.file.includes('other/')));

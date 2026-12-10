@@ -4,16 +4,27 @@ import { dirname, resolve } from 'node:path';
 import { defineCommand } from 'citty';
 import { fail } from '../lib/args.js';
 import { fixText } from '../lib/fix.js';
-import { defaultsChain, loadRepo } from '../lib/repo.js';
+import { clearRepoCache, defaultsChain, loadRepo } from '../lib/repo.js';
 import { paint, report } from '../lib/report.js';
 import { checkPaths, relativeTo } from '../lib/validate.js';
 
-/** The entry and `.ifw.yaml` files a path covers: a file itself, or everything under a directory. */
+/**
+ * The entry and `.ifw.yaml` files a path covers: a file itself, or every entry
+ * under a directory. An `info.yaml` with no `schema` gets one only where the
+ * author clearly means it: in the directory named (or the current one), or
+ * below a `.ifw.yaml`, which shows the repo uses the spec. Elsewhere it may be
+ * some other project's file that shares the name, and it is left alone.
+ */
 async function filesFor(path: string): Promise<string[]> {
   const abs = realpathSync(path);
   if (!statSync(abs).isDirectory()) return [abs];
   const repo = await loadRepo(abs);
-  const entries = repo.entries.filter((entry) => abs === repo.root || entry.dir === abs || entry.dir.startsWith(`${abs}/`));
+  const below = (dir: string) => abs === repo.root || dir === abs || dir.startsWith(`${abs}/`);
+  const entries = repo.candidates.filter((candidate) => {
+    if (!below(candidate.dir)) return false;
+    if (candidate.status === 'entry') return true;
+    return candidate.status === 'no-schema' && (candidate.dir === abs || defaultsChain(repo, candidate.dir).length > 0);
+  });
   const files = new Set<string>();
   for (const entry of entries) {
     for (const defaults of defaultsChain(repo, entry.dir)) {
@@ -65,6 +76,8 @@ export default defineCommand({
     }
     if (dryRun) return;
 
+    // A file that gained `schema` is an entry now; scan again before checking.
+    clearRepoCache();
     const results = await checkPaths(paths, { local: true });
     console.log(`\n${report(results, 'pretty')}`);
     if (results.some((result) => !result.valid)) process.exitCode = 1;

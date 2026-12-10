@@ -19,7 +19,7 @@ import { entryChecks, defaultsChecks, lockChecks, repoChecks } from './checks.js
 import { at, dottedPath, isMap, type Diagnostic, type FieldMap, type Severity } from './diagnostics.js';
 import { findDefaultsFile, kindFromName, loadInfo, mergeKeys, type FileKind, type InfoDocument } from './document.js';
 import { bundledSchema, currentSchemaUrl, fetchSchema, pluginChecks, pluginForNamespace } from './plugins.js';
-import { entryContext, entryFor, loadEntry, loadRepo, lockPath, type LoadedEntry, type Repo } from './repo.js';
+import { entryContext, entryFor, loadEntry, loadRepo, lockPath, type Entry, type LoadedEntry, type Repo } from './repo.js';
 import { resolveEntry } from './resolve.js';
 import {
   compile,
@@ -557,9 +557,10 @@ export async function checkPaths(paths: string[], options: ValidateOptions = {})
     const isDir = statSync(abs).isDirectory();
     const kind = isDir ? undefined : kindFromName(abs);
 
-    const entries = isDir
-      ? repo.entries.filter((entry) => abs === repo.root || entry.dir === abs || entry.dir.startsWith(`${abs}/`))
-      : repo.entries.filter((entry) => entry.path === abs);
+    // Every `info.yaml`, entries or not: one with no `schema` is reported as skipped below.
+    const entries: Entry[] = isDir
+      ? repo.candidates.filter((entry) => abs === repo.root || entry.dir === abs || entry.dir.startsWith(`${abs}/`))
+      : repo.candidates.filter((entry) => entry.path === abs);
     if (kind === 'entry' && entries.length === 0) {
       // Named outright, but not where discovery looks (outside `entries`, or another file name).
       entries.push(entryFor(repo, await loadInfo(abs, 'entry')));
@@ -573,7 +574,7 @@ export async function checkPaths(paths: string[], options: ValidateOptions = {})
       if (isDir && isMap(loaded.doc.data) && loaded.doc.data.schema === undefined) {
         const skipped: ValidationResult = { ...baseResult(loaded.doc), skipped: true };
         skipped.diagnostics.push(
-          at(loaded.doc, 'info', '', 'skipped: this file has no `schema`, so it is not an entry. Add `schema` (`ifw fix` can) if it is meant to be one', 'core', { fixable: true }),
+          at(loaded.doc, 'info', '', 'skipped: this file has no `schema`, so it is not an entry. Add `schema` if it is meant to be one: `ifw fix` on this file, or in its folder, can', 'core', { fixable: true }),
         );
         add(finish(skipped), entry.path);
         continue;

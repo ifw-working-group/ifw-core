@@ -37,12 +37,26 @@ export interface Entry {
   duplicate: boolean;
 }
 
+/**
+ * An `info.yaml` found in a walk. Only files whose `schema` is this spec's are
+ * entries (spec §4.1). One with no `schema` may be an entry whose author forgot
+ * the line; one with another `schema` is someone else's file. A file that does
+ * not parse counts as an entry, so its errors are reported.
+ */
+export type CandidateStatus = 'entry' | 'no-schema' | 'foreign';
+
+export interface Candidate extends Entry {
+  status: CandidateStatus;
+}
+
 export interface Repo {
   /** The git top level, or the directory that was scanned when there is no repo. */
   root: string;
   isGit: boolean;
-  /** Every entry in the repo, whatever was asked for. */
+  /** Every entry in the repo, whatever was asked for: files whose `schema` is this spec's. */
   entries: Entry[];
+  /** Every `info.yaml` or `info.yml` found, entries or not. */
+  candidates: Candidate[];
   /** The root `.ifw.yaml`'s `entries`, when it has them. */
   entryPatterns?: string[];
   /** Patterns from `entries` that matched no `info.yaml`. */
@@ -80,6 +94,20 @@ function walkDirs(root: string, skip: Set<string>): string[] {
   return out;
 }
 
+/** Whether an `info.yaml` is an entry, by its `schema` (see `CandidateStatus`). */
+async function candidateStatus(path: string): Promise<CandidateStatus> {
+  let doc: InfoDocument;
+  try {
+    doc = await loadInfo(path, 'entry');
+  } catch {
+    return 'entry';
+  }
+  if (doc.problems.length || !isMap(doc.data)) return 'entry';
+  const schema = doc.data.schema;
+  if (schema === undefined) return 'no-schema';
+  return typeof schema === 'string' && !isSpecUrl(schema, 'info') ? 'foreign' : 'entry';
+}
+
 async function readRootPatterns(root: string): Promise<string[] | undefined> {
   const file = findDefaultsFile(root);
   if (!file) return undefined;
@@ -108,7 +136,7 @@ async function scanRepo(root: string, isGit: boolean): Promise<Repo> {
   const skip = new Set(submodulePaths(root).map((path) => join(root, path)));
   const dirs = walkDirs(root, skip);
   const patterns = await readRootPatterns(root);
-  const repo: Repo = { root, isGit, entries: [], emptyPatterns: [], duplicateDefaults: [] };
+  const repo: Repo = { root, isGit, entries: [], candidates: [], emptyPatterns: [], duplicateDefaults: [] };
 
   for (const dir of dirs) {
     if (DEFAULTS_FILENAMES.every((name) => existsSync(join(dir, name)))) repo.duplicateDefaults.push(dir);
@@ -131,14 +159,22 @@ async function scanRepo(root: string, isGit: boolean): Promise<Repo> {
   for (const dir of candidates) {
     const path = findInfoFile(dir);
     if (!path) continue;
-    repo.entries.push({
+    const entry: Entry = {
       path,
       dir,
       relDir: toPosix(relative(root, dir)) || '.',
       duplicate: ENTRY_FILENAMES.every((name) => existsSync(join(dir, name))),
-    });
+    };
+    const status = await candidateStatus(path);
+    repo.candidates.push({ ...entry, status });
+    if (status === 'entry') repo.entries.push(entry);
   }
   return repo;
+}
+
+/** Forget scanned repos, after a command changed which files are entries (`ifw fix` adding `schema`). */
+export function clearRepoCache(): void {
+  cache.clear();
 }
 
 /** `.ifw.yaml` files from the repo root down to `dir`, root first. */
@@ -227,7 +263,7 @@ export function entryFor(repo: Repo, doc: InfoDocument): Entry {
   const dir = real(doc.dir ?? process.cwd());
   const path = join(dir, basename(doc.file));
   return (
-    repo.entries.find((entry) => entry.dir === dir) ?? {
+    repo.candidates.find((entry) => entry.dir === dir) ?? {
       path,
       dir,
       relDir: toPosix(relative(repo.root, dir)) || '.',
