@@ -6,6 +6,18 @@ It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the validation rules in 
 
 ## Try it
 
+### From a pull request
+
+Each pull request that changes the CLI or the schemas gets a preview build on [pkg.pr.new](https://pkg.pr.new). A comment on the PR gives the command, along these lines:
+
+```sh
+npx https://pkg.pr.new/ifw-working-group/ifw-core/instrument-firmware@<pr-number> check
+```
+
+Nothing goes to npm. The workflow is [.github/workflows/ifw-preview.yml](../../.github/workflows/ifw-preview.yml).
+
+### From a checkout
+
 From the repo root, after `pnpm install`, `pnpm ifw <args>` runs the CLI. The examples below run from this directory (`packages/ifw`):
 
 ```sh

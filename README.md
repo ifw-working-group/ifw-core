@@ -147,7 +147,7 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 ## Tooling
 
-*Draft, in [packages/ifw](packages/ifw/); not published yet.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
+*Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
 - **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. It also validates any public extension against its `schema` URL (spec §3.1).
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.

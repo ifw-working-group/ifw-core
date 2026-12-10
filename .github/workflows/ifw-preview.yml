@@ -1,0 +1,51 @@
+# Publishes a preview build of the ifw CLI to pkg.pr.new for each pull request
+# that touches it. Nothing goes to npm. The pkg.pr.new comment on the PR gives
+# a one-line `npx` command to try that PR's CLI.
+#
+# Needs the pkg.pr.new GitHub App installed on this repo:
+# https://github.com/apps/pkg-pr-new
+name: ifw preview
+
+on:
+  pull_request:
+    paths:
+      - packages/ifw/**
+      - schemas/**
+      - package.json
+      - pnpm-lock.yaml
+      - .github/workflows/ifw-preview.yml
+
+permissions: {}
+
+concurrency:
+  group: ifw-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Test and build the CLI
+        working-directory: packages/ifw
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      # The package is private so nobody publishes it to npm by accident.
+      # pkg.pr.new skips private packages, so drop the flag on the CI copy only.
+      - name: Allow the preview publish
+        working-directory: packages/ifw
+        run: npm pkg delete private
+
+      - run: pnpm exec pkg-pr-new publish --bin './packages/ifw'
