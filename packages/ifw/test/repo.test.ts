@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdir, symlink } from 'node:fs/promises';
 import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
 import { parseInfo } from '../src/lib/document.js';
@@ -69,6 +70,17 @@ describe('loadRepo', () => {
         assert.deepEqual((await loadRepo(dir)).entries.map((e) => e.relDir), ['ok']);
       },
     ));
+
+  test('does not follow symlinked directories, so a link to a parent cannot loop or leave the repo', () =>
+    withTempDir(async (dir) => {
+      await writeTree(dir, { 'outside/info.yaml': entry() });
+      await mkdir(`${dir}/repo`);
+      await makeRepo(`${dir}/repo`, { files: { 'info.yaml': entry(), 'cards/a/info.yaml': entry() } });
+      await symlink('..', `${dir}/repo/cards/up`);
+      await symlink(`${dir}/outside`, `${dir}/repo/elsewhere`);
+      const repo = await loadRepo(`${dir}/repo`);
+      assert.deepEqual(repo.entries.map((e) => e.relDir), ['.', 'cards/a']);
+    }));
 
   test('root .ifw.yaml entries restrict discovery, and patterns that match nothing are listed', () =>
     inRepo(

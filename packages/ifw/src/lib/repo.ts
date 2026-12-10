@@ -2,7 +2,7 @@
  * The repo around an entry: where entries are (spec §4.1), the `.ifw.yaml`
  * files above each one (§4.2), its lock (§4.3) and its releases (§2.6).
  */
-import { existsSync, readdirSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync, statSync, type Dirent } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import {
   DEFAULTS_FILENAMES,
@@ -55,26 +55,25 @@ const toPosix = (path: string): string => path.split(sep).join('/');
 
 const real = (path: string): string => (existsSync(path) ? realpathSync(path) : resolve(path));
 
-/** Every directory under `root`, skipping dot-directories, `node_modules` and submodules. */
+/**
+ * Every directory under `root`, skipping dot-directories, `node_modules` and
+ * submodules. Symlinked directories are not followed: one can point outside
+ * the repo, or back up at a parent and loop.
+ */
 function walkDirs(root: string, skip: Set<string>): string[] {
   const out: string[] = [];
   const visit = (dir: string) => {
     out.push(dir);
-    let names: string[];
+    let items: Dirent[];
     try {
-      names = readdirSync(dir);
+      items = readdirSync(dir, { withFileTypes: true });
     } catch {
       return;
     }
-    for (const name of names.sort()) {
-      if (name.startsWith('.') || name === 'node_modules') continue;
-      const path = join(dir, name);
-      if (skip.has(path)) continue;
-      try {
-        if (statSync(path).isDirectory()) visit(path);
-      } catch {
-        // unreadable: skip
-      }
+    for (const item of items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+      if (!item.isDirectory() || item.name.startsWith('.') || item.name === 'node_modules') continue;
+      const path = join(dir, item.name);
+      if (!skip.has(path)) visit(path);
     }
   };
   visit(root);
