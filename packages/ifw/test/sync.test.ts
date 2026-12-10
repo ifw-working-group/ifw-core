@@ -473,6 +473,16 @@ describe('syncPaths', () => {
       assert.deepEqual(lockProblems(await readFile(lockFile(dir), 'utf8')), []);
     }));
 
+  test('credentials in the remote never reach the lock', async () =>
+    withTemp(async (dir) => {
+      await makeRepo(dir, { 'info.yaml': entryYaml() }, 'https://gitlab-ci-token:SECRET-TOKEN@gitlab.com/group/project.git');
+      const [result] = await syncPaths([dir], { offline: true, today: TODAY });
+      assert.equal(result?.status, 'written', result?.message);
+      const text = await readFile(lockFile(dir), 'utf8');
+      assert.doesNotMatch(text, /SECRET-TOKEN|gitlab-ci-token/);
+      assert.equal(parse(text).repo, 'https://gitlab.com/group/project');
+    }));
+
   test('dependency pins land in the lock', async () =>
     withTemp(async (dir) => {
       await makeRepo(dir, {

@@ -33,6 +33,12 @@ describe('normalizeRemote', () => {
   test('https with .git', () => assert.equal(normalizeRemote('https://github.com/owner/repo.git'), 'https://github.com/owner/repo'));
   test('https without .git', () => assert.equal(normalizeRemote('https://github.com/owner/repo'), 'https://github.com/owner/repo'));
   test('trailing slash', () => assert.equal(normalizeRemote('https://github.com/owner/repo/'), 'https://github.com/owner/repo'));
+  test('drops a user name and token', () =>
+    assert.equal(normalizeRemote('https://jane:ghp_secret@github.com/owner/repo.git'), 'https://github.com/owner/repo'));
+  test('drops a GitLab CI job token', () =>
+    assert.equal(normalizeRemote('https://gitlab-ci-token:glcbt-secret@gitlab.example.org/group/sub/project.git'), 'https://gitlab.example.org/group/sub/project'));
+  test('drops a token given as the user name alone', () =>
+    assert.equal(normalizeRemote('https://ghp_secret@github.com/owner/repo'), 'https://github.com/owner/repo'));
 });
 
 describe('dottedPath: quoting', () => {

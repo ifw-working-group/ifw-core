@@ -145,6 +145,14 @@ describe('collectProvenance', () => {
       assert.deepEqual(fetchProblems(p), []);
     }));
 
+  test('never carries credentials from the remote into the pointer', () =>
+    withTempDir(async (dir) => {
+      await makeRepo(dir, { remote: 'https://jane:ghp_secret@github.com/example-owner/example-repo.git', files: { 'info.yaml': entry() } });
+      const p = collectProvenance(join(dir, 'info.yaml'));
+      assert.equal(p.repo, 'https://github.com/example-owner/example-repo');
+      assert.equal(p.forge?.path, 'example-owner/example-repo');
+    }));
+
   test('sees an unpushed commit, an edit and an untracked file', () =>
     withTempDir(async (dir) => {
       await makeRepo(dir, { remote: REMOTE, files: { 'info.yaml': entry() } });

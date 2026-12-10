@@ -28,11 +28,29 @@ export function pathInRepo(path: string): string | undefined {
   return relative(realpathSync(root), real).replace(/\\/g, '/') || '.';
 }
 
-/** `git@github.com:owner/repo.git` and friends -> `https://github.com/owner/repo`. */
+/**
+ * `git@github.com:owner/repo.git` and friends -> `https://github.com/owner/repo`.
+ * A user name or token in the URL (`https://user:token@host/…`, as GitLab CI
+ * sets up `origin`) is removed: the result is written into locks and sent to
+ * sites, so it must never carry credentials.
+ */
 export function normalizeRemote(url: string): string {
   const scp = /^(?:ssh:\/\/)?git@([^:/]+)[:/](.+?)(?:\.git)?\/?$/.exec(url);
   if (scp) return `https://${scp[1]}/${scp[2]}`;
-  return url.replace(/\.git\/?$/, '').replace(/\/$/, '');
+  return withoutCredentials(url).replace(/\.git\/?$/, '').replace(/\/$/, '');
+}
+
+function withoutCredentials(url: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  if (!parsed.username && !parsed.password) return url;
+  parsed.username = '';
+  parsed.password = '';
+  return parsed.toString();
 }
 
 /** The `origin` remote as an https URL. */
