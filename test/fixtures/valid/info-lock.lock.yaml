@@ -1,0 +1,23 @@
+# Spec §4.3, with placeholder hashes filled in
+schema: https://instrument-firmware.example/info-lock/v1.json
+synced: 2026-12-09
+repo: https://github.com/janedoe/example
+releases:
+  - version: "1.3.0"
+    tag: v1.3.0
+    date: 2026-11-02
+    assets:
+      example-1.3.0.bin: { sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 }
+    dependencies:
+      libdaisy: { version: v7.0.1, commit: 3f2a9c1, from: .gitmodules }
+  - version: "1.2.1"
+    tag: v1.2.1
+    date: 2026-06-14
+    assets:
+      example-1.2.1.bin: { sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 }
+    dependencies:
+      libdaisy: { version: v6.2.0, commit: 81bd04e, from: .gitmodules }
+files:
+  build/example-1.3.0.bin: { sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 }
+dependencies:
+  libdaisy: { version: v7.0.1, commit: 3f2a9c1, from: .gitmodules }

@@ -1,0 +1,6 @@
+# Inherits kind, authors and hosts from .ifw.yaml: valid as a file.
+schema: https://instrument-firmware.example/info/v1.json
+name: Turing Machine
+summary: A random looping sequencer.
+license: MIT
+release_tags: "turing-machine-v*"

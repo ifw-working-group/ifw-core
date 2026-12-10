@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: X
+kind: firmware
+summary: A thing.
+authors: [{ name: A }]
+license: MIT
+hosts: [korg-nts-1]
+artifacts:
+  - { method: purchase, url: https://example.com/store, sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 }

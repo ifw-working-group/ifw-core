@@ -1,0 +1,3 @@
+schema: https://instrument-firmware.example/ifw/v1.json
+defaults:
+  name: Shared

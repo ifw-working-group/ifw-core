@@ -1,0 +1,11 @@
+# Unquoted versions: YAML reads them as numbers.
+schema: https://instrument-firmware.example/info/v1.json
+name: X
+kind: firmware
+summary: A thing.
+authors: [{ name: A }]
+license: MIT
+hosts: [korg-nts-1]
+recommended_version: 1.3
+artifacts:
+  - { release_asset: "x-*.bin", requires_stock: 1.2 }

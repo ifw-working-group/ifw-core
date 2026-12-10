@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: X
+kind: firmware
+summary: A thing.
+authors: [{ name: A }]
+license: MIT
+hosts: [dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C, hardware_01JDXK8Q2V7N3R5T6Y8Z9A0B1C]

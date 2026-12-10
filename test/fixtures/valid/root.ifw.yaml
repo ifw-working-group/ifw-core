@@ -1,0 +1,9 @@
+# Spec §4.2
+schema: https://instrument-firmware.example/ifw/v1.json
+entries: ["releases/*"]
+defaults:
+  kind: firmware
+  authors: [{ name: Music Thing Modular, url: https://musicthing.co.uk }]
+  hosts: [music-thing-workshop-computer]
+  firmware_type: app
+  install: { mechanism: [uf2], writes: [app-region] }

@@ -1,0 +1,5 @@
+schema: https://instrument-firmware.example/info-lock/v1.json
+synced: 2026-12-09
+repo: https://github.com/a/b
+files:
+  a.bin: { sha256: E3B0 }

@@ -1,0 +1,11 @@
+# Spec §3.1
+schema: https://instrument-firmware.example/info/v1.json
+name: Example
+kind: tool
+summary: Edits NTS-1 user oscillators in the browser.
+authors: [{ name: Jane Doe }]
+license: MIT
+works_with: [{ device: korg-nts-1 }]
+x-examplesite:
+  schema: https://example.org/schema/x-examplesite/v1.json
+  maturity: stable

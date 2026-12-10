@@ -11,6 +11,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | Path | What it is | Status |
 |---|---|---|
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
+| [schemas/](schemas/) | JSON Schemas for `info.yaml`, `.ifw.yaml` and `info-lock.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
 
@@ -18,12 +19,39 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 
 These will be added here as the work moves forward:
 
-- **JSON Schema** (`/info/v1.json`), generated from the same source as the validator, with the `features` vocabulary built in so editors autocomplete it offline.
-- **`features` vocabulary and alias table**, governed as described [below](#governance).
+- **`features` vocabulary and alias table**, governed as described [below](#governance). Once seeded, it becomes an enum in the JSON Schema, so editors autocomplete it offline.
 - **Shared device list**: the hardware graph (devices, variants, platforms) that `hosts` and `works_with` resolve against.
 - **`ifw` tooling** (package working name `instrument-firmware`): validator, CLI and GitHub Action. See [Tooling](#tooling).
 - **Author guide**, plus an `llms.txt` and an author skill that point to it. See [Author and AI-assistant support](#author-and-ai-assistant-support).
 - **Crawler**: a scheduled job that crawls repos with the `instrument-firmware` topic, used for vocabulary nominations.
+
+## JSON Schemas
+
+Draft 2020-12 schemas, hand-written and the source of truth: `ifw` loads them with Ajv rather than generating them.
+
+| Schema | Validates |
+|---|---|
+| [schemas/info/v1.json](schemas/info/v1.json) | one `info.yaml` as written |
+| `schemas/info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open |
+| [schemas/ifw/v1.json](schemas/ifw/v1.json) | `.ifw.yaml` |
+| [schemas/info-lock/v1.json](schemas/info-lock/v1.json) | `info-lock.yaml` |
+
+Required fields are checked on the resolved entry, not the file, because they may be inherited from `.ifw.yaml` defaults (spec §4.2).
+
+The schemas are strict, so editors flag mistakes. Four extra keywords carry what plain JSON Schema can't; other validators ignore them:
+
+| Keyword | Read by `ifw` as |
+|---|---|
+| `severity: "warning"` | a failure of this schema is a [warning](#warnings), not an error (e.g. an unquoted version) |
+| `errorMessage` | the message for a failure of this schema; it replaces the failures raised beneath it |
+| `vocabulary` | the governed list a value is checked against (`features`) |
+| `formerFields` | what to say about a field an earlier draft had (`targets`, `status`…) |
+
+Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warnings. Rules that need other files, the forge or the device list (host resolution, SPDX parsing, overlapping ranges, duplicate keys, `<<` merge keys, release-asset matching, lock hashes) are in `ifw`, not the schemas.
+
+The schema URLs use the placeholder host `instrument-firmware.example` until the schema site's domain is chosen.
+
+Run the tests with `pnpm install && pnpm test`. Each file in [test/fixtures/](test/fixtures/) is expected to be `valid` (no findings), to give only a `warning`, or to be `invalid` (at least one error), sorted into errors and warnings the way `ifw check` does. The repo is a pnpm workspace (Node 22, pnpm 10), ready for the `ifw` package to move into `packages/`.
 
 ## Validation
 
@@ -150,15 +178,3 @@ Proposals and decisions are public issues on this repo, and the vocabulary is ve
 ### `features` vocabulary
 
 Each term has a one-sentence definition and a list of aliases. The vocabulary is built into the published JSON Schema, and each new term is a minor release.
-
-**Nomination.** A tag is nominated automatically when it appears in `tags` on **10 or more distinct entries**, counted by a scheduled job in this repo that crawls the `instrument-firmware` topic, with obvious respellings folded together (no site data needed). A tag can also be nominated on request from at least 2 sites. Automation opens a public proposal issue for each nomination. The threshold is a single setting, expected to change as the catalog grows.
-
-**Admission.** A nominated tag becomes a feature when it:
-
-1. describes a capability or fact, with nothing evaluative;
-2. has a definition someone could check against the firmware;
-3. isn't a synonym of an existing term. If it is, it becomes an alias of that term, and the nomination is closed.
-
-A nomination that fails criterion 1 or 2 is closed with the reason recorded, so the same tag isn't nominated again unless its usage changes materially.
-
-On promotion, tooling suggests moving matching `tags` (and their aliases) into `features`.

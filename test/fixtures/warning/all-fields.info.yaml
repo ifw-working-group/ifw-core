@@ -1,0 +1,108 @@
+# Spec §2.2, with placeholders filled in. Expected warnings: tool_role on firmware,
+# superseded_by without deprecated: true (the example shows every field at once).
+schema: https://instrument-firmware.example/info/v1.json
+id: ent_5VRP0NJCM9QH9P6XS69T92HEC4
+draft: false
+name: Example Firmware
+kind: firmware
+summary: >-
+  Replaces the NTS-1 stock OS with a four-voice wavetable engine.
+description: |
+  Longer description.
+firmware_type: full-replacement
+tool_role: [editor, librarian]
+runtime: [on-device]
+features: [wavetable, polyphonic, midi-clock]
+tags: [granular-looper]
+built_with:
+  languages: [cpp, c]
+  toolchain:
+    - { name: arm-none-eabi-gcc, version: "12.3" }
+    - make
+  dependencies:
+    - name: daisysp
+      version: "1.0.0"
+      license: MIT
+      source: https://github.com/electro-smith/DaisySP
+    - libdaisy
+  environment: [Dockerfile]
+  build: make
+authors:
+  - name: Jane Doe
+    url: https://github.com/janedoe
+license: GPL-3.0-only
+license_notes: Wavetables in assets/ are CC-BY-4.0.
+source_status: open
+project_status: "Active"
+hosts:
+  - device: korg-nts-1-mk2
+    tested:
+      - version: "1.3.0"
+        result: works
+        on: hardware
+  - korg-nts-1
+works_with:
+  - device: novation-launchpad-x
+    role: [controller]
+  - entry: ent_9F3A0000000000000000000000
+    role: [companion]
+  - device: korg-nts-1
+based_on: ent_01J0000000000000000000000A
+same_as: [https://patchstorage.com/example-firmware/]
+install:
+  mechanism: [usb-dfu]
+  writes: [app-region]
+  preserves: [user-data]
+  requires_hardware: [st-link]
+artifacts:
+  - name: Prebuilt
+    method: download
+    release_asset: "example-*.bin"
+    format: bin
+    host: korg-nts-1-mk2
+    requires_stock: ">=1.2"
+    installed_by: ent_7K2M0000000000000000000000
+    notes: Back up your presets first.
+    install: { mechanism: [web-installer] }
+  - file: build/example-1.3.0.bin
+  - url: https://example.com/example-full-mk2.bin
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  - parts:
+      - { file: build/boot.bin, format: bin, install: { writes: [bootloader] } }
+      - { file: build/app.bin, format: bin, install: { writes: [app-region] } }
+  - method: installer
+    installed_by: ent_7K2M0000000000000000000000
+  - method: purchase
+    url: https://example.com/store
+  - method: patch-your-own
+    requires_stock: "1.2"
+    installed_by: ent_3QX0000000000000000000000A
+media:
+  - type: video
+    url: "https://www.youtube.com/watch?v=abc"
+    alt: The engine morphing between wavetables
+    version: "1.3.0"
+  - { type: audio, url: "https://soundcloud.com/janedoe/demo" }
+  - { type: image, file: docs/screenshot.png, alt: Main page }
+homepage: https://janedoe.dev/example
+source: https://codeberg.org/janedoe/example
+links:
+  manual: https://janedoe.dev/example/manual
+  changelog: CHANGELOG.md
+  discussion: https://discord.gg/abc
+  editor: https://janedoe.github.io/editor/
+recommended_version: "1.3.0"
+release_tags: "turing-machine-v*"
+deprecated: false
+superseded_by: ent_01J0000000000000000000000A
+versions:
+  "<1.2":
+    deprecated: true
+    superseded_by: "1.3.0"
+    version_status: "Maintenance mode"
+  "1.3.0":
+    media: [{ type: video, url: "https://www.youtube.com/watch?v=abc" }]
+    artifacts:
+      - release_asset: "example-*.bin"
+        install: { writes: [full-flash] }
+x-examplesite: { maturity: stable }
