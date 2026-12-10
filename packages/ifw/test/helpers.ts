@@ -84,7 +84,9 @@ export function cli(args: string[], cwd = PKG, env: Record<string, string> = {})
   delete base.IFW_VOCABULARY;
   const r = spawnSync(process.execPath, [`${PKG}node_modules/tsx/dist/cli.mjs`, `${PKG}src/cli.ts`, ...args], {
     cwd,
-    env: { ...base, ...env, NO_COLOR: '1', IFW_OFFLINE: '1' },
+    // Ignore the machine's git config, so `init` sees no user.name unless a
+    // test repo sets one. CI runners have none; a laptop usually does.
+    env: { ...base, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', ...env, NO_COLOR: '1', IFW_OFFLINE: '1' },
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });

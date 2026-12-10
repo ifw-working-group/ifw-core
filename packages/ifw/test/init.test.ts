@@ -58,7 +58,7 @@ describe('ifw init --yes', () => {
       assert.ok(!/^targets:/m.test(text));
       await writeFile(
         join(dir, 'info.yaml'),
-        text.replace(/^hosts: \[\].*$/m, 'hosts: [korg-nts-1]').replace(/^summary: "".*$/m, 'summary: Adds a test oscillator.').replace(/^# firmware_type: .*$/m, 'firmware_type: app'),
+        text.replace(/^hosts: \[\].*$/m, 'hosts: [korg-nts-1]').replace(/^summary: "".*$/m, 'summary: Adds a test oscillator.').replace(/^ {2}- name: "".*$/m, '  - name: Test Author').replace(/^# firmware_type: .*$/m, 'firmware_type: app'),
       );
       const r = cli(['check'], dir);
       assert.equal(r.status, 0, r.stdout);
@@ -255,6 +255,7 @@ describe('ifw init --for', () => {
       text = text
         .replace(/^hosts: \[\].*$/m, 'hosts: [korg-nts-1]')
         .replace(/^summary: "".*$/m, 'summary: Adds a test oscillator.')
+        .replace(/^ {2}- name: "".*$/m, '  - name: Test Author')
         .replace(/^# firmware_type: .*$/m, 'firmware_type: app')
         .replace(/^# x-examplesite:$/m, 'x-examplesite:')
         .replace(/^#   schema: (\S+).*$/m, '  schema: $1')
