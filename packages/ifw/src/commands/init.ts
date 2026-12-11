@@ -162,10 +162,9 @@ function yamlFile(draft: Draft, schemaUrl: string, stubs: string[][]): string {
   out.push('');
   if (draft.inherited.length) out.push(`# From .ifw.yaml defaults, so not repeated here: ${draft.inherited.join(', ')}.`);
   out.push(
-    '# Not written here, because consumers read them from the repo: the repo URL, release',
-    `# dates and activity. The newest release is the recommended version${draft.newestTag ? ` (now ${draft.newestTag})` : ''};`,
-    '# set `recommended_version` only when it should be another one. `ifw sync` records',
-    '# release hashes in info-lock.yaml.',
+    '# Not written here, because consumers read them from the repo and its forge: the repo',
+    `# URL, releases, asset hashes and activity. The newest release is the recommended version${draft.newestTag ? ` (now ${draft.newestTag})` : ''};`,
+    '# set `recommended_version` only when it should be another one.',
   );
   if (!draft.hasRemote) {
     out.push('# This directory has no git remote yet. If the code will live somewhere other than', '# the repo that holds this file, set `source`.');
@@ -442,7 +441,7 @@ export default defineCommand({
         '',
         'Next steps:',
         '  1. ifw check   (and `ifw fix` for the changes it can make itself)',
-        `  2. Commit and push ${shown}. After a release, \`ifw sync\` records its hashes in info-lock.yaml.`,
+        `  2. Commit and push ${shown}.`,
         `  3. ifw publish   adds the \`${DISCOVERY_TOPIC}\` topic, so every crawler finds it`,
         `  4. ifw publish ${site}   asks one site directly (\`ifw plugins\` lists them)`,
       ].join('\n'),

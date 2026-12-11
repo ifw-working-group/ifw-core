@@ -1,16 +1,16 @@
 ---
 name: ifw
-description: Create, edit and check info.yaml metadata (and .ifw.yaml defaults) for an instrument firmware or tool repo, using the ifw CLI. Load it when the user wants to add or fix that file, asks about ifw, instrument-firmware, info.yaml, info-lock.yaml or an x-<site> block, or wants the project listed on a firmware catalog site.
+description: Create, edit and check info.yaml metadata (and .ifw.yaml defaults) for an instrument firmware or tool repo, using the ifw CLI. Load it when the user wants to add or fix that file, asks about ifw, instrument-firmware, info.yaml or an x-<site> block, or wants the project listed on a firmware catalog site.
 ---
 
 # ifw: info.yaml for instrument firmware and tools
 
-`info.yaml` is a metadata file in a firmware or tool repo, one per entry. Sites and tools read it from the repo. The `ifw` CLI creates, checks, fixes, syncs and publishes it.
+`info.yaml` is a metadata file in a firmware or tool repo, one per entry. Sites and tools read it from the repo. The `ifw` CLI creates, checks, fixes and publishes it.
 
 This skill is a pointer. The author guide is the source of truth, and it wins over anything written here:
 
 - `ifw guide` prints the author guide. Read it before writing or editing the file.
-- `ifw schema` prints the JSON Schema for `info.yaml`; `ifw schema ifw` and `ifw schema lock` print the ones for `.ifw.yaml` and `info-lock.yaml`.
+- `ifw schema` prints the JSON Schema for `info.yaml`; `ifw schema ifw` prints the one for `.ifw.yaml`.
 - `ifw vocabulary` lists the `features` terms, once the vocabulary is published.
 
 `ifw` is not on npm yet. Use it if it is on PATH; if it is not, ask the user how they run it. Do not guess an `npx` command.
@@ -18,7 +18,7 @@ This skill is a pointer. The author guide is the source of truth, and it wins ov
 ## Rules
 
 - Never run `ifw publish` unless the user explicitly asks for it in this conversation. It changes public things under their GitHub account: a topic on their repo, or an issue on a site's repo. `ifw publish --dry-run` and `ifw publish <site> --dry-run` are safe and show what would happen.
-- Never edit `info-lock.yaml` by hand. `ifw sync` writes it from the repo's releases.
+- Never write facts the repo or its forge already holds (the repo URL, releases, dates, asset hashes). Consumers read them from there.
 - Never guess field names, allowed values or shapes. Read them from `ifw schema`. Do not copy them into notes, comments or other files; they change.
 - Facts only. Top-level fields hold what anyone reading the repo would write the same way. No "best", "stable", "easy" in `summary`, `description` or `tags`.
 - Do not invent versions, URLs, licences, authors, device slugs or test results. If the repo does not say, ask the user or leave a `TODO`.

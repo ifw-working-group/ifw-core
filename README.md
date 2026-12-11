@@ -14,7 +14,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `sync`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
 
 ### Planned
 
@@ -143,7 +143,7 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 *Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
-- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
+- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. `--online` reads the forge's releases, so a `release_asset` that matches several assets in a release is caught before a crawler sees it. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
 - **`ifw fix`**: applies the fixes `ifw check` suggests.
 - **GitHub Action** for authors' repos: checks on every push. It only reads the repo and never commits to it. *Planned.*
