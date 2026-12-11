@@ -9,7 +9,7 @@ import { checkPaths } from '../lib/validate.js';
 export default defineCommand({
   meta: {
     name: 'check',
-    description: 'Check entries, `.ifw.yaml` defaults and lock files against the spec: schemas, resolution, public extensions and the rules a schema cannot express.',
+    description: 'Check entries and `.ifw.yaml` defaults against the spec: schemas, resolution, public extensions and the rules a schema cannot express.',
   },
   args: {
     paths: {
@@ -24,7 +24,7 @@ export default defineCommand({
       valueHint: 'path',
       description: 'Use this extension schema file for blocks that name its `$id`, for a site drafting one. Repeatable.',
     },
-    online: { type: 'boolean', description: 'Download extension schemas that are not bundled, and ask unknown hosts whether they are forges.' },
+    online: { type: 'boolean', description: 'Download extension schemas that are not bundled, ask unknown hosts whether they are forges, and read the forge\'s releases (instead of the repo\'s tags), to find a `release_asset` that matches several assets.' },
     strict: { type: 'boolean', description: 'Exit with 1 on warnings as well as errors.' },
     format: {
       type: 'enum',

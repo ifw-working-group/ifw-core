@@ -5,7 +5,7 @@ import { describe, test } from 'node:test';
 import { parse } from 'yaml';
 import { fixText } from '../src/lib/fix.js';
 import { ID_PATTERN } from '../src/lib/identity.js';
-import { CORE_URL, EXAMPLESITE_URL, IFW_URL, LOCK_URL, checkText, cli, errors, inRepo, withTempDir, writeTree } from './helpers.js';
+import { CORE_URL, EXAMPLESITE_URL, IFW_URL, checkText, cli, errors, inRepo, withTempDir, writeTree } from './helpers.js';
 
 const ID = 'ent_5VRP0NJCM9QH9P6XS69T92HEC4';
 
@@ -225,14 +225,6 @@ describe('.ifw.yaml', () => {
   });
 });
 
-describe('a lock', () => {
-  test('is never fixed: it says to run ifw sync', async () => {
-    const r = await fix(`schema: ${LOCK_URL}\nreleases: []\n`, 'info-lock.yaml');
-    assert.deepEqual(r.changes, []);
-    assert.match(r.problem ?? '', /written by `ifw sync`/);
-  });
-});
-
 describe('comments and idempotence', () => {
   test('comments are kept', async () => {
     const r = await fix(`# top\n${BODY.replace('license: MIT', 'license: MIT  # spdx')}recommended_version: 1.5  # newest\n`);
@@ -339,15 +331,6 @@ describe('ifw fix', () => {
     inRepo({ 'info.yaml': CLEAN, 'docs/info.yaml': BODY }, {}, async (dir) => {
       cli(['fix', '--offline', 'docs'], dir);
       assert.equal(parse(await readFile(join(dir, 'docs/info.yaml'), 'utf8')).schema, CORE_URL);
-    }));
-  test('naming a lock outright refuses to edit it', () =>
-    inRepo({ 'info.yaml': CLEAN, 'info-lock.yaml': `schema: ${LOCK_URL}\nreleases: []\n` }, {}, async (dir) => {
-      const before = await readFile(join(dir, 'info-lock.yaml'), 'utf8');
-      // `fix` covers entries and `.ifw.yaml`; a lock named directly is passed to fixText and refused.
-      const r = cli(['fix', 'info-lock.yaml'], dir);
-      assert.equal(r.status, 1);
-      assert.match(r.stderr, /info-lock\.yaml was not changed: `info-lock\.yaml` is written by `ifw sync`/);
-      assert.equal(await readFile(join(dir, 'info-lock.yaml'), 'utf8'), before);
     }));
   test('afterwards a check finds no errors from what was fixed', () =>
     inRepo({ 'info.yaml': BODY.replace('hosts:', 'targets:') + 'recommended_version: 1.5\n' }, {}, async (dir) => {

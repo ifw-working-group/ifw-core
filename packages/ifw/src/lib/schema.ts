@@ -1,5 +1,5 @@
 /**
- * The spec's JSON Schemas (info, .ifw.yaml and the lock), and the Ajv setup
+ * The spec's JSON Schemas (info and .ifw.yaml), and the Ajv setup
  * shared with extension schemas. The schema files are the source of truth for
  * structure; nothing here knows field names.
  */
@@ -17,8 +17,8 @@ const addFormats = ((addFormatsModule as unknown as { default?: unknown }).defau
 /** Keywords `ifw` reads from a schema; other validators ignore them (README, JSON Schemas). */
 export const IFW_KEYWORDS = ['errorMessage', 'severity', 'vocabulary', 'formerFields'];
 
-export type SpecFile = 'info' | 'ifw' | 'info-lock';
-export const SPEC_FILES: SpecFile[] = ['info', 'ifw', 'info-lock'];
+export type SpecFile = 'info' | 'ifw';
+export const SPEC_FILES: SpecFile[] = ['info', 'ifw'];
 
 const loaded = new Map<SpecFile, JsonSchema>();
 

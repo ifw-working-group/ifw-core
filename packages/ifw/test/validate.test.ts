@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { check, checkText, errors, infos, messages, minimal, warnings, CORE_URL, IFW_URL, LOCK_URL } from './helpers.js';
+import { check, checkText, errors, infos, messages, minimal, warnings, CORE_URL, IFW_URL } from './helpers.js';
 
 const only = (r: { diagnostics: { message: string }[] }, pattern: RegExp) => r.diagnostics.filter((d) => pattern.test(d.message));
 
@@ -236,7 +236,7 @@ describe('prose is descriptive only', () => {
   test('features must be kebab-case', async () => assert.ok(errors(await check({ ...minimal(), features: ['Wave Table'] })).length > 0));
 });
 
-describe('defaults and lock files', () => {
+describe('defaults files', () => {
   test('a .ifw.yaml with defaults is valid', async () => {
     const r = await check({ schema: IFW_URL, defaults: { license: 'MIT', kind: 'firmware' } }, {}, 'defaults');
     assert.equal(r.valid, true, messages(r));
@@ -250,16 +250,6 @@ describe('defaults and lock files', () => {
   test('a bad default licence is an error', async () => {
     const r = await check({ schema: IFW_URL, defaults: { license: 'nope nope' } }, {}, 'defaults');
     assert.ok(errors(r).some((d) => d.path === 'defaults.license'), messages(r));
-  });
-  test('an empty lock is checked against the lock schema', async () => {
-    const r = await check({ schema: LOCK_URL, repo: 'https://github.com/o/r', releases: [] }, {}, 'lock');
-    assert.equal(r.kind, 'lock');
-    assert.equal(r.schema, LOCK_URL);
-  });
-  test('a lock that fails its schema warns that it looks hand-edited', async () => {
-    const r = await check({ schema: LOCK_URL, releases: 'x' }, {}, 'lock');
-    assert.equal(r.valid, false);
-    assert.ok(warnings(r).some((d) => /looks hand-edited/.test(d.message)), messages(r));
   });
   test('a syntax error in a defaults file is reported against the ifw schema', async () => {
     const r = await checkText('defaults: [\n', 'defaults');

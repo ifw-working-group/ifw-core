@@ -18,7 +18,6 @@ export const INVALID_EXAMPLE = `${EXAMPLES}invalid/info.yaml`;
 
 export const CORE_URL = 'https://instrument-firmware.example/info/v1.json';
 export const IFW_URL = 'https://instrument-firmware.example/ifw/v1.json';
-export const LOCK_URL = 'https://instrument-firmware.example/info-lock/v1.json';
 export const EXAMPLESITE_URL = 'https://example.org/schema/x-examplesite/v1.json';
 
 /** The smallest entry that has no errors and no warnings (only infos) when checked without a repo. */
@@ -38,7 +37,7 @@ export function minimal(): Record<string, any> {
 /** `minimal()` as YAML text, for writing to disk. */
 export const minimalText = (extra: Record<string, unknown> = {}): string => stringify({ ...minimal(), ...extra });
 
-const FILE_FOR: Record<FileKind, string> = { entry: 'info.yaml', defaults: '.ifw.yaml', lock: 'info-lock.yaml' };
+const FILE_FOR: Record<FileKind, string> = { entry: 'info.yaml', defaults: '.ifw.yaml' };
 
 /** Validate data as if it were a file that did not come from disk (no repository checks). */
 export function check(data: unknown, options: ValidateOptions = {}, kind: FileKind = 'entry'): Promise<ValidationResult> {

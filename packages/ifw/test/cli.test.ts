@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { parse } from 'yaml';
-import { CORE_URL, IFW_URL, LOCK_URL, PKG, REPO, cli, inRepo, minimalText, withTempDir, writeTree } from './helpers.js';
+import { CORE_URL, IFW_URL, PKG, REPO, cli, inRepo, minimalText, withTempDir, writeTree } from './helpers.js';
 
 const ID = 'ent_5VRP0NJCM9QH9P6XS69T92HEC4';
 const good = minimalText({ id: ID });
@@ -82,22 +82,21 @@ describe('ifw check', () => {
       assert.match(r.stdout, /✖ b\/info\.yaml: 1 error/);
     }));
 
-  test('a directory checks every entry under it, its .ifw.yaml and its lock', () =>
+  test('a directory checks every entry under it and its .ifw.yaml', () =>
     inRepo(
       {
         '.ifw.yaml': `schema: ${IFW_URL}\ndefaults:\n  license: MIT\n`,
         'cards/a/info.yaml': minimalText({ id: ID }),
-        'cards/a/info-lock.yaml': `schema: ${LOCK_URL}\nrepo: https://github.com/example-owner/example-repo\nreleases: []\n`,
       },
       { remote: 'git@github.com:example-owner/example-repo.git' },
       async (dir) => {
         const r = cli(['check', '--format', 'json'], dir);
         const kinds = JSON.parse(r.stdout).files.map((f: { kind: string }) => f.kind).sort();
-        assert.deepEqual(kinds, ['defaults', 'entry', 'lock']);
+        assert.deepEqual(kinds, ['defaults', 'entry']);
       },
     ));
 
-  test('a .ifw.yaml or a lock can be named outright', () =>
+  test('a .ifw.yaml can be named outright', () =>
     inRepo({ '.ifw.yaml': `schema: ${IFW_URL}\ndefaults:\n  license: MIT\n`, 'info.yaml': good }, {}, async (dir) => {
       const r = cli(['check', '.ifw.yaml'], dir);
       assert.equal(r.status, 0, r.stdout + r.stderr);
@@ -202,13 +201,6 @@ describe('ifw schema', () => {
       assert.equal(schema.$id, IFW_URL);
     }
   });
-  test('lock, info-lock and info-lock.yaml print the lock schema', () => {
-    for (const name of ['lock', 'info-lock', 'info-lock.yaml']) {
-      const schema = JSON.parse(cli(['schema', name]).stdout);
-      assert.deepEqual(schema, read('info-lock/v1.json'), name);
-      assert.equal(schema.$id, LOCK_URL);
-    }
-  });
   test('a bundled extension, by namespace or plugin name', () => {
     for (const name of ['x-examplesite', 'examplesite']) {
       const schema = JSON.parse(cli(['schema', name]).stdout);
@@ -218,7 +210,7 @@ describe('ifw schema', () => {
   test('an unknown name lists what there is', () => {
     const r = cli(['schema', 'nope']);
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw, info-lock\. Bundled extensions: x-examplesite\./);
+    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw\. Bundled extensions: x-examplesite\./);
     assert.equal(r.stdout, '');
   });
 });

@@ -16,8 +16,7 @@
  *   seeded, terms moved between `features` and `tags`
  * - `schema` added to a block whose public schema `ifw` knows
  *
- * In a `.ifw.yaml`, the same inside `defaults`. A lock is written by
- * `ifw sync`, never fixed by hand.
+ * In a `.ifw.yaml`, the same inside `defaults`.
  */
 import { Scalar, isMap, isScalar, isSeq, parseDocument, type Document, type Pair, type YAMLMap, type YAMLSeq } from 'yaml';
 import { kindFromName, type FileKind } from './document.js';
@@ -220,7 +219,6 @@ function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string)
 
 export async function fixText(file: string, text: string, options: FixOptions = {}): Promise<FixResult> {
   const kind = options.kind ?? kindFromName(file);
-  if (kind === 'lock') return { text, changes: [], problem: '`info-lock.yaml` is written by `ifw sync`; run that instead of editing it' };
 
   const doc = parseDocument(text, { prettyErrors: false, uniqueKeys: true, version: '1.2', merge: false });
   if (doc.errors.length) return { text, changes: [], problem: doc.errors[0]!.message };

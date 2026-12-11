@@ -115,7 +115,7 @@ describe('fixtures', () => {
   for (const expect of ['valid', 'warning', 'invalid'] as const) {
     describe(`${expect} fixtures`, () => {
       for (const file of readdirSync(join(FIXTURES, expect)).sort()) {
-        if (!/\.(info|ifw|lock)\.yaml$/.test(file)) continue;
+        if (!/\.(info|ifw)\.yaml$/.test(file)) continue;
         if (file === 'monorepo-entry.file-only.info.yaml') continue;
         test(file, async () => {
           const r = await only(join(FIXTURES, expect, file), { local: false });
@@ -132,7 +132,7 @@ describe('fixtures', () => {
 
   test('every fixture file is covered by one of the lists above', () => {
     for (const expect of ['valid', 'warning', 'invalid']) {
-      for (const file of readdirSync(join(FIXTURES, expect))) assert.match(file, /\.(info|ifw|lock)\.yaml$/, file);
+      for (const file of readdirSync(join(FIXTURES, expect))) assert.match(file, /\.(info|ifw)\.yaml$/, file);
     }
   });
 

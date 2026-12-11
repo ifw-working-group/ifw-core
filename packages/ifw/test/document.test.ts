@@ -15,14 +15,12 @@ import {
 import { writeTree, withTempDir } from './helpers.js';
 
 describe('kindFromName', () => {
-  test('entries, defaults and locks by file name', () => {
+  test('entries and defaults by file name', () => {
     assert.equal(kindFromName('info.yaml'), 'entry');
     assert.equal(kindFromName('x/info.yml'), 'entry');
     assert.equal(kindFromName('.ifw.yaml'), 'defaults');
     assert.equal(kindFromName('a/.ifw.yml'), 'defaults');
     assert.equal(kindFromName('shared.ifw.yaml'), 'defaults');
-    assert.equal(kindFromName('info-lock.yaml'), 'lock');
-    assert.equal(kindFromName('x.lock.yaml'), 'lock');
   });
 });
 
@@ -49,7 +47,7 @@ describe('parseInfo: YAML 1.2', () => {
     assert.ok(doc.problems.length > 0);
     assert.equal(doc.ast, undefined);
   });
-  test('the kind can be given instead of read from the name', () => assert.equal(parseInfo('x.yaml', 'a: 1', 'lock').kind, 'lock'));
+  test('the kind can be given instead of read from the name', () => assert.equal(parseInfo('x.yaml', 'a: 1', 'defaults').kind, 'defaults'));
   test('<< is an ordinary key, not a merge', () => {
     const doc = parseInfo('info.yaml', 'base: &b {a: 1}\nother:\n  <<: *b\n  c: 2\n');
     assert.deepEqual(doc.data, { base: { a: 1 }, other: { '<<': { a: 1 }, c: 2 } });

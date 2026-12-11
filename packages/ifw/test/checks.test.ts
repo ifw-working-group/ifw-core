@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
 import { checkPaths } from '../src/lib/validate.js';
 import { spdxProblem } from '../src/lib/checks.js';
-import { GITHUB_REMOTE, IFW_URL, LOCK_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
+import type { ForgeRelease } from '../src/lib/forge.js';
+import { GITHUB_REMOTE, IFW_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
 
-const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 const ID = 'ent_5VRP0NJCM9QH9P6XS69T92HEC4';
 
 /** Check a directory and return the result for the file named `name` (path suffix). */
@@ -136,9 +135,28 @@ describe('release assets', () => {
     inRepo({ 'info.yaml': minimalText({ id: ID, artifacts: [{ release_asset: '*.bin', format: 'bin' }] }) }, { remote: GITHUB_REMOTE }, async (dir) => {
       assert.ok(!has(await run(dir), 'warning', /off a recognised forge/));
     }));
+  describe('inherited from .ifw.yaml defaults', () => {
+    const files = (entryExtra: Record<string, unknown> = {}) => ({
+      '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] } }),
+      'cards/a/info.yaml': minimalText({ id: ID, ...entryExtra }),
+    });
+    test('off a forge it warns, naming the .ifw.yaml', () =>
+      inRepo(files(), { remote: 'https://example.com/x' }, async (dir) => {
+        const r = await run(dir, 'cards/a/info.yaml');
+        assert.ok(has(r, 'warning', /the `release_asset` `fw-\*\.bin` inherited from .*\.ifw\.yaml is off a recognised forge/), messages(r));
+      }));
+    test('the entry\'s own artifacts replace them, so it does not', () =>
+      inRepo(files({ artifacts: [{ url: 'https://example.com/fw.bin', sha256: 'a'.repeat(64), format: 'bin' }] }), { remote: 'https://example.com/x' }, async (dir) => {
+        assert.ok(!has(await run(dir, 'cards/a/info.yaml'), 'warning', /off a recognised forge/));
+      }));
+    test('on GitHub it does not', () =>
+      inRepo(files(), { remote: GITHUB_REMOTE }, async (dir) => {
+        assert.ok(!has(await run(dir, 'cards/a/info.yaml'), 'warning', /off a recognised forge/));
+      }));
+  });
 });
 
-describe('known releases: tags and the lock', () => {
+describe('known releases: tags', () => {
   const entry = (extra: Record<string, unknown> = {}) => minimalText({ id: ID, ...extra });
   test('recommended_version that is no tag warns; one that is, does not', () =>
     inRepo({ 'info.yaml': entry({ recommended_version: '2.0' }) }, { tag: ['v1.0', 'v1.1'] }, async (dir) => {
@@ -208,19 +226,6 @@ describe('known releases: tags and the lock', () => {
         }
       },
     ));
-  test('releases come from the lock when there is one, not from tags', () =>
-    inRepo(
-      {
-        'info.yaml': entry({ recommended_version: '3.0' }),
-        'info-lock.yaml': stringify({ schema: LOCK_URL, repo: 'https://github.com/example-owner/example-repo', releases: [{ version: '3.0', tag: 'v3.0', date: '2024-01-01' }] }),
-      },
-      { remote: GITHUB_REMOTE, tag: ['v1.0'] },
-      async (dir) => {
-        const r = await run(dir);
-        assert.equal(r.releasesFrom, 'lock');
-        assert.ok(!has(r, 'warning', /not a known release/));
-      },
-    ));
   test('a repo with no git has no known releases', () =>
     withTempDir(async (dir) => {
       await writeTree(dir, { 'info.yaml': entry({ recommended_version: '9.9' }) });
@@ -238,68 +243,139 @@ describe('known releases: tags and the lock', () => {
     }));
 });
 
-describe('the lock', () => {
-  const lockText = (extra: Record<string, unknown> = {}) =>
-    stringify({ schema: LOCK_URL, repo: 'https://github.com/example-owner/example-repo', releases: [], ...extra });
+describe('known releases: the forge (--online)', () => {
   const entry = (extra: Record<string, unknown> = {}) => minimalText({ id: ID, ...extra });
-  test('a lock beside an entry is checked with it', () =>
-    inRepo({ 'info.yaml': entry(), 'info-lock.yaml': lockText() }, { remote: GITHUB_REMOTE }, async (dir) => {
-      const results = await checkPaths([dir]);
-      assert.deepEqual(results.map((r) => r.kind).sort(), ['entry', 'lock']);
+  const rel = (tag: string, date: string, assets: string[] = [], draft = false): ForgeRelease => ({ tag, date, draft, assets: assets.map((name) => ({ name })) });
+  const online = (releases: ForgeRelease[] | (() => Promise<ForgeRelease[]>)) => ({
+    online: true,
+    forgeClient: () => ({ releases: typeof releases === 'function' ? releases : async () => releases }),
+  });
+
+  test('releases come from the forge, not from tags; drafts never count', () =>
+    inRepo({ 'info.yaml': entry({ recommended_version: '3.0' }) }, { remote: GITHUB_REMOTE, tag: ['v1.0'] }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([rel('v3.0', '2024-01-01'), rel('v4.0', '2024-02-01', [], true)]));
+      assert.equal(r.releasesFrom, 'forge');
+      assert.equal(r.version, '3.0');
+      assert.ok(!has(r, 'warning', /not a known release/), messages(r));
     }));
-  test('a lock copied from another repo is an error', () =>
-    inRepo({ 'info.yaml': entry(), 'info-lock.yaml': lockText({ repo: 'https://github.com/someone/else' }) }, { remote: GITHUB_REMOTE }, async (dir) => {
-      const r = await run(dir, 'info-lock.yaml');
-      assert.ok(has(r, 'error', /is https:\/\/github\.com\/someone\/else, but this lock sits in https:\/\/github\.com\/example-owner\/example-repo/), messages(r));
+  test('without --online the forge is never asked', () =>
+    inRepo({ 'info.yaml': entry() }, { remote: GITHUB_REMOTE, tag: ['v1.0'] }, async (dir) => {
+      const r = await run(dir, 'info.yaml', {
+        forgeClient: () => {
+          throw new Error('asked the forge');
+        },
+      });
+      assert.equal(r.releasesFrom, 'tags');
     }));
-  test('a repo file the lock does not list, or lists with another hash, means it is behind', () =>
-    inRepo(
-      { 'info.yaml': entry({ artifacts: [{ file: 'a.bin', format: 'bin' }, { file: 'b.bin', format: 'bin' }] }), 'a.bin': 'A', 'b.bin': 'B', 'info-lock.yaml': lockText({ files: { 'b.bin': { sha256: sha('old') } } }) },
-      { remote: GITHUB_REMOTE },
-      async (dir) => {
-        const r = await run(dir, 'info-lock.yaml');
-        assert.ok(has(r, 'warning', /doesn't list `a\.bin`, so it is behind/), messages(r));
-        assert.ok(has(r, 'warning', /different hash for `b\.bin`/));
-      },
-    ));
-  test('a matching hash is not behind', () =>
-    inRepo(
-      { 'info.yaml': entry({ artifacts: [{ file: 'a.bin', format: 'bin' }] }), 'a.bin': 'A', 'info-lock.yaml': lockText({ files: { 'a.bin': { sha256: sha('A') } } }) },
-      { remote: GITHUB_REMOTE },
-      async (dir) => {
-        assert.ok(!has(await run(dir, 'info-lock.yaml'), 'warning', /behind/));
-      },
-    ));
-  test('a tag the lock does not list means it is behind', () =>
-    inRepo({ 'info.yaml': entry(), 'info-lock.yaml': lockText({ releases: [{ version: '1.0', tag: 'v1.0' }] }) }, { remote: GITHUB_REMOTE, tag: ['v1.0', 'v1.1', 'v1.2', 'v1.3', 'v1.4'] }, async (dir) => {
-      const r = await run(dir, 'info-lock.yaml');
-      assert.ok(has(r, 'warning', /doesn't list `v1\.1`, `v1\.2`, `v1\.3` and 1 more, so it is behind/), messages(r));
+  test('a forge with no releases falls back to tags', () =>
+    inRepo({ 'info.yaml': entry() }, { remote: GITHUB_REMOTE, tag: ['v1.0'] }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([]));
+      assert.equal(r.releasesFrom, 'tags');
+      assert.equal(r.version, '1.0');
     }));
-  test('a release_asset pattern that matches several assets is an error', () =>
+  test('a forge that cannot be read warns, and the tags stand in', () =>
+    inRepo({ 'info.yaml': entry() }, { remote: GITHUB_REMOTE, tag: ['v1.0'] }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online(async () => Promise.reject(new Error('HTTP 500'))));
+      assert.equal(r.releasesFrom, 'tags');
+      assert.ok(has(r, 'warning', /could not read the forge's releases \(HTTP 500\), so the repo's tags stand in/), messages(r));
+    }));
+  test('a versions key that matches no forge release warns, naming the forge', () =>
+    inRepo({ 'info.yaml': entry({ versions: { '9.0': { deprecated: true } } }) }, { remote: GITHUB_REMOTE }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([rel('v1.0', '2024-01-01')]));
+      assert.ok(has(r, 'warning', /`9\.0` matches no known version \(the releases among the forge's releases\)/), messages(r));
+    }));
+  test('with several entries, release_tags picks the forge releases', () =>
     inRepo(
       {
-        'info.yaml': entry({ artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] }),
-        'info-lock.yaml': lockText({
-          releases: [{ version: '1.0', tag: 'v1.0', assets: { 'fw-a.bin': { sha256: sha('a') }, 'fw-b.bin': { sha256: sha('b') }, 'notes.txt': { sha256: sha('n') } } }],
+        'a/info.yaml': entry({ release_tags: 'a-v*' }),
+        'b/info.yaml': entry({ id: 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C' }),
+      },
+      { remote: GITHUB_REMOTE },
+      async (dir) => {
+        const options = online([rel('a-v1.0', '2024-01-01'), rel('b-v2.0', '2024-01-02')]);
+        assert.equal((await run(dir, 'a/info.yaml', options)).version, '1.0');
+        assert.equal((await run(dir, 'b/info.yaml', options)).version, undefined);
+      },
+    ));
+  test('a release_asset pattern that matches several assets in a release is an error at the pattern', () =>
+    inRepo({ 'info.yaml': entry({ artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] }) }, { remote: GITHUB_REMOTE }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([rel('v1.0', '2024-01-01', ['fw-a.bin', 'fw-b.bin', 'notes.txt']), rel('v0.9', '2023-01-01', ['fw-a.bin'])]));
+      const found = r.diagnostics.filter((d) => d.severity === 'error' && /matches 2 assets/.test(d.message));
+      assert.equal(found.length, 1, messages(r));
+      assert.equal(found[0]!.path, 'artifacts[0].release_asset');
+      assert.match(found[0]!.message, /matches 2 assets in v1\.0 \(fw-a\.bin, fw-b\.bin\), so consumers drop this artifact for that release/);
+    }));
+  test('a pattern for another version range does not apply', () =>
+    inRepo({ 'info.yaml': entry({ versions: { '>=2.0': { artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] } } }) }, { remote: GITHUB_REMOTE }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([rel('v1.0', '2024-01-01', ['fw-a.bin', 'fw-b.bin'])]));
+      assert.ok(!has(r, 'error', /matches 2 assets/), messages(r));
+    }));
+  test('a top-level pattern does not apply to a release whose versions key replaces artifacts', () =>
+    inRepo(
+      { 'info.yaml': entry({ artifacts: [{ release_asset: 'app-*.bin', format: 'bin' }], versions: { '<2.0': { artifacts: [{ release_asset: 'legacy.zip', format: 'zip' }] } } }) },
+      { remote: GITHUB_REMOTE },
+      async (dir) => {
+        const r = await run(dir, 'info.yaml', online([rel('v2.0', '2024-02-01', ['app-a.bin']), rel('v1.0', '2024-01-01', ['app-a.bin', 'app-b.bin', 'legacy.zip'])]));
+        assert.ok(!has(r, 'error', /matches 2 assets/), messages(r));
+      },
+    ));
+  test('when an exact key and a range both match, only the exact key\'s patterns apply', () =>
+    inRepo(
+      {
+        'info.yaml': entry({
+          versions: { '1.0': { artifacts: [{ release_asset: 'one.bin', format: 'bin' }] }, '<2.0': { artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] } },
         }),
       },
-      { remote: GITHUB_REMOTE, tag: ['v1.0'] },
+      { remote: GITHUB_REMOTE },
       async (dir) => {
-        const r = await run(dir, 'info-lock.yaml');
-        assert.ok(has(r, 'error', /the pattern `fw-\*\.bin` matches 2 assets in v1\.0 \(fw-a\.bin, fw-b\.bin\)/), messages(r));
+        const r = await run(dir, 'info.yaml', online([rel('v1.0', '2024-01-01', ['one.bin', 'fw-a.bin', 'fw-b.bin']), rel('v1.5', '2024-02-01', ['fw-a.bin', 'fw-b.bin'])]));
+        const found = r.diagnostics.filter((d) => d.severity === 'error' && /matches 2 assets/.test(d.message));
+        assert.deepEqual(found.map((d) => d.message.match(/in (v[\d.]+)/)?.[1]), ['v1.5'], messages(r));
       },
     ));
-  test('a pattern for another version range does not apply', () =>
-    inRepo(
-      {
-        'info.yaml': entry({ versions: { '>=2.0': { artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] } } }),
-        'info-lock.yaml': lockText({ releases: [{ version: '1.0', tag: 'v1.0', assets: { 'fw-a.bin': { sha256: sha('a') }, 'fw-b.bin': { sha256: sha('b') } } }] }),
-      },
-      { remote: GITHUB_REMOTE, tag: ['v1.0'] },
-      async (dir) => {
-        assert.ok(!has(await run(dir, 'info-lock.yaml'), 'error', /matches 2 assets/));
-      },
-    ));
+  test('a versions key with artifacts: null removes the top-level patterns for its releases', () =>
+    inRepo({ 'info.yaml': entry({ artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }], versions: { '<2.0': { artifacts: null } } }) }, { remote: GITHUB_REMOTE }, async (dir) => {
+      const r = await run(dir, 'info.yaml', online([rel('v1.0', '2024-01-01', ['fw-a.bin', 'fw-b.bin'])]));
+      assert.ok(!has(r, 'error', /matches 2 assets/), messages(r));
+    }));
+
+  describe('patterns inherited from .ifw.yaml defaults', () => {
+    const defaults = (artifacts: unknown) => stringify({ schema: IFW_URL, defaults: { artifacts } });
+    const fw = [{ release_asset: 'fw-*.bin', format: 'bin' }];
+    const twoAssets = [rel('v1.0', '2024-01-01', ['fw-a.bin', 'fw-b.bin'])];
+
+    test('are checked, and the error names the .ifw.yaml', () =>
+      inRepo({ '.ifw.yaml': defaults(fw), 'cards/a/info.yaml': entry() }, { remote: GITHUB_REMOTE }, async (dir) => {
+        const r = await run(dir, 'cards/a/info.yaml', online(twoAssets));
+        assert.ok(has(r, 'error', /the `release_asset` `fw-\*\.bin` inherited from .*\.ifw\.yaml matches 2 assets in v1\.0/), messages(r));
+      }));
+    test('the nearest .ifw.yaml that sets artifacts wins', () =>
+      inRepo(
+        { '.ifw.yaml': defaults(fw), 'cards/.ifw.yaml': defaults([{ release_asset: 'card.bin', format: 'bin' }]), 'cards/a/info.yaml': entry() },
+        { remote: GITHUB_REMOTE },
+        async (dir) => {
+          assert.ok(!has(await run(dir, 'cards/a/info.yaml', online(twoAssets)), 'error', /matches 2 assets/));
+        },
+      ));
+    test('the entry\'s own artifacts replace them', () =>
+      inRepo({ '.ifw.yaml': defaults(fw), 'cards/a/info.yaml': entry({ artifacts: [{ release_asset: 'one.bin', format: 'bin' }] }) }, { remote: GITHUB_REMOTE }, async (dir) => {
+        assert.ok(!has(await run(dir, 'cards/a/info.yaml', online(twoAssets)), 'error', /matches 2 assets/));
+      }));
+    test('a versions key that sets artifacts replaces them for its releases', () =>
+      inRepo(
+        { '.ifw.yaml': defaults(fw), 'cards/a/info.yaml': entry({ versions: { '<2.0': { artifacts: [{ release_asset: 'old.zip', format: 'zip' }] } } }) },
+        { remote: GITHUB_REMOTE },
+        async (dir) => {
+          const r = await run(dir, 'cards/a/info.yaml', online([...twoAssets, rel('v2.0', '2024-02-01', ['fw-a.bin', 'fw-b.bin'])]));
+          const found = r.diagnostics.filter((d) => d.severity === 'error' && /matches 2 assets/.test(d.message));
+          assert.deepEqual(found.map((d) => d.message.match(/in (v[\d.]+)/)?.[1]), ['v2.0'], messages(r));
+        },
+      ));
+  });
+  test('tags carry no assets, so offline the rule cannot fire', () =>
+    inRepo({ 'info.yaml': entry({ artifacts: [{ release_asset: 'fw-*.bin', format: 'bin' }] }) }, { remote: GITHUB_REMOTE, tag: ['v1.0'] }, async (dir) => {
+      assert.ok(!has(await run(dir), 'error', /matches/));
+    }));
 });
 
 describe('.ifw.yaml', () => {

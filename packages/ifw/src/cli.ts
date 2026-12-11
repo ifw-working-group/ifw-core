@@ -7,7 +7,7 @@ const main = defineCommand({
   meta: {
     name: 'ifw',
     version: VERSION,
-    description: 'Write, check, fix, sync and publish info.yaml metadata for instrument firmware and tools.',
+    description: 'Write, check, fix and publish info.yaml metadata for instrument firmware and tools.',
   },
   subCommands: {
     init: () => import('./commands/init.js').then((module) => module.default),
@@ -15,7 +15,6 @@ const main = defineCommand({
     // The name this command had before the spec called it `check`.
     validate: check,
     fix: () => import('./commands/fix.js').then((module) => module.default),
-    sync: () => import('./commands/sync.js').then((module) => module.default),
 
     publish: () => import('./commands/publish.js').then((module) => module.default),
     schema: () => import('./commands/schema.js').then((module) => module.default),

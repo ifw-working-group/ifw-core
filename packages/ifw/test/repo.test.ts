@@ -6,7 +6,7 @@ import { stringify } from 'yaml';
 import { parseInfo } from '../src/lib/document.js';
 import { defaultsChain, defaultsOf, isEntryFile, knownReleases, loadEntry, loadRepo } from '../src/lib/repo.js';
 import { listTags } from '../src/lib/git.js';
-import { CORE_URL, IFW_URL, LOCK_URL, git, inRepo, makeRepo, minimalText, withTempDir, writeTree } from './helpers.js';
+import { CORE_URL, IFW_URL, git, inRepo, makeRepo, minimalText, withTempDir, writeTree } from './helpers.js';
 
 const entry = (extra: Record<string, unknown> = {}) => minimalText({ id: 'ent_5VRP0NJCM9QH9P6XS69T92HEC4', ...extra });
 const rel = (root: string, path: string) => path.slice(root.length + 1);
@@ -189,33 +189,39 @@ describe('knownReleases', () => {
       assert.deepEqual(knownReleases(await loadRepo(dir), { release_tags: 'x-*' })!.releases, []);
     }));
 
-  test('outside git, and with no lock, nothing is known', () =>
+  test('outside git nothing is known', () =>
     withTempDir(async (dir) => {
       await writeTree(dir, { 'info.yaml': entry() });
       assert.equal(knownReleases(await loadRepo(dir), {}), undefined);
     }));
 
-  test('a lock lists the releases, with assets and their hashes, and wins over tags', () =>
-    inRepo(
-      {
-        'info.yaml': entry(),
-        'info-lock.yaml': stringify({
-          schema: LOCK_URL,
-          repo: 'https://github.com/o/r',
-          releases: [{ version: '3.0', tag: 'v3.0', date: '2024-01-01', assets: { 'fw.bin': { sha256: 'a'.repeat(64) } } }, { version: '2.0', tag: 'v2.0' }],
-        }),
-      },
-      { tag: ['v1.0'] },
-      async (dir) => {
-        const repo = await loadRepo(dir);
-        const loaded = await loadEntry(repo, repo.entries[0]!, `${dir}/info.yaml`);
-        assert.equal(loaded.known?.from, 'lock');
-        assert.deepEqual(loaded.known?.releases.map((r) => r.version), ['3.0', '2.0']);
-        assert.deepEqual(loaded.known?.releases[0]!.assets, { 'fw.bin': 'a'.repeat(64) });
-        assert.equal(loaded.known?.releases[0]!.date, '2024-01-01');
-        assert.equal(loaded.resolution.version, '3.0');
-      },
-    ));
+  test('forge releases win over tags, with their asset names, newest first', () =>
+    inRepo({ 'info.yaml': entry() }, { tag: ['v1.0'] }, async (dir) => {
+      const known = knownReleases(await loadRepo(dir), {}, [
+        { tag: 'v2.0', date: '2024-01-01', assets: [] },
+        { tag: 'v3.0', date: '2024-02-01', assets: [{ name: 'fw.bin' }] },
+      ]);
+      assert.equal(known?.from, 'forge');
+      assert.deepEqual(known?.releases.map((r) => r.version), ['3.0', '2.0']);
+      assert.deepEqual(known?.releases[0]!.assets, ['fw.bin']);
+      assert.equal(known?.releases[0]!.date, '2024-02-01');
+    }));
+
+  test('an empty forge release list leaves the tags', () =>
+    inRepo({ 'info.yaml': entry() }, { tag: ['v1.0'] }, async (dir) => {
+      assert.equal(knownReleases(await loadRepo(dir), {}, [])?.from, 'tags');
+    }));
+
+  test('loadEntry asks the forge only when online, and resolves for its newest release', () =>
+    inRepo({ 'info.yaml': entry() }, { tag: ['v1.0'], remote: 'git@github.com:example-owner/example-repo.git' }, async (dir) => {
+      const repo = await loadRepo(dir);
+      const forgeClient = () => ({ releases: async () => [{ tag: 'v3.0', date: '2024-01-01', assets: [] }] });
+      const offline = await loadEntry(repo, repo.entries[0]!, `${dir}/info.yaml`, undefined, { forgeClient });
+      assert.equal(offline.resolution.version, '1.0');
+      const online = await loadEntry(repo, repo.entries[0]!, `${dir}/info.yaml`, undefined, { online: true, forgeClient });
+      assert.equal(online.known?.from, 'forge');
+      assert.equal(online.resolution.version, '3.0');
+    }));
 });
 
 describe('loadEntry', () => {
@@ -234,7 +240,6 @@ describe('loadEntry', () => {
         assert.equal(loaded.resolution.entry.summary, 'Two.');
         assert.equal(loaded.resolution.entry.homepage, 'https://example.com');
         assert.equal(loaded.defaults.length, 1);
-        assert.equal(loaded.lock, undefined);
       },
     ));
 });
