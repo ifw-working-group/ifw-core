@@ -1,0 +1,290 @@
+/**
+ * The repo around an entry: where entries are (spec §4.1), the `.ifw.yaml`
+ * files above each one (§4.2), its lock (§4.3) and its releases (§2.6).
+ */
+import { existsSync, readdirSync, realpathSync, statSync, type Dirent } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import {
+  DEFAULTS_FILENAMES,
+  ENTRY_FILENAMES,
+  LOCK_FILENAME,
+  findDefaultsFile,
+  findInfoFile,
+  loadInfo,
+  type InfoDocument,
+} from './document.js';
+import { listTags, repoRoot, submodulePaths } from './git.js';
+import { isMap, resolveEntry, type FieldMap, type Resolution } from './resolve.js';
+import { isSpecUrl } from './schema.js';
+import { globToRegExp, sortReleasesNewestFirst, versionFromTag } from './versions.js';
+
+export interface Release {
+  version: string;
+  tag: string;
+  date?: string;
+  /** Asset name -> sha256, from the lock. */
+  assets?: Record<string, string>;
+}
+
+export interface Entry {
+  /** Absolute path of the entry's `info.yaml`. */
+  path: string;
+  /** Absolute directory. */
+  dir: string;
+  /** Directory relative to the repo root, `.` at the root. */
+  relDir: string;
+  /** Both `info.yaml` and `info.yml` are here. */
+  duplicate: boolean;
+}
+
+/**
+ * An `info.yaml` found in a walk. Only files whose `schema` is this spec's are
+ * entries (spec §4.1). One with no `schema` may be an entry whose author forgot
+ * the line; one with another `schema` is someone else's file. A file that does
+ * not parse counts as an entry, so its errors are reported.
+ */
+export type CandidateStatus = 'entry' | 'no-schema' | 'foreign';
+
+export interface Candidate extends Entry {
+  status: CandidateStatus;
+}
+
+export interface Repo {
+  /** The git top level, or the directory that was scanned when there is no repo. */
+  root: string;
+  isGit: boolean;
+  /** Every entry in the repo, whatever was asked for: files whose `schema` is this spec's. */
+  entries: Entry[];
+  /** Every `info.yaml` or `info.yml` found, entries or not. */
+  candidates: Candidate[];
+  /** The root `.ifw.yaml`'s `entries`, when it has them. */
+  entryPatterns?: string[];
+  /** Patterns from `entries` that matched no `info.yaml`. */
+  emptyPatterns: string[];
+  /** Directories holding both `.ifw.yaml` and `.ifw.yml`. */
+  duplicateDefaults: string[];
+}
+
+const toPosix = (path: string): string => path.split(sep).join('/');
+
+const real = (path: string): string => (existsSync(path) ? realpathSync(path) : resolve(path));
+
+/**
+ * Every directory under `root`, skipping dot-directories, `node_modules` and
+ * submodules. Symlinked directories are not followed: one can point outside
+ * the repo, or back up at a parent and loop.
+ */
+function walkDirs(root: string, skip: Set<string>): string[] {
+  const out: string[] = [];
+  const visit = (dir: string) => {
+    out.push(dir);
+    let items: Dirent[];
+    try {
+      items = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const item of items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+      if (!item.isDirectory() || item.name.startsWith('.') || item.name === 'node_modules') continue;
+      const path = join(dir, item.name);
+      if (!skip.has(path)) visit(path);
+    }
+  };
+  visit(root);
+  return out;
+}
+
+/** Whether an `info.yaml` is an entry, by its `schema` (see `CandidateStatus`). */
+async function candidateStatus(path: string): Promise<CandidateStatus> {
+  let doc: InfoDocument;
+  try {
+    doc = await loadInfo(path, 'entry');
+  } catch {
+    return 'entry';
+  }
+  if (doc.problems.length || !isMap(doc.data)) return 'entry';
+  const schema = doc.data.schema;
+  if (schema === undefined) return 'no-schema';
+  return typeof schema === 'string' && !isSpecUrl(schema, 'info') ? 'foreign' : 'entry';
+}
+
+async function readRootPatterns(root: string): Promise<string[] | undefined> {
+  const file = findDefaultsFile(root);
+  if (!file) return undefined;
+  const doc = await loadInfo(file, 'defaults');
+  const entries = isMap(doc.data) ? doc.data.entries : undefined;
+  return Array.isArray(entries) ? entries.filter((item): item is string => typeof item === 'string') : undefined;
+}
+
+const cache = new Map<string, Promise<Repo>>();
+
+/** The repo holding `path` (a file or a directory). */
+export function loadRepo(path: string): Promise<Repo> {
+  const start = real(path);
+  const dir = existsSync(start) && statSync(start).isDirectory() ? start : dirname(start);
+  const top = repoRoot(dir);
+  const root = top ? real(top) : dir;
+  let pending = cache.get(root);
+  if (!pending) {
+    pending = scanRepo(root, Boolean(top));
+    cache.set(root, pending);
+  }
+  return pending;
+}
+
+async function scanRepo(root: string, isGit: boolean): Promise<Repo> {
+  const skip = new Set(submodulePaths(root).map((path) => join(root, path)));
+  const dirs = walkDirs(root, skip);
+  const patterns = await readRootPatterns(root);
+  const repo: Repo = { root, isGit, entries: [], candidates: [], emptyPatterns: [], duplicateDefaults: [] };
+
+  for (const dir of dirs) {
+    if (DEFAULTS_FILENAMES.every((name) => existsSync(join(dir, name)))) repo.duplicateDefaults.push(dir);
+  }
+
+  let candidates = dirs;
+  if (patterns) {
+    repo.entryPatterns = patterns;
+    const matchers = patterns.map((pattern) => ({ pattern, re: globToRegExp(pattern.replace(/\/+$/, ''), { segments: true }) }));
+    const hits = new Set<string>();
+    candidates = dirs.filter((dir) => {
+      const rel = toPosix(relative(root, dir)) || '.';
+      const matched = matchers.filter(({ re }) => re.test(rel));
+      if (matched.length && findInfoFile(dir)) for (const { pattern } of matched) hits.add(pattern);
+      return matched.length > 0;
+    });
+    repo.emptyPatterns = patterns.filter((pattern) => !hits.has(pattern));
+  }
+
+  for (const dir of candidates) {
+    const path = findInfoFile(dir);
+    if (!path) continue;
+    const entry: Entry = {
+      path,
+      dir,
+      relDir: toPosix(relative(root, dir)) || '.',
+      duplicate: ENTRY_FILENAMES.every((name) => existsSync(join(dir, name))),
+    };
+    const status = await candidateStatus(path);
+    repo.candidates.push({ ...entry, status });
+    if (status === 'entry') repo.entries.push(entry);
+  }
+  return repo;
+}
+
+/** Forget scanned repos, after a command changed which files are entries (`ifw fix` adding `schema`). */
+export function clearRepoCache(): void {
+  cache.clear();
+}
+
+/** `.ifw.yaml` files from the repo root down to `dir`, root first. */
+export function defaultsChain(repo: Repo, dir: string): string[] {
+  const chain: string[] = [];
+  const rel = relative(repo.root, dir);
+  if (rel.startsWith('..')) {
+    const own = findDefaultsFile(dir);
+    return own ? [own] : [];
+  }
+  const parts = rel ? rel.split(sep) : [];
+  for (let i = 0; i <= parts.length; i++) {
+    const file = findDefaultsFile(join(repo.root, ...parts.slice(0, i)));
+    if (file) chain.push(file);
+  }
+  return chain;
+}
+
+/** The `defaults` block of a `.ifw.yaml`, when it parses. */
+export function defaultsOf(doc: InfoDocument): FieldMap {
+  return isMap(doc.data) && isMap(doc.data.defaults) ? doc.data.defaults : {};
+}
+
+export interface KnownReleases {
+  releases: Release[];
+  /** Where they came from: the lock, or the repo's own tags. */
+  from: 'lock' | 'tags';
+}
+
+/**
+ * The releases an entry knows about, newest first: from its lock when it has
+ * one, otherwise from the repo's tags (the spec's rule for a repo with no
+ * forge releases). In a repo with more than one entry, only tags matching the
+ * entry's `release_tags` count, and with no `release_tags` it gets none.
+ */
+export function knownReleases(repo: Repo, data: FieldMap, lock?: InfoDocument): KnownReleases | undefined {
+  const lockData = lock && isMap(lock.data) ? lock.data : undefined;
+  if (lockData && Array.isArray(lockData.releases)) {
+    const releases = lockData.releases
+      .filter(isMap)
+      .filter((release) => typeof release.version === 'string' && typeof release.tag === 'string')
+      .map((release) => ({
+        version: release.version as string,
+        tag: release.tag as string,
+        date: typeof release.date === 'string' ? release.date : undefined,
+        assets: isMap(release.assets)
+          ? Object.fromEntries(
+              Object.entries(release.assets).map(([name, hash]) => [name, isMap(hash) ? String(hash.sha256 ?? '') : '']),
+            )
+          : undefined,
+      }));
+    return { releases, from: 'lock' };
+  }
+  if (!repo.isGit) return undefined;
+  const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
+  if (!releaseTags && repo.entries.length > 1) return { releases: [], from: 'tags' };
+  const byVersion = new Map<string, Release>();
+  for (const { tag, date } of listTags(repo.root)) {
+    const version = versionFromTag(tag, releaseTags);
+    if (version !== undefined && !byVersion.has(version)) byVersion.set(version, { version, tag, date });
+  }
+  return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'tags' };
+}
+
+export function lockPath(entryDir: string): string {
+  return join(entryDir, LOCK_FILENAME);
+}
+
+export interface LoadedEntry {
+  entry: Entry;
+  doc: InfoDocument;
+  /** `.ifw.yaml` files above it, root first. */
+  defaults: InfoDocument[];
+  lock?: InfoDocument;
+  known?: KnownReleases;
+  resolution: Resolution;
+}
+
+/** Everything about one entry, resolved for `version` (or its default version). */
+export async function loadEntry(repo: Repo, entry: Entry, display: string, version?: string): Promise<LoadedEntry> {
+  return entryContext(repo, entry, await loadInfo(display, 'entry'), version);
+}
+
+/** The entry for a document already in memory (`init` checks what it is about to write). */
+export function entryFor(repo: Repo, doc: InfoDocument): Entry {
+  const dir = real(doc.dir ?? process.cwd());
+  const path = join(dir, basename(doc.file));
+  return (
+    repo.candidates.find((entry) => entry.dir === dir) ?? {
+      path,
+      dir,
+      relDir: toPosix(relative(repo.root, dir)) || '.',
+      duplicate: false,
+    }
+  );
+}
+
+export async function entryContext(repo: Repo, entry: Entry, doc: InfoDocument, version?: string): Promise<LoadedEntry> {
+  const defaults = await Promise.all(defaultsChain(repo, entry.dir).map((file) => loadInfo(file, 'defaults')));
+  const lockFile = lockPath(entry.dir);
+  const lock = existsSync(lockFile) ? await loadInfo(lockFile, 'lock') : undefined;
+  const data = isMap(doc.data) ? doc.data : {};
+  const layers = defaults.map(defaultsOf);
+  const merged = resolveEntry(data, layers, { version: undefined }).entry;
+  const known = knownReleases(repo, merged, lock);
+  const resolution = resolveEntry(data, layers, { version, newestRelease: known?.releases[0]?.version });
+  return { entry, doc, defaults, lock, known, resolution };
+}
+
+/** True when a parsed file is one of ours: its `schema` is a URL of this spec (spec §4.1). */
+export function isEntryFile(doc: InfoDocument): boolean {
+  return isMap(doc.data) && isSpecUrl(doc.data.schema, 'info');
+}

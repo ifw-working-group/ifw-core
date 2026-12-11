@@ -1,0 +1,11 @@
+# Shared by every entry below. In a real monorepo this sits at the repo root,
+# where it may also list `entries`; here it is one folder down, so it holds
+# defaults only.
+schema: https://instrument-firmware.example/ifw/v1.json
+defaults:
+  kind: firmware
+  authors: [{ name: Jane Doe, url: https://github.com/janedoe }]
+  license: MIT
+  hosts: [music-thing-workshop-computer]
+  firmware_type: app
+  install: { mechanism: [uf2], writes: [app-region] }

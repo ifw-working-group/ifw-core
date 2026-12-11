@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schema/x-examplesite/v1.json",
+  "title": "x-examplesite v1 (illustrative)",
+  "description": "The spec's example extension (§3.1, §3.2): what an author may write for one site. It covers the `x-examplesite` block alone.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "description": "Marks the block as a public, versioned extension.",
+      "const": "https://example.org/schema/x-examplesite/v1.json"
+    },
+    "maturity": {
+      "description": "The author's own judgment of readiness.",
+      "enum": ["experimental", "beta", "stable"]
+    },
+    "featured_video": {
+      "description": "Index into the core `media` list, when the main video is not the first one.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "slug": {
+      "description": "Preferred URL slug on the site.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "errorMessage": "must be lowercase kebab-case"
+    }
+  },
+  "additionalProperties": false
+}

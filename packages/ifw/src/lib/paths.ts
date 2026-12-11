@@ -1,0 +1,32 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * Package root. This file sits at src/lib/ under tsx and dist/lib/ once built,
+ * so two levels up is the package root either way.
+ */
+export const PKG_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+
+/**
+ * The spec's JSON Schemas live at the root of this repo, and `ifw` reads them
+ * from there so there is one copy. A packed copy of the package carries its
+ * own `schemas/` (copied in by `prepack`), which wins when present.
+ */
+export const SCHEMAS_DIR = existsSync(`${PKG_ROOT}schemas/info/v1.json`)
+  ? `${PKG_ROOT}schemas/`
+  : fileURLToPath(new URL('../../../../schemas/', import.meta.url));
+
+/** Where the governed vocabulary will live once it is seeded (README, Planned). */
+export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${SCHEMAS_DIR}../vocabulary/features.json`;
+
+export const DATA_DIR = `${PKG_ROOT}data/`;
+export const PLUGINS_DIR = `${PKG_ROOT}plugins/`;
+export const SKILLS_DIR = `${PKG_ROOT}skills/`;
+export const GUIDE_FILE = `${PKG_ROOT}guide/author-guide.md`;
+
+/** The GitHub topic crawlers search for (spec §4.5). */
+export const DISCOVERY_TOPIC = 'instrument-firmware';
+
+export const VERSION: string = (
+  JSON.parse(readFileSync(`${PKG_ROOT}package.json`, 'utf8')) as { version: string }
+).version;

@@ -14,6 +14,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | [schemas/](schemas/) | JSON Schemas for `info.yaml`, `.ifw.yaml` and `info-lock.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `sync`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
 
 ### Planned
 
@@ -21,8 +22,8 @@ These will be added here as the work moves forward:
 
 - **`features` vocabulary and alias table**, governed as described [below](#governance). Once seeded, it becomes an enum in the JSON Schema, so editors autocomplete it offline.
 - **Shared device list**: the hardware graph (devices, variants, platforms) that `hosts` and `works_with` resolve against.
-- **`ifw` tooling** (package working name `instrument-firmware`): validator, CLI and GitHub Action. See [Tooling](#tooling).
-- **Author guide**, plus an `llms.txt` and an author skill that point to it. See [Author and AI-assistant support](#author-and-ai-assistant-support).
+- **GitHub Action** around `ifw`. See [Tooling](#tooling).
+- **`llms.txt`** pointing to the author guide. See [Author and AI-assistant support](#author-and-ai-assistant-support).
 - **Crawler**: a scheduled job that crawls repos with the `instrument-firmware` topic, used for vocabulary nominations.
 
 ## JSON Schemas
@@ -146,20 +147,20 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 ## Tooling
 
-*Planned.* The neutral package (working name `instrument-firmware`, CLI `ifw`) will be published from this repo:
+*Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
 - **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. It also validates any public extension against its `schema` URL (spec §3.1).
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
 - **`ifw fix`**: applies the fixes `ifw check` suggests.
 - **`ifw sync`**: writes `info-lock.yaml` from the forge (spec §4.3); at a monorepo root, for every entry.
-- **GitHub Action** for authors' repos: checks on every push and syncs the lock on releases.
+- **GitHub Action** for authors' repos: checks on every push and syncs the lock on releases. *Planned.*
 
 Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo.
 
 ### Author and AI-assistant support
 
-- **One source of truth:** an author guide in this repo. It states the facts-only rule plainly, with examples of descriptive and evaluative wording.
-- **Thin pointers to it:** an `llms.txt` and an author skill. Each says the guide wins over it, so they never drift from it.
+- **One source of truth:** an author guide in this repo ([packages/ifw/guide/author-guide.md](packages/ifw/guide/author-guide.md); `ifw guide` prints it). It states the facts-only rule plainly, with examples of descriptive and evaluative wording.
+- **Thin pointers to it:** an `llms.txt` (planned) and an author skill ([packages/ifw/skills/ifw/SKILL.md](packages/ifw/skills/ifw/SKILL.md); `ifw skills install` adds it to a repo). Each says the guide wins over it, so they never drift from it.
 - **Fix-oriented messages from `ifw check`,** so a person or an assistant can draft, check and repeat. For evaluative words it suggests a concrete rewrite. The recommended path is `ifw init` → `ifw check`.
 - **Editor support** comes from the `# yaml-language-server: $schema=…` comment that `ifw init` writes. The schema is not registered with SchemaStore by filename, because `info.yaml` is too generic and would match unrelated files.
 - **Discovery:** the schema site lists the JSON Schema and vocabulary in an RFC 9727 API catalog, and its robots.txt welcomes AI input.

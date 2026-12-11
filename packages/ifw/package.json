@@ -1,0 +1,41 @@
+{
+  "name": "instrument-firmware",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The ifw CLI for the info.yaml spec: init, check, fix, sync and publish metadata for instrument firmware and tools. Draft.",
+  "bin": {
+    "ifw": "./bin/ifw.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "schemas",
+    "plugins",
+    "guide",
+    "skills",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "tsx --test test/*.test.ts",
+    "prepack": "rm -rf schemas && cp -R ../../schemas schemas",
+    "postpack": "rm -rf schemas"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "citty": "^0.2.2",
+    "spdx-expression-parse": "^4",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/spdx-expression-parse": "^4.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  }
+}

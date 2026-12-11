@@ -1,0 +1,8 @@
+{
+  "note": "Words that judge instead of describe. The spec's rule for `summary`, `description` and `tags` is descriptive only, and validators may flag obvious superlatives as guidance (spec §1.1). This list is ifw's own heuristic, not part of the spec.",
+  "words": [
+    "amazing", "awesome", "beautiful", "beginner-friendly", "best", "easy-to-use", "essential", "experimental",
+    "great", "high-quality", "incredible", "must-have", "newcomer-friendly", "perfect", "powerful", "recommended",
+    "rock-solid", "stable", "superior", "ultimate"
+  ]
+}
