@@ -9,21 +9,18 @@ const ALIASES: Record<string, SpecFile> = {
   ifw: 'ifw',
   '.ifw.yaml': 'ifw',
   defaults: 'ifw',
-  lock: 'info-lock',
-  'info-lock': 'info-lock',
-  'info-lock.yaml': 'info-lock',
 };
 
 export default defineCommand({
   meta: {
     name: 'schema',
-    description: "Print a JSON Schema: the spec's (info.yaml, .ifw.yaml or info-lock.yaml), or a bundled extension's.",
+    description: "Print a JSON Schema: the spec's (info.yaml or .ifw.yaml), or a bundled extension's.",
   },
   args: {
     name: {
       type: 'positional',
       required: false,
-      description: `\`info\` (default), \`ifw\` or \`lock\`; or a bundled extension by namespace or plugin name (\`x-examplesite\`).`,
+      description: `\`info\` (default) or \`ifw\`; or a bundled extension by namespace or plugin name (\`x-examplesite\`).`,
     },
   },
   run({ args }) {

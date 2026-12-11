@@ -38,7 +38,7 @@ function checkedAgainst(result: ValidationResult): string {
   const extensions = result.extensions
     .filter((extension) => extension.status === 'checked')
     .map((extension) => `${extension.namespace} ${schemaVersion(extension.schema ?? '')}`);
-  const spec = { entry: 'info', defaults: 'ifw', lock: 'info-lock' }[result.kind];
+  const spec = { entry: 'info', defaults: 'ifw' }[result.kind];
   return [`${spec} ${result.schemaVersion}`, ...extensions].join(', ');
 }
 

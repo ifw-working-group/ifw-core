@@ -100,7 +100,7 @@ const probed = new Map<string, Promise<ForgeKind | undefined>>();
 
 /**
  * Whether a host's API answers as GitLab or Forgejo/Gitea. Asks the host, so
- * `ifw` only calls this from `init`, `fix`, `sync` and `check --online`.
+ * `ifw` only calls this from `init`, `fix` and `check --online`.
  */
 export function probeForge(host: string): Promise<ForgeKind | undefined> {
   const known = KNOWN_FORGES[host];

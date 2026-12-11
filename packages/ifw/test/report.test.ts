@@ -112,9 +112,8 @@ describe('report: pretty', () => {
     assert.ok(!out.includes('ifw fix'));
   });
 
-  test('a defaults file is checked against ifw, a lock against info-lock', () => {
+  test('a defaults file is checked against ifw', () => {
     assert.match(text([result({ kind: 'defaults', file: '.ifw.yaml' })]), /✔ \.ifw\.yaml is valid \(ifw v1\)/);
-    assert.match(text([result({ kind: 'lock', file: 'info-lock.yaml' })]), /✔ info-lock\.yaml is valid \(info-lock v1\)/);
   });
 
   test('a skipped file says so', () => assert.match(text([result({ skipped: true })]), /info\.yaml: skipped, not an entry/));

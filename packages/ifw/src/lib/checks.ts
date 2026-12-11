@@ -1,23 +1,22 @@
 /**
  * Rules a JSON Schema cannot express (README, Validation): rules across
  * fields, against the vocabulary, about versions, and about the repo around a
- * file (paths, tags, the remote, the lock).
+ * file (paths, tags, the remote) and, with `--online`, the forge's releases.
  *
  * Not checked, because the data does not exist yet or it needs a forge API:
  * resolving `hosts` and `works_with` against the shared device list, whether
  * an `installed_by` or `works_with` entry exists, a mechanism the host device
- * doesn't offer, live release asset hashes, forks carrying a copied `id`.
+ * doesn't offer, forks carrying a copied `id`.
  */
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import parseSpdx from 'spdx-expression-parse';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
-import { listTags, normalizeRemote, remoteUrl } from './git.js';
+import { listTags } from './git.js';
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
-import { resolveInstall } from './resolve.js';
+import { matchVersionKey, resolveInstall } from './resolve.js';
 import { canonicalFeature, findEvaluative, vocabularySeeded } from './vocabulary.js';
 import {
   globMatch,
@@ -54,8 +53,6 @@ const MECHANISMS_FOR_FORMAT: Record<string, string[]> = {
   hex: ['usb-dfu', 'swd-jtag', 'sd-card', 'web-installer', 'vendor-updater', 'other'],
   elf: ['usb-dfu', 'swd-jtag', 'sd-card', 'web-installer', 'vendor-updater', 'other'],
 };
-
-export const sha256File = (path: string): string => createHash('sha256').update(readFileSync(path)).digest('hex');
 
 /** The places an entry file lists artifacts: the top level and each `versions` override. */
 function artifactLists(data: FieldMap): { pointer: string; artifacts: FieldMap[]; versionKey?: string }[] {
@@ -220,10 +217,20 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
 
   // ---- release assets need a forge whose releases can be read ----
   const patterns = releaseAssetPatterns(data);
-  if (patterns.length && location?.remote && !location.forge) {
-    for (const { pointer } of patterns) {
-      out.push(at(doc, 'warning', pointer, 'is off a recognised forge, where no tool can read releases; use `url` with `sha256`, or a `file`', 'core'));
-    }
+  // The `.ifw.yaml` whose `artifacts` this entry uses: the nearest that sets them, when the
+  // file sets none. In every layer, `artifacts` replaces the list below it and `null` removes it.
+  let inheritedFrom: InfoDocument | undefined;
+  for (const defaults of loaded.defaults) {
+    const layer = defaultsOf(defaults);
+    if ('artifacts' in layer) inheritedFrom = layer.artifacts === null ? undefined : defaults;
+  }
+  if ('artifacts' in data) inheritedFrom = undefined;
+  const inheritedPatterns = inheritedFrom ? releaseAssetPatterns({ artifacts: defaultsOf(inheritedFrom).artifacts }).map(({ pattern }) => pattern) : [];
+  const inherited = (pattern: string) => `the \`release_asset\` \`${pattern}\` inherited from ${inheritedFrom!.file}`;
+  if (location?.remote && !location.forge) {
+    const offForge = 'is off a recognised forge, where no tool can read releases; use `url` with `sha256`, or a `file`';
+    for (const { pointer } of patterns) out.push(at(doc, 'warning', pointer, offForge, 'core'));
+    for (const pattern of inheritedPatterns) out.push(at(doc, 'warning', '', `${inherited(pattern)} ${offForge}`, 'core'));
   }
 
   // ---- install facts, resolved per artifact and part ----
@@ -262,7 +269,7 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   out.push(...unquotedVersionKeys(doc, data));
   const versions = isMap(data.versions) ? data.versions : undefined;
   const known = loaded.known?.releases ?? [];
-  const knownFrom = loaded.known?.from === 'lock' ? 'in `info-lock.yaml`' : 'among the repo\'s tags';
+  const knownFrom = loaded.known?.from === 'forge' ? "among the forge's releases" : 'among the repo\'s tags';
   if (versions) {
     const ranges: { key: string; range: ReturnType<typeof parseRange> }[] = [];
     for (const key of Object.keys(versions)) {
@@ -320,6 +327,31 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
     out.push(at(doc, 'warning', '/recommended_version', `\`${entry.recommended_version}\` is not a known release (the releases ${knownFrom})`, 'core'));
   }
 
+  // ---- a release_asset pattern that matches several assets in a release drops that artifact there ----
+  // Only the artifacts in force for a release count (spec §2.5): those of the `versions` key
+  // resolution picks for it, when that key sets `artifacts`; otherwise the top-level ones,
+  // which are the file's or, when it sets none, the nearest `.ifw.yaml` defaults that do.
+  const artifactsKeyFor = (version: string): string | undefined => {
+    const key = matchVersionKey(versions, version)?.key;
+    return key !== undefined && isMap(versions?.[key]) && 'artifacts' in (versions[key] as FieldMap) ? key : undefined;
+  };
+  const multiMatches = (pattern: string, versionKey: string | undefined, report: (message: string) => void) => {
+    for (const release of known) {
+      if (!release.assets || artifactsKeyFor(release.version) !== versionKey) continue;
+      const hits = release.assets.filter((name) => globMatch(pattern, name));
+      if (hits.length > 1) report(`matches ${hits.length} assets in ${release.tag} (${hits.join(', ')}), so consumers drop this artifact for that release`);
+    }
+  };
+  for (const { pointer, pattern, versionKey } of patterns) {
+    multiMatches(pattern, versionKey, (message) => out.push(at(doc, 'error', pointer, message, 'core')));
+  }
+  for (const pattern of inheritedPatterns) {
+    multiMatches(pattern, undefined, (message) => out.push(at(doc, 'error', '', `${inherited(pattern)} ${message}`, 'core')));
+  }
+  if (loaded.known?.problem) {
+    out.push(at(doc, 'warning', '', `could not read the forge's releases (${loaded.known.problem}), so the repo's tags stand in for them`, 'core'));
+  }
+
   // ---- source is only for code that lives elsewhere ----
   if (typeof data.source === 'string' && location?.remote && data.source.replace(/(\.git)?\/?$/, '') === location.remote) {
     out.push(at(doc, 'info', '/source', 'is this repo, which is already implied; `source` is only for code that lives somewhere else', 'core'));
@@ -349,65 +381,6 @@ export function defaultsChecks(doc: InfoDocument, repo: Repo | undefined): Diagn
     const problem = spdxProblem(defaults.license);
     if (problem) out.push(at(doc, 'error', '/defaults/license', problem, 'core'));
   }
-  return out;
-}
-
-export function lockChecks(doc: InfoDocument, loaded: LoadedEntry, repo: Repo | undefined): Diagnostic[] {
-  const out: Diagnostic[] = [];
-  const lock = isMap(doc.data) ? doc.data : {};
-  const entryDir = loaded.entry.dir;
-
-  // A fork's copied lock names the repo it was copied from.
-  const remote = repo?.isGit ? remoteUrl(entryDir) : undefined;
-  if (typeof lock.repo === 'string' && remote) {
-    const own = normalizeRemote(remote).toLowerCase();
-    if (!lock.repo.toLowerCase().startsWith(own)) {
-      out.push(at(doc, 'error', '/repo', `is ${lock.repo}, but this lock sits in ${normalizeRemote(remote)}. A lock copied from another repo is ignored by consumers; run \`ifw sync\` to rewrite it`, 'core'));
-    }
-  }
-
-  // Repo files: a file the lock doesn't list, or whose hash changed, means it is behind.
-  const files = isMap(lock.files) ? lock.files : {};
-  const data = loaded.doc.data as FieldMap;
-  for (const { path, what } of repoPaths(isMap(data) ? data : {})) {
-    if (what !== 'artifact' && what !== 'part') continue;
-    const abs = resolve(entryDir, path);
-    if (!existsSync(abs) || !statSync(abs).isFile()) continue;
-    const recorded = isMap(files[path]) ? (files[path] as FieldMap).sha256 : undefined;
-    if (recorded === undefined) {
-      out.push(at(doc, 'warning', '/files', `doesn't list \`${path}\`, so it is behind; run \`ifw sync\``, 'core'));
-    } else if (recorded !== sha256File(abs)) {
-      out.push(at(doc, 'warning', '/files', `has a different hash for \`${path}\` than the file now in the repo, so it is behind; run \`ifw sync\``, 'core', { key: path }));
-    }
-  }
-
-  // Releases the repo's tags show that the lock doesn't list yet.
-  if (repo?.isGit) {
-    const releaseTags = typeof loaded.resolution.entry.release_tags === 'string' ? loaded.resolution.entry.release_tags : undefined;
-    const claims = releaseTags || repo.entries.length <= 1;
-    const listed = new Set(maps(lock.releases).map((release) => String(release.tag)));
-    const missing = claims ? listTags(repo.root).filter(({ tag }) => versionFromTag(tag, releaseTags) !== undefined && !listed.has(tag)) : [];
-    if (missing.length) {
-      out.push(at(doc, 'warning', '/releases', `doesn't list ${missing.slice(0, 3).map(({ tag }) => `\`${tag}\``).join(', ')}${missing.length > 3 ? ` and ${missing.length - 3} more` : ''}, so it is behind; run \`ifw sync\``, 'core'));
-    }
-  }
-
-  // A release_asset pattern that matches more than one asset in a release drops that artifact there.
-  const entryPatterns = releaseAssetPatterns(isMap(data) ? data : {});
-  maps(lock.releases).forEach((release, i) => {
-    const assets = isMap(release.assets) ? Object.keys(release.assets) : [];
-    for (const { pattern, versionKey } of entryPatterns) {
-      if (versionKey !== undefined) {
-        const range = isRangeKey(versionKey) ? parseRange(versionKey) : undefined;
-        const applies = range ? satisfies(String(release.version), range) : sameVersion(versionKey, String(release.version));
-        if (!applies) continue;
-      }
-      const hits = assets.filter((name) => globMatch(pattern, name));
-      if (hits.length > 1) {
-        out.push(at(doc, 'error', `/releases/${i}/assets`, `the pattern \`${pattern}\` matches ${hits.length} assets in ${String(release.tag)} (${hits.join(', ')}), so consumers drop that artifact for this release`, 'core'));
-      }
-    }
-  });
   return out;
 }
 

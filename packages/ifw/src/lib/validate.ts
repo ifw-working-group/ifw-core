@@ -1,6 +1,5 @@
 /**
- * Checking files: an entry (`info.yaml`), shared defaults (`.ifw.yaml`) and a
- * lock (`info-lock.yaml`).
+ * Checking files: an entry (`info.yaml`) and shared defaults (`.ifw.yaml`).
  *
  * For an entry: the file against the spec's schema; the resolved entry
  * (defaults, then the file, then the matching `versions` key) against
@@ -15,11 +14,11 @@
 import { existsSync, realpathSync, statSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import type { ErrorObject, ValidateFunction } from 'ajv';
-import { entryChecks, defaultsChecks, lockChecks, repoChecks } from './checks.js';
+import { entryChecks, defaultsChecks, repoChecks } from './checks.js';
 import { at, dottedPath, isMap, type Diagnostic, type FieldMap, type Severity } from './diagnostics.js';
 import { findDefaultsFile, kindFromName, loadInfo, mergeKeys, type FileKind, type InfoDocument } from './document.js';
 import { bundledSchema, currentSchemaUrl, fetchSchema, pluginChecks, pluginForNamespace } from './plugins.js';
-import { entryContext, entryFor, loadEntry, loadRepo, lockPath, type Entry, type LoadedEntry, type Repo } from './repo.js';
+import { entryContext, entryFor, loadEntry, loadRepo, type Entry, type LoadedEntry, type ReleaseOptions, type Repo } from './repo.js';
 import { resolveEntry } from './resolve.js';
 import {
   compile,
@@ -61,7 +60,7 @@ export interface ValidationResult {
   /** Entries only: the `versions` key applied, if any. */
   versionKey?: string;
   /** Entries only: where the known releases came from. */
-  releasesFrom?: 'lock' | 'tags';
+  releasesFrom?: 'forge' | 'tags';
   /** Entries only: the entry as consumers see it. */
   resolved?: FieldMap;
   /** Found in a walk but not checked: an `info.yaml` with no `schema` is not an entry (spec §4.1). */
@@ -71,9 +70,11 @@ export interface ValidationResult {
 export interface ValidateOptions {
   /** Extension schemas to use for blocks that name their URL, ahead of the bundled copies. */
   schemas?: Map<string, JsonSchema>;
-  /** Download extension schemas that are not bundled, and ask unknown hosts whether they are forges. */
+  /** Download extension schemas that are not bundled, ask unknown hosts whether they are forges, and read the forge's releases. */
   online?: boolean;
-  /** Look at the repo around the file (defaults, lock, tags, files). Default: when the file came from disk. */
+  /** Replace the real forge clients (tests). */
+  forgeClient?: ReleaseOptions['forgeClient'];
+  /** Look at the repo around the file (defaults, tags, files). Default: when the file came from disk. */
   local?: boolean;
   /** Resolve entries for this version instead of their default. */
   version?: string;
@@ -301,7 +302,7 @@ function finish(result: ValidationResult): ValidationResult {
   return result;
 }
 
-const SPEC_FOR: Record<FileKind, SpecFile> = { entry: 'info', defaults: 'ifw', lock: 'info-lock' };
+const SPEC_FOR: Record<FileKind, SpecFile> = { entry: 'info', defaults: 'ifw' };
 
 function baseResult(doc: InfoDocument): ValidationResult {
   const spec = SPEC_FOR[doc.kind];
@@ -477,40 +478,15 @@ async function checkDefaults(doc: InfoDocument, repo: Repo | undefined, options:
   return finish(result);
 }
 
-/** Check an `info-lock.yaml`, against its schema and the entry beside it. */
-async function checkLock(doc: InfoDocument, loaded: LoadedEntry | undefined, repo: Repo | undefined): Promise<ValidationResult> {
-  if (doc.problems.length) return syntaxResult(doc, 'info-lock');
-  const result = baseResult(doc);
-  if (!isMap(doc.data)) {
-    result.diagnostics.push({ severity: 'error', path: '', message: 'the file must contain a mapping of fields at the top level', line: 1, col: 1, source: 'core' });
-    return finish(result);
-  }
-  const diagnostics = [...mergeKeyErrors(doc)];
-  const schemaDiagnostics = runSpec(specValidator('info-lock'), doc.data, doc);
-  if (schemaDiagnostics.some((d) => d.severity === 'error')) {
-    // README: a lock that fails its own schema was hand-edited. Consumers ignore it and use the forge.
-    diagnostics.push(at(doc, 'warning', '', 'this lock fails its own schema, so it looks hand-edited. Consumers ignore a broken lock and use the forge; run `ifw sync` to rewrite it', 'core'));
-  }
-  diagnostics.push(...schemaDiagnostics);
-  if (loaded) diagnostics.push(...lockChecks(doc, loaded, repo));
-  result.diagnostics = diagnostics;
-  return finish(result);
-}
-
 /**
  * Check one document. With `local` (the default when it was read from disk),
- * the repo around it counts: its defaults, lock, tags and files.
+ * the repo around it counts: its defaults, tags and files.
  */
 export async function validateDocument(doc: InfoDocument, options: ValidateOptions = {}): Promise<ValidationResult> {
   const local = (options.local ?? true) && doc.dir !== undefined;
   const repo = local ? await loadRepo(doc.dir!) : undefined;
   if (doc.kind === 'defaults') return checkDefaults(doc, repo, options);
-  if (doc.kind === 'lock') {
-    const entry = repo?.entries.find((candidate) => candidate.dir === real(doc.dir!));
-    const loaded = repo && entry ? await loadEntry(repo, entry, relativeTo(entry.path), options.version) : undefined;
-    return checkLock(doc, loaded, repo);
-  }
-  if (repo) return checkLoadedEntry(await entryContext(repo, entryFor(repo, doc), doc, options.version), repo, options, true);
+  if (repo) return checkLoadedEntry(await entryContext(repo, entryFor(repo, doc), doc, options.version, options), repo, options, true);
   const data = isMap(doc.data) ? doc.data : {};
   const loaded: LoadedEntry = {
     entry: { path: doc.file, dir: process.cwd(), relDir: '.', duplicate: false },
@@ -538,7 +514,7 @@ function foreignSchema(doc: InfoDocument): boolean {
 
 /**
  * Check files and directories. A directory means every entry found under it
- * (spec §4.1), with the `.ifw.yaml` files above each and the locks beside them.
+ * (spec §4.1), with the `.ifw.yaml` files above each.
  * Files are reported once, whichever target found them first.
  */
 export async function checkPaths(paths: string[], options: ValidateOptions = {}): Promise<ValidationResult[]> {
@@ -569,7 +545,7 @@ export async function checkPaths(paths: string[], options: ValidateOptions = {})
 
     for (const entry of entries) {
       if (done.has(entry.path)) continue;
-      const loaded = await loadEntry(repo, entry, relativeTo(entry.path), options.version);
+      const loaded = await loadEntry(repo, entry, relativeTo(entry.path), options.version, local ? options : {});
       if (isDir && foreignSchema(loaded.doc)) continue;
       if (isDir && isMap(loaded.doc.data) && loaded.doc.data.schema === undefined) {
         const skipped: ValidationResult = { ...baseResult(loaded.doc), skipped: true };
@@ -584,26 +560,18 @@ export async function checkPaths(paths: string[], options: ValidateOptions = {})
         const path = join(defaults.dir!, basename(defaults.file));
         if (!done.has(real(path))) add(await checkDefaults({ ...defaults, file: relativeTo(path) }, local ? repo : undefined, options), path);
       }
-      const lock = lockPath(entry.dir);
-      if (loaded.lock && !done.has(real(lock))) add(await checkLock({ ...loaded.lock, file: relativeTo(lock) }, loaded, local ? repo : undefined), lock);
     }
 
-    // A `.ifw.yaml` or lock named outright, or the `.ifw.yaml` of a named directory.
-    const loose: { path: string; kind: FileKind }[] = [];
-    if (kind === 'defaults' || kind === 'lock') loose.push({ path: abs, kind });
+    // A `.ifw.yaml` named outright, or the `.ifw.yaml` of a named directory.
+    const loose: string[] = [];
+    if (kind === 'defaults') loose.push(abs);
     if (isDir) {
       const own = findDefaultsFile(abs);
-      if (own) loose.push({ path: own, kind: 'defaults' });
+      if (own) loose.push(own);
     }
-    for (const file of loose) {
-      if (done.has(real(file.path))) continue;
-      const doc = await loadInfo(relativeTo(file.path), file.kind);
-      if (file.kind === 'defaults') add(await checkDefaults(doc, local ? repo : undefined, options), file.path);
-      else {
-        const entry = repo.entries.find((candidate) => candidate.dir === doc.dir);
-        const loaded = entry ? await loadEntry(repo, entry, relativeTo(entry.path), options.version) : undefined;
-        add(await checkLock(doc, local ? loaded : undefined, local ? repo : undefined), file.path);
-      }
+    for (const path of loose) {
+      if (done.has(real(path))) continue;
+      add(await checkDefaults(await loadInfo(relativeTo(path), 'defaults'), local ? repo : undefined, options), path);
     }
 
     // Rules across the repo: tag claims, unused defaults, `entries` patterns.

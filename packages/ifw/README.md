@@ -1,6 +1,6 @@
 # ifw
 
-`ifw` (package `instrument-firmware`) is the draft CLI for the `info.yaml` spec in this repo. It writes, checks, fixes, syncs and publishes the metadata files the spec defines: `info.yaml`, `.ifw.yaml` and `info-lock.yaml`.
+`ifw` (package `instrument-firmware`) is the draft CLI for the `info.yaml` spec in this repo. It writes, checks, fixes and publishes the metadata files the spec defines: `info.yaml` and `.ifw.yaml`.
 
 It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the validation rules in the [README](../../README.md#validation). It reads the JSON Schemas in [schemas/](../../schemas/) directly, so there is one copy of each. The spec is a draft, so field names and shapes will change. `ifw` is not on npm.
 
@@ -64,12 +64,11 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | Command | What it does |
 | --- | --- |
 | `ifw init [dir]` | Writes `info.yaml`, prefilled from the README, LICENSE, package.json and git, with a pinned `id`. Fields a `.ifw.yaml` above already sets are left out. `--yes` skips prompts and leaves `# TODO` lines. `--for <site>` adds a commented stub of that site's block. `--skills` installs the agent skill. `--offline` mints the id without asking the forge. |
-| `ifw check [paths...]` | Checks entries, `.ifw.yaml` files and locks. A directory means every entry under it, with the `.ifw.yaml` files above each and the locks beside them. `--resolved` prints the resolved entries, `--at <version>` resolves for a version, `--schema <file>` uses a local extension schema, `--online` downloads extension schemas and asks unknown hosts whether they are forges, `--strict` fails on warnings, `--format pretty, json or github`. `ifw validate` is the same command. |
-| `ifw fix [paths...]` | Pins an `id`, adds `schema`, quotes numeric versions (including `versions` keys), renames `targets` and `runs_on`, normalises tags. Works inside `.ifw.yaml` defaults too, and never on a lock. `--dry-run` lists the changes. |
-| `ifw sync [paths...]` | Writes `info-lock.yaml` beside each entry, from the forge's releases (spec §4.3). `--dry-run` prints it, `--offline` uses git tags only. |
+| `ifw check [paths...]` | Checks entries and `.ifw.yaml` files. A directory means every entry under it, with the `.ifw.yaml` files above each. `--resolved` prints the resolved entries, `--at <version>` resolves for a version, `--schema <file>` uses a local extension schema, `--online` downloads extension schemas, asks unknown hosts whether they are forges, and reads the forge's releases, `--strict` fails on warnings, `--format pretty, json or github`. `ifw validate` is the same command. |
+| `ifw fix [paths...]` | Pins an `id`, adds `schema`, quotes numeric versions (including `versions` keys), renames `targets` and `runs_on`, normalises tags. Works inside `.ifw.yaml` defaults too. `--dry-run` lists the changes. |
 | `ifw publish` | Adds the `instrument-firmware` topic to the GitHub repo, so crawlers find it (spec §4.5). Every entry has to pass `check` first. |
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
-| `ifw schema [info, ifw, lock or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
+| `ifw schema [info, ifw or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
 | `ifw vocabulary` | Lists the `features` terms, once the vocabulary is seeded. |
 | `ifw plugins` | Lists site plugins. `ifw plugins check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
@@ -81,19 +80,17 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 
 **Resolution.** Required fields are checked on the resolved entry, using `$defs/resolved`: `.ifw.yaml` defaults, then the file, then the `versions` key for the recommended version (or the newest known release). An error caused only by a `versions` key says which version it is for.
 
-**Releases.** The releases an entry knows come from its lock, or else from the repo's git tags. Tags are filtered by `release_tags`; in a repo with more than one entry and no `release_tags`, the entry gets none. These are what `recommended_version` and `versions` keys are matched against.
+**Releases.** The releases an entry knows come from the repo's git tags or, with `--online`, from the forge's releases (GitHub, GitLab or Forgejo/Gitea). The tags stand in when the forge has no releases or can't be read. Releases are filtered by `release_tags`; in a repo with more than one entry and no `release_tags`, the entry gets none. These are what `recommended_version` and `versions` keys are matched against, and, with `--online`, what `release_asset` patterns are matched against.
 
 **Rules a schema can't express** are in [src/lib/checks.ts](src/lib/checks.ts):
 
-- **Entries:** id rules by forge, SPDX expressions, evaluative words, repo paths, `release_asset` off a forge, format and mechanism clashes, regions both written and preserved, and `versions` keys (unquoted, overlapping ranges, matching no release, an `install` every artifact overrides).
-- **Locks:** a `repo` copied from another repo, a lock behind the repo's files or tags, a pattern that matches several assets.
+- **Entries:** id rules by forge, SPDX expressions, evaluative words, repo paths, `release_asset` off a forge (written in the file or inherited from `.ifw.yaml`), format and mechanism clashes, regions both written and preserved, and `versions` keys (unquoted, overlapping ranges, matching no release, an `install` every artifact overrides). With `--online`, a `release_asset` pattern that matches several assets in a release, including patterns inherited from `.ifw.yaml` defaults.
 - **Across a repo:** `info.yaml` and `info.yml` together, a tag claimed by two entries, entries with no `release_tags`, `entries` patterns that match nothing, a default every entry overrides.
 
 **Not checked yet**, because the data doesn't exist or it needs the forge:
 
 - resolving `hosts`, `works_with` and `installed_by` against the shared device list or other entries;
 - whether a host device offers a mechanism;
-- live release asset hashes;
 - forks that copied an `id`.
 
 ## Extensions and site plugins
@@ -133,7 +130,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
   - `validate.ts`: the check pipeline
   - `checks.ts`: rules a schema can't express
   - `fix.ts`: fixes
-  - `sync.ts`: the lock
+  - `forge.ts`: reading a forge's releases
   - `identity.ts`: ids and forges
   - `plugins.ts`, `git.ts`, `report.ts` and the rest
 - `src/publishers/`: the topic, the site issue and the mock.

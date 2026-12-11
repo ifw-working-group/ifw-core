@@ -4,7 +4,7 @@
  *   warning/*  warnings only
  *   invalid/*  at least one error
  * Info files are checked as written, then as resolved entries (unless *.file-only.*).
- * Fixture names end in .info.yaml, .ifw.yaml or .lock.yaml to pick the schema.
+ * Fixture names end in .info.yaml or .ifw.yaml to pick the schema.
  *
  * Failures are sorted into errors and warnings the way `ifw check` does it: a
  * failure is a warning when its schema says `severity: "warning"`, or when it is an
@@ -35,7 +35,7 @@ const addFormats = ((addFormatsModule as unknown as { default?: unknown }).defau
 const ajv = new Ajv2020({ allErrors: true, verbose: true, strict: true, strictRequired: false, strictTypes: false });
 addFormats(ajv);
 for (const keyword of IFW_KEYWORDS) ajv.addKeyword(keyword);
-for (const name of ['info', 'ifw', 'info-lock']) {
+for (const name of ['info', 'ifw']) {
   ajv.addSchema(JSON.parse(readFileSync(join(root, 'schemas', name, 'v1.json'), 'utf8')));
 }
 
@@ -45,11 +45,10 @@ function getSchema(ref: string): ValidateFunction {
   return fn;
 }
 
-type Kind = 'info' | 'ifw' | 'lock';
+type Kind = 'info' | 'ifw';
 const schemas: Record<Kind, ValidateFunction> = {
   info: getSchema('info/v1.json'),
   ifw: getSchema('ifw/v1.json'),
-  lock: getSchema('info-lock/v1.json'),
 };
 const resolved = getSchema('info/v1.json#/$defs/resolved');
 
@@ -93,7 +92,7 @@ for (const expect of ['valid', 'warning', 'invalid'] as const) {
   const dir = join(root, 'test', 'fixtures', expect);
   describe(`${expect} fixtures`, () => {
     for (const file of readdirSync(dir).sort()) {
-      const kind = /\.(info|ifw|lock)\.yaml$/.exec(file)?.[1] as Kind | undefined;
+      const kind = /\.(info|ifw)\.yaml$/.exec(file)?.[1] as Kind | undefined;
       if (!kind) continue;
       test(file, (t) => {
         // YAML 1.2 core schema: `<<` is an ordinary key and dates stay strings, as the spec requires.

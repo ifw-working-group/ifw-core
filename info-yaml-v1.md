@@ -6,7 +6,7 @@ Scope: this file defines the schema. Validation rules, consumer behaviour, tooli
 
 ## 1. Terms and the core test
 
-An `info.yaml` describes one firmware or tool project, in the project's own repo, so sites stop scraping READMEs. It has two layers. **Core** is facts anyone reading the repo would agree on, shared by every site. **Extensions** are where each site adds what isn't fact: the author's preferences and self-assessments for that site, and site-only features. Opinions about a project (status, risk, quality) are never written by the author; each site derives its own from the core facts.
+An `info.yaml` describes one firmware or tool project, in the project's own repo, so sites stop scraping READMEs. It has two layers. **Core** is the facts the author writes that anyone reading the repo would agree on, shared by every site. Facts that git or the forge already hold are not core: consumers derive them (§2.4). **Extensions** are where each site adds what isn't fact: the author's preferences and self-assessments for that site, and site-only features. Opinions about a project (status, risk, quality) are never written by the author; each site derives its own from core and derived facts.
 
 **Terms**
 
@@ -18,9 +18,8 @@ An `info.yaml` describes one firmware or tool project, in the project's own repo
 - **Forge:** the service hosting the repo (GitHub, Codeberg, GitLab…). Not to be confused with a host.
 - **Host:** a device, variant or platform an entry runs on (`hosts`). Devices, variants and platforms are nodes of the RFC 0001 §5.2 hardware graph, published by the schema repo and named by slug, alias or id; `ifw check` resolves `hosts`, `works_with` devices and `artifacts[].host` against it.
 - **Locator:** the field that says where an artifact's bytes are: `file`, `release_asset`, `url` or `parts`. With method `purchase` or `installer`, a `url` is a page to buy or install from, not the bytes, and it takes no `sha256`.
-- **Derived fact:** a core fact that comes from the repo or forge, not from the author (§2.4).
-- **Repo:** the repo (or monorepo folder) hosting the `info.yaml`, recorded as the derived `repo`. Not to be confused with `source`, where the code lives when it isn't there.
-- **Lock file:** `info-lock.yaml`, where tools record derived facts that stay true (§4.3).
+- **Derived fact:** a fact that comes from git or the forge, not from the author. Not core: consumers read it there, and nothing in the repo records it (§2.4).
+- **Repo:** the repo (or monorepo folder) hosting the `info.yaml`, the derived `repo`. Not to be confused with `source`, where the code lives when it isn't there.
 - **Overlay:** applying one set of values over another: `.ifw.yaml` defaults, then the entry, then a `versions` override (§2.5).
 - **Resolved entry:** an entry after every overlay, as consumers see it.
 
@@ -48,7 +47,7 @@ A field belongs in core only when **anyone reading the repo would write the same
 
 Prose (`summary`, `description`) and free `tags` can't be checked mechanically. The core rule for them is **descriptive only**: what it does, not how good it is. Validators can flag obvious superlatives, but that is guidance, not enforcement.
 
-When a useful field fails the test, the fix is usually to **put the underlying facts in core and let each site derive its own label**. Examples: `audience` becomes artifacts + `source_status` + `runtime`; `brick_risk` becomes `writes` + `preserves` + `mechanism`, plus the device's recovery from the hardware graph; `status` becomes release and commit dates.
+When a useful field fails the test, the fix is usually to **put the underlying facts in core and let each site derive its own label**. Examples: `audience` becomes artifacts + `source_status` + `runtime`; `brick_risk` becomes `writes` + `preserves` + `mechanism`, plus the device's recovery from the hardware graph; `status` becomes release and commit dates, derived from the forge (§2.4).
 
 ## 2. Core fields
 
@@ -108,9 +107,9 @@ built_with:
     - make                            # short form: name only
   dependencies:                       # OPTIONAL. SDKs and libraries (hardware goes in hosts). Open, kebab-case.
     - name: daisysp
-      version: "1.0.0"                # OPTIONAL. Only when no manifest or submodule pins it; pins go in the lock (§4.3).
+      version: "1.0.0"                # OPTIONAL. Only when no manifest or submodule pins it; pins are derived (§4.3).
       license: MIT                    # OPTIONAL. SPDX. Authored only; not derived in v1.
-      source: https://github.com/electro-smith/DaisySP   # OPTIONAL. Helps `ifw sync` find its pin.
+      source: https://github.com/electro-smith/DaisySP   # OPTIONAL. Helps consumers find its pin.
     - libdaisy                        # short form: name only
   environment: [Dockerfile]           # OPTIONAL. Repo paths defining the build environment (Dockerfile, .devcontainer/, flake.nix…).
   build: make                         # OPTIONAL. Builds the artifacts from a clean checkout, in that environment.
@@ -147,7 +146,7 @@ works_with:
   - device: korg-nts-1                # no role: a plain "works with"
 
 # ---- relations ----
-based_on: ent_01J…                    # OPTIONAL. The `ent_` id of the entry it derives from. `ifw sync` fills it for a forge fork.
+based_on: ent_01J…                    # OPTIONAL. The `ent_` id of the entry it derives from. Default: the forge's fork parent (§2.4).
                                       # Entries are always referred to by `ent_` id; `ifw fix` replaces a repo URL with that entry's id.
 same_as: [https://patchstorage.com/example-firmware/]   # OPTIONAL. This project's pages on other sites.
 
@@ -168,7 +167,7 @@ artifacts:
     method: download                  # OPTIONAL. download (default) | installer | purchase | patch-your-own
     release_asset: "example-*.bin"    # Locator, one of: file | release_asset | url | parts (below).
                                       # release_asset: the newest release's asset matching the pattern (under a
-                                      # `versions` key, that release's). Its hash is recorded in the lock (§4.3).
+                                      # `versions` key, that release's). Its hash is derived (§2.4).
                                       # Patterns: §2.6. More than one match in a release is an error for this artifact.
     format: bin                       # OPTIONAL. uf2 | bin | hex | syx | dfu | zip | elf | other
     host: korg-nts-1-mk2              # OPTIONAL. Only for this device or variant, or a list of them: [a, b]. Omitted: every host.
@@ -176,7 +175,7 @@ artifacts:
     installed_by: ent_7K2M…           # OPTIONAL. The tool entry that installs it, by `ent_` id. Stands in for a locator.
     notes: Back up your presets first.   # OPTIONAL. Short Markdown; long steps go in links.manual.
     install: { mechanism: [web-installer] }   # OPTIONAL. Overrides `install` above, per key.
-  - file: build/example-1.3.0.bin     # in this repo; hash in the lock, or computed by consumers
+  - file: build/example-1.3.0.bin     # in this repo; its hash is derived (§2.4)
   - url: https://example.com/example-full-mk2.bin
     sha256: e3b0c442…                 # REQUIRED with a url when method is download. 64 lowercase hex characters, no prefix.
   - parts:                            # files installed together, each with its own locator, format and install
@@ -252,27 +251,28 @@ Spec-defined lists change only with spec versions, and `features` through the Sc
 
 Each consumer decides whether `tags` and `features` flow through to what it shows or indexes; nothing in core obliges a site to display them. Core sets no limit on how many `tags` an entry has. A site protects itself from tag floods by narrowing that in its own extension schema (for example, at most 20 tags), which applies only to that site's ingestion.
 
-### 2.4 Derived facts (never hand-written)
+### 2.4 Derived facts (not core)
 
-Some core facts come from the repo and its forge rather than from the author: `repo` (the repo hosting this `info.yaml`; not the same as the authored `source`, which says where the code lives when that is elsewhere), the release list with tags and dates, release asset and repo file `sha256`, fork parent, last commit and last release dates, `archived` (the repo's archived flag), and `updated_at` / `revision` (RFC §5.6). They are facts, so they are core, but nobody types them.
+Some facts come from the repo and its forge rather than from the author: `repo` (the repo hosting this `info.yaml`; not the same as the authored `source`, which says where the code lives when that is elsewhere), the release list with tags and dates, release asset and repo file `sha256`, fork parent, last commit and last release dates, `archived` (the repo's archived flag), and `updated_at` / `revision` (RFC §5.6). They are facts, but they are not core: nobody writes them.
 
-Where possible they are also written into the entry, in a lock file kept by tools (§4.3). The test is whether a fact **stays true once it is true**:
+**If it lives in git or on a recognised forge (§4.4), it doesn't belong in core.** Derived facts are not copied into `info.yaml` or into any file beside it, and no tool commits them. Consumers read them from git and the forge, so they can't fall out of step with their source. Each consumer decides which it uses and how it stores them. Where an authored field depends on one (`release_asset`, `versions` keys, `recommended_version`, `based_on`, availability), every consumer derives it by the same rules (§4.3), so the file means the same thing on every site.
 
-| Fact | In `info-lock.yaml`? | Why |
-|---|---|---|
-| release list: version, tag, date | yes | fixed once released; `versions` keys and `recommended_version` match against it |
-| `sha256` of release assets and repo `file` artifacts | yes | fixed once released; the author pins it, so a swapped asset no longer matches |
-| `repo` | yes | stable; needed when the file is mirrored |
-| dependency versions and commits, from manifests and submodules | yes, per release | fixed for what shipped |
-| dependency licenses | no, not in v1 | fetching every dependency's repo is out of scope; authors write `license` on the dependency |
-| fork parent | no: `ifw sync` writes it to `based_on` in `info.yaml` | `based_on` already holds it |
-| last commit date, `updated_at` / `revision` | no | writing it makes a commit, so it is stale the moment it lands |
-| `archived` | no | an archived repo is read-only, so the file could never say so |
-| availability (`needs_build`, `nothing_installable`, below) | no | computed from the entry itself; storing it could only drift |
+| Fact | Derived from |
+|---|---|
+| release list: version, tag, date | the forge's releases, or git tags when there are none (§2.6). `versions` keys and `recommended_version` match against it. |
+| `sha256` of release assets | the asset's bytes, downloaded from the forge and hashed by the consumer. The first hash seen for a release is kept (below). |
+| `sha256` of repo `file` artifacts | the file in git |
+| `repo` | where the consumer found the `info.yaml` |
+| dependency versions and commits | manifests and submodules in git, at each release's tag and at the default branch |
+| dependency licenses | nothing in v1: fetching every dependency's repo is out of scope. Authors write `license` on the dependency. |
+| fork parent | the forge's fork relation. It is the entry's `based_on` unless the file sets one. |
+| last commit date, `updated_at` / `revision` | git |
+| `archived` | the forge's archived flag |
+| availability (`needs_build`, `nothing_installable`, below) | the resolved entry and its derived release assets |
 
-The forge stays canonical, and the lock file is a cache of it that the author signs off on. A consumer that can read the forge uses the forge and checks it against the lock (validation, in the README). A consumer that can't (a plain website, an unsupported forge, offline) uses the lock.
+**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering (README, Consumer behaviour). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
 
-Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts are **best effort per forge**, because each depends on that forge's API. Off a recognised forge (§4.4) there are none in v1: no release list and no lock, so artifacts use `file`, or `url` with `sha256`. On a recognised forge whose API a consumer doesn't support, `release_asset` resolves only from the lock.
+**No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1: no release list, so artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
 
 **Availability, derived from `source_status` and whether there is anything to install**, per host where artifacts name one. Something to install is any of:
 
@@ -356,7 +356,7 @@ Author statements that are opinion, self-assessment or presentation, plus featur
 
 ### 3.3 What a site adds on its own side (not in the author's file)
 
-Labels a site derives from core facts by its own thresholds or rules, and editorial data its curators keep. An author can't set these, because opinions about a project from the project itself would undermine them.
+Labels a site derives from core and derived facts by its own thresholds or rules, and editorial data its curators keep. An author can't set these, because opinions about a project from the project itself would undermine them.
 
 | Kind of label | Typically built from |
 |---|---|
@@ -375,7 +375,7 @@ How a site ingests `info.yaml` changes (review before publishing, auto-accept, o
 
 ### 4.1 `info.yaml` and finding entries
 
-- **An entry is a directory holding `info.yaml`.** One file, one entry. Its lock file, when there is one, is `info-lock.yaml` beside it (§4.3). The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. The lock is always `info-lock.yaml`, because tools write it. A file is an entry only when its `schema:` is a URL of this spec (`https://<tbd>/info/v<major>.json`). Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
+- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://<tbd>/info/v<major>.json`). Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
 - **Localisation has no rule in v1.** Prose may be in any language, with none declared. Filenames of the form `info.<lang>.yaml` or `info.<lang>.yml` (e.g. `info.fr.yaml`) are reserved for a later localisation rule, and are not entries in v1.
 - **Consumers find entries by walking the repo tree** (one call on most forges) and taking every `info.yaml` that counts. No index file is needed. The walk skips dot-directories and git submodules.
 - **A repo may have an optional `.ifw.yaml`** at its root (§4.2), which narrows the walk and holds defaults shared by its entries.
@@ -407,49 +407,20 @@ A `.ifw.yaml` in a subdirectory may hold `defaults` (not `entries`) for the entr
 
 **Ids.** The fallback id's `dir` (§4.4) is the directory that actually holds `info.yaml`, wherever `entries` points. Adding or changing a `.ifw.yaml` never changes an id.
 
-### 4.3 Lock file: `info-lock.yaml`
+### 4.3 Deriving facts
 
-`info-lock.yaml` sits next to each `info.yaml` and holds the derived facts that stay true (§2.4). Tools write it and authors don't edit it, the way `package-lock.json` sits next to `package.json`, so `info.yaml` stays entirely hand-written.
+This spec defines no format for derived facts (§2.4): each consumer decides which it computes and how it stores them. These rules are shared, because authored fields depend on them:
 
-```yaml
-# info-lock.yaml. Written by `ifw sync`; do not edit.
-schema: https://<tbd>/info-lock/v1.json   # REQUIRED
-synced: 2026-12-09                    # when it was last checked against the forge
-repo: https://github.com/janedoe/example   # the repo hosting this file (§2.4); not the authored `source`
-releases:                             # newest first. The first is the newest release: the default `recommended_version`.
-  - version: "1.3.0"
-    tag: v1.3.0
-    date: 2026-11-02
-    assets:                           # every asset some `release_asset` pattern matched, in that release
-      example-1.3.0.bin: { sha256: 9f86d081… }   # same form as an artifact's `sha256`
-    dependencies:                     # `built_with.dependencies` as pinned at that tag. `from`: where the pin was read.
-      libdaisy: { version: v7.0.1, commit: 3f2a9c1, from: .gitmodules }
-  - version: "1.2.1"
-    tag: v1.2.1
-    date: 2026-06-14
-    assets:
-      example-1.2.1.bin: { sha256: 2c26b46b… }
-    dependencies:
-      libdaisy: { version: v6.2.0, commit: 81bd04e, from: .gitmodules }
-files:                                # repo `file` artifacts (and parts) at the last sync
-  build/example-1.3.0.bin: { sha256: e3b0c442… }
-dependencies:                         # pins at the last sync, for entries without releases (as `files` is to `assets`)
-  libdaisy: { version: v7.0.1, commit: 3f2a9c1, from: .gitmodules }
-```
-
-Only pins a manifest or submodule states are recorded (`.gitmodules`, `platformio.ini`, `Cargo.lock`, `package.json`…). A dependency with an authored `version` is not repeated here, and licenses are never derived in v1.
-
-- **Optional.** With no lock file, consumers compute everything from the forge, as before. Opting out of automatic sync means not running it; the schema has no flag for it.
-- **One commit behind, by design.** A release's own row can only be added after its tag exists, so the lock lags the forge by one sync.
-- **Kept in sync by the Action** (proposed): on each published release, and on pushes that change an artifact `file`, it runs `ifw sync` and commits the lock to the default branch, or opens a PR when the branch is protected. Authors can turn it off in the Action's settings.
-- **Not authored facts.** Nothing in `info.yaml` refers to the lock; a field that exists in both (only `based_on`, via sync) is written to `info.yaml`.
+- **The release list** is the forge's releases, or the repo's tags when it has none (§2.6), newest first. The newest release is the default `recommended_version`.
+- **A `release_asset`** resolves against one release's assets (§2.6): the newest release's, or, under a `versions` key, that version's. Its `sha256` is the asset's, kept as first seen (§2.4).
+- **Dependency pins** are read only where a manifest or submodule states them (`.gitmodules`, `platformio.ini`, `Cargo.lock`, `package.json`…): at each release's tag, and at the default branch for an entry without releases. A dependency with an authored `version` keeps it, and licenses are never derived in v1.
+- **`based_on`** defaults to the forge's fork parent. An author writes it only to name a parent the forge doesn't show, or to correct it, and the authored value wins.
 
 **Monorepos** follow the same rules, one entry at a time (§4.1):
 
-- **One lock per entry,** beside its `info.yaml`; never one at the root. It moves with the folder, like the fallback id, and syncing one entry never conflicts with another. `ifw sync` at the repo root updates every entry's lock in one commit.
 - `repo` is the entry's folder URL on the default branch.
 - **Releases are claimed by `release_tags`** (§2.2). In a repo with more than one entry, an entry gets only the releases whose tag matches its pattern, and `release_asset` matches only their assets. With one entry, every release is its own.
-- **Defaults are authored, so they are never in a lock.** `.ifw.yaml` has no lock of its own.
+- **Defaults are authored, so they are never derived.** `.ifw.yaml` has no derived facts of its own.
 
 ### 4.4 Identity
 
@@ -475,7 +446,7 @@ id  = "ent_" + base32(first 16 bytes of SHA-256(UTF-8 key))
 - **Recognised forges** in v1: GitHub (github.com), GitLab (gitlab.com and self-hosted instances) and Forgejo/Gitea (codeberg.org and any other instance): the three APIs in the table above. A self-hosted host counts when its API answers as one of them. Anything else is not a recognised forge.
 - **Minted ULIDs:** used only when there is no forge repo id: before the repo exists at `init`, or for files on a plain website or an unsupported forge. For files not on a recognised forge, `id` is **required** (a validation error), because the only other key would be the URL.
 - **Changed ids:** when a known repo appears with a different `id`, consumers record the old id as an alias.
-- **Forks:** a fork carrying a copied `id` is detected (a different repo id from the first one seen). `ifw check` in the fork warns, offers to replace it with the fork's own computed id, and suggests `based_on`.
+- **Forks:** a fork carrying a copied `id` is detected (a different repo id from the first one seen). The fork needs its own id: its computed one, which `ifw fix` pins once the copied `id` is removed. Its `based_on` is the fork parent already (§4.3), so it need not write one.
 
 ### 4.5 Discovery
 

@@ -1,19 +1,21 @@
 /**
  * The repo around an entry: where entries are (spec §4.1), the `.ifw.yaml`
- * files above each one (§4.2), its lock (§4.3) and its releases (§2.6).
+ * files above each one (§4.2) and its releases (§2.6): the repo's tags, or
+ * with `online`, the forge's releases.
  */
 import { existsSync, readdirSync, realpathSync, statSync, type Dirent } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import {
   DEFAULTS_FILENAMES,
   ENTRY_FILENAMES,
-  LOCK_FILENAME,
   findDefaultsFile,
   findInfoFile,
   loadInfo,
   type InfoDocument,
 } from './document.js';
-import { listTags, repoRoot, submodulePaths } from './git.js';
+import { createForgeClient, type ForgeClient, type ForgeRelease } from './forge.js';
+import { listTags, remoteUrl, repoRoot, submodulePaths } from './git.js';
+import { parseForge, recogniseForge, type Forge, type ForgeKind } from './identity.js';
 import { isMap, resolveEntry, type FieldMap, type Resolution } from './resolve.js';
 import { isSpecUrl } from './schema.js';
 import { globToRegExp, sortReleasesNewestFirst, versionFromTag } from './versions.js';
@@ -22,8 +24,8 @@ export interface Release {
   version: string;
   tag: string;
   date?: string;
-  /** Asset name -> sha256, from the lock. */
-  assets?: Record<string, string>;
+  /** Names of the assets uploaded to it: forge releases only. */
+  assets?: string[];
 }
 
 export interface Entry {
@@ -200,37 +202,61 @@ export function defaultsOf(doc: InfoDocument): FieldMap {
 
 export interface KnownReleases {
   releases: Release[];
-  /** Where they came from: the lock, or the repo's own tags. */
-  from: 'lock' | 'tags';
+  /** Where they came from: the forge's releases, or the repo's own tags. */
+  from: 'forge' | 'tags';
+  /** Why the forge's releases could not be read, when `online` asked for them. */
+  problem?: string;
+}
+
+/** How an entry's releases are found. */
+export interface ReleaseOptions {
+  /** Read the forge's releases. Without it, the repo's tags stand in. */
+  online?: boolean;
+  /** Replace the real forge clients (tests). */
+  forgeClient?: (forge: Forge & { kind: ForgeKind }) => ForgeClient;
+}
+
+/** The forge's releases, drafts left out, once per repo. Undefined when there is no recognised forge. */
+const forgeReleaseCache = new WeakMap<Repo, Promise<{ releases?: ForgeRelease[]; problem?: string }>>();
+
+export function forgeReleases(repo: Repo, options: ReleaseOptions): Promise<{ releases?: ForgeRelease[]; problem?: string }> {
+  let pending = forgeReleaseCache.get(repo);
+  if (!pending) {
+    pending = (async () => {
+      const remote = repo.isGit ? remoteUrl(repo.root) : undefined;
+      const forge = await recogniseForge(parseForge(remote));
+      if (!forge) return {};
+      try {
+        const all = await (options.forgeClient ?? createForgeClient)(forge).releases();
+        return { releases: all.filter((release) => !release.draft) };
+      } catch (error) {
+        return { problem: (error as Error).message };
+      }
+    })();
+    forgeReleaseCache.set(repo, pending);
+  }
+  return pending;
 }
 
 /**
- * The releases an entry knows about, newest first: from its lock when it has
- * one, otherwise from the repo's tags (the spec's rule for a repo with no
- * forge releases). In a repo with more than one entry, only tags matching the
- * entry's `release_tags` count, and with no `release_tags` it gets none.
+ * The releases an entry knows about, newest first: the forge's releases when
+ * they are given and there are any, otherwise the repo's tags (spec §2.6). In a
+ * repo with more than one entry, only tags matching the entry's `release_tags`
+ * count, and with no `release_tags` it gets none.
  */
-export function knownReleases(repo: Repo, data: FieldMap, lock?: InfoDocument): KnownReleases | undefined {
-  const lockData = lock && isMap(lock.data) ? lock.data : undefined;
-  if (lockData && Array.isArray(lockData.releases)) {
-    const releases = lockData.releases
-      .filter(isMap)
-      .filter((release) => typeof release.version === 'string' && typeof release.tag === 'string')
-      .map((release) => ({
-        version: release.version as string,
-        tag: release.tag as string,
-        date: typeof release.date === 'string' ? release.date : undefined,
-        assets: isMap(release.assets)
-          ? Object.fromEntries(
-              Object.entries(release.assets).map(([name, hash]) => [name, isMap(hash) ? String(hash.sha256 ?? '') : '']),
-            )
-          : undefined,
-      }));
-    return { releases, from: 'lock' };
+export function knownReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): KnownReleases | undefined {
+  const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
+  const claims = Boolean(releaseTags) || repo.entries.length <= 1;
+  if (fromForge?.length) {
+    const byVersion = new Map<string, Release>();
+    for (const { tag, date, assets } of claims ? fromForge : []) {
+      const version = versionFromTag(tag, releaseTags);
+      if (version !== undefined && !byVersion.has(version)) byVersion.set(version, { version, tag, date, assets: assets.map((asset) => asset.name) });
+    }
+    return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'forge' };
   }
   if (!repo.isGit) return undefined;
-  const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
-  if (!releaseTags && repo.entries.length > 1) return { releases: [], from: 'tags' };
+  if (!claims) return { releases: [], from: 'tags' };
   const byVersion = new Map<string, Release>();
   for (const { tag, date } of listTags(repo.root)) {
     const version = versionFromTag(tag, releaseTags);
@@ -239,23 +265,18 @@ export function knownReleases(repo: Repo, data: FieldMap, lock?: InfoDocument): 
   return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'tags' };
 }
 
-export function lockPath(entryDir: string): string {
-  return join(entryDir, LOCK_FILENAME);
-}
-
 export interface LoadedEntry {
   entry: Entry;
   doc: InfoDocument;
   /** `.ifw.yaml` files above it, root first. */
   defaults: InfoDocument[];
-  lock?: InfoDocument;
   known?: KnownReleases;
   resolution: Resolution;
 }
 
 /** Everything about one entry, resolved for `version` (or its default version). */
-export async function loadEntry(repo: Repo, entry: Entry, display: string, version?: string): Promise<LoadedEntry> {
-  return entryContext(repo, entry, await loadInfo(display, 'entry'), version);
+export async function loadEntry(repo: Repo, entry: Entry, display: string, version?: string, options: ReleaseOptions = {}): Promise<LoadedEntry> {
+  return entryContext(repo, entry, await loadInfo(display, 'entry'), version, options);
 }
 
 /** The entry for a document already in memory (`init` checks what it is about to write). */
@@ -272,16 +293,16 @@ export function entryFor(repo: Repo, doc: InfoDocument): Entry {
   );
 }
 
-export async function entryContext(repo: Repo, entry: Entry, doc: InfoDocument, version?: string): Promise<LoadedEntry> {
+export async function entryContext(repo: Repo, entry: Entry, doc: InfoDocument, version?: string, options: ReleaseOptions = {}): Promise<LoadedEntry> {
   const defaults = await Promise.all(defaultsChain(repo, entry.dir).map((file) => loadInfo(file, 'defaults')));
-  const lockFile = lockPath(entry.dir);
-  const lock = existsSync(lockFile) ? await loadInfo(lockFile, 'lock') : undefined;
   const data = isMap(doc.data) ? doc.data : {};
   const layers = defaults.map(defaultsOf);
   const merged = resolveEntry(data, layers, { version: undefined }).entry;
-  const known = knownReleases(repo, merged, lock);
+  const forge = options.online ? await forgeReleases(repo, options) : {};
+  const known = knownReleases(repo, merged, forge.releases);
+  if (known && forge.problem) known.problem = forge.problem;
   const resolution = resolveEntry(data, layers, { version, newestRelease: known?.releases[0]?.version });
-  return { entry, doc, defaults, lock, known, resolution };
+  return { entry, doc, defaults, known, resolution };
 }
 
 /** True when a parsed file is one of ours: its `schema` is a URL of this spec (spec §4.1). */

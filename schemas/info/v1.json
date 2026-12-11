@@ -545,7 +545,7 @@
           "if": { "not": { "required": ["url"] } },
           "then": {
             "not": { "required": ["sha256"] },
-            "errorMessage": "`sha256` goes with a `url`; hashes of `file` and `release_asset` artifacts are recorded in `info-lock.yaml`"
+            "errorMessage": "`sha256` goes with a `url`; hashes of `file` and `release_asset` artifacts are derived from git and the forge"
           }
         },
         {

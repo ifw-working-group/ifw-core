@@ -35,7 +35,7 @@ export function pathInRepo(path: string): string | undefined {
  * form (`user@host:path`) become https URLs on the same host, whatever the
  * user. Their port is dropped: it is the SSH port, not the web one. A user
  * name or token in an https URL (`https://user:token@host/…`, as GitLab CI
- * sets up `origin`) is removed: the result is written into locks and sent to
+ * sets up `origin`) is removed: the result is shown to users and sent to
  * sites, so it must never carry credentials.
  */
 export function normalizeRemote(url: string): string {

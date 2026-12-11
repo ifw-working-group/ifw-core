@@ -11,8 +11,7 @@ This guide is for authors and for coding agents. It follows the draft spec in th
 3. `ifw check` reports problems with the line they are on. `ifw fix` makes the changes that have one right answer.
 4. Repeat step 3 until there are no errors. Read the warnings: most are worth acting on.
 5. Commit and push the file.
-6. After each release, `ifw sync` records the release and its asset hashes in `info-lock.yaml`. Commit that too.
-7. `ifw publish` makes the repo findable by adding the `instrument-firmware` topic. `ifw publish <site>` asks one site directly.
+6. `ifw publish` makes the repo findable by adding the `instrument-firmware` topic. `ifw publish <site>` asks one site directly.
 
 ## Facts only
 
@@ -37,7 +36,7 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 - whether the project is active, dormant or archived
 - a risk level: write the `install` facts, and each site works out its own level
 - who the project is for
-- release asset hashes: `ifw sync` writes them to `info-lock.yaml`
+- release asset hashes: consumers hash each asset themselves
 
 ## Fields people get wrong
 

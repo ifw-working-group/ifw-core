@@ -11,10 +11,10 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | Path | What it is | Status |
 |---|---|---|
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
-| [schemas/](schemas/) | JSON Schemas for `info.yaml`, `.ifw.yaml` and `info-lock.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
+| [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `sync`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
 
 ### Planned
 
@@ -35,7 +35,6 @@ Draft 2020-12 schemas, hand-written and the source of truth: `ifw` loads them wi
 | [schemas/info/v1.json](schemas/info/v1.json) | one `info.yaml` as written |
 | `schemas/info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open |
 | [schemas/ifw/v1.json](schemas/ifw/v1.json) | `.ifw.yaml` |
-| [schemas/info-lock/v1.json](schemas/info-lock/v1.json) | `info-lock.yaml` |
 
 Required fields are checked on the resolved entry, not the file, because they may be inherited from `.ifw.yaml` defaults (spec §4.2).
 
@@ -48,7 +47,7 @@ The schemas are strict, so editors flag mistakes. Four extra keywords carry what
 | `vocabulary` | the governed list a value is checked against (`features`) |
 | `formerFields` | what to say about a field an earlier draft had (`targets`, `status`…) |
 
-Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warnings. Rules that need other files, the forge or the device list (host resolution, SPDX parsing, overlapping ranges, duplicate keys, `<<` merge keys, release-asset matching, lock hashes) are in `ifw`, not the schemas.
+Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warnings. Rules that need other files, the forge or the device list (host resolution, SPDX parsing, overlapping ranges, duplicate keys, `<<` merge keys, release-asset matching) are in `ifw`, not the schemas.
 
 The schema URLs use the placeholder host `instrument-firmware.example` until the schema site's domain is chosen.
 
@@ -90,12 +89,10 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - two `versions` range keys that overlap
 - a `versions` key overriding `recommended_version` or `release_tags`
 
-**Files, defaults and lock**
+**Files and defaults**
 - both `info.yaml` and `info.yml` (or `.ifw.yaml` and `.ifw.yml`) in one directory
 - `.ifw.yaml` defaults setting `schema`, `id`, `name`, `versions` or `release_tags`
 - `entries` in a `.ifw.yaml` below the repo root
-- a release asset whose live hash differs from `info-lock.yaml`
-- a lock whose `repo` is not the repo it sits in (a fork's copied lock: `ifw sync` rewrites it)
 
 ### Warnings
 
@@ -120,9 +117,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - the same region in `writes` and `preserves`
 - a `versions` key's `install` field that every artifact of that version sets itself, so it has no effect (replace `artifacts` instead)
 
-**Files, defaults and lock**
-- `info-lock.yaml` behind the forge (a release or a changed `file` it doesn't list: run `ifw sync`)
-- a lock that was hand-edited (fails its own schema, or doesn't match a fresh sync of the releases it lists)
+**Files and defaults**
 - an `entries` glob that matches no `info.yaml`
 - a `.ifw.yaml` default that every entry below overrides
 
@@ -139,8 +134,7 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 - **Reject the file** on a YAML syntax error, or when a required field is missing or invalid after defaults are applied (spec §2.5). A `.ifw.yaml` with a syntax error rejects every entry below it, since none of them can be resolved. A firmware file whose hosts are all invalid counts as missing `hosts`.
 - **Drop and report** any other invalid value, at the smallest unit that contains it: one artifact (a bad part drops its whole artifact), one host, one media item or one field. Use the rest of the file.
 - **Always drop** an artifact with a missing or malformed `sha256` where one is required. Never offer it as a download.
-- **Never offer** a release asset whose live hash differs from the one in `info-lock.yaml`; report it as possible tampering. A release the lock doesn't list yet is fine: use the forge, and record the hash at crawl time as if there were no lock.
-- **Ignore a broken lock file**, not the entry: a lock that fails its schema, or whose `repo` is another repo, is dropped and reported, and the consumer falls back to the forge.
+- **Never offer** a release asset whose hash differs from the one recorded the first time that asset was seen in that release (spec §2.4). Report it as possible tampering, and hold it until reviewed.
 - **Keep and ignore** unknown keys (a warning).
 - **Parse safely:** as YAML 1.2, so a `<<` merge key is an ordinary unknown key and every consumer gets the same data, and with a limit on alias expansion (e.g. `maxAliasCount` in the `yaml` npm library), so a small file can't expand into a huge one. A file over the limit is rejected like a syntax error.
 - **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does.
@@ -149,11 +143,10 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 *Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
-- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. It also validates any public extension against its `schema` URL (spec §3.1).
+- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. `--online` reads the forge's releases, so a `release_asset` that matches several assets in a release is caught before a crawler sees it. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
 - **`ifw fix`**: applies the fixes `ifw check` suggests.
-- **`ifw sync`**: writes `info-lock.yaml` from the forge (spec §4.3); at a monorepo root, for every entry.
-- **GitHub Action** for authors' repos: checks on every push and syncs the lock on releases. *Planned.*
+- **GitHub Action** for authors' repos: checks on every push. It only reads the repo and never commits to it. *Planned.*
 
 Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo.
 

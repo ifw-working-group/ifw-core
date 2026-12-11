@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The ifw CLI for the info.yaml spec: init, check, fix, sync and publish metadata for instrument firmware and tools. Draft.",
+  "description": "The ifw CLI for the info.yaml spec: init, check, fix and publish metadata for instrument firmware and tools. Draft.",
   "bin": {
     "ifw": "./bin/ifw.js"
   },

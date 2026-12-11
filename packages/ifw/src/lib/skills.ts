@@ -64,7 +64,7 @@ const TARGETS: Record<AgentTarget, Target> = {
         BLOCK_START,
         '## Project metadata (ifw)',
         '',
-        'This repo describes itself in `info.yaml` files (one per entry), for sites and tools that list instrument firmware. After editing one, run `ifw fix`, then `ifw check --format json`, and fix every error until `valid` is true. `ifw guide` is the author guide; read field names and values from `ifw schema` rather than guessing. Never edit `info-lock.yaml` by hand: `ifw sync` writes it. Do not run `ifw publish` unless the user asks for it.',
+        'This repo describes itself in `info.yaml` files (one per entry), for sites and tools that list instrument firmware. After editing one, run `ifw fix`, then `ifw check --format json`, and fix every error until `valid` is true. `ifw guide` is the author guide; read field names and values from `ifw schema` rather than guessing. Do not run `ifw publish` unless the user asks for it.',
       ];
       if (hasSkill) lines.push('', `Full instructions: \`${CLAUDE_SKILL_PATH}\`.`);
       lines.push(BLOCK_END);

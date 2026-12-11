@@ -1,6 +1,6 @@
 /**
- * Reading the three kinds of file: an entry (`info.yaml`), shared defaults
- * (`.ifw.yaml`) and a lock (`info-lock.yaml`).
+ * Reading the two kinds of file: an entry (`info.yaml`) and shared defaults
+ * (`.ifw.yaml`).
  *
  * Files are read as YAML 1.2 (spec §2.5): a `<<` merge key is an ordinary key
  * (and an error, reported by the checks), a duplicate key is a syntax error,
@@ -13,12 +13,11 @@ import { LineCounter, isMap, isScalar, isSeq, parseDocument, type Document, type
 
 export const ENTRY_FILENAMES = ['info.yaml', 'info.yml'] as const;
 export const DEFAULTS_FILENAMES = ['.ifw.yaml', '.ifw.yml'] as const;
-export const LOCK_FILENAME = 'info-lock.yaml';
 
 /** README, Consumer behaviour: a limit on alias expansion. */
 export const MAX_ALIAS_COUNT = 100;
 
-export type FileKind = 'entry' | 'defaults' | 'lock';
+export type FileKind = 'entry' | 'defaults';
 
 export interface Position {
   line: number;
@@ -65,7 +64,6 @@ export const pointerOf = (segments: (string | number)[]): string =>
 /** What kind of file a name is, by its name alone. */
 export function kindFromName(file: string): FileKind {
   const name = basename(file);
-  if (name === LOCK_FILENAME || name.endsWith('.lock.yaml')) return 'lock';
   if ((DEFAULTS_FILENAMES as readonly string[]).includes(name) || name.endsWith('.ifw.yaml')) return 'defaults';
   return 'entry';
 }
