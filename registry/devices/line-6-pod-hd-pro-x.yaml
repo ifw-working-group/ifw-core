@@ -3,8 +3,9 @@ id: dev_01M9TNAAPWESENRZ3SC2A4CGG0
 slug: line-6-pod-hd-pro-x
 name: Line 6 POD HD Pro X
 manufacturer: line-6
-form_factor: pedal
+series: POD HD
 variant_of: line-6-pod-hd-pro
+form_factor: pedal
 links:
   homepage: https://line6.com/legacy/
 sources:

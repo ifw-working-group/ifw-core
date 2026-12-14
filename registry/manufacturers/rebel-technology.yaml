@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGHR572G0FRTYB3EQYE
+slug: rebel-technology
+name: Rebel Technology
+sources:
+  - https://altstrument.org/devices/befaco-lich

@@ -3,6 +3,9 @@ id: dev_01M9TNAAYT7PENHF0J63FXJTK6
 slug: teenage-engineering-po-32
 name: Teenage Engineering PO-32 tonic
 manufacturer: teenage-engineering
+made_with:
+  - sonic-charge
+series: Pocket Operator
 links:
   homepage: https://teenage.engineering/products/po-32
 sources:

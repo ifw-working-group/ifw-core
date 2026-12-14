@@ -3,6 +3,8 @@ id: dev_01M9TNAAP1QXZ5S7WKZSJF22R3
 slug: line-6-dt25
 name: Line 6 DT25
 manufacturer: line-6
+made_with:
+  - reinhold-bogner
 links:
   homepage: https://line6.com/
 sources:

@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGQ24420GT2FCWAZNVY
+slug: capcom
+name: Capcom
+country: JP
+sources:
+  - https://altstrument.org/devices/teenage-engineering-po-133

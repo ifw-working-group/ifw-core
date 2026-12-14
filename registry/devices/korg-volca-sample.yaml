@@ -3,6 +3,7 @@ id: dev_01M9TNAANSN907C4DJ2JW6TC09
 slug: korg-volca-sample
 name: Korg volca sample
 manufacturer: korg
+series: volca
 links:
   homepage: https://www.korg.com/us/products/dj/volca_sample/
 sources:

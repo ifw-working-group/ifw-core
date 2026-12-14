@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGFY0VG5T03Y7HJE43K
+slug: music-tribe
+name: Music Tribe
+links:
+  homepage: https://www.musictribe.com/

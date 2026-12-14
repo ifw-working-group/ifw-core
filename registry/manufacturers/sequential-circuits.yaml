@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACY8431QDZ56CZK08S9
 slug: sequential-circuits
 name: Sequential Circuits
+parent: focusrite
 links:
   homepage: https://sequential.com/
 sources:

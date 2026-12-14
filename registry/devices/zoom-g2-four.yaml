@@ -3,6 +3,7 @@ id: dev_01M9TNT22F4MBF28KQ833SZ97G
 slug: zoom-g2-four
 name: Zoom G2 FOUR
 manufacturer: zoom
+series: FOUR
 form_factor: pedal
 sources:
   - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/

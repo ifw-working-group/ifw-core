@@ -3,6 +3,7 @@ id: dev_01M9TNAAP628MD23NQWE217J91
 slug: line-6-helix-rack
 name: Line 6 Helix Rack
 manufacturer: line-6
+series: HX
 form_factor: pedal
 links:
   homepage: https://line6.com/helix/

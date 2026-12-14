@@ -3,6 +3,7 @@ id: dev_01M9TNAB09KA95NTZ7EPCEA2JK
 slug: zoom-ms-50g
 name: Zoom MS-50G
 manufacturer: zoom
+series: MultiStomp
 form_factor: pedal
 links:
   homepage: https://zoomcorp.com/en/us/

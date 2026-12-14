@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGMRPH940D8VNEDZGNW
+slug: sourcebox
+name: Sourcebox
+sources:
+  - https://altstrument.org/devices/freds-lab-octane

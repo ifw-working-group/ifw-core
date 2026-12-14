@@ -52,6 +52,11 @@ const REFERENCE_FIELDS: Record<string, HardwareType[] | 'same'> = {
   based_on: ['plt'],
   members: ['dev', 'plt'],
   platform_options: ['plt'],
+  succeeds: ['dev'],
+  expands: ['dev'],
+  rebadge_of: ['dev'],
+  made_with: ['mfr'],
+  parent: ['mfr'],
   replaced_by: 'same',
 };
 
@@ -78,6 +83,11 @@ export interface HardwareRecord {
     based_on?: string;
     replaced_by?: string;
     members?: string[];
+    succeeds?: string;
+    expands?: string[];
+    rebadge_of?: string;
+    made_with?: string[];
+    parent?: string;
   };
 }
 
@@ -90,7 +100,7 @@ export interface Processor {
 }
 
 /** Fields that hold a list of references. */
-const LIST_FIELDS = new Set(['members', 'platform_options']);
+const LIST_FIELDS = new Set(['members', 'platform_options', 'expands', 'made_with']);
 
 export interface RegistryProblem {
   severity: 'error' | 'warning';
@@ -205,7 +215,22 @@ export function loadRegistry(dir = REGISTRY_DIR): Registry {
   checkNames(registry, problem);
   for (const record of registry.records) normaliseRefs(registry, record, problem);
   checkChains(registry, problem);
+  checkSeries(registry, problem);
   return registry;
+}
+
+/** A manufacturer's devices spell each `series` one way: `Pocket Operator`, not also `pocket operator` or `Pocket-Operator`. */
+function checkSeries(registry: Registry, problem: (file: string, message: string) => void): void {
+  const seen = new Map<string, { spelling: string; file: string }>();
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  for (const record of registry.records) {
+    const series = record.data.series;
+    if (record.type !== 'dev' || typeof series !== 'string') continue;
+    const k = `${record.refs.manufacturer ?? ''}|${key(series)}`;
+    const first = seen.get(k);
+    if (!first) seen.set(k, { spelling: series, file: record.file });
+    else if (first.spelling !== series) problem(record.file, `\`series\` is spelled \`${series}\` here but \`${first.spelling}\` in ${first.file}`);
+  }
 }
 
 /** A dev and the plt it is built on may share a slug; nothing else may share a slug or alias. */
@@ -302,9 +327,9 @@ function normaliseProcessors(registry: Registry, record: HardwareRecord, problem
   record.refs.processors = out;
 }
 
-/** `variant_of`, `based_on` and `replaced_by` must not loop. */
+/** `variant_of`, `based_on`, `replaced_by`, `succeeds`, `rebadge_of` and `parent` must not loop. */
 function checkChains(registry: Registry, problem: (file: string, message: string) => void): void {
-  for (const field of ['variant_of', 'based_on', 'replaced_by'] as const) {
+  for (const field of ['variant_of', 'based_on', 'replaced_by', 'succeeds', 'rebadge_of', 'parent'] as const) {
     const reported = new Set<string>();
     for (const start of registry.records) {
       const seen: HardwareRecord[] = [];
@@ -423,7 +448,8 @@ export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPE
 }
 
 /**
- * The devices a host reference covers (spec §5): a device covers itself; a
+ * The devices a host reference covers (spec §5): a device covers itself and
+ * its rebadges; a
  * family covers what its members cover; a platform of kind `design` covers
  * every device built to it; any other platform covers only the device that
  * is the platform itself (the Daisy Seed you buy), not the products built
@@ -434,7 +460,13 @@ export function devicesCovered(record: HardwareRecord, reg = registry()): Hardwa
   const visit = (r: HardwareRecord | undefined, seen: Set<string>) => {
     if (!r || seen.has(r.id)) return;
     seen.add(r.id);
-    if (r.type === 'dev') out.add(r);
+    if (r.type === 'dev') {
+      out.add(r);
+      // A rebadge is the same hardware under another name, so it runs the same firmware.
+      const original = r.refs.rebadge_of ? reg.byId.get(r.refs.rebadge_of) : undefined;
+      if (original) out.add(original);
+      for (const d of reg.records) if (d.type === 'dev' && (d.refs.rebadge_of === r.id || (original && d.refs.rebadge_of === original.id))) out.add(d);
+    }
     else if (r.type === 'fam') for (const id of r.refs.members ?? []) visit(reg.byId.get(id), seen);
     else if (r.type === 'plt') {
       const design = r.data.kind === 'design';

@@ -3,5 +3,6 @@ id: dev_01M9TNAAGHB20BB4GSWBKCEZBE
 slug: akai-mpc500
 name: Akai Professional MPC500
 manufacturer: akai-professional
+series: MPC
 sources:
   - https://altstrument.org/devices/akai-mpc500

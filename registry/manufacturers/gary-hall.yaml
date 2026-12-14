@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGT2VBT0W996GGDD9H6
+slug: gary-hall
+name: Gary Hall
+kind: person
+sources:
+  - https://altstrument.org/devices/4ms-dual-looping-delay

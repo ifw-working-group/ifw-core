@@ -15,6 +15,14 @@
       "description": "The record this one duplicates or was merged into.",
       "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef"
     },
+    "kind": {
+      "description": "company (default): a business. person: someone who designs and sells under their own name or handle. project: an open-hardware or community project rather than a business.",
+      "enum": ["company", "person", "project"]
+    },
+    "parent": {
+      "description": "The company that owns this brand or company (Novation is part of Focusrite; Boss is part of Roland).",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef"
+    },
     "country": {
       "description": "ISO 3166-1 alpha-2 country code.",
       "type": "string",

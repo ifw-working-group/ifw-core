@@ -3,5 +3,8 @@ id: dev_01M9TNAAXKZQ3Z1SF15FW9ZA6C
 slug: sonicware-liven-lofi-6
 name: Sonicware LIVEN Lofi-6
 manufacturer: sonicware
+made_with:
+  - perfect-circuit
+variant_of: sonicware-liven-lofi-12
 sources:
   - https://altstrument.org/devices/sonicware-liven-lofi-6

@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGJTEJ492NAHFY9K28J
+slug: whimsical-raps
+name: Whimsical Raps
+sources:
+  - https://altstrument.org/devices/monome-crow

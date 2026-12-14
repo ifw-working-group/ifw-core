@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAACX8VS6P10S55SEVP1
 slug: alex-kokoschka
 name: Alex Kokoschka
+kind: person
 links:
   homepage: https://github.com/AlexKokoschka
 sources:

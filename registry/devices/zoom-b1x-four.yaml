@@ -3,6 +3,7 @@ id: dev_01M9TNT22EV1K2GG9Q84RWT4JK
 slug: zoom-b1x-four
 name: Zoom B1X FOUR
 manufacturer: zoom
+series: FOUR
 form_factor: pedal
 sources:
   - https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor

@@ -3,8 +3,9 @@ id: dev_01M9TNAAP855HAMPK1ZHD2MMBH
 slug: line-6-helix-stadium-xl
 name: Line 6 Helix Stadium XL
 manufacturer: line-6
-form_factor: pedal
+series: HX
 variant_of: line-6-helix-stadium
+form_factor: pedal
 links:
   homepage: https://line6.com/helix-stadium/
 sources:

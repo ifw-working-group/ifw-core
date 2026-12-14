@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGDFP50956H2ZVZV13N
+slug: focusrite
+name: Focusrite
+country: GB
+links:
+  homepage: https://focusrite.com/

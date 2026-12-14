@@ -3,8 +3,9 @@ id: dev_01M9TNAANDPTD1AE8ZF6V3Y490
 slug: korg-nts-3
 name: Korg Nu:Tekt NTS-3 kaoss pad kit
 manufacturer: korg
-form_factor: pedal
+series: Nu:Tekt
 platform: stm32h725
+form_factor: pedal
 links:
   homepage: https://www.korg.com/us/products/dj/nts_3/
 sources:

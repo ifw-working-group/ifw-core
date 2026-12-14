@@ -484,7 +484,7 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 
 | Host | Covers |
 |---|---|
-| a device | that device only. A revision (`variant_of`) is not covered by its original, or the other way round |
+| a device | that device and its rebadges (`rebadge_of`). A revision (`variant_of`) or successor (`succeeds`) is not covered by its original, or the other way round |
 | a family | every device its members cover |
 | a platform of kind `design` | every device built to it, whoever made it (`ornament-and-crime`: mxmxmx's o_C, Plum Audio's OCP X…) |
 | a platform of kind `soc`, `module` or `board` | the platform itself: the bare module or board you can buy (its paired device), or anything built for the chip in general. Not the products built around it: firmware for a bare `daisy-seed` doesn't run on a Versio or a Pod, whose controls are wired differently. List those devices, or a family |
@@ -498,6 +498,19 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 - `rom`: the same programs, loaded from a cartridge, card or disk (DS ROMs on a 3DS, PSP software on a Vita).
 
 A `full-replacement` or `framework` that names a `plugin` or `rom` family in `hosts` is a warning: it only runs where its firmware does.
+
+**How devices and makers relate.** Besides `variant_of`, a device may say:
+
+| Field | Means | Example |
+|---|---|---|
+| `variant_of` | a revision or edition of the same product: an MK II, an XL, a rack or keyboard version, a special edition | `korg-nts-1-mk2` of `korg-nts-1` |
+| `succeeds` | a new product that followed another | `elektron-digitakt-ii` succeeds `elektron-digitakt` |
+| `rebadge_of` | the same hardware sold under another name or brand; firmware for one runs on the other | `sinco-smc-mixer` of `m-vave-smc-mixer` |
+| `expands` | devices it adds to and does nothing without | `bela-salt-plus` expands `bela-salt` |
+| `made_with` | other makers it was designed or made with, besides `manufacturer` | `roland-se-02` with `studio-electronics` |
+| `series` | the manufacturer's product line, as text; for browsing only, it says nothing about compatibility | `Boutique`, `volca`, `Pocket Operator` |
+
+A manufacturer may give its `kind` (`company`, the default; `person`, someone who sells under their own name or handle; or `project`, an open-hardware or community project) and its `parent`, the company that owns it (`novation` is part of `focusrite`). A collaboration is not a manufacturer: its devices belong to the lead maker, with the others in `made_with`.
 
 **Platform kinds.**
 

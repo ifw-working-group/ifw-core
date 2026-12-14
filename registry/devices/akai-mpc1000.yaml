@@ -3,5 +3,6 @@ id: dev_01M9TNAAGCN3BS9PVX0WRGX1VH
 slug: akai-mpc1000
 name: Akai MPC1000
 manufacturer: akai-professional
+series: MPC
 sources:
   - https://altstrument.org/devices/akai-mpc1000

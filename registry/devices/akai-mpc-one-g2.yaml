@@ -2,7 +2,10 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TPQ9AGCMMZ6FZ17BP1Q04G
 slug: akai-mpc-one-g2
 name: Akai MPC One G2
+aliases:
+  - akai-mpc-one-gen-2
 manufacturer: akai-professional
+series: MPC
 variant_of: akai-mpc-one
 released: 2026
 links:
@@ -12,5 +15,3 @@ sources:
   - https://cdn.inmusicbrands.com/Software/MPC/MOPN4PCOPEN/MPC%203.10.1%20-%20Release%20Notes.pdf
   - https://www.soundonsound.com/news/akai-pros-mpc-one-mpc-key-37-get-g2-upgrade
   - https://github.com/sd88me/mpc-vst-plugins
-aliases:
-  - akai-mpc-one-gen-2

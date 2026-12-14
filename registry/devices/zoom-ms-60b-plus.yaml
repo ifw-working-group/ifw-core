@@ -3,6 +3,7 @@ id: dev_01M9TNT22PHV285GZN02KZRTBM
 slug: zoom-ms-60b-plus
 name: Zoom MS-60B+
 manufacturer: zoom
+series: MultiStomp
 variant_of: zoom-ms-60b
 form_factor: pedal
 sources:

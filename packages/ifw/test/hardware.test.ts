@@ -266,6 +266,52 @@ describe('platform_options and processors', () => {
     ));
 });
 
+describe('relations', () => {
+  const REL: Rec[] = [
+    ...BASE,
+    { type: 'mfr', n: 1, slug: 'parent-co' },
+    { type: 'mfr', n: 2, slug: 'partner', kind: 'person' },
+    { type: 'dev', n: 5, slug: 'acme-synth-ii', manufacturer: 'acme', succeeds: 'acme-synth', made_with: ['partner'], series: 'Synth Line' },
+    { type: 'dev', n: 6, slug: 'other-brand-synth', manufacturer: 'parent-co', rebadge_of: 'acme-synth' },
+    { type: 'dev', n: 7, slug: 'acme-expander', manufacturer: 'acme', expands: ['acme-synth'], series: 'Synth Line' },
+  ];
+
+  test('are normalised to ids', () =>
+    withRegistry(REL, (reg) => {
+      assert.equal(reg.problems.length, 0, problems(reg));
+      const ii = reg.records.find((r) => r.slug === 'acme-synth-ii')!;
+      assert.equal(ii.refs.succeeds, id('dev', 1));
+      assert.deepEqual(ii.refs.made_with, [id('mfr', 2)]);
+      assert.deepEqual(reg.records.find((r) => r.slug === 'acme-expander')!.refs.expands, [id('dev', 1)]);
+    }));
+
+  test('a device covers its rebadges, in both directions, but not its successor', () =>
+    withRegistry(REL, (reg) => {
+      const covered = (slug: string) => devicesCovered(reg.records.find((r) => r.slug === slug && r.type === 'dev')!, reg).map((d) => d.slug);
+      assert.deepEqual(covered('acme-synth'), ['acme-synth', 'other-brand-synth']);
+      assert.deepEqual(covered('other-brand-synth'), ['acme-synth', 'other-brand-synth']);
+      assert.deepEqual(covered('acme-synth-ii'), ['acme-synth-ii']);
+    }));
+
+  test('series is spelled one way per manufacturer; succeeds and parent may not loop', () =>
+    withRegistry(
+      [
+        ...REL,
+        { type: 'dev', n: 8, slug: 'acme-odd', manufacturer: 'acme', series: 'synth line' },
+        { type: 'dev', n: 9, slug: 'loop-a', manufacturer: 'acme', succeeds: 'loop-b' },
+        { type: 'dev', n: 10, slug: 'loop-b', manufacturer: 'acme', succeeds: 'loop-a' },
+        { type: 'mfr', n: 3, slug: 'owner-a', parent: 'owner-b' },
+        { type: 'mfr', n: 4, slug: 'owner-b', parent: 'owner-a' },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /`series` is spelled `synth line` here but `Synth Line` in devices\/acme-/);
+        assert.match(text, /`succeeds` loops/);
+        assert.match(text, /`parent` loops/);
+      },
+    ));
+});
+
 describe('hardwareSites', () => {
   test('finds every place a layer names hardware', () => {
     const sites = hardwareSites({
@@ -361,6 +407,12 @@ describe('ifw hardware', () => {
     assert.match(r.stdout, /noise-engineering-versio/);
     assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; on daisy-seed/);
     assert.match(r.stdout, /platforms\n[\s\S]*daisy-patch-sm/);
+  });
+
+  test('shows relations', () => {
+    assert.match(cli(['hardware', 'digitakt-ii']).stdout, /successor to elektron-digitakt/);
+    assert.match(cli(['hardware', 'novation', '--type', 'mfr']).stdout, /part of focusrite/);
+    assert.match(cli(['hardware', 'se-02']).stdout, /Boutique series; with studio-electronics/);
   });
 
   test('shows platform options and processors', () => {

@@ -5,6 +5,7 @@ name: Zoom MS-50G+
 aliases:
   - zoom-ms-50gplus
 manufacturer: zoom
+series: MultiStomp
 variant_of: zoom-ms-50g
 form_factor: pedal
 sources:

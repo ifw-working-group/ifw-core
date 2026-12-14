@@ -3,5 +3,6 @@ id: dev_01M9TNT22T8MBFAHGR5AZWK435
 slug: roland-tb-03
 name: Roland TB-03
 manufacturer: roland
+series: Boutique
 sources:
   - https://www.roland.com/us/promos/roland_boutique/

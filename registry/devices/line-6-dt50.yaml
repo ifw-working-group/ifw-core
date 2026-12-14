@@ -3,6 +3,8 @@ id: dev_01M9TNAAP2M0NZSQCJ3DF2GHQG
 slug: line-6-dt50
 name: Line 6 DT50
 manufacturer: line-6
+made_with:
+  - reinhold-bogner
 links:
   homepage: https://line6.com/
 sources:

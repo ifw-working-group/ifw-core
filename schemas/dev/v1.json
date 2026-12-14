@@ -16,8 +16,36 @@
     },
     "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
     "variant_of": {
-      "description": "The device this is a revision or variant of. Says nothing about firmware compatibility: that is what families are for.",
+      "description": "The device this is a revision or edition of: an MK II, an XL, a rack or keyboard version, a special edition. Says nothing about firmware compatibility: that is what families are for.",
       "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+    },
+    "succeeds": {
+      "description": "The device this one followed as a new product, rather than a revision of it (the Digitakt II succeeds the Digitakt; Pepper succeeds Salt).",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+    },
+    "expands": {
+      "description": "Devices this one adds to and does nothing without: an expander, a capelet, a companion panel.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef" }
+    },
+    "rebadge_of": {
+      "description": "The device this is the same hardware as, sold under another name or brand. Firmware for one runs on the other.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+    },
+    "made_with": {
+      "description": "Other makers it was designed or made with, besides `manufacturer` (Roland made the SE-02 with Studio Electronics).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" }
+    },
+    "series": {
+      "description": "The manufacturer's product line, as the manufacturer names it (Boutique, volca, Pocket Operator). A label for browsing: it says nothing about compatibility. Spell it the same on every device of the line.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
     },
     "platform": {
       "description": "The main compute platform inside: the chip, module or board that runs the firmware people replace. Other processors go in `processors`.",

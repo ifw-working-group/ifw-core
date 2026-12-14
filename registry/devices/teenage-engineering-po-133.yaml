@@ -3,6 +3,10 @@ id: dev_01M9TNAAYRBHGCG8H51GM4NHZ4
 slug: teenage-engineering-po-133
 name: Teenage Engineering PO-133 Street Fighter
 manufacturer: teenage-engineering
+made_with:
+  - capcom
+series: Pocket Operator
+variant_of: teenage-engineering-po-33
 links:
   homepage: https://teenage.engineering/store/po-133-street-fighter
 sources:

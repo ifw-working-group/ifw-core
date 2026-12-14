@@ -6,6 +6,7 @@ aliases:
   - nts-1-mk2
   - korg-nts-1-mkii
 manufacturer: korg
+series: Nu:Tekt
 platform: stm32h725
 variant_of: korg-nts-1
 form_factor: desktop

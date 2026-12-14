@@ -4,6 +4,7 @@ slug: xiphonics-picotracker-advance
 name: xiphonics picoTracker Advance
 manufacturer: xiphonics
 platform: stm32h743
+succeeds: xiphonics-picotracker
 links:
   homepage: https://xiphonics.com/products/picotracker
 sources:

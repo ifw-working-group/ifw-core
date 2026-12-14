@@ -3,5 +3,6 @@ id: dev_01M9TNAAGDAS3EZ45PN1MM2KZR
 slug: akai-mpc2500
 name: Akai MPC2500
 manufacturer: akai-professional
+series: MPC
 sources:
   - https://altstrument.org/devices/akai-mpc1000

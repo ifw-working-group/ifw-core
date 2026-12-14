@@ -3,6 +3,7 @@ id: dev_01M9TNAAPXGX541C8VBH7X13DF
 slug: line-6-podxt
 name: Line 6 PODxt
 manufacturer: line-6
+series: PODxt
 form_factor: pedal
 links:
   homepage: https://line6.com/legacy/

@@ -4,6 +4,7 @@ slug: novation
 name: Novation
 aliases:
   - focusrite-novation
+parent: focusrite
 country: GB
 links:
   homepage: https://novationmusic.com/

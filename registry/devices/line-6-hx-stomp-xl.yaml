@@ -3,6 +3,7 @@ id: dev_01M9TNAAPC9YD8PX22JAPY2H9J
 slug: line-6-hx-stomp-xl
 name: Line 6 HX Stomp XL
 manufacturer: line-6
+series: HX
 form_factor: pedal
 links:
   homepage: https://line6.com/hx-stomp-xl/

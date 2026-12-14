@@ -3,5 +3,6 @@ id: dev_01M9TNAAGE7A1EAWS5QF7NVD5B
 slug: akai-mpc2000
 name: Akai MPC2000
 manufacturer: akai-professional
+series: MPC
 sources:
   - https://altstrument.org/devices/akai-mpc2000

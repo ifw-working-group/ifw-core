@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAARB1ZAKYYDAMHQVJ9P
 slug: boss
 name: Boss
+parent: roland
 links:
   homepage: https://www.boss.info/
 sources:

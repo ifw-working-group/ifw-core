@@ -8,7 +8,7 @@ processors:
     role: main
   - platform: adsp-21569
     role: dsp
-variant_of: elektron-digitone
+succeeds: elektron-digitone
 links:
   homepage: https://www.elektron.se/explore/digitone-ii
 sources:

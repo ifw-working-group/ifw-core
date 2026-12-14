@@ -3,6 +3,8 @@ id: dev_01M9TNAAVA0V00MARNXQZGQ3SF
 slug: polyend-tracker-plus
 name: Polyend Tracker+
 manufacturer: polyend
+series: Tracker
+succeeds: polyend-tracker
 links:
   homepage: https://polyend.com/tracker-plus/
 sources:

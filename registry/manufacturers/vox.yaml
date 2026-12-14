@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAADK8DNXB3V8H44VYGCF
 slug: vox
 name: Vox
+parent: korg
 links:
   homepage: https://voxamps.com/
 sources:

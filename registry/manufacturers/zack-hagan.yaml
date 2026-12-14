@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAADR3BB8Y6CY6AKZ970R
 slug: zack-hagan
 name: Zack Hagan
+kind: person
 links:
   homepage: https://zackhagan.com/
 sources:

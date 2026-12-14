@@ -3,6 +3,7 @@ id: dev_01M9TNAANNQQ0G1G9ASE25ECS8
 slug: korg-volca-drum
 name: Korg volca drum
 manufacturer: korg
+series: volca
 links:
   homepage: https://www.korg.com/us/products/dj/volca_drum/
 sources:

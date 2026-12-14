@@ -78,7 +78,14 @@ export default defineCommand({
       const facts: string[] = [];
       if (record.refs.manufacturer) facts.push(`by ${slug(record.refs.manufacturer)}`);
       if (record.type === 'plt' && typeof record.data.kind === 'string') facts.push(record.data.kind);
+      if (typeof record.data.kind === 'string' && record.type === 'mfr') facts.push(record.data.kind);
+      if (record.refs.parent) facts.push(`part of ${slug(record.refs.parent)}`);
+      if (typeof record.data.series === 'string') facts.push(`${record.data.series} series`);
+      if (record.refs.made_with) facts.push(`with ${record.refs.made_with.map(slug).join(', ')}`);
       if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
+      if (record.refs.succeeds) facts.push(`successor to ${slug(record.refs.succeeds)}`);
+      if (record.refs.rebadge_of) facts.push(`rebadge of ${slug(record.refs.rebadge_of)}`);
+      if (record.refs.expands) facts.push(`expands ${record.refs.expands.map(slug).join(', ')}`);
       if (record.refs.platform) facts.push(`on ${slug(record.refs.platform)}`);
       if (record.refs.platform_options) facts.push(`on ${record.refs.platform_options.map(slug).join(' or ')}`);
       if (record.refs.processors?.length) {

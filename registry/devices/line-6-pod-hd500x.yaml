@@ -3,8 +3,9 @@ id: dev_01M9TNAAPS4446FAWX0QSR9QBF
 slug: line-6-pod-hd500x
 name: Line 6 POD HD500X
 manufacturer: line-6
-form_factor: pedal
+series: POD HD
 variant_of: line-6-pod-hd500
+form_factor: pedal
 links:
   homepage: https://line6.com/legacy/
 sources:

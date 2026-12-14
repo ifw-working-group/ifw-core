@@ -3,7 +3,8 @@ id: dev_01M9TNAANQQ4X0MYJCJP283ZN2
 slug: korg-volca-fm-2
 name: Korg volca fm2
 manufacturer: korg
-variant_of: korg-volca-fm
+series: volca
+succeeds: korg-volca-fm
 links:
   homepage: https://www.korg.com/us/products/dj/volca_fm2/
 sources:

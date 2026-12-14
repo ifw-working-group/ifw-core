@@ -6,6 +6,7 @@ aliases:
   - nts-1
   - nutekt-nts-1
 manufacturer: korg
+series: Nu:Tekt
 platform: stm32f446
 form_factor: desktop
 released: 2019

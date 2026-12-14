@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAC9RTE3QWM43A4WE81F
 slug: moog-music
 name: Moog Music
+parent: inmusic
 links:
   homepage: https://www.moogmusic.com/
 sources:

@@ -3,6 +3,7 @@ id: dev_01M9TNAB0BCNP83RP9HV9DR1EC
 slug: zoom-ms-70cdr
 name: Zoom MS-70CDR
 manufacturer: zoom
+series: MultiStomp
 form_factor: pedal
 links:
   homepage: https://zoomcorp.com/en/us/

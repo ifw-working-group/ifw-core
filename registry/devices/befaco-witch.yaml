@@ -2,7 +2,9 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAHXRZ4ZYGJSP4JFXNGJ
 slug: befaco-witch
 name: Befaco Witch
-manufacturer: befaco-rebel-technology
+manufacturer: befaco
+made_with:
+  - rebel-technology
 form_factor: eurorack
 links:
   homepage: https://www.befaco.org/lich/
