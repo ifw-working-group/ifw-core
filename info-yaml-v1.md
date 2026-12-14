@@ -546,6 +546,19 @@ A platform's `arch` is a list when the chip has cores of different kinds that fi
 | a `plugin` or `rom` family in `hosts` of a `full-replacement` or `framework` | warning | — |
 | nothing, a manufacturer, or the wrong type | error | — |
 
+**Checks on the lists.** Every record passes its schema, which requires `sources` (at least one page backing it) and, on a platform, an `arch` from the governed list of cores. Across records, `pnpm test` checks that:
+
+- a file is named after its slug, and ids, slugs and aliases are unique (the one exception above);
+- every reference resolves to a record of the right type, and nothing points at a withdrawn record;
+- `variant_of`, `based_on`, `replaced_by`, `succeeds`, `rebadge_of` and `parent` don't loop;
+- `based_on` points down the stack: a design to a board, module or SoC, a board to a module or SoC, a module to an SoC;
+- a `variant_of` is the same maker's device (another maker's copy is `rebadge_of`);
+- a family has at least two members;
+- no two records of a type, or devices of one maker, share a name (one product added twice);
+- a `series` is spelled one way per maker, and `processors` names a `main` processor only when `platform` can't.
+
+In an entry, `ifw check` also notes a short-form host that another listed host already covers (a device next to its family), since it adds nothing unless it carries `tested` rows.
+
 **Cross-references.** Records may carry identifiers from other registries under `refs`, checked for format only: MIDI SysEx manufacturer ids, USB vendor and product ids, MIDI identity codes, ModularGrid numbers, VCV Rack slugs, fwupd GUIDs, Wikidata items, and SDK target names (ESP-IDF, pico-sdk, libDaisy, PlatformIO, Arduino, Zephyr, CMSIS). None of them identifies a record: USB vendor ids are shared, MIDI ids cost money, and a MIDI "device family" is a product line, not a family here.
 
 Device facts (install mechanisms offered, bootloader access, recovery paths) will be added to device records in a later version.

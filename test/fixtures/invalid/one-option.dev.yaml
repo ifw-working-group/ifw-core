@@ -4,3 +4,4 @@ slug: one-option
 name: One option
 manufacturer: acme
 platform_options: [rp2040]
+sources: ["https://example.com/"]

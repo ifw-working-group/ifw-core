@@ -5,3 +5,4 @@ name: Both
 manufacturer: acme
 platform: rp2040
 platform_options: [rp2040, rp2350]
+sources: ["https://example.com/"]

@@ -8,3 +8,4 @@ processors:
   - { platform: rp2350, role: panel }
   - { platform: esp32-c6, role: wireless }
   - { name: Some DSP, role: dsp, count: 2 }
+sources: ["https://example.com/"]

@@ -8,3 +8,5 @@ country: US
 links:
   homepage: https://www.microchip.com/
 notes: Includes the former Atmel AVR and SAM lines.
+sources:
+  - https://www.microchip.com/

@@ -4,3 +4,4 @@ slug: lonely
 name: Lonely
 manufacturer: acme
 made_with: []
+sources: ["https://example.com/"]

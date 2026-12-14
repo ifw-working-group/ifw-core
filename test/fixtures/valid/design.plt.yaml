@@ -4,3 +4,4 @@ slug: ornament-and-crime
 name: Ornament & Crime (Teensy 3.2)
 kind: design
 based_on: teensy-3-2
+sources: ["https://example.com/"]

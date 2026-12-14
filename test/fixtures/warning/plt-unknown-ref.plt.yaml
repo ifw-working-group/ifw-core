@@ -4,3 +4,4 @@ slug: rp2040
 name: RP2040
 kind: soc
 refs: { mbed_target: RASPBERRY_PI_PICO }
+sources: ["https://example.com/"]

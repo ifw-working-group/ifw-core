@@ -5,3 +5,4 @@ name: Daisy Patch SM modules
 scope: firmware
 description: Modules built on the Daisy Patch SM that run the same build.
 members: [daisy-patch-init, dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C, plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C]
+sources: ["https://example.com/"]

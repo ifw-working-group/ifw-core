@@ -5,3 +5,4 @@ name: Bad role
 manufacturer: acme
 processors:
   - { name: Something, role: brain }
+sources: ["https://example.com/"]

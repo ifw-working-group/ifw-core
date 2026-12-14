@@ -5,3 +5,4 @@ name: Wrong
 scope: firmware
 description: A manufacturer is not a member.
 members: [mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C]
+sources: ["https://example.com/"]

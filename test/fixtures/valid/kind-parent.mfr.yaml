@@ -4,3 +4,4 @@ slug: novation
 name: Novation
 kind: company
 parent: focusrite
+sources: ["https://example.com/"]

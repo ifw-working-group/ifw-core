@@ -216,7 +216,48 @@ export function loadRegistry(dir = REGISTRY_DIR): Registry {
   for (const record of registry.records) normaliseRefs(registry, record, problem);
   checkChains(registry, problem);
   checkSeries(registry, problem);
+  checkConsistency(registry, problem);
   return registry;
+}
+
+/** A platform's place in the stack: `based_on` points to a lower layer (an SoC may sit on another SoC). */
+const LAYER: Record<string, number> = { soc: 0, module: 1, board: 2, design: 3 };
+
+/** Rules across records that the schemas can't express. */
+function checkConsistency(registry: Registry, problem: (file: string, message: string) => void): void {
+  const get = (id: string | undefined) => (id ? registry.byId.get(id) : undefined);
+  const names = new Map<string, HardwareRecord>();
+  for (const record of registry.records) {
+    // based_on goes down the stack: a module or board to its SoC, a design to its board.
+    const base = get(record.refs.based_on);
+    if (record.type === 'plt' && base) {
+      const own = LAYER[String(record.data.kind)];
+      const below = LAYER[String(base.data.kind)];
+      if (own !== undefined && below !== undefined && !(below < own || (own === 0 && below === 0))) {
+        problem(record.file, `\`based_on\`: a ${record.data.kind} can't be built on a ${base.data.kind} (\`${base.slug}\`); \`based_on\` points to a lower layer`);
+      }
+    }
+    // A variant is the same maker's product; another maker's copy is a rebadge.
+    const original = get(record.refs.variant_of);
+    if (original && original.refs.manufacturer !== record.refs.manufacturer) {
+      problem(record.file, `\`variant_of\`: \`${original.slug}\` is another maker's device; use \`rebadge_of\` for the same hardware under another brand, or \`made_with\``);
+    }
+    // Two records of a type (devices: of one maker) with the same name are almost always one product twice.
+    const key = `${record.type}|${record.type === 'dev' ? record.refs.manufacturer : ''}|${record.name.toLowerCase()}`;
+    const twin = names.get(key);
+    if (twin && record.status !== 'withdrawn' && !record.refs.replaced_by) {
+      problem(record.file, `has the same name as ${twin.file} (\`${record.name}\`); if they are one product, merge them with \`replaced_by\``);
+    } else if (!twin) names.set(key, record);
+    // Nothing points at a withdrawn record.
+    const refs = [
+      record.refs.manufacturer, record.refs.variant_of, record.refs.platform, record.refs.based_on, record.refs.succeeds,
+      record.refs.rebadge_of, record.refs.parent, ...(record.refs.members ?? []), ...(record.refs.platform_options ?? []),
+      ...(record.refs.expands ?? []), ...(record.refs.made_with ?? []), ...(record.refs.processors ?? []).map((p) => p.platform),
+    ];
+    for (const target of refs.map(get)) {
+      if (target?.status === 'withdrawn') problem(record.file, `names \`${target.slug}\`, which is withdrawn`);
+    }
+  }
 }
 
 /** A manufacturer's devices spell each `series` one way: `Pocket Operator`, not also `pocket operator` or `Pocket-Operator`. */
@@ -480,6 +521,28 @@ export function devicesCovered(record: HardwareRecord, reg = registry()): Hardwa
   };
   visit(record, new Set());
   return [...out].sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+/**
+ * For each short-form host (a bare reference, no `tested` rows) that another
+ * listed host already covers, the reference that covers it. A device listed
+ * alongside its family, or a build listed alongside its design, adds nothing.
+ */
+export function redundantHosts(hosts: unknown[], reg = registry()): Map<number, string> {
+  const out = new Map<number, string>();
+  const refs = hosts.map((h) => (typeof h === 'string' ? h : isMap(h) && typeof h.device === 'string' ? h.device : undefined));
+  const covers = refs.map((ref) => {
+    const r = ref ? resolveHardware(ref, HOST_TYPES, reg) : undefined;
+    return r?.ok && r.record.type !== 'dev' ? new Set(devicesCovered(r.record, reg).map((d) => d.id)) : undefined;
+  });
+  hosts.forEach((host, i) => {
+    if (typeof host !== 'string') return;
+    const r = resolveHardware(host, HOST_TYPES, reg);
+    if (!r.ok || r.record.type !== 'dev') return;
+    const j = covers.findIndex((set, k) => k !== i && set?.has(r.record.id));
+    if (j !== -1) out.set(i, refs[j]!);
+  });
+  return out;
 }
 
 /** Firmware types that replace or underlie the system firmware, so they need a host that runs the same firmware. */

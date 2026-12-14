@@ -8,3 +8,4 @@ series: Digitakt
 succeeds: elektron-digitakt
 rebadge_of: other-brand-digitakt
 expands: [elektron-digitakt]
+sources: ["https://example.com/"]

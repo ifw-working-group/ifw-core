@@ -7,3 +7,5 @@ aliases:
 country: US
 links:
   homepage: https://www.analog.com/
+sources:
+  - https://www.analog.com/

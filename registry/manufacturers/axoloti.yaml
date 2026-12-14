@@ -5,3 +5,5 @@ name: Axoloti
 links:
   homepage: http://www.axoloti.com/
 notes: Johannes Taelman's open hardware patcher project.
+sources:
+  - http://www.axoloti.com/

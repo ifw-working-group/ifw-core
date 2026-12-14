@@ -25,14 +25,15 @@
         },
         "links": { "$ref": "#/$defs/links" },
         "sources": {
-          "description": "Pages that back this record's facts, for review.",
+          "description": "Pages that back this record's facts, for review. At least one.",
           "type": "array",
+          "minItems": 1,
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/url" }
         },
         "notes": { "description": "Short Markdown.", "type": "string", "minLength": 1 }
       },
-      "required": ["schema", "id", "slug", "name"],
+      "required": ["schema", "id", "slug", "name", "sources"],
       "patternProperties": {
         "^x-[a-z0-9]+(?:-[a-z0-9]+)*$": { "type": "object" }
       }

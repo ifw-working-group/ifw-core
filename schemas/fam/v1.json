@@ -25,8 +25,9 @@
       "minLength": 1
     },
     "members": {
+      "description": "At least two: a family of one says nothing.",
       "type": "array",
-      "minItems": 1,
+      "minItems": 2,
       "uniqueItems": true,
       "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/memberRef" }
     },

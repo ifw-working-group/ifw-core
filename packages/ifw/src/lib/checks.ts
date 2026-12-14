@@ -17,7 +17,7 @@ import parseSpdx from 'spdx-expression-parse';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
 import { listTags } from './git.js';
-import { checkHardwareRef, hardwareSites, hostScopeProblem, registrySeeded } from './hardware.js';
+import { checkHardwareRef, hardwareSites, hostScopeProblem, redundantHosts, registrySeeded } from './hardware.js';
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
 import { matchVersionKey, resolveInstall } from './resolve.js';
@@ -135,6 +135,11 @@ function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string, firmwa
     if (!finding) continue;
     const message = site.key !== undefined ? `key \`${site.key}\`: ${finding.message}` : finding.message;
     out.push(at(doc, finding.severity, site.pointer, message, 'core', { key: site.key, fixable: finding.replacement !== undefined }));
+  }
+  if (Array.isArray(layer.hosts)) {
+    for (const [i, by] of redundantHosts(layer.hosts)) {
+      out.push(at(doc, 'info', `${base}/hosts/${i}`, `\`${String(layer.hosts[i])}\` is already covered by \`${by}\`; list it on its own only to add \`tested\` rows`, 'core'));
+    }
   }
   return out;
 }

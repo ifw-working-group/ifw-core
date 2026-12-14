@@ -25,6 +25,7 @@ function files(records: Rec[]): Record<string, string> {
       schema: `https://instrument-firmware.example/${URLS[type]}/v1.json`,
       id: id(type, n),
       name: rest.slug,
+      sources: ['https://example.com/'],
       ...rest,
     });
   }
@@ -224,6 +225,28 @@ describe('devicesCovered', () => {
     }));
 });
 
+describe('consistency rules', () => {
+  test('based_on goes down the stack, variants stay with one maker, names are unique, nothing points at a withdrawn record', () =>
+    withRegistry(
+      [
+        ...BASE,
+        { type: 'mfr', n: 1, slug: 'other-maker' },
+        { type: 'mfr', n: 2, slug: 'gone', status: 'withdrawn' },
+        { type: 'plt', n: 2, slug: 'chip-on-board', kind: 'soc', based_on: 'acme-board' },
+        { type: 'dev', n: 5, slug: 'copycat', manufacturer: 'other-maker', variant_of: 'acme-synth' },
+        { type: 'dev', n: 6, slug: 'acme-synth-again', name: 'acme-synth', manufacturer: 'acme' },
+        { type: 'dev', n: 7, slug: 'orphan', manufacturer: 'gone' },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /chip-on-board\.yaml: `based_on`: a soc can't be built on a board/);
+        assert.match(text, /copycat\.yaml: `variant_of`: `acme-synth` is another maker's device/);
+        assert.match(text, /devices\/acme-synth(-again)?\.yaml: has the same name as devices\/acme-synth(-again)?\.yaml/);
+        assert.match(text, /orphan\.yaml: names `gone`, which is withdrawn/);
+      },
+    ));
+});
+
 describe('platform_options and processors', () => {
   const MULTI: Rec[] = [
     ...BASE,
@@ -386,6 +409,12 @@ describe('ifw check: hardware references', () => {
     assert.match(messages(r), /warning: hosts\[0\]: `korg-logue-sdk-1` is a family whose members share plugins/);
     const plugin = await check({ ...minimal(), firmware_type: 'user-plugin', hosts: ['korg-logue-sdk-1'] });
     assert.equal(warnings(plugin).length, 0, messages(plugin));
+  });
+
+  test('a device already covered by another host is an info', async () => {
+    const r = await check({ ...minimal(), hosts: ['korg-logue-sdk-1', 'korg-nts-1', { device: 'korg-prologue', tested: [{ version: '1.0', result: 'works' }] }] });
+    assert.match(messages(r), /info: hosts\[1\]: `korg-nts-1` is already covered by `korg-logue-sdk-1`/);
+    assert.doesNotMatch(messages(r), /hosts\[2\]: .*already covered/);
   });
 
   test('`.ifw.yaml` defaults are checked too', async () => {

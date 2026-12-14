@@ -5,3 +5,5 @@ name: Renesas Electronics
 country: JP
 links:
   homepage: https://www.renesas.com/
+sources:
+  - https://www.renesas.com/

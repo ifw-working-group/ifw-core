@@ -9,3 +9,5 @@ links:
   homepage: https://www.ti.com/
 refs:
   devicetree_prefix: ti
+sources:
+  - https://www.ti.com/

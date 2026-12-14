@@ -4,3 +4,4 @@ slug: no-scope
 name: No scope
 description: Says what they share in prose only.
 members: [a, b]
+sources: ["https://example.com/"]

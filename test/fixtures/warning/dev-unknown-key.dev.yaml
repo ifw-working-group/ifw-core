@@ -4,3 +4,4 @@ slug: korg-nts-1
 name: Korg NTS-1
 manufacturer: korg
 mechanisms: [usb-dfu]
+sources: ["https://example.com/"]

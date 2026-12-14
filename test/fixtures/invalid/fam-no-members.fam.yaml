@@ -5,3 +5,4 @@ name: Empty
 scope: firmware
 description: Nothing.
 members: []
+sources: ["https://example.com/"]

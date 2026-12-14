@@ -5,3 +5,5 @@ name: ATmega32U4
 kind: soc
 manufacturer: microchip
 arch: avr
+sources:
+  - https://altstrument.org/devices/mowry-stringed-instruments-warbl

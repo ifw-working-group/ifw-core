@@ -6,3 +6,5 @@ aliases:
   - weact
 links:
   source: https://github.com/WeActStudio
+sources:
+  - https://github.com/WeActStudio

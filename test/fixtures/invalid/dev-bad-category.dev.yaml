@@ -5,3 +5,4 @@ name: Odd
 manufacturer: acme
 form_factor: controller
 categories: [synthesizer]
+sources: ["https://example.com/"]

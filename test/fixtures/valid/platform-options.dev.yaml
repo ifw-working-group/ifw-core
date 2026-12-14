@@ -4,3 +4,4 @@ slug: monome-norns-shield
 name: monome norns shield
 manufacturer: monome
 platform_options: [raspberry-pi-3-model-b-plus, raspberry-pi-4-model-b]
+sources: ["https://example.com/"]

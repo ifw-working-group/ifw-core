@@ -27,14 +27,10 @@
     "arch": {
       "description": "CPU or DSP core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, cortex-a53, cortex-a72, xtensa-lx7, riscv, avr, sharc… A list when the chip has cores of different kinds that firmware can target (the RP2350's Arm and RISC-V cores).",
       "anyOf": [
-        { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug" },
-        {
-          "type": "array",
-          "minItems": 2,
-          "uniqueItems": true,
-          "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug" }
-        }
-      ]
+        { "$ref": "#/$defs/arch" },
+        { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/arch" } }
+      ],
+      "errorMessage": "must be a known core (see $defs/arch), or a list of two or more; propose a new one in a pull request"
     },
     "refs": {
       "description": "The platform's names in SDKs and build tools. Checked for format only.",
@@ -65,5 +61,11 @@
     }
   },
   "required": ["kind"],
-  "unevaluatedProperties": false
+  "unevaluatedProperties": false,
+  "$defs": {
+    "arch": {
+      "description": "Governed list of CPU and DSP cores. Add one by pull request when a new platform needs it.",
+      "enum": ["cortex-m0", "cortex-m0plus", "cortex-m3", "cortex-m4", "cortex-m7", "cortex-m23", "cortex-m33", "cortex-m55", "cortex-m85", "cortex-a7", "cortex-a8", "cortex-a9", "cortex-a17", "cortex-a53", "cortex-a55", "cortex-a57", "cortex-a72", "cortex-a76", "arm7tdmi", "arm9", "hazard3", "riscv", "xtensa-lx6", "xtensa-lx7", "pi32v2", "avr", "avr32", "pic16", "pic32", "coldfire", "m68k", "sharc", "sharc-plus", "blackfin", "dsp56k", "x86-64", "mips"]
+    }
+  }
 }

@@ -7,3 +7,5 @@ aliases:
 country: US
 links:
   homepage: https://www.beagleboard.org/
+sources:
+  - https://www.beagleboard.org/

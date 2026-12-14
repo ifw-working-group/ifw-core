@@ -5,3 +5,4 @@ name: Both names
 manufacturer: acme
 processors:
   - { platform: rp2040, name: RP2040, role: io }
+sources: ["https://example.com/"]

@@ -4,3 +4,4 @@ slug: korg-nts-1
 name: Korg NTS-1
 manufacturer: korg
 refs: { usb: [{ vid_pid: "0x0944:0x0213" }] }
+sources: ["https://example.com/"]
