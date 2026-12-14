@@ -4,6 +4,9 @@ slug: poly-effects-digit
 name: Poly Effects Digit
 manufacturer: poly-effects
 form_factor: pedal
+categories:
+  - effects
+  - synth
 sources:
   - https://altstrument.org/devices/poly-effects-beebo
 notes: An earlier Poly Effects pedal on the same hardware as the Beebo; its firmware was merged into the Beebo's.

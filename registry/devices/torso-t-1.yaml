@@ -3,6 +3,8 @@ id: dev_01M9TNAAYZJ9WRXF028G4DM4EP
 slug: torso-t-1
 name: Torso Electronics T-1
 manufacturer: torso-electronics
+categories:
+  - sequencer
 links:
   homepage: https://torsoelectronics.com/store/product/t-1-algorithmic-sequencer
 sources:

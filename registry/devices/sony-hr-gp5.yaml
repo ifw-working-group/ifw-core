@@ -3,12 +3,14 @@ id: dev_01M9TNAAXT7TJMBZHS7AJWWGBN
 slug: sony-hr-gp5
 name: Sony HR-GP5
 manufacturer: sony
+form_factor: rack
+categories:
+  - effects
 processors:
   - name: Hitachi H8/500
     role: main
   - name: TI TMS57002
     role: dsp
-form_factor: pedal
 links:
   homepage: https://www.sony.com/
 sources:

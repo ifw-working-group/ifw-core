@@ -3,6 +3,8 @@ id: dev_01M9TNAARTRFBM69AXW3X1YQK7
 slug: modal-electronics-carbon8
 name: Modal Electronics Carbon8
 manufacturer: modal-electronics
+categories:
+  - synth
 links:
   homepage: https://modalelectronics.com/carbon8/
 sources:

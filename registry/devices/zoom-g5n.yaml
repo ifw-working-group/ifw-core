@@ -4,6 +4,8 @@ slug: zoom-g5n
 name: Zoom G5n
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

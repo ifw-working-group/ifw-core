@@ -3,8 +3,11 @@ id: dev_01M9TNAASEZWWZK7HYG253Z35S
 slug: mutable-instruments-beads
 name: Mutable Instruments Beads
 manufacturer: mutable-instruments
-succeeds: mutable-instruments-clouds
 form_factor: eurorack
+categories:
+  - effects
+  - synth
+succeeds: mutable-instruments-clouds
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/
 sources:

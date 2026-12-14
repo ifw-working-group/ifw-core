@@ -3,6 +3,8 @@ id: dev_01M9TNAAV5PGGXMH3JG801MV40
 slug: polyend-play
 name: Polyend Play
 manufacturer: polyend
+categories:
+  - groovebox
 links:
   homepage: https://polyend.com/play/
 sources:

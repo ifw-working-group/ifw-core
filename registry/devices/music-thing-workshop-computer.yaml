@@ -6,8 +6,8 @@ aliases:
   - workshop-computer
   - music-thing-computer
 manufacturer: music-thing-modular
-platform: rp2040
 form_factor: eurorack
+platform: rp2040
 released: 2024
 links:
   homepage: https://computer.musicthing.co.uk/

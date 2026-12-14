@@ -3,5 +3,7 @@ id: dev_01M9TNAAZRK3S94FZA1SWQ63JY
 slug: yamaha-dx9
 name: Yamaha DX9
 manufacturer: yamaha
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/yamaha-dx9

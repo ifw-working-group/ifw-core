@@ -3,5 +3,7 @@ id: dev_01M9TNAAJVBPDY6ZA0NY7Y2G2A
 slug: casio-sk-1
 name: Casio SK-1
 manufacturer: casio
+categories:
+  - sampler
 sources:
   - https://altstrument.org/devices/casio-sk-1

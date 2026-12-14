@@ -39,6 +39,8 @@ export default defineCommand({
   args: {
     query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids and manufacturers. Omit to list everything.' },
     type: { type: 'string', description: 'Only one type: mfr, dev, fam or plt.' },
+    form: { type: 'string', description: 'Only devices of this form factor (eurorack, pedal, rack, keyboard…).' },
+    category: { type: 'string', description: 'Only devices in this category (synth, sampler, effects, controller…).' },
     json: { type: 'boolean', description: 'Print the matching records as JSON, references normalised to ids (with no query: the whole index).' },
   },
   run({ args }) {
@@ -54,7 +56,12 @@ export default defineCommand({
       return;
     }
     const query = args.query ? String(args.query) : '';
-    const found = searchHardware(query, types, reg);
+    if (args.form || args.category) types = ['dev'];
+    const found = searchHardware(query, types, reg).filter(
+      (r) =>
+        (!args.form || r.data.form_factor === String(args.form)) &&
+        (!args.category || (Array.isArray(r.data.categories) && r.data.categories.includes(String(args.category)))),
+    );
 
     if (args.json) {
       if (!query && types.length === HARDWARE_TYPES.length) {
@@ -77,6 +84,8 @@ export default defineCommand({
     const describe = (record: HardwareRecord): string => {
       const facts: string[] = [];
       if (record.refs.manufacturer) facts.push(`by ${slug(record.refs.manufacturer)}`);
+      if (typeof record.data.form_factor === 'string') facts.push(record.data.form_factor);
+      if (Array.isArray(record.data.categories)) facts.push(record.data.categories.join(', '));
       if (record.type === 'plt' && typeof record.data.kind === 'string') facts.push(record.data.kind);
       if (typeof record.data.kind === 'string' && record.type === 'mfr') facts.push(record.data.kind);
       if (record.refs.parent) facts.push(`part of ${slug(record.refs.parent)}`);

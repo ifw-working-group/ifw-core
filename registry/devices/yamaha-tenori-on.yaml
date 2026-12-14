@@ -3,6 +3,7 @@ id: dev_01M9TNAAZXNNHDYP3Y0Y5RZD9E
 slug: yamaha-tenori-on
 name: Yamaha Tenori-on
 manufacturer: yamaha
-form_factor: controller
+categories:
+  - controller
 sources:
   - https://altstrument.org/devices/yamaha-tenori-on

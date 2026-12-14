@@ -4,6 +4,8 @@ slug: korg-volca-fm-2
 name: Korg volca fm2
 manufacturer: korg
 series: volca
+categories:
+  - synth
 succeeds: korg-volca-fm
 links:
   homepage: https://www.korg.com/us/products/dj/volca_fm2/

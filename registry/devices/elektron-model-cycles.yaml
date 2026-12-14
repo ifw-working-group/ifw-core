@@ -4,6 +4,8 @@ slug: elektron-model-cycles
 name: Elektron Model:Cycles
 manufacturer: elektron
 series: Model
+categories:
+  - groovebox
 platform: mcf5441x
 links:
   homepage: https://www.elektron.se/support-downloads/modelcycles

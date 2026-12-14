@@ -5,8 +5,10 @@ name: Daisy Patch.Init()
 aliases:
   - patch-init
 manufacturer: electrosmith
-platform: daisy-patch-sm
 form_factor: eurorack
+categories:
+  - dev-board
+platform: daisy-patch-sm
 links:
   docs: https://docs.daisy.audio/product/Daisy-Patch-Init/
 sources:

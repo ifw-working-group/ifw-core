@@ -3,6 +3,8 @@ id: dev_01M9TNAAKET3HC4CTW1DNQVS8W
 slug: designburg-vibe-fm-mk1
 name: Designburg VIBE FM Mk1
 manufacturer: designburg
+categories:
+  - synth
 links:
   homepage: https://thefirmwarehub.com/vibe/
 sources:

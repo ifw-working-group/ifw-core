@@ -3,6 +3,8 @@ id: dev_01M9TNAAVB6M0DHX26Y7QJH9W5
 slug: preenfm3
 name: preenFM3
 manufacturer: preenfm-project
+categories:
+  - synth
 platform: stm32h753
 links:
   homepage: https://ixox.fr/preenfm2/

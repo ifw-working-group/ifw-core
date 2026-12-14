@@ -3,6 +3,8 @@ id: dev_01M9TNAATQ7HGFF0YHZEFFBRR9
 slug: oberheim-ob-6
 name: Oberheim OB-6
 manufacturer: oberheim
+categories:
+  - synth
 links:
   homepage: https://sequential.com/product/ob-6/
 sources:

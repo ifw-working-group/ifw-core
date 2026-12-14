@@ -3,7 +3,8 @@ id: dev_01M9TNAATK0BP8NRGD6VGK9QWF
 slug: novation-launchpad-pro
 name: Novation Launchpad Pro (MK1)
 manufacturer: novation
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://novationmusic.com/products/launchpad-pro
 sources:

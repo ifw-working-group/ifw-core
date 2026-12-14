@@ -4,6 +4,9 @@ slug: m-vave-blackbox
 name: M-VAVE Blackbox
 manufacturer: m-vave
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://www.m-vave.com/product.html?id=annblack-box
 sources:

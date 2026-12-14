@@ -4,6 +4,9 @@ slug: roland-ju-06
 name: Roland JU-06
 manufacturer: roland
 series: Boutique
+categories:
+  - synth
+  - drum-machine
 links:
   homepage: https://www.roland.com/global/categories/boutique/
 sources:

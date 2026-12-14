@@ -3,5 +3,8 @@ id: dev_01M9TNAAVKGD1XWDE48HW73T54
 slug: roland-d-110
 name: Roland D-110
 manufacturer: roland
+form_factor: rack
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/roland-d-110

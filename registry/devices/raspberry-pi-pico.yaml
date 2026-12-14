@@ -6,8 +6,10 @@ aliases:
   - pico
   - raspberry-pi-pico-h
 manufacturer: raspberry-pi
+form_factor: board
+categories:
+  - dev-board
 platform: raspberry-pi-pico
-form_factor: dev-board
 released: 2021
 links:
   docs: https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html

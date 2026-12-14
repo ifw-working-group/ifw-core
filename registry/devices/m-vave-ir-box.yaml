@@ -4,6 +4,8 @@ slug: m-vave-ir-box
 name: M-VAVE IR Box
 manufacturer: m-vave
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.cuvave.com/product?id=ir-box
 sources:

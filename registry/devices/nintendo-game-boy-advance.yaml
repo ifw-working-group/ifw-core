@@ -3,5 +3,8 @@ id: dev_01M9TNAAT69B8MF2VHNGBVANS3
 slug: nintendo-game-boy-advance
 name: Nintendo Game Boy Advance
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/nintendo-game-boy-advance

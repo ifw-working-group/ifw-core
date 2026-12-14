@@ -3,6 +3,8 @@ id: dev_01M9TNAAWN7XSATCJB13KVTSTN
 slug: rossum-electro-music-sp-1200
 name: Rossum Electro-Music SP-1200
 manufacturer: rossum-electro-music
+categories:
+  - drum-machine
 links:
   homepage: https://www.rossum-electro.com/products/sp-1200
 sources:

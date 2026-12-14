@@ -4,6 +4,8 @@ slug: mutable-instruments-frames
 name: Mutable Instruments Frames
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - mixer
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/
 sources:

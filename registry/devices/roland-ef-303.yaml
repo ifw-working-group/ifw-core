@@ -3,5 +3,8 @@ id: dev_01M9TNAAVPXWY3Z9KY40NH4ZKF
 slug: roland-ef-303
 name: Roland EF-303
 manufacturer: roland
+form_factor: desktop
+categories:
+  - effects
 sources:
   - https://altstrument.org/devices/roland-ef-303

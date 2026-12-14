@@ -4,6 +4,8 @@ slug: zoom-b1on
 name: Zoom B1on
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

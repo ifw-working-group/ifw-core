@@ -4,6 +4,9 @@ slug: zlosynth-arplus
 name: Zlosynth Arplus
 manufacturer: zlosynth
 form_factor: eurorack
+categories:
+  - synth
+  - utility
 platform: daisy-patch-sm
 links:
   homepage: https://zlosynth.com/arplus

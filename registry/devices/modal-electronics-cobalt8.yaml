@@ -3,6 +3,8 @@ id: dev_01M9TNAARV2FWB2SXXCFVYTECT
 slug: modal-electronics-cobalt8
 name: Modal Electronics Cobalt8
 manufacturer: modal-electronics
+categories:
+  - synth
 links:
   homepage: https://modalelectronics.com/cobalt8/
 sources:

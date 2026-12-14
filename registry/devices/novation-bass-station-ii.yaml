@@ -3,6 +3,9 @@ id: dev_01M9TNAATB5E61QFE800049E5K
 slug: novation-bass-station-ii
 name: Novation Bass Station II
 manufacturer: novation
+form_factor: keyboard
+categories:
+  - synth
 links:
   homepage: https://novationmusic.com/products/bass-station-ii
 sources:

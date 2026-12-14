@@ -4,6 +4,8 @@ slug: polyend-endless
 name: Polyend Endless
 manufacturer: polyend
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://polyend.com/endless/
 sources:

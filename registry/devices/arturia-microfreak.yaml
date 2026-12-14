@@ -3,6 +3,8 @@ id: dev_01M9TNAAHDWN3GXXHYV5J9VC3R
 slug: arturia-microfreak
 name: Arturia MicroFreak
 manufacturer: arturia
+categories:
+  - synth
 links:
   homepage: https://www.arturia.com/products/hardware-synths/microfreak/overview
 sources:

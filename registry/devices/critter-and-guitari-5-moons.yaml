@@ -3,6 +3,8 @@ id: dev_01M9TNAAK34VK1DY7RWVZTAME2
 slug: critter-and-guitari-5-moons
 name: Critter & Guitari 5 Moons
 manufacturer: critter-and-guitari
+categories:
+  - sampler
 links:
   homepage: https://www.critterandguitari.com/pages/museum
 sources:

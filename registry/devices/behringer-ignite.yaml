@@ -3,5 +3,7 @@ id: dev_01M9TNAAJ2KVE1GJDWHZ5C9JAD
 slug: behringer-ignite
 name: Behringer IGNITE
 manufacturer: behringer
+categories:
+  - groovebox
 sources:
   - https://altstrument.org/devices/behringer-ignite

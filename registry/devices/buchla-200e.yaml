@@ -3,6 +3,9 @@ id: dev_01M9TNAAJS8EJFHWMF0T4S32CN
 slug: buchla-200e
 name: Buchla 200e Series
 manufacturer: buchla
+form_factor: buchla
+categories:
+  - synth
 links:
   homepage: https://buchla.com/modules/
 sources:

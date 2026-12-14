@@ -3,6 +3,9 @@ id: dev_01M9TNAAH5ASFYK04GH5446GHB
 slug: anbernic-rg35xx-sp
 name: Anbernic RG35XX SP
 manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
 variant_of: anbernic-rg35xx
 links:
   homepage: https://anbernic.com/products/rg35xx

@@ -3,6 +3,9 @@ id: dev_01M9TNAAT8E3MTGC3BJ4GBTRZY
 slug: nintendo-switch
 name: Nintendo Switch
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://www.nintendo.com/us/switch/
 sources:

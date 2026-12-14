@@ -3,5 +3,8 @@ id: dev_01M9TNAAM81D6QSKFFHQX9AMW4
 slug: ensoniq-mirage
 name: Ensoniq Mirage
 manufacturer: ensoniq
+form_factor: keyboard
+categories:
+  - sampler
 sources:
   - https://altstrument.org/devices/ensoniq-mirage

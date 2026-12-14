@@ -3,6 +3,9 @@ id: dev_01M9TNAAKXSR3AP7HKAWXP2GP6
 slug: elektron-digitone-ii
 name: Elektron Digitone II
 manufacturer: elektron
+form_factor: desktop
+categories:
+  - synth
 processors:
   - name: NXP ColdFire
     role: main

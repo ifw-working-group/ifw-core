@@ -3,7 +3,9 @@ id: dev_01M9TNAAH875RNPGTYE8C0QC0K
 slug: arturia-beatstep-pro
 name: Arturia BeatStep Pro
 manufacturer: arturia
-form_factor: controller
+categories:
+  - controller
+  - sequencer
 links:
   homepage: https://www.arturia.com/products/hybrid-synths/beatstep-pro/overview
 sources:

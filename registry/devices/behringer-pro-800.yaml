@@ -4,6 +4,8 @@ slug: behringer-pro-800
 name: Behringer PRO-800
 manufacturer: behringer
 form_factor: eurorack
+categories:
+  - synth
 platform: stm32f446
 links:
   homepage: https://www.behringer.com/en/products/0718-ABF

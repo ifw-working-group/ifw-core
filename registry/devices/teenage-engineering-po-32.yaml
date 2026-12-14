@@ -6,6 +6,9 @@ manufacturer: teenage-engineering
 made_with:
   - sonic-charge
 series: Pocket Operator
+categories:
+  - drum-machine
+  - synth
 links:
   homepage: https://teenage.engineering/products/po-32
 sources:

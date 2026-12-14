@@ -3,6 +3,8 @@ id: dev_01M9TNAAGTB0V1RA0AZHE8363S
 slug: akai-z4
 name: Akai Z4
 manufacturer: akai-professional
+categories:
+  - sampler
 sources:
   - https://altstrument.org/devices/akai-z4-z8
   - https://web.archive.org/web/20170618073644/http://www.akaipro.com/product/z8

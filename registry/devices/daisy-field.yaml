@@ -4,10 +4,12 @@ slug: daisy-field
 name: Daisy Field
 aliases:
   - electrosmith-daisy-field
-manufacturer: electrosmith
-platform: daisy-seed
-form_factor: desktop
 status: discontinued
+manufacturer: electrosmith
+form_factor: desktop
+categories:
+  - dev-board
+platform: daisy-seed
 links:
   docs: https://docs.daisy.audio/product/Daisy-Field/
 sources:

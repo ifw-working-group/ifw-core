@@ -4,6 +4,8 @@ slug: suzuki-omnichord-om-27
 name: Suzuki Omnichord OM-27
 manufacturer: suzuki
 series: Omnichord
+categories:
+  - synth
 links:
   homepage: https://www.suzuki-music.co.jp/special/omnichord_om-108/en/
 sources:

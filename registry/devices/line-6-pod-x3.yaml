@@ -5,6 +5,8 @@ name: Line 6 POD X3
 manufacturer: line-6
 series: POD X3
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/legacy/
 sources:

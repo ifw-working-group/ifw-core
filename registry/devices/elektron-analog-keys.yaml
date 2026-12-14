@@ -3,6 +3,9 @@ id: dev_01M9TNAAKPT1686881NJVPQTG5
 slug: elektron-analog-keys
 name: Elektron Analog Keys
 manufacturer: elektron
+form_factor: keyboard
+categories:
+  - synth
 platform: mcf5441x
 sources:
   - https://altstrument.org/devices/elektron-analog-keys

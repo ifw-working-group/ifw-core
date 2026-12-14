@@ -3,8 +3,11 @@ id: dev_01M9TNAAXS0F91AXHJP2P216RS
 slug: sonulab-stompstation-pro
 name: Sonulab StompStation PRO
 manufacturer: sonulab
-platform: raspberry-pi-compute-module-4
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+platform: raspberry-pi-compute-module-4
 links:
   homepage: https://sonulab.com/stompstationpro/
 sources:

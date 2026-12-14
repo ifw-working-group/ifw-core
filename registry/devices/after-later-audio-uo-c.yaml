@@ -3,8 +3,10 @@ id: dev_01M9TNT223NS7VREPTR7KGX6AB
 slug: after-later-audio-uo-c
 name: After Later Audio uO_C
 manufacturer: after-later-audio
-platform: ornament-and-crime-t4
 form_factor: eurorack
+categories:
+  - utility
+platform: ornament-and-crime-t4
 sources:
   - https://firmware.phazerville.com/
 notes: Sold in 8HP and 1U versions.

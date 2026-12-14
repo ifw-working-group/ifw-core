@@ -3,6 +3,8 @@ id: dev_01M9TNAAWHE92E04XJB3NXH9WZ
 slug: roland-tr-8s
 name: Roland TR-8S
 manufacturer: roland
+categories:
+  - drum-machine
 links:
   homepage: https://www.roland.com/global/products/tr-8s/
 sources:

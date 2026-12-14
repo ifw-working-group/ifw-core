@@ -6,6 +6,9 @@ aliases:
   - akai-mpc-key-37-gen-2
 manufacturer: akai-professional
 series: MPC
+form_factor: keyboard
+categories:
+  - sampler
 variant_of: akai-mpc-key-37
 released: 2026
 links:

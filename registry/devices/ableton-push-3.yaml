@@ -3,6 +3,8 @@ id: dev_01M9TNAAG0HNCCD7RB40TPFFZF
 slug: ableton-push-3
 name: Ableton Push 3 Standalone
 manufacturer: ableton
+categories:
+  - groovebox
 links:
   homepage: https://www.ableton.com/en/push/
 sources:

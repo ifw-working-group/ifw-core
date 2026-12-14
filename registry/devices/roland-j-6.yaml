@@ -3,6 +3,9 @@ id: dev_01M9TNAAVSTN4B9HQ9JDS5ZGXC
 slug: roland-j-6
 name: Roland J-6
 manufacturer: roland
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://www.roland.com/global/products/j-6/
 sources:

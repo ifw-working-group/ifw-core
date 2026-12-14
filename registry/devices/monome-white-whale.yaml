@@ -4,6 +4,8 @@ slug: monome-white-whale
 name: monome white whale
 manufacturer: monome
 form_factor: eurorack
+categories:
+  - sequencer
 platform: at32uc3b
 links:
   homepage: https://monome.org/docs/whitewhale/

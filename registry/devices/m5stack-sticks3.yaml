@@ -3,6 +3,9 @@ id: dev_01M9TNAAR4RR23NETJE6VZHHFB
 slug: m5stack-sticks3
 name: M5Stack StickS3
 manufacturer: m5stack
+form_factor: handheld
+categories:
+  - controller
 platform: esp32-s3
 links:
   homepage: https://docs.m5stack.com/en/core/StickS3

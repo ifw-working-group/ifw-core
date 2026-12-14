@@ -3,7 +3,10 @@ id: dev_01M9TRFTGZNXWAKCXM75K0H548
 slug: cuvave-cube-baby
 name: Cuvave Cube Baby
 manufacturer: cuvave
-rebadge_of: m-vave-cube-baby
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+rebadge_of: m-vave-cube-baby
 sources:
   - https://altstrument.org/devices/m-vave-cube-baby

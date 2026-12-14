@@ -4,6 +4,10 @@ slug: valeton-gp-200
 name: Valeton GP-200
 manufacturer: valeton
 form_factor: pedal
+categories:
+  - effects
+  - drum-machine
+  - looper
 links:
   homepage: https://www.valeton.net/product/gp-200/
 sources:

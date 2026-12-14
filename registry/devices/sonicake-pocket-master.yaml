@@ -4,6 +4,8 @@ slug: sonicake-pocket-master
 name: Sonicake Pocket Master
 manufacturer: sonicake
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.sonicake.com/products/pocket-master
 sources:

@@ -4,5 +4,8 @@ slug: akai-mpc1000
 name: Akai MPC1000
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
+  - sequencer
 sources:
   - https://altstrument.org/devices/akai-mpc1000

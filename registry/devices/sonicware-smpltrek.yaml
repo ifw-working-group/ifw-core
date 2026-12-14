@@ -3,6 +3,8 @@ id: dev_01M9TNAAXR76TAMYGTCCM20S7K
 slug: sonicware-smpltrek
 name: Sonicware SmplTrek
 manufacturer: sonicware
+categories:
+  - sampler
 links:
   homepage: https://sonicware.jp/pages/smpltrek
 sources:

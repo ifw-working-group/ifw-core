@@ -3,6 +3,9 @@ id: dev_01M9TNAAZH4V3PYK2T7SYW0TJ6
 slug: warft-ctrl-toern
 name: warft_ctrl TŒRN
 manufacturer: warft-ctrl
+categories:
+  - sequencer
+  - sampler
 platform: teensy-4-1
 links:
   homepage: https://toern.live/

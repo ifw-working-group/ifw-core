@@ -5,8 +5,10 @@ name: Noise Engineering Versio
 aliases:
   - versio
 manufacturer: noise-engineering
-platform: daisy-seed
 form_factor: eurorack
+categories:
+  - effects
+platform: daisy-seed
 links:
   homepage: https://noiseengineering.us/pages/world-of-versio
 sources:

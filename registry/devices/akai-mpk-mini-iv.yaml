@@ -3,7 +3,9 @@ id: dev_01M9TNAAGKJ5SSX8TE1C6Q1EK5
 slug: akai-mpk-mini-iv
 name: Akai Professional MPK mini IV
 manufacturer: akai-professional
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
 platform: at32f405
 links:
   homepage: https://www.akaipro.com/mpk-mini-4/

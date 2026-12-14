@@ -3,6 +3,8 @@ id: dev_01M9TNAAJ89PKQTGP3P28EXAHA
 slug: behringer-pro-vs-mini
 name: Behringer PRO-VS MINI
 manufacturer: behringer
+categories:
+  - synth
 links:
   homepage: https://www.behringer.com/en/products/0722-ABF
 sources:

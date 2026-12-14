@@ -3,7 +3,9 @@ id: dev_01M9TNAARFY98B2Y3NBZ3RG681
 slug: meloaudio-midi-commander
 name: MeloAudio MIDI Commander
 manufacturer: meloaudio
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 platform: stm32f103
 sources:
   - https://altstrument.org/devices/meloaudio-midi-commander

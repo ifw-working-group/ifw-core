@@ -3,6 +3,8 @@ id: dev_01M9TNAAYP12K0WVA6ZPTHYMDZ
 slug: teenage-engineering-op-xy
 name: Teenage Engineering OP-XY
 manufacturer: teenage-engineering
+categories:
+  - groovebox
 links:
   homepage: https://teenage.engineering/products/op-xy
 sources:

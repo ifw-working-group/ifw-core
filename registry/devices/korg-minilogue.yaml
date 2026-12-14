@@ -3,6 +3,8 @@ id: dev_01M9TNAANAZYTA7VEERN6J57T5
 slug: korg-minilogue
 name: Korg minilogue
 manufacturer: korg
+categories:
+  - synth
 links:
   homepage: https://www.korg.com/us/products/synthesizers/minilogue/
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAAV0WYGW2XZX1NQYHF6F
 slug: plinky-plinky-plus
 name: Plinky+
 manufacturer: plinky
+categories:
+  - synth
 variant_of: plinky-plinky
 links:
   homepage: https://plinkysynth.com/

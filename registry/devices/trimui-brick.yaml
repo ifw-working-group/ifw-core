@@ -3,5 +3,8 @@ id: dev_01M9TNAAZ1SQ4ZXRGD55KTNV3K
 slug: trimui-brick
 name: TrimUI Brick
 manufacturer: trimui
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/trimui-brick

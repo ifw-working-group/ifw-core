@@ -3,7 +3,9 @@ id: dev_01M9TNAATTNYT2YZ81QKBR49Z1
 slug: paintaudio-midi-captain-nano-4
 name: PaintAudio MIDI Captain Nano 4
 manufacturer: paintaudio
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 links:
   homepage: https://paintaudio.com/
 sources:

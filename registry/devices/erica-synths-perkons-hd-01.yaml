@@ -3,6 +3,11 @@ id: dev_01M9TNAAMC29M6M5SSES6XH4F5
 slug: erica-synths-perkons-hd-01
 name: Erica Synths Pērkons HD-01
 manufacturer: erica-synths
+form_factor: desktop
+categories:
+  - drum-machine
+  - sequencer
+  - synth
 links:
   homepage: https://www.ericasynths.lv/perkons-hd-01-black-2520/
 sources:

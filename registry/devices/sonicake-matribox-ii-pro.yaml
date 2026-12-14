@@ -4,6 +4,8 @@ slug: sonicake-matribox-ii-pro
 name: Sonicake Matribox II Pro
 manufacturer: sonicake
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.sonicake.com/products/matribox-ii-pro
 sources:

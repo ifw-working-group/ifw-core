@@ -3,6 +3,8 @@ id: dev_01M9TNAARB76446BGMR2GYAG8T
 slug: meeblip-se
 name: MeeBlip SE
 manufacturer: meeblip
+categories:
+  - synth
 platform: atmega32
 links:
   homepage: https://meeblip.com/

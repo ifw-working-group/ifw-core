@@ -3,7 +3,8 @@ id: dev_01M9TNAAFRES7E2149QQM3DDFM
 slug: 203-systems-mystrix
 name: 203 Systems Mystrix
 manufacturer: 203-systems
-form_factor: controller
+categories:
+  - controller
 platform: esp32-s3
 links:
   homepage: https://203.io/products/mystrix

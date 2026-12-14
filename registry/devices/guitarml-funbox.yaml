@@ -4,6 +4,8 @@ slug: guitarml-funbox
 name: GuitarML Funbox
 manufacturer: guitarml
 form_factor: pedal
+categories:
+  - effects
 platform: daisy-seed
 links:
   homepage: https://github.com/GuitarML/FunBox

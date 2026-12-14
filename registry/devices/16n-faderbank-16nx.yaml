@@ -3,7 +3,8 @@ id: dev_01M9TNAAFPC7NY00F1Z5PM21Z7
 slug: 16n-faderbank-16nx
 name: 16nx faderbank
 manufacturer: 16n-faderbank-project
-form_factor: controller
+categories:
+  - controller
 platform: rp2040
 links:
   homepage: https://16n-faderbank.github.io/

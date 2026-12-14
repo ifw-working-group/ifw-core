@@ -3,6 +3,9 @@ id: dev_01M9TNAAYH04KGEQ0MXAGYR9EP
 slug: tc-electronic-m-one
 name: TC Electronic M-One
 manufacturer: tc-electronic
+form_factor: rack
+categories:
+  - effects
 sources:
   - https://altstrument.org/devices/tc-electronic-m-one
   - https://web.archive.org/web/20180103094705/http://www.tcelectronic.com/m-one/

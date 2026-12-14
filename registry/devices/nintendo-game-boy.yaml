@@ -3,5 +3,8 @@ id: dev_01M9TNAAT58TPMX3CPMREFD5YN
 slug: nintendo-game-boy
 name: Nintendo Game Boy
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/nintendo-game-boy

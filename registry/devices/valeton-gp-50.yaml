@@ -4,6 +4,9 @@ slug: valeton-gp-50
 name: Valeton GP-50
 manufacturer: valeton
 form_factor: pedal
+categories:
+  - effects
+  - looper
 links:
   homepage: https://www.valeton.net/product/gp-50/
 sources:

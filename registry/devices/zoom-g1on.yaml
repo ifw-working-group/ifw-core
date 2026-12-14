@@ -4,6 +4,8 @@ slug: zoom-g1on
 name: Zoom G1on
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

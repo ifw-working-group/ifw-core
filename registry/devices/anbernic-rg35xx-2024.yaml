@@ -3,6 +3,9 @@ id: dev_01M9TNAAH6CATF3M9AYPD22N3F
 slug: anbernic-rg35xx-2024
 name: Anbernic RG35XX 2024
 manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
 variant_of: anbernic-rg35xx
 links:
   homepage: https://anbernic.com/products/rg35xx

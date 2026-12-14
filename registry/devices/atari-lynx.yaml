@@ -3,6 +3,9 @@ id: dev_01M9TNAAHHSQ3MG7WN78B8KC43
 slug: atari-lynx
 name: Atari Lynx
 manufacturer: atari
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Atari_Lynx
 sources:

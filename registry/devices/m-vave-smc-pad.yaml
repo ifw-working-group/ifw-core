@@ -3,7 +3,8 @@ id: dev_01M9TNAAQXY15A3PZ2XAH8GEZG
 slug: m-vave-smc-pad
 name: M-VAVE SMC-PAD
 manufacturer: m-vave
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.m-vave.com/product.html?id=smc-pad
 sources:

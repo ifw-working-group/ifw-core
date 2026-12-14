@@ -5,6 +5,8 @@ name: Sonicware LIVEN Lofi-6
 manufacturer: sonicware
 made_with:
   - perfect-circuit
+categories:
+  - sampler
 variant_of: sonicware-liven-lofi-12
 sources:
   - https://altstrument.org/devices/sonicware-liven-lofi-6

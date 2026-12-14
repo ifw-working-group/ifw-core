@@ -3,5 +3,7 @@ id: dev_01M9TPCM3EX2SCX7RV3T5JA8ST
 slug: yamaha-reface-cs
 name: Yamaha reface CS
 manufacturer: yamaha
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/yamaha-reface-dx

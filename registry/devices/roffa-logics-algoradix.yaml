@@ -3,8 +3,10 @@ id: dev_01M9TNAAVCYWRYKVYKT1CGG9DG
 slug: roffa-logics-algoradix
 name: Roffa Logics Algoradix
 manufacturer: roffa-logics
-platform: axoloti-core
 form_factor: eurorack
+categories:
+  - synth
+platform: axoloti-core
 links:
   homepage: https://github.com/Gianducaconte/algoradix-hardware
 sources:

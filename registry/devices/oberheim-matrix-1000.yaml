@@ -3,5 +3,8 @@ id: dev_01M9TNAATPGENW8JKM57AREW59
 slug: oberheim-matrix-1000
 name: Oberheim Matrix-1000
 manufacturer: oberheim
+form_factor: rack
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/oberheim-matrix-1000

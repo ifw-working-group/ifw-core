@@ -3,6 +3,9 @@ id: dev_01M9TNAAK5BMJHR0JCGEMJFTEQ
 slug: critter-and-guitari-eyesy
 name: Critter & Guitari EYESY
 manufacturer: critter-and-guitari
+categories:
+  - synth
+  - video
 platform: raspberry-pi-compute-module-3
 succeeds: critter-and-guitari-etc
 links:

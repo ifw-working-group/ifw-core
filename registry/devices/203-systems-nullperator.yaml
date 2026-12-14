@@ -3,6 +3,8 @@ id: dev_01M9TNAAFT7K5TQ4JAJ2G1MCQ3
 slug: 203-systems-nullperator
 name: 203 Systems NullPerator
 manufacturer: 203-systems
+categories:
+  - groovebox
 platform: esp32-s3
 links:
   homepage: https://203.io/products/operator-deposit

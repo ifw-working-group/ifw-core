@@ -4,6 +4,8 @@ slug: valeton-gp-200lt
 name: Valeton GP-200LT
 manufacturer: valeton
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.valeton.net/product/gp-200lt/
 sources:

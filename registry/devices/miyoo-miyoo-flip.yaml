@@ -3,5 +3,8 @@ id: dev_01M9TNAARQEXHAPWX5GBKD5VZG
 slug: miyoo-miyoo-flip
 name: Miyoo Flip
 manufacturer: miyoo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/miyoo-miyoo-flip

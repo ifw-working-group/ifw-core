@@ -3,6 +3,8 @@ id: dev_01M9TNAAYA2QH2Y3NKM1W2EJNE
 slug: synthux-audrey-ii
 name: Synthux Academy Audrey II
 manufacturer: synthux-academy
+categories:
+  - synth
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/audrey-ii

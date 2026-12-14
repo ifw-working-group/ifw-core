@@ -2,9 +2,12 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAWRQ0TBDWK1DX83ZVRH
 slug: sega-mega-drive
 name: Sega Mega Drive
-manufacturer: sega
 aliases:
   - sega-genesis
+manufacturer: sega
+form_factor: console
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Sega_Genesis
 sources:

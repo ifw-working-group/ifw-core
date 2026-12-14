@@ -5,6 +5,9 @@ name: Nintendo Game Boy Advance SP
 aliases:
   - gba-sp
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 variant_of: nintendo-game-boy-advance
 sources:
   - https://altstrument.org/devices/nintendo-game-boy-advance

@@ -3,6 +3,7 @@ id: dev_01M9TNAANZ3MRPNS3TC34F2WZ5
 slug: line-6-amplifi-tt
 name: Line 6 AMPLIFi TT
 manufacturer: line-6
+form_factor: desktop
 platform: lpc1820
 processors:
   - platform: adsp-21489

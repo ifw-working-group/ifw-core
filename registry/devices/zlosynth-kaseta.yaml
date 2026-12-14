@@ -4,6 +4,8 @@ slug: zlosynth-kaseta
 name: Zlosynth Kaseta
 manufacturer: zlosynth
 form_factor: eurorack
+categories:
+  - effects
 platform: daisy-patch-sm
 links:
   homepage: https://zlosynth.com/kaseta

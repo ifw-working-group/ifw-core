@@ -7,8 +7,10 @@ aliases:
   - nutekt-nts-1
 manufacturer: korg
 series: Nu:Tekt
-platform: stm32f446
 form_factor: desktop
+categories:
+  - synth
+platform: stm32f446
 released: 2019
 links:
   homepage: https://www.korg.com/us/products/dj/nts_1/

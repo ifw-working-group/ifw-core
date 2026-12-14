@@ -3,6 +3,8 @@ id: dev_01M9TNAAHNF202R7MBDSC095X6
 slug: axs-instruments-4-tme
 name: .axs instruments 4-TME
 manufacturer: axs-instruments
+categories:
+  - synth
 platform: daisy-seed
 sources:
   - https://altstrument.org/devices/axs-instruments-4-tme

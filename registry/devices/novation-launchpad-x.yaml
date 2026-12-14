@@ -5,7 +5,9 @@ name: Novation Launchpad X
 aliases:
   - launchpad-x
 manufacturer: novation
-form_factor: controller
+form_factor: desktop
+categories:
+  - controller
 released: 2019
 links:
   homepage: https://novationmusic.com/products/launchpad-x

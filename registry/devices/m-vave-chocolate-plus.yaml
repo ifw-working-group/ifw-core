@@ -3,7 +3,9 @@ id: dev_01M9TNAAQNT0FTBKGGE93YGWCW
 slug: m-vave-chocolate-plus
 name: M-VAVE Chocolate Plus
 manufacturer: m-vave
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 variant_of: m-vave-chocolate
 links:
   homepage: https://www.cuvave.com/product?id=chocolate-plus

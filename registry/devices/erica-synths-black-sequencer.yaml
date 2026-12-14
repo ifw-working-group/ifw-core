@@ -4,6 +4,8 @@ slug: erica-synths-black-sequencer
 name: Erica Synths Black Sequencer
 manufacturer: erica-synths
 form_factor: eurorack
+categories:
+  - sequencer
 links:
   homepage: https://www.ericasynths.lv/black-sequencer-546/
 sources:

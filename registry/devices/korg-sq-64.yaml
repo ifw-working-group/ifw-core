@@ -3,7 +3,9 @@ id: dev_01M9TNAANJV0PZ1JGBQ31K88WS
 slug: korg-sq-64
 name: Korg SQ-64
 manufacturer: korg
-form_factor: controller
+categories:
+  - controller
+  - sequencer
 links:
   homepage: https://www.korg.com/us/products/dj/sq_64/
 sources:

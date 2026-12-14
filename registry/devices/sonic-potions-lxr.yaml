@@ -3,6 +3,9 @@ id: dev_01M9TNAAX5V37S392EY33SBHQH
 slug: sonic-potions-lxr
 name: Sonic Potions LXR
 manufacturer: sonic-potions
+categories:
+  - drum-machine
+  - synth
 platform: stm32f407
 processors:
   - platform: atmega644

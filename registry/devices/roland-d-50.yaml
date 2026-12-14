@@ -3,6 +3,9 @@ id: dev_01M9TNAAVMEM0703S8SR7QT23T
 slug: roland-d-50
 name: Roland D-50
 manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
 links:
   homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
 sources:

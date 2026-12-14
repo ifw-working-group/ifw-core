@@ -6,6 +6,8 @@ aliases:
   - akai-mpc-x-special-edition
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 variant_of: akai-mpc-x
 links:
   homepage: https://www.akaipro.com/mpc-x-se/

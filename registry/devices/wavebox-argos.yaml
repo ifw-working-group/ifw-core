@@ -4,5 +4,7 @@ slug: wavebox-argos
 name: Wavebox Argos
 manufacturer: wavebox
 form_factor: pedal
+categories:
+  - effects
 sources:
   - https://altstrument.org/devices/wavebox-argos

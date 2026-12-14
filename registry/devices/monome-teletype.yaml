@@ -4,6 +4,8 @@ slug: monome-teletype
 name: monome teletype
 manufacturer: monome
 form_factor: eurorack
+categories:
+  - utility
 platform: at32uc3b
 links:
   homepage: https://monome.org/docs/teletype/

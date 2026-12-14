@@ -2,10 +2,12 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAPGS8T1MHRSN1ZQN6MF
 slug: line-6-pod
 name: Line 6 POD
-manufacturer: line-6
-form_factor: pedal
 aliases:
   - line-6-pod-1
+manufacturer: line-6
+form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/legacy/
 sources:

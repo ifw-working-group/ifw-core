@@ -499,6 +499,13 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 
 A `full-replacement` or `framework` that names a `plugin` or `rom` family in `hosts` is a warning: it only runs where its firmware does.
 
+**What a device is.** Two fields describe it, and neither affects resolution:
+
+- `form_factor`, its physical form: `eurorack`, `eurorack-1u`, `modular-5u`, `buchla`, `serge`, `desktop`, `keyboard`, `rack`, `pedal`, `handheld`, `console`, `amplifier`, `guitar`, `board` or `other`.
+- `categories`, what it does, as many as apply: `synth`, `sampler`, `drum-machine`, `groovebox`, `sequencer`, `effects`, `amp-modeler`, `amplifier`, `looper`, `controller`, `mixer`, `audio-interface`, `midi-interface`, `utility`, `video`, `game-console`, `dev-board` or `programmer`.
+
+A foot controller is `form_factor: pedal` with `categories: [controller]`; a rack synth is `rack` with `[synth]`. `ifw hardware --form pedal --category controller` lists them.
+
 **How devices and makers relate.** Besides `variant_of`, a device may say:
 
 | Field | Means | Example |

@@ -4,6 +4,9 @@ slug: teenage-engineering-po-35
 name: Teenage Engineering PO-35 speak
 manufacturer: teenage-engineering
 series: Pocket Operator
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://teenage.engineering/store/po-35
 sources:

@@ -4,6 +4,8 @@ slug: line-6-pod-go
 name: Line 6 POD Go
 manufacturer: line-6
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/podgo/
 sources:

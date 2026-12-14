@@ -3,6 +3,7 @@ id: dev_01M9TNAAFZ9A60SD4YW182P7N9
 slug: ableton-push-2
 name: Ableton Push 2
 manufacturer: ableton
-form_factor: controller
+categories:
+  - controller
 sources:
   - https://altstrument.org/devices/ableton-push-2

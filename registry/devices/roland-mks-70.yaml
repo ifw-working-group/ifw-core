@@ -3,5 +3,8 @@ id: dev_01M9TNAAW1FTDH0PHAYFSZCRTB
 slug: roland-mks-70
 name: Roland MKS-70 Super JX
 manufacturer: roland
+form_factor: rack
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/roland-mks-70

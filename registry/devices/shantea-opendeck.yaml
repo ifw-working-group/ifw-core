@@ -3,6 +3,8 @@ id: dev_01M9TNAAX019CAP26721NCA7W8
 slug: shantea-opendeck
 name: Shantea Controls OpenDeck boards
 manufacturer: shantea-controls
+categories:
+  - controller
 links:
   homepage: https://shanteacontrols.com/
 sources:

@@ -4,6 +4,8 @@ slug: erica-synths-zen-delay
 name: Erica Synths Zen Delay
 manufacturer: erica-synths
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.ericasynths.lv/zen-delay-554/
 sources:

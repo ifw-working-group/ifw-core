@@ -3,6 +3,9 @@ id: dev_01M9TNAASBZPP61FRFWAJRJKCM
 slug: moog-subharmonicon
 name: Moog Music Subharmonicon
 manufacturer: moog-music
+form_factor: desktop
+categories:
+  - synth
 links:
   homepage: https://www.moogmusic.com/synthesizers/subharmonicon/
 sources:

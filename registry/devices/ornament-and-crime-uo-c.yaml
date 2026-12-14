@@ -6,10 +6,12 @@ aliases:
   - uo-c
   - micro-o-c
 manufacturer: ornament-and-crime-open-hardware
+form_factor: eurorack
+categories:
+  - utility
 platform_options:
   - ornament-and-crime
   - ornament-and-crime-t4
-form_factor: eurorack
 links:
   source: https://github.com/jakplugg/uO_c
 sources:

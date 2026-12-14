@@ -2,10 +2,13 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAT79TR58CRMTRYCZMQZ
 slug: nintendo-nes
 name: Nintendo Entertainment System
-manufacturer: nintendo
 aliases:
   - nintendo-famicom
   - famicom
+manufacturer: nintendo
+form_factor: console
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Nintendo_Entertainment_System
 sources:

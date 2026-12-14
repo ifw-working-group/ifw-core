@@ -3,5 +3,7 @@ id: dev_01M9TNAASANA9XM2NNHF710J10
 slug: moog-memorymoog
 name: Moog Music Memorymoog
 manufacturer: moog-music
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/moog-memorymoog

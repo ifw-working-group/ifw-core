@@ -3,6 +3,8 @@ id: dev_01M9TRFTGYGQZ9WMDF8G6CTD5E
 slug: sinco-smc-mixer
 name: SINCO SMC Mixer
 manufacturer: sinco
+categories:
+  - controller
 rebadge_of: m-vave-smc-mixer
 sources:
   - https://altstrument.org/devices/m-vave-smc-mixer

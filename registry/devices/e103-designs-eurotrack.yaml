@@ -3,8 +3,10 @@ id: dev_01M9TNAAKMSXR1AZDBQTG6381M
 slug: e103-designs-eurotrack
 name: E103-designs euroTrack
 manufacturer: e103-designs
-platform: arduino-nano
 form_factor: eurorack
+categories:
+  - utility
+platform: arduino-nano
 links:
   homepage: https://github.com/E103-designs/euroTrack
 sources:

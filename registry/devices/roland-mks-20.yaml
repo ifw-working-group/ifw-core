@@ -3,5 +3,7 @@ id: dev_01M9TNAAW0RQTBDKK9RYHK57SN
 slug: roland-mks-20
 name: Roland MKS-20
 manufacturer: roland
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/roland-mks-20

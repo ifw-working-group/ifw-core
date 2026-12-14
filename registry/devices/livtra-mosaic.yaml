@@ -4,6 +4,8 @@ slug: livtra-mosaic
 name: Livtra Mosaic
 manufacturer: livtra
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://livtramusic.com/products/mosaic
 sources:

@@ -5,8 +5,10 @@ name: Daisy Patch SM
 aliases:
   - daisy-patch-submodule
 manufacturer: electrosmith
+form_factor: board
+categories:
+  - dev-board
 platform: daisy-patch-sm
-form_factor: dev-board
 links:
   docs: https://docs.daisy.audio/hardware/PatchSM/
 sources:

@@ -4,6 +4,9 @@ slug: m-vave-cube-baby
 name: M-VAVE Cube Baby
 manufacturer: m-vave
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://www.cuvave.com/product?id=cube-baby
 sources:

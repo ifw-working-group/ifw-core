@@ -4,6 +4,8 @@ slug: mutable-instruments-grids
 name: Mutable Instruments Grids
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - sequencer
 platform: atmega328p
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/

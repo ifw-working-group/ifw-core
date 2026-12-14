@@ -4,6 +4,8 @@ slug: mutable-instruments-braids
 name: Mutable Instruments Braids
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - synth
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/braids/
 sources:

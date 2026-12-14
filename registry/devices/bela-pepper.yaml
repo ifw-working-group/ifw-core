@@ -3,9 +3,9 @@ id: dev_01M9TNAAJFGN1P5MZANRD9S50C
 slug: bela-pepper
 name: Bela Pepper
 manufacturer: bela
+form_factor: eurorack
 platform: beaglebone-black
 succeeds: bela-salt
-form_factor: eurorack
 links:
   homepage: https://bela.io/products/pepper
 sources:

@@ -3,6 +3,9 @@ id: dev_01M9TNAARGN4QE4GWYG8CNN1H8
 slug: melted-electronics-glitch-boy
 name: Melted Electronics Glitch Boy
 manufacturer: melted-electronics
+categories:
+  - synth
+  - video
 platform: esp32
 links:
   homepage: https://meltedelectronics.com/

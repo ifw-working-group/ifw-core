@@ -3,5 +3,7 @@ id: dev_01M9TNAAGXMEJRE5ZT998W9N0R
 slug: alesis-mmt-8
 name: Alesis MMT-8
 manufacturer: alesis
+categories:
+  - sequencer
 sources:
   - https://altstrument.org/devices/alesis-mmt-8

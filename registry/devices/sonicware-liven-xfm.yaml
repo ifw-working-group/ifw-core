@@ -3,6 +3,8 @@ id: dev_01M9TNAAXP3T8DPG5KB39CVMB9
 slug: sonicware-liven-xfm
 name: Sonicware LIVEN XFM
 manufacturer: sonicware
+categories:
+  - groovebox
 links:
   homepage: https://sonicware.jp/pages/liven-xfm
 sources:

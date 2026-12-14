@@ -4,6 +4,8 @@ slug: cleveland-hothouse
 name: Cleveland Music Co. Hothouse DSP Pedal Kit
 manufacturer: cleveland-music-co
 form_factor: pedal
+categories:
+  - effects
 platform: daisy-seed
 links:
   homepage: https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/

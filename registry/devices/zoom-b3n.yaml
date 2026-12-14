@@ -4,6 +4,8 @@ slug: zoom-b3n
 name: Zoom B3n
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

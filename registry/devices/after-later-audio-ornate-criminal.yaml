@@ -3,7 +3,9 @@ id: dev_01M9TNT224Z7KTNWZSWD7WN797
 slug: after-later-audio-ornate-criminal
 name: After Later Audio Ornate Criminal
 manufacturer: after-later-audio
-platform: ornament-and-crime-t4
 form_factor: eurorack
+categories:
+  - utility
+platform: ornament-and-crime-t4
 sources:
   - https://firmware.phazerville.com/

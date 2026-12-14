@@ -5,8 +5,11 @@ name: 4ms Company Dual Looping Delay
 manufacturer: 4ms-company
 made_with:
   - gary-hall
-platform: stm32f427
 form_factor: eurorack
+categories:
+  - effects
+  - utility
+platform: stm32f427
 links:
   homepage: https://4mscompany.com/dld.php
 sources:

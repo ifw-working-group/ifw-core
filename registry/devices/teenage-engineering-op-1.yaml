@@ -3,6 +3,10 @@ id: dev_01M9TNAAYMJ9ZSS0C9Y46PJ3KF
 slug: teenage-engineering-op-1
 name: Teenage Engineering OP-1 (original)
 manufacturer: teenage-engineering
+categories:
+  - synth
+  - sequencer
+  - sampler
 links:
   homepage: https://teenage.engineering/products/op-1/original
 sources:

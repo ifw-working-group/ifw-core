@@ -4,6 +4,8 @@ slug: mutable-instruments-plaits
 name: Mutable Instruments Plaits
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - synth
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/
 sources:

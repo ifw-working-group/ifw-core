@@ -4,6 +4,9 @@ slug: mutable-instruments-peaks
 name: Mutable Instruments Peaks
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - drum-machine
+  - synth
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/
 sources:

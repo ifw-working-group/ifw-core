@@ -3,8 +3,10 @@ id: dev_01M9TNAARDJ2KPS6W77WPW14NV
 slug: megacommand
 name: MegaCommand
 manufacturer: megacommand-project
+categories:
+  - controller
+  - sequencer
 platform: atmega2560
-form_factor: controller
 links:
   homepage: https://jmamma.github.io/MCL/
 sources:

@@ -4,6 +4,8 @@ slug: 1010music-bluebox
 name: 1010music bluebox (Eurorack edition)
 manufacturer: 1010music
 form_factor: eurorack
+categories:
+  - mixer
 links:
   homepage: https://1010music.com/product/bluebox-eurorack
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAAXGZ0JFQ6QWFYJ1BN3Q
 slug: sonicware-liven-bass-and-beats
 name: Sonicware LIVEN BASS&BEATS
 manufacturer: sonicware
+categories:
+  - groovebox
 links:
   homepage: https://sonicware.jp/pages/liven-bassandbeats
 sources:

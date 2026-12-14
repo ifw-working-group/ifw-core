@@ -5,6 +5,8 @@ name: Fred's Lab Octane
 manufacturer: fred-s-lab
 made_with:
   - sourcebox
+categories:
+  - midi-interface
 links:
   homepage: https://www.fredslab.net/en/octane-hub.php
 sources:

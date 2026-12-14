@@ -3,6 +3,8 @@ id: dev_01M9TNAANF7PAP09XQ1XNKMQSA
 slug: korg-ex-800
 name: Korg EX-800
 manufacturer: korg
+categories:
+  - synth
 variant_of: korg-poly-800
 sources:
   - https://altstrument.org/devices/korg-poly-800

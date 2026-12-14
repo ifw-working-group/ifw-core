@@ -3,6 +3,8 @@ id: dev_01M9TNAAKSSRXTYQWVM9115FZK
 slug: elektron-digitakt
 name: Elektron Digitakt (mk1)
 manufacturer: elektron
+categories:
+  - sampler
 platform: mcf5441x
 links:
   homepage: https://www.elektron.se/explore/digitakt

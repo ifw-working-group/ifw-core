@@ -4,6 +4,8 @@ slug: polyend-tracker-plus
 name: Polyend Tracker+
 manufacturer: polyend
 series: Tracker
+categories:
+  - groovebox
 succeeds: polyend-tracker
 links:
   homepage: https://polyend.com/tracker-plus/

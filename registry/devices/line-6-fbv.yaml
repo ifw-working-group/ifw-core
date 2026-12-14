@@ -3,7 +3,9 @@ id: dev_01M9TNAAP3374QZVCAP8QMEM3W
 slug: line-6-fbv
 name: Line 6 FBV foot controllers
 manufacturer: line-6
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 links:
   homepage: https://line6.com/foot-controllers/
 sources:

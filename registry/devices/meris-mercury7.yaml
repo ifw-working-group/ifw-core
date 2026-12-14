@@ -4,6 +4,8 @@ slug: meris-mercury7
 name: Meris Mercury7
 manufacturer: meris
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://meris.us/product/mercury7-reverb-2/
 sources:

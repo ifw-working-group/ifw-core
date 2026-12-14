@@ -4,6 +4,8 @@ slug: line-6-dl4-mkii
 name: Line 6 DL4 MkII
 manufacturer: line-6
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/effects-pedals/dl4-mkii/
 sources:

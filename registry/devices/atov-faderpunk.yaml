@@ -4,6 +4,8 @@ slug: atov-faderpunk
 name: ATOV Faderpunk
 manufacturer: atov
 form_factor: eurorack
+categories:
+  - controller
 platform: rp2350
 links:
   homepage: https://atov.de/products/faderpunk

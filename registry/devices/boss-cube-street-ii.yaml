@@ -3,6 +3,9 @@ id: dev_01M9TNAAJN6RVD3FWVT9549G0S
 slug: boss-cube-street-ii
 name: Boss CUBE Street II
 manufacturer: boss
+categories:
+  - looper
+  - effects
 links:
   homepage: https://www.boss.info/us/products/cube_street_2/
 sources:

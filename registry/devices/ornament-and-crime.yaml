@@ -5,8 +5,10 @@ name: Ornament & Crime (o_C, mxmxmx)
 aliases:
   - o-c
 manufacturer: ornament-and-crime-open-hardware
-platform: ornament-and-crime
 form_factor: eurorack
+categories:
+  - utility
+platform: ornament-and-crime
 links:
   homepage: https://ornament-and-cri.me/
   source: https://github.com/mxmxmx/O_C

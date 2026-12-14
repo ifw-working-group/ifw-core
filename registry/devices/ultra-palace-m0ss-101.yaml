@@ -3,6 +3,8 @@ id: dev_01M9TNAAZ2Z6WCM91ES7950Q0D
 slug: ultra-palace-m0ss-101
 name: Ultra Palace M0SS-101
 manufacturer: ultra-palace
+categories:
+  - synth
 platform: bl616
 links:
   homepage: https://www.ultrapalace.com/product-page/m0ss-101

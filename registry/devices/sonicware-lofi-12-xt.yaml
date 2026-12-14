@@ -3,6 +3,9 @@ id: dev_01M9TNAAXQDBDXV07MBGCKGFCH
 slug: sonicware-lofi-12-xt
 name: Sonicware Lofi-12 XT
 manufacturer: sonicware
+categories:
+  - sampler
+  - sequencer
 links:
   homepage: https://sonicware.jp/pages/lofi12xt
 sources:

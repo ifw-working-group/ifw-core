@@ -3,6 +3,8 @@ id: dev_01M9TNAANBNQ3QSA1RARNZM623
 slug: korg-ms2000
 name: Korg MS2000
 manufacturer: korg
+categories:
+  - synth
 links:
   homepage: https://www.korg.com/de/products/synthesizers/ms2000/
 sources:

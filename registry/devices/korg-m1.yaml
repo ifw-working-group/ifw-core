@@ -3,6 +3,11 @@ id: dev_01M9TNAAN7B3HQTM1E0DPRJRPS
 slug: korg-m1
 name: Korg M1
 manufacturer: korg
+form_factor: keyboard
+categories:
+  - synth
+  - sequencer
+  - effects
 links:
   homepage: https://www.korg.com/de/products/synthesizers/m1/
 sources:

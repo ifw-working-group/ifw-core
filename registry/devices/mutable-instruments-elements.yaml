@@ -4,6 +4,8 @@ slug: mutable-instruments-elements
 name: Mutable Instruments Elements
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - synth
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/
 sources:

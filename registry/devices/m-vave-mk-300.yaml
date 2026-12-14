@@ -4,6 +4,10 @@ slug: m-vave-mk-300
 name: M-VAVE MK-300
 manufacturer: m-vave
 form_factor: pedal
+categories:
+  - effects
+  - looper
+  - amp-modeler
 links:
   homepage: https://www.m-vave.com/product.html?id=mk-300
 sources:

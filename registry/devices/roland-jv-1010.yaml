@@ -3,6 +3,9 @@ id: dev_01M9TNAAVWG42KHEW06AJR20TT
 slug: roland-jv-1010
 name: Roland JV-1010
 manufacturer: roland
+form_factor: rack
+categories:
+  - synth
 links:
   homepage: https://www.roland.com/global/products/jv-1010/
 sources:

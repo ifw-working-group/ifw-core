@@ -3,7 +3,10 @@ id: dev_01M9TNAAPJE3KWNSSPK4Z2J8MB
 slug: line-6-pod-pro
 name: Line 6 POD Pro
 manufacturer: line-6
-form_factor: pedal
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://line6.com/legacy/
 sources:

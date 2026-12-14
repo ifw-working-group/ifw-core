@@ -4,8 +4,8 @@ slug: zoom-ms-60b-plus
 name: Zoom MS-60B+
 manufacturer: zoom
 series: MultiStomp
-variant_of: zoom-ms-60b
 form_factor: pedal
+variant_of: zoom-ms-60b
 sources:
   - https://github.com/mungewell/zoom-zt2
 notes: Only partly supported by the ZD2 tools.

@@ -3,6 +3,8 @@ id: dev_01M9TNAAM5ASKX9PGVWYHGCRW9
 slug: elektron-syntakt
 name: Elektron Syntakt
 manufacturer: elektron
+categories:
+  - groovebox
 platform: mcf5441x
 processors:
   - platform: mcf5441x

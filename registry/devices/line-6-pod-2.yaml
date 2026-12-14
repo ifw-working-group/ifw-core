@@ -4,6 +4,8 @@ slug: line-6-pod-2
 name: Line 6 POD 2.0
 manufacturer: line-6
 form_factor: pedal
+categories:
+  - effects
 variant_of: line-6-pod
 links:
   homepage: https://line6.com/legacy/

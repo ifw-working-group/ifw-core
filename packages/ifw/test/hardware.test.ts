@@ -35,7 +35,7 @@ const BASE: Rec[] = [
   { type: 'mfr', n: 0, slug: 'acme' },
   { type: 'plt', n: 0, slug: 'rp2040', kind: 'soc' },
   { type: 'plt', n: 1, slug: 'acme-board', aliases: ['ab'], kind: 'board', based_on: 'rp2040', manufacturer: 'acme' },
-  { type: 'dev', n: 0, slug: 'acme-board', aliases: ['ab'], manufacturer: 'acme', platform: 'acme-board', form_factor: 'dev-board' },
+  { type: 'dev', n: 0, slug: 'acme-board', aliases: ['ab'], manufacturer: 'acme', platform: 'acme-board', form_factor: 'board' },
   { type: 'dev', n: 1, slug: 'acme-synth', manufacturer: 'acme', aliases: ['synth-one'], platform: 'rp2040' },
   { type: 'dev', n: 2, slug: 'acme-synth-mk2', manufacturer: 'acme', variant_of: 'acme-synth' },
   { type: 'dev', n: 3, slug: 'acme-old', manufacturer: 'acme', replaced_by: 'acme-synth' },
@@ -405,8 +405,16 @@ describe('ifw hardware', () => {
     assert.match(r.stdout, /devices\n[\s\S]*\n\s+daisy-field [\s\S]*\n\s+daisy-seed /);
     // Devices built on a Daisy platform match too.
     assert.match(r.stdout, /noise-engineering-versio/);
-    assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; on daisy-seed/);
+    assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; board; dev-board; on daisy-seed/);
     assert.match(r.stdout, /platforms\n[\s\S]*daisy-patch-sm/);
+  });
+
+  test('shows form factor and categories, and filters by them', () => {
+    assert.match(cli(['hardware', 'korg-prologue']).stdout, /by korg; keyboard; synth/);
+    const pedals = cli(['hardware', '--form', 'pedal', '--category', 'controller']).stdout;
+    assert.match(pedals, /devices\n/);
+    assert.doesNotMatch(pedals, /platforms|manufacturers/);
+    for (const line of pedals.split('\n').filter((l) => /^ {4,}by /.test(l))) assert.match(line, /pedal; [a-z-, ]*controller/);
   });
 
   test('shows relations', () => {

@@ -3,6 +3,9 @@ id: dev_01M9TNAAJ4HEYVSTJPYWS26S3F
 slug: behringer-model-d
 name: Behringer Model D
 manufacturer: behringer
+form_factor: desktop
+categories:
+  - synth
 links:
   homepage: https://www.behringer.com/en/products/0718-AAC
 sources:

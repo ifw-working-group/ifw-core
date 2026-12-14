@@ -3,6 +3,8 @@ id: dev_01M9TNAAM3CX0A0Z6NRRZDC7XB
 slug: elektron-octatrack
 name: Elektron Octatrack
 manufacturer: elektron
+categories:
+  - sampler
 processors:
   - name: NXP ColdFire
     role: main

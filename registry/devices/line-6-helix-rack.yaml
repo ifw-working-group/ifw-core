@@ -4,7 +4,10 @@ slug: line-6-helix-rack
 name: Line 6 Helix Rack
 manufacturer: line-6
 series: HX
-form_factor: pedal
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://line6.com/helix/
 sources:

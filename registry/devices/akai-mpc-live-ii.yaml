@@ -4,6 +4,8 @@ slug: akai-mpc-live-ii
 name: Akai MPC Live II
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 variant_of: akai-mpc-live
 links:
   homepage: https://www.akaipro.com/products/collections/mpc/

@@ -4,6 +4,8 @@ slug: super-synthesis-2opfm
 name: Super Synthesis 2OPFM
 manufacturer: super-synthesis
 form_factor: eurorack
+categories:
+  - synth
 platform: stm32g431
 links:
   homepage: https://www.supersynthesis.com/products/2opfm

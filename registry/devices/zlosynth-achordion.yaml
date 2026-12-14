@@ -4,6 +4,8 @@ slug: zlosynth-achordion
 name: Zlosynth Achordion
 manufacturer: zlosynth
 form_factor: eurorack
+categories:
+  - synth
 platform: daisy-patch-sm
 links:
   homepage: https://zlosynth.com/achordion

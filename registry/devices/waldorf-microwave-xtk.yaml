@@ -3,6 +3,8 @@ id: dev_01M9TNAAZG8Y7Y67ZDK1K029V8
 slug: waldorf-microwave-xtk
 name: Waldorf Microwave XTk
 manufacturer: waldorf
+categories:
+  - synth
 variant_of: waldorf-microwave-xt
 links:
   homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/

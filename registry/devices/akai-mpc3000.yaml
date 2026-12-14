@@ -6,6 +6,9 @@ manufacturer: akai-professional
 made_with:
   - roger-linn
 series: MPC
+categories:
+  - sampler
+  - sequencer
 sources:
   - https://altstrument.org/devices/akai-mpc3000
   - https://web.archive.org/web/20081229001201/http://www.akaipro.com/mpc3000

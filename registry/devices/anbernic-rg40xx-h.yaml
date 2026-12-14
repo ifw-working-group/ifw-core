@@ -4,6 +4,8 @@ slug: anbernic-rg40xx-h
 name: Anbernic RG40XX H
 manufacturer: anbernic
 form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://win.anbernic.com/product/439.html
 sources:

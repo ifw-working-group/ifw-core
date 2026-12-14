@@ -3,6 +3,9 @@ id: dev_01M9TNAATMAPX55EFBX21694BV
 slug: novation-summit
 name: Novation Summit
 manufacturer: novation
+form_factor: keyboard
+categories:
+  - synth
 links:
   homepage: https://novationmusic.com/products/summit
 sources:

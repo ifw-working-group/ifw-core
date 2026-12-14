@@ -4,6 +4,9 @@ slug: making-sound-machines-stolperbeats
 name: Making Sound Machines Stolperbeats
 manufacturer: making-sound-machines
 form_factor: eurorack
+categories:
+  - sequencer
+  - utility
 links:
   homepage: https://makingsoundmachines.com/stolperbeats/
 sources:

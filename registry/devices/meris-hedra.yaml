@@ -4,6 +4,9 @@ slug: meris-hedra
 name: Meris Hedra
 manufacturer: meris
 form_factor: pedal
+categories:
+  - effects
+  - synth
 links:
   homepage: https://meris.us/product/hedra-pedal/
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAAG4MFNFR0NJS48QZCBR
 slug: akai-force
 name: Akai Professional Force
 manufacturer: akai-professional
+categories:
+  - groovebox
 links:
   homepage: https://www.akaipro.com/force/
 sources:

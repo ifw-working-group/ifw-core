@@ -4,6 +4,8 @@ slug: bela-gliss
 name: Bela Gliss
 manufacturer: bela
 form_factor: eurorack
+categories:
+  - controller
 platform: stm32g491
 links:
   homepage: https://bela.io/products/gliss

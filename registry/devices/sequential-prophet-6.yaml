@@ -3,6 +3,8 @@ id: dev_01M9TNAAWS2DX41D8S8250JATP
 slug: sequential-prophet-6
 name: Sequential Circuits Prophet-6
 manufacturer: sequential-circuits
+categories:
+  - synth
 links:
   homepage: https://sequential.com/modern-analog/prophet-6/
 sources:

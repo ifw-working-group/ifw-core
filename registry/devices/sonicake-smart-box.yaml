@@ -4,6 +4,9 @@ slug: sonicake-smart-box
 name: Sonicake Smart Box
 manufacturer: sonicake
 form_factor: pedal
+categories:
+  - effects
+  - looper
 links:
   homepage: https://www.sonicake.com/products/smart-box
 sources:

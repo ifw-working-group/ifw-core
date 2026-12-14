@@ -3,6 +3,8 @@ id: dev_01M9TNAAZFXXZVKVQT663YSS35
 slug: waldorf-microwave-xt
 name: Waldorf Microwave XT
 manufacturer: waldorf
+categories:
+  - synth
 links:
   homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
 sources:

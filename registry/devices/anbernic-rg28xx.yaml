@@ -4,6 +4,8 @@ slug: anbernic-rg28xx
 name: Anbernic RG28XX
 manufacturer: anbernic
 form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://anbernic.com/products/rg28xx
 sources:

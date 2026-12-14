@@ -84,7 +84,17 @@
       }
     },
     "form_factor": {
-      "enum": ["eurorack", "desktop", "keyboard", "pedal", "controller", "handheld", "dev-board", "programmer", "other"]
+      "description": "The device's physical form, not what it does (that is `categories`). eurorack: a 3U Eurorack module. eurorack-1u: a 1U Eurorack tile (Intellijel or Pulp Logic format). modular-5u: a 5U (MU or Dotcom) module. buchla, serge: modules in those formats. desktop: a tabletop unit or module. keyboard: built around a playable keyboard. rack: a 19-inch rack unit, full or half width. pedal: a stompbox or floor unit worked by foot. handheld: held in the hand to play or use. console: a home games console. amplifier: a guitar or bass amplifier, combo or head. guitar: a guitar or bass. board: a bare circuit board, a development board or a kit's board. other: anything else.",
+      "enum": ["eurorack", "eurorack-1u", "modular-5u", "buchla", "serge", "desktop", "keyboard", "rack", "pedal", "handheld", "console", "amplifier", "guitar", "board", "other"]
+    },
+    "categories": {
+      "description": "What the device does, as many as apply. synth: makes sound from oscillators or models. sampler: records and plays back samples. drum-machine: makes and sequences drum sounds. groovebox: an all-in-one sequencer with its own sound sources. sequencer: sequences other instruments. effects: processes audio. amp-modeler: models amplifiers and cabinets. amplifier: amplifies an instrument. looper: records and loops audio live. controller: sends control (MIDI, CV, OSC) to other gear. mixer: mixes audio. audio-interface: carries audio to and from a computer. midi-interface: routes or converts MIDI. utility: CV, gate, clock or other modular utility. video: makes or processes video. game-console: runs games and homebrew. dev-board: a board for writing your own firmware. programmer: flashes or debugs other hardware.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["synth", "sampler", "drum-machine", "groovebox", "sequencer", "effects", "amp-modeler", "amplifier", "looper", "controller", "mixer", "audio-interface", "midi-interface", "utility", "video", "game-console", "dev-board", "programmer"]
+      }
     },
     "released": { "description": "Year of first release.", "type": "integer", "minimum": 1950, "maximum": 2100 },
     "refs": {

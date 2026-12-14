@@ -5,6 +5,8 @@ name: Line 6 HX Stomp XL
 manufacturer: line-6
 series: HX
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/hx-stomp-xl/
 sources:

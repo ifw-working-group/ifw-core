@@ -3,6 +3,8 @@ id: dev_01M9TNAANXHH51H9S4FWKA8202
 slug: lexicon-pcm-70
 name: Lexicon PCM 70
 manufacturer: lexicon
+categories:
+  - effects
 links:
   homepage: https://lexiconpro.com/en/products/pcm70
 sources:

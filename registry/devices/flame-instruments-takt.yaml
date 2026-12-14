@@ -4,6 +4,8 @@ slug: flame-instruments-takt
 name: Flame Instruments TAKT
 manufacturer: flame-instruments
 form_factor: eurorack
+categories:
+  - sequencer
 links:
   homepage: https://www.flame-instruments.de/flame2/instruments_modular.html#takt
 sources:

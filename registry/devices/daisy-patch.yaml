@@ -4,10 +4,12 @@ slug: daisy-patch
 name: Daisy Patch
 aliases:
   - electrosmith-daisy-patch
-manufacturer: electrosmith
-platform: daisy-seed
-form_factor: eurorack
 status: discontinued
+manufacturer: electrosmith
+form_factor: eurorack
+categories:
+  - dev-board
+platform: daisy-seed
 links:
   docs: https://docs.daisy.audio/product/Daisy-Patch/
 sources:

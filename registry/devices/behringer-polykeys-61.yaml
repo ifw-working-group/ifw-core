@@ -3,6 +3,8 @@ id: dev_01M9TNAAJ6YYENMVP3D6VF3VCA
 slug: behringer-polykeys-61
 name: Behringer Polykeys 61
 manufacturer: behringer
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
 sources:
   - https://altstrument.org/devices/behringer-polykeys-61

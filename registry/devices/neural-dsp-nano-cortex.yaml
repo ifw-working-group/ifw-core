@@ -4,6 +4,9 @@ slug: neural-dsp-nano-cortex
 name: Neural DSP Nano Cortex
 manufacturer: neural-dsp
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://neuraldsp.com/nano-cortex
 sources:

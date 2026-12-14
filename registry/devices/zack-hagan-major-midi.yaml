@@ -4,6 +4,8 @@ slug: zack-hagan-major-midi
 name: Zack Hagan Major MIDI
 manufacturer: zack-hagan
 form_factor: eurorack
+categories:
+  - synth
 platform: daisy-patch-sm
 links:
   homepage: https://zackhagan.com/major-midi/

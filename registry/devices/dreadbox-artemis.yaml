@@ -3,6 +3,9 @@ id: dev_01M9TNAAKJ9Q3TQJSDF6R1A3HN
 slug: dreadbox-artemis
 name: Dreadbox Artemis
 manufacturer: dreadbox
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://dreadbox-fx.com/artemis/
 sources:

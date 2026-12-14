@@ -3,6 +3,8 @@ id: dev_01M9TNAAN4W4DBNQ2WRD2SPRXR
 slug: korg-electribe-2
 name: Korg Electribe 2
 manufacturer: korg
+categories:
+  - groovebox
 processors:
   - name: TI Sitara
     role: main

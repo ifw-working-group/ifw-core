@@ -3,6 +3,9 @@ id: dev_01M9TNAAXD32AFG36WKQGY9H65
 slug: sonicware-elz-1-play
 name: Sonicware ELZ_1 play
 manufacturer: sonicware
+categories:
+  - synth
+  - looper
 links:
   homepage: https://sonicware.jp/pages/elz_1-play
 sources:

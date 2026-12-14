@@ -3,5 +3,8 @@ id: dev_01M9TNAAT48QE6FD4868BTP8F7
 slug: nintendo-ds
 name: Nintendo DS
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/nintendo-ds

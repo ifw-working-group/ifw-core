@@ -3,6 +3,8 @@ id: dev_01M9TNAAJYA5JAJM5EK3RYN6W7
 slug: chase-bliss-chompi
 name: Chase Bliss CHOMPI
 manufacturer: chase-bliss
+categories:
+  - sampler
 platform: daisy-seed
 links:
   homepage: https://www.chompiclub.com

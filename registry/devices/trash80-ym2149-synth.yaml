@@ -3,5 +3,7 @@ id: dev_01M9TNAAZ04P899PJJ7VPW72X1
 slug: trash80-ym2149-synth
 name: trash80 YM2149 Synth
 manufacturer: trash80
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/trash80-ym2149-synth

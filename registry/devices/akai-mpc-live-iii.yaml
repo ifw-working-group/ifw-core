@@ -6,6 +6,8 @@ aliases:
   - akai-mpc-live-3
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 variant_of: akai-mpc-live
 released: 2025
 links:

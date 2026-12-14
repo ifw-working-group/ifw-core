@@ -3,6 +3,8 @@ id: dev_01M9TNAAKTAHD4101NN1FF29BE
 slug: elektron-digitakt-ii
 name: Elektron Digitakt II
 manufacturer: elektron
+categories:
+  - sampler
 processors:
   - name: NXP ColdFire
     role: main

@@ -4,6 +4,8 @@ slug: shore-pine-sound-systems-amyboard
 name: Shore Pine Sound Systems AMYboard
 manufacturer: shore-pine-sound-systems
 form_factor: eurorack
+categories:
+  - synth
 platform: esp32-s3
 links:
   homepage: https://www.amyboard.com/

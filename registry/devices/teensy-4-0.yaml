@@ -5,8 +5,10 @@ name: Teensy 4.0
 aliases:
   - teensy40
 manufacturer: pjrc
+form_factor: board
+categories:
+  - dev-board
 platform: teensy-4-0
-form_factor: dev-board
 links:
   homepage: https://www.pjrc.com/store/teensy40.html
 sources:

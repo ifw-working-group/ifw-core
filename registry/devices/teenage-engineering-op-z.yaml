@@ -3,6 +3,9 @@ id: dev_01M9TNAAYQAPV2Q1FHTPM3WQVA
 slug: teenage-engineering-op-z
 name: Teenage Engineering OP-Z
 manufacturer: teenage-engineering
+categories:
+  - groovebox
+  - video
 links:
   homepage: https://teenage.engineering/products/op-z
 sources:

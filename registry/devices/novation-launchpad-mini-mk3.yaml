@@ -3,7 +3,9 @@ id: dev_01M9TNAATHMM1A9MGYJ9PRRVVQ
 slug: novation-launchpad-mini-mk3
 name: Novation Launchpad Mini MK3
 manufacturer: novation
-form_factor: controller
+form_factor: desktop
+categories:
+  - controller
 links:
   homepage: https://novationmusic.com/products/launchpad-x
 sources:

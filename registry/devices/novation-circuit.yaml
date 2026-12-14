@@ -3,6 +3,8 @@ id: dev_01M9TNAATC3XBP0ERJKGP7CXTE
 slug: novation-circuit
 name: Novation Circuit
 manufacturer: novation
+categories:
+  - groovebox
 processors:
   - name: Motorola DSP56300-family DSP
     role: dsp

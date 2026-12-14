@@ -4,6 +4,8 @@ slug: wmd-clutch
 name: WMD Clutch
 manufacturer: wmd
 form_factor: eurorack
+categories:
+  - sampler
 links:
   homepage: https://www.wmdevices.com/products/clutch
 sources:

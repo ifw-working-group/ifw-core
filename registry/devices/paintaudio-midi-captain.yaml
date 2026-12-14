@@ -3,7 +3,9 @@ id: dev_01M9TNAATW8AHKRZ4FC213V3E6
 slug: paintaudio-midi-captain
 name: PaintAudio MIDI Captain (10 switches)
 manufacturer: paintaudio
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 links:
   homepage: https://paintaudio.com/
 sources:

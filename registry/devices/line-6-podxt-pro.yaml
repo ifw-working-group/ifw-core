@@ -4,7 +4,10 @@ slug: line-6-podxt-pro
 name: Line 6 PODxt Pro
 manufacturer: line-6
 series: PODxt
-form_factor: pedal
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://line6.com/legacy/
 sources:

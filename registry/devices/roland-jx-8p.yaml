@@ -3,5 +3,8 @@ id: dev_01M9TNAAVYBWYNB9NH1XM3Z8YX
 slug: roland-jx-8p
 name: Roland JX-8P
 manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/roland-jx-8p

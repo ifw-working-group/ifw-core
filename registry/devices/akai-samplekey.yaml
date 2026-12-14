@@ -3,5 +3,7 @@ id: dev_01M9TNAAGSF6T5SETYQPQJEZET
 slug: akai-samplekey
 name: Akai Professional SampleKey
 manufacturer: akai-professional
+categories:
+  - sampler
 sources:
   - https://altstrument.org/devices/akai-samplekey

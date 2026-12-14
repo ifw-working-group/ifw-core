@@ -5,9 +5,9 @@ name: bpcmusic TELEXo (TXo)
 aliases:
   - bpcmusic-txo
 manufacturer: brendon-cassidy-bpcmusic
+form_factor: eurorack
 expands:
   - monome-teletype
-form_factor: eurorack
 links:
   homepage: https://github.com/bpcmusic/telex
 sources:

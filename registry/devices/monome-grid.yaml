@@ -3,7 +3,8 @@ id: dev_01M9TNAAS16CRKTMD23MX6DX3D
 slug: monome-grid
 name: monome grid
 manufacturer: monome
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://monome.org/docs/grid/
 sources:

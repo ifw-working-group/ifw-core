@@ -3,6 +3,8 @@ id: dev_01M9TNAAKR08NR5YHD2HFNC8AW
 slug: elektron-analog-rytm-mkii
 name: Elektron Analog Rytm MKII
 manufacturer: elektron
+categories:
+  - drum-machine
 platform: mcf5441x
 variant_of: elektron-analog-rytm
 links:

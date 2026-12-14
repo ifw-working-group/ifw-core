@@ -3,6 +3,9 @@ id: dev_01M9TNAAHQF20CMHH1EHJQ6N8S
 slug: axs-instruments-drm
 name: .axs instruments DRM
 manufacturer: axs-instruments
+categories:
+  - drum-machine
+  - synth
 platform: daisy-seed
 sources:
   - https://altstrument.org/devices/axs-instruments-drm

@@ -3,6 +3,8 @@ id: dev_01M9TNAAQ33KX2CKRDB9HZW036
 slug: line-6-spider-jam
 name: Line 6 Spider Jam
 manufacturer: line-6
+categories:
+  - looper
 links:
   homepage: https://line6.com/
 sources:

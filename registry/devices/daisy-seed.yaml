@@ -5,8 +5,10 @@ name: Daisy Seed
 aliases:
   - electrosmith-daisy-seed
 manufacturer: electrosmith
+form_factor: board
+categories:
+  - dev-board
 platform: daisy-seed
-form_factor: dev-board
 links:
   homepage: https://daisy.audio/
   docs: https://docs.daisy.audio/hardware/Seed/

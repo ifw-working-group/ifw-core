@@ -3,6 +3,7 @@ id: dev_01M9TNAAR58F29A8BH5KMSB8R2
 slug: m5stack-tab5
 name: M5Stack Tab5
 manufacturer: m5stack
+form_factor: handheld
 platform: esp32-p4
 processors:
   - platform: esp32-c6

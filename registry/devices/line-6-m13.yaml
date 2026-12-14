@@ -4,6 +4,8 @@ slug: line-6-m13
 name: Line 6 M13
 manufacturer: line-6
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/legacy/
 sources:

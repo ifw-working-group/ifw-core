@@ -4,6 +4,8 @@ slug: meris-ottobit-jr
 name: Meris Ottobit Jr.
 manufacturer: meris
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://meris.us/product/ottobit-jr/
 sources:

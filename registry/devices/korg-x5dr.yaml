@@ -3,6 +3,8 @@ id: dev_01M9TNAANVJPABX04GMAQM8ECE
 slug: korg-x5dr
 name: Korg X5DR
 manufacturer: korg
+categories:
+  - synth
 links:
   homepage: https://www.korg.com/us/support/download/product/1/234/
 sources:

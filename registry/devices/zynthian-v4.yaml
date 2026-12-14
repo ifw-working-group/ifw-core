@@ -3,6 +3,10 @@ id: dev_01M9TNAB0NB3B76B1B328HMVFZ
 slug: zynthian-v4
 name: Zynthian V4
 manufacturer: zynthian
+categories:
+  - sampler
+  - effects
+  - synth
 platform: raspberry-pi-4-model-b
 links:
   homepage: https://zynthian.org/

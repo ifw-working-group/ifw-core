@@ -3,7 +3,10 @@ id: dev_01M9TNAAH9NVNQ201ZMK07EPGN
 slug: arturia-keystep-37
 name: Arturia KeyStep 37
 manufacturer: arturia
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
+  - sequencer
 links:
   homepage: https://www.arturia.com/support/downloads-manuals/product/keystep-37
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAAZNR9AGJ77AJ67GMEEZ
 slug: xiphonics-picotracker
 name: xiphonics picoTracker
 manufacturer: xiphonics
+categories:
+  - groovebox
 platform: rp2040
 links:
   homepage: https://xiphonics.com/products/picotracker-pcb-kit

@@ -3,7 +3,8 @@ id: dev_01M9TNAAQYDQDMDMXB36X3D51N
 slug: m-vave-smc-pad-pocket
 name: M-VAVE SMC-PAD Pocket
 manufacturer: m-vave
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.m-vave.com/product?id=smc-pad-pocket
 sources:

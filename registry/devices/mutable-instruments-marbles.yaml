@@ -4,6 +4,8 @@ slug: mutable-instruments-marbles
 name: Mutable Instruments Marbles
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - sampler
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/
 sources:

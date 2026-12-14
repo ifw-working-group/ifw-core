@@ -4,6 +4,9 @@ slug: chase-bliss-mood-mkii
 name: Chase Bliss MOOD MKII
 manufacturer: chase-bliss
 form_factor: pedal
+categories:
+  - effects
+  - looper
 links:
   homepage: https://www.chasebliss.com/mood-mkii
 sources:

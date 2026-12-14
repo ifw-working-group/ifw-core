@@ -3,6 +3,9 @@ id: dev_01M9TNAAKWG2KVCBGCEZDF5977
 slug: elektron-digitone-keys
 name: Elektron Digitone Keys
 manufacturer: elektron
+form_factor: keyboard
+categories:
+  - synth
 platform: mcf5441x
 processors:
   - platform: mcf5441x

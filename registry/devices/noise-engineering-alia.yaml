@@ -4,6 +4,8 @@ slug: noise-engineering-alia
 name: Noise Engineering Alia
 manufacturer: noise-engineering
 form_factor: eurorack
+categories:
+  - synth
 platform: daisy-seed
 links:
   homepage: https://noiseengineering.us/pages/world-of-alia

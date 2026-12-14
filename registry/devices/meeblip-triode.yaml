@@ -3,6 +3,8 @@ id: dev_01M9TNAARC86NNP4QVYXNY73C2
 slug: meeblip-triode
 name: MeeBlip triode
 manufacturer: meeblip
+categories:
+  - synth
 links:
   homepage: https://meeblip.com/
 sources:

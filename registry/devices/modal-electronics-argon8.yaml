@@ -3,6 +3,9 @@ id: dev_01M9TNAARSC48GJWV6GYVN6YHZ
 slug: modal-electronics-argon8
 name: Modal Electronics Argon8
 manufacturer: modal-electronics
+form_factor: keyboard
+categories:
+  - synth
 links:
   homepage: https://modalelectronics.com/argon8/
 sources:

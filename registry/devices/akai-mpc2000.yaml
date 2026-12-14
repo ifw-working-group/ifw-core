@@ -4,5 +4,8 @@ slug: akai-mpc2000
 name: Akai MPC2000
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
+  - sequencer
 sources:
   - https://altstrument.org/devices/akai-mpc2000

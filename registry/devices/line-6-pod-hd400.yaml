@@ -5,6 +5,9 @@ name: Line 6 POD HD400
 manufacturer: line-6
 series: POD HD
 form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
 links:
   homepage: https://line6.com/legacy/
 sources:

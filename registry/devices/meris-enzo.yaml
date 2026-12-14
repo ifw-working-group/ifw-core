@@ -4,6 +4,9 @@ slug: meris-enzo
 name: Meris Enzo
 manufacturer: meris
 form_factor: pedal
+categories:
+  - effects
+  - synth
 links:
   homepage: https://meris.us/product/enzo/
 sources:

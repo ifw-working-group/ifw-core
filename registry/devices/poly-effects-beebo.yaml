@@ -4,6 +4,9 @@ slug: poly-effects-beebo
 name: Poly Effects Beebo
 manufacturer: poly-effects
 form_factor: pedal
+categories:
+  - effects
+  - synth
 links:
   homepage: https://www.polyeffects.com/polyeffects/p/beebo
 sources:

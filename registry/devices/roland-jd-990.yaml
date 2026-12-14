@@ -3,5 +3,7 @@ id: dev_01M9TNAAVTKEEA0C5SR6NRG19J
 slug: roland-jd-990
 name: Roland JD-990
 manufacturer: roland
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/roland-jd-990

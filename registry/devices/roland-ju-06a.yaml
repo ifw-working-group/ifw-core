@@ -4,6 +4,9 @@ slug: roland-ju-06a
 name: Roland JU-06A
 manufacturer: roland
 series: Boutique
+categories:
+  - synth
+  - drum-machine
 variant_of: roland-ju-06
 links:
   homepage: https://www.roland.com/global/categories/boutique/

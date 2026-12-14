@@ -3,6 +3,8 @@ id: dev_01M9TNAAQ4PSWB5BADYHMQAHZ6
 slug: line-6-jm4-looper
 name: Line 6 JM4 Looper
 manufacturer: line-6
+categories:
+  - looper
 links:
   homepage: https://line6.com/
 sources:

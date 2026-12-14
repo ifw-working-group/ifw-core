@@ -3,8 +3,10 @@ id: dev_01M9TM65KDDQYQCZDDKFQNNM67
 slug: daisy-pod
 name: Daisy Pod
 manufacturer: electrosmith
+form_factor: board
+categories:
+  - dev-board
 platform: daisy-seed
-form_factor: dev-board
 links:
   homepage: https://daisy.audio/products/pod
   docs: https://docs.daisy.audio/product/Daisy-Pod/

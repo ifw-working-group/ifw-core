@@ -4,6 +4,8 @@ slug: flame-instruments-fire
 name: Flame Instruments FIRE
 manufacturer: flame-instruments
 form_factor: eurorack
+categories:
+  - synth
 links:
   homepage: https://www.flame-instruments.de/flame2/instruments_modular.html#fire
 sources:

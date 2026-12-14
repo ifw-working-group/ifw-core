@@ -3,6 +3,9 @@ id: dev_01M9TNAAXX2X5AQ50KXX0264DR
 slug: sony-psp
 name: Sony PSP
 manufacturer: sony
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/PlayStation_Portable
 sources:

@@ -4,6 +4,8 @@ slug: 1010music-bitbox-micro
 name: 1010music Bitbox Micro
 manufacturer: 1010music
 form_factor: eurorack
+categories:
+  - sampler
 links:
   homepage: https://1010music.com/product/bitbox-micro
 sources:

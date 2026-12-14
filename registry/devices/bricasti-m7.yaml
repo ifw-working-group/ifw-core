@@ -3,6 +3,8 @@ id: dev_01M9TNAAJR2MKH8KHRSP8HSQ1R
 slug: bricasti-m7
 name: Bricasti Design M7
 manufacturer: bricasti-design
+categories:
+  - effects
 links:
   homepage: https://www.bricasti.com/en/pro/m7.php
 sources:

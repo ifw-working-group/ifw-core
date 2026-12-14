@@ -3,6 +3,9 @@ id: dev_01M9TNAAWKA3AZWRAMV8JWE35R
 slug: roland-vs-840ex
 name: Roland VS-840EX
 manufacturer: roland
+form_factor: desktop
+categories:
+  - effects
 links:
   homepage: https://www.roland.com/global/products/vs-840ex/
 sources:

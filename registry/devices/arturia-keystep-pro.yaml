@@ -3,7 +3,10 @@ id: dev_01M9TNAAHA44QC541HDS1R1KYK
 slug: arturia-keystep-pro
 name: Arturia KeyStep Pro
 manufacturer: arturia
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
+  - sequencer
 links:
   homepage: https://www.arturia.com/products/hybrid-synths/keystep-pro/overview
 sources:

@@ -3,6 +3,9 @@ id: dev_01M9TNAAJCXHV6JNCJKRN4ZYSG
 slug: bela-mini
 name: Bela Mini
 manufacturer: bela
+form_factor: board
+categories:
+  - dev-board
 platform: pocketbeagle
 links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/

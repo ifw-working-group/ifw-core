@@ -4,6 +4,9 @@ slug: korg-volca-fm
 name: Korg volca fm
 manufacturer: korg
 series: volca
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://www.korg.com/us/products/dj/volca_fm/
 sources:

@@ -3,6 +3,7 @@ id: dev_01M9TNAAS4HYKJWK2Z2J49CBF1
 slug: monome-norns-shield
 name: monome norns shield
 manufacturer: monome
+form_factor: board
 platform_options:
   - raspberry-pi-3-model-b
   - raspberry-pi-3-model-b-plus

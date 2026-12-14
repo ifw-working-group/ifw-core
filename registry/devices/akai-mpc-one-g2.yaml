@@ -6,6 +6,8 @@ aliases:
   - akai-mpc-one-gen-2
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 variant_of: akai-mpc-one
 released: 2026
 links:

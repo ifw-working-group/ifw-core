@@ -6,6 +6,8 @@ manufacturer: teenage-engineering
 made_with:
   - capcom
 series: Pocket Operator
+categories:
+  - sampler
 variant_of: teenage-engineering-po-33
 links:
   homepage: https://teenage.engineering/store/po-133-street-fighter

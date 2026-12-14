@@ -3,5 +3,8 @@ id: dev_01M9TNAAT3PPVQA2GCEV4BCTAM
 slug: nintendo-3ds
 name: Nintendo 3DS
 manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/nintendo-3ds

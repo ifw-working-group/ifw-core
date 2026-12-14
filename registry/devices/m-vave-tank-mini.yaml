@@ -4,6 +4,8 @@ slug: m-vave-tank-mini
 name: M-VAVE Tank Mini
 manufacturer: m-vave
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.cuvave.com/product?id=tank-mini
 sources:

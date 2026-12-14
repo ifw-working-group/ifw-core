@@ -3,7 +3,8 @@ id: dev_01M9TNAAMXER6ZDVZ5MN7495VW
 slug: irijule-theoryboard-thy333
 name: Irijule TheoryBoard THY333
 manufacturer: irijule
-form_factor: controller
+categories:
+  - controller
 platform: stm32f407
 links:
   homepage: https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy

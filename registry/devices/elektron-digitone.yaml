@@ -3,6 +3,8 @@ id: dev_01M9TNAAKVGAP5BYB5BA58Q98V
 slug: elektron-digitone
 name: Elektron Digitone
 manufacturer: elektron
+categories:
+  - synth
 platform: mcf5441x
 processors:
   - platform: mcf5441x

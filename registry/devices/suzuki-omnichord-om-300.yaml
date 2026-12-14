@@ -4,6 +4,8 @@ slug: suzuki-omnichord-om-300
 name: Suzuki Omnichord OM-300
 manufacturer: suzuki
 series: Omnichord
+categories:
+  - synth
 links:
   homepage: https://www.suzuki-music.co.jp/special/omnichord_om-108/en/
 sources:

@@ -3,5 +3,8 @@ id: dev_01M9TNAAJWRD35TYPFP9H8PFBK
 slug: casio-vz-1
 name: Casio VZ-1
 manufacturer: casio
+categories:
+  - synth
+  - effects
 sources:
   - https://altstrument.org/devices/casio-vz-1

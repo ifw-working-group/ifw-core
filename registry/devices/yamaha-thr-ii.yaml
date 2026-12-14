@@ -3,6 +3,7 @@ id: dev_01M9TNAAZYWV23YWAEJ048VFDQ
 slug: yamaha-thr-ii
 name: Yamaha THR-II
 manufacturer: yamaha
+form_factor: amplifier
 links:
   homepage: https://usa.yamaha.com/products/musical_instruments/guitars_basses/amps_accessories/thr-ii/index.html
 sources:

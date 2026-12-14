@@ -3,6 +3,9 @@ id: dev_01M9TNAAHE255A9TP0B6YJE27Q
 slug: arturia-minifreak
 name: Arturia MiniFreak
 manufacturer: arturia
+categories:
+  - synth
+  - sampler
 links:
   homepage: https://www.arturia.com/products/hardware-synths/minifreak/overview
 sources:

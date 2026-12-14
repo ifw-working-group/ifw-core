@@ -4,6 +4,8 @@ slug: akai-mpc-xl
 name: Akai MPC XL
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 released: 2026
 links:
   homepage: https://www.akaipro.com/mpc-xl/

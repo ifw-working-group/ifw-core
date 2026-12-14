@@ -3,6 +3,9 @@ id: dev_01M9TNAAXWM7VNP0YM2ZV56BZ6
 slug: sony-ps-vita
 name: Sony PlayStation Vita
 manufacturer: sony
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/PlayStation_Vita
 sources:

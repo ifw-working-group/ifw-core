@@ -3,6 +3,10 @@ id: dev_01M9TNAAYNZF9RFFFCS9MD7JQJ
 slug: teenage-engineering-op-1-field
 name: Teenage Engineering OP-1 Field
 manufacturer: teenage-engineering
+categories:
+  - synth
+  - sequencer
+  - sampler
 succeeds: teenage-engineering-op-1
 links:
   homepage: https://teenage.engineering/products/op-1

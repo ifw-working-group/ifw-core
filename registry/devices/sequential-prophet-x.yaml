@@ -3,6 +3,9 @@ id: dev_01M9TNAAWXWTETNFSJJ17RSNJD
 slug: sequential-prophet-x
 name: Sequential Circuits Prophet X
 manufacturer: sequential-circuits
+form_factor: keyboard
+categories:
+  - synth
 links:
   homepage: https://sequential.com/product/prophet-x/
 sources:

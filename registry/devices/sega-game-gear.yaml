@@ -3,6 +3,9 @@ id: dev_01M9TNAAWQP5DH2D8M5E37HT36
 slug: sega-game-gear
 name: Sega Game Gear
 manufacturer: sega
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Master_System
 sources:

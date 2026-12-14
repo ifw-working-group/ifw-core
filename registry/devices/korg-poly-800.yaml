@@ -3,5 +3,7 @@ id: dev_01M9TNAANE5YCS8KF18R9AA11T
 slug: korg-poly-800
 name: Korg Poly-800
 manufacturer: korg
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/korg-poly-800

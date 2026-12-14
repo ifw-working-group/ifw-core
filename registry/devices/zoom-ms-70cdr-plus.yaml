@@ -4,8 +4,8 @@ slug: zoom-ms-70cdr-plus
 name: Zoom MS-70CDR+
 manufacturer: zoom
 series: MultiStomp
-variant_of: zoom-ms-70cdr
 form_factor: pedal
+variant_of: zoom-ms-70cdr
 sources:
   - https://github.com/mungewell/zoom-zt2
 notes: Only partly supported by the ZD2 tools.

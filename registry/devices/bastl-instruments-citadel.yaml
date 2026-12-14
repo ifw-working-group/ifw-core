@@ -4,6 +4,8 @@ slug: bastl-instruments-citadel
 name: Bastl Instruments Citadel
 manufacturer: bastl-instruments
 form_factor: eurorack
+categories:
+  - effects
 platform: rp2040
 links:
   homepage: https://bastl-instruments.com/eurorack/modules/citadel-alchemist

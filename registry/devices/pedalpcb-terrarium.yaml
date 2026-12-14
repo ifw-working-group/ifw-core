@@ -4,6 +4,8 @@ slug: pedalpcb-terrarium
 name: PedalPCB Terrarium
 manufacturer: pedalpcb
 form_factor: pedal
+categories:
+  - effects
 platform: daisy-seed
 links:
   homepage: https://www.pedalpcb.com/product/pcb351/

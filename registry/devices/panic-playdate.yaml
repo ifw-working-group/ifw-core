@@ -3,6 +3,9 @@ id: dev_01M9TNAATXGSRWE2N02W5FENWQ
 slug: panic-playdate
 name: Panic Playdate
 manufacturer: panic
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://play.date/
 sources:

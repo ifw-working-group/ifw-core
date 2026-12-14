@@ -3,6 +3,8 @@ id: dev_01M9TNAAY90MQ0AKSJ5B22GNGW
 slug: synthstrom-deluge
 name: Synthstrom Audible Deluge
 manufacturer: synthstrom-audible
+categories:
+  - groovebox
 platform: rza1l
 links:
   homepage: https://synthstrom.com/product/deluge/

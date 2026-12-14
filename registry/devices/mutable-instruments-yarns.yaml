@@ -4,6 +4,8 @@ slug: mutable-instruments-yarns
 name: Mutable Instruments Yarns
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - midi-interface
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/
 sources:

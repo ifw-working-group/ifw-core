@@ -3,8 +3,10 @@ id: dev_01M9TNAASD5GRVSXT1AJ8CD1BX
 slug: mowry-stringed-instruments-warbl2
 name: Mowry Stringed Instruments WARBL2
 manufacturer: mowry-stringed-instruments
-variant_of: mowry-stringed-instruments-warbl
+categories:
+  - controller
 platform: nrf52840
+variant_of: mowry-stringed-instruments-warbl
 links:
   homepage: https://warbl.xyz/
 sources:

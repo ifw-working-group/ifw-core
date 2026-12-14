@@ -8,6 +8,7 @@ manufacturer: mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 variant_of: korg-nts-1
 platform: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 form_factor: desktop
+categories: [synth]
 released: 2024
 links: { homepage: "https://www.korg.com/", purchase: "https://example.com/buy" }
 sources: ["https://www.korg.com/"]

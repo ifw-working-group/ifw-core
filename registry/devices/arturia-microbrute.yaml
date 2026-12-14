@@ -3,6 +3,9 @@ id: dev_01M9TNAAHCSKM2SP8Y5FXXX3ZH
 slug: arturia-microbrute
 name: Arturia MicroBrute
 manufacturer: arturia
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://www.arturia.com/products/hardware-synths/microbrute/overview
 sources:

@@ -4,6 +4,8 @@ slug: alm-busy-circuits-squid-salmple
 name: ALM Busy Circuits Squid Salmple
 manufacturer: alm-busy-circuits
 form_factor: eurorack
+categories:
+  - sampler
 links:
   homepage: https://busycircuits.com/pages/alm022
 sources:

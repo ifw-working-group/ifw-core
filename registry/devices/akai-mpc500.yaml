@@ -4,5 +4,8 @@ slug: akai-mpc500
 name: Akai Professional MPC500
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
+  - sequencer
 sources:
   - https://altstrument.org/devices/akai-mpc500

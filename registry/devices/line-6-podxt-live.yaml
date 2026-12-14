@@ -5,6 +5,8 @@ name: Line 6 PODxt Live
 manufacturer: line-6
 series: PODxt
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://line6.com/legacy/
 sources:

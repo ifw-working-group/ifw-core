@@ -4,6 +4,8 @@ slug: polyend-tracker-mini
 name: Polyend Tracker Mini
 manufacturer: polyend
 series: Tracker
+categories:
+  - groovebox
 links:
   homepage: https://polyend.com/tracker-mini/
 sources:

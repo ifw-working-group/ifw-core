@@ -3,5 +3,7 @@ id: dev_01M9TNAAZT05BT731H2K09GKJ1
 slug: yamaha-pss-270
 name: Yamaha PortaSound PSS-270
 manufacturer: yamaha
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/yamaha-pss-270

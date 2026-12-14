@@ -4,8 +4,10 @@ slug: line-6-helix-stadium
 name: Line 6 Helix Stadium
 manufacturer: line-6
 series: HX
-succeeds: line-6-helix
 form_factor: pedal
+categories:
+  - effects
+succeeds: line-6-helix
 links:
   homepage: https://line6.com/helix-stadium/
 sources:

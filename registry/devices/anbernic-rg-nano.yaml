@@ -3,6 +3,9 @@ id: dev_01M9TNAAH113HJZSSG3BJQRW1V
 slug: anbernic-rg-nano
 name: Anbernic RG Nano
 manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
 links:
   homepage: https://anbernic.com/
 sources:

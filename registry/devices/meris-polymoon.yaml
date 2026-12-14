@@ -4,6 +4,8 @@ slug: meris-polymoon
 name: Meris Polymoon
 manufacturer: meris
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://meris.us/product/polymoon-pedal/
 sources:

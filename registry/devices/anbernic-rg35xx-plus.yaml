@@ -3,6 +3,9 @@ id: dev_01M9TNAAH3JERYQ7K82A9EBS2V
 slug: anbernic-rg35xx-plus
 name: Anbernic RG35XX Plus
 manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
 variant_of: anbernic-rg35xx
 links:
   homepage: https://anbernic.com/products/rg35xx

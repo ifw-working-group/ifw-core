@@ -3,7 +3,9 @@ id: dev_01M9TNAAHF3JQVTXWAPD6B0593
 slug: arturia-minilab-3
 name: Arturia MiniLab 3
 manufacturer: arturia
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
 platform: stm32g0b1
 links:
   homepage: https://www.arturia.com/products/hybrid-synths/minilab-3/overview

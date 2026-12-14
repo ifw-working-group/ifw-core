@@ -3,7 +3,8 @@ id: dev_01M9TNAAQWNT1QMH3WTKX3616A
 slug: m-vave-smc-mixer
 name: M-VAVE SMC-Mixer
 manufacturer: m-vave
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.m-vave.com/product.html?id=smc-mixer
 sources:

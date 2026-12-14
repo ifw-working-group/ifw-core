@@ -3,5 +3,8 @@ id: dev_01M9TNAARRKFRK4WB0RXBGA8VF
 slug: miyoo-miyoo-mini
 name: Miyoo Mini
 manufacturer: miyoo
+form_factor: handheld
+categories:
+  - game-console
 sources:
   - https://altstrument.org/devices/miyoo-miyoo-mini

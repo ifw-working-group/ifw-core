@@ -4,11 +4,13 @@ slug: line-6-hx-stomp
 name: Line 6 HX Stomp
 manufacturer: line-6
 series: HX
+form_factor: pedal
+categories:
+  - effects
 platform: lpc4350
 processors:
   - name: Analog Devices SHARC
     role: dsp
-form_factor: pedal
 links:
   homepage: https://line6.com/hx-stomp/
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAANH9CZK9J6NQRW8K03F
 slug: korg-radias
 name: Korg RADIAS
 manufacturer: korg
+categories:
+  - synth
 links:
   homepage: https://www.korg.com/us/support/download/software/1/197/3291/
 sources:

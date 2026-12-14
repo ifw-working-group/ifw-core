@@ -3,7 +3,8 @@ id: dev_01M9TNAAHBBH4F1SKPBFQ4JG3T
 slug: arturia-keystep-pro-chroma
 name: Arturia KeyStep Pro Chroma
 manufacturer: arturia
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.arturia.com/products/hybrid-synths/keystep-pro-chroma/overview
 sources:

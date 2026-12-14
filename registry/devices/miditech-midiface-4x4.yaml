@@ -3,6 +3,8 @@ id: dev_01M9TNAARPAA6TCRC0Y709WR1G
 slug: miditech-midiface-4x4
 name: Miditech Midiface 4x4
 manufacturer: miditech
+categories:
+  - midi-interface
 platform: stm32f103
 links:
   homepage: https://miditech.de/portfolio/midiface-4x4/

@@ -4,6 +4,9 @@ slug: roland-jp-08
 name: Roland JP-08
 manufacturer: roland
 series: Boutique
+categories:
+  - synth
+  - drum-machine
 links:
   homepage: https://www.roland.com/global/categories/boutique/
 sources:

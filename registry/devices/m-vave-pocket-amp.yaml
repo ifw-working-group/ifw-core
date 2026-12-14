@@ -3,8 +3,10 @@ id: dev_01M9TNAAQV12KNX674NN03J5G0
 slug: m-vave-pocket-amp
 name: M-VAVE Pocket AMP
 manufacturer: m-vave
-platform: jieli-ac791n
 form_factor: pedal
+categories:
+  - effects
+platform: jieli-ac791n
 links:
   homepage: https://www.m-vave.com/product.html?id=pocket-amp
 sources:

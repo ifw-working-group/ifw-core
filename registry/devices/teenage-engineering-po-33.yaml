@@ -4,6 +4,9 @@ slug: teenage-engineering-po-33
 name: Teenage Engineering PO-33 K.O!
 manufacturer: teenage-engineering
 series: Pocket Operator
+categories:
+  - sampler
+  - sequencer
 links:
   homepage: https://teenage.engineering/guides/po-33/en
 sources:

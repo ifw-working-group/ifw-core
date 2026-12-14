@@ -4,6 +4,8 @@ slug: intellijel-sealegs
 name: Intellijel Sealegs
 manufacturer: intellijel
 form_factor: eurorack
+categories:
+  - effects
 links:
   homepage: https://intellijel.com/shop/eurorack/sealegs/
 sources:

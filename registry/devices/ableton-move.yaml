@@ -3,6 +3,8 @@ id: dev_01M9TNAAFX16FB4SZM929XHVYG
 slug: ableton-move
 name: Ableton Move
 manufacturer: ableton
+categories:
+  - groovebox
 links:
   homepage: https://www.ableton.com/en/move/
 sources:

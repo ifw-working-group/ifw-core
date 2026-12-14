@@ -3,7 +3,8 @@ id: dev_01M9TNAAJ0W785ADXT4H9H857T
 slug: behringer-bcr2000
 name: Behringer BCR2000
 manufacturer: behringer
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.behringer.com/en/products/0808-AAA
 sources:

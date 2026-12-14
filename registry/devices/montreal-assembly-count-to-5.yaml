@@ -4,6 +4,9 @@ slug: montreal-assembly-count-to-5
 name: Montreal Assembly Count to 5
 manufacturer: montreal-assembly
 form_factor: pedal
+categories:
+  - effects
+  - sampler
 links:
   homepage: https://mtlasm.com/product/count-to-5/
 sources:

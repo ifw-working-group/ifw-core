@@ -3,6 +3,9 @@ id: dev_01M9TNAAHGPHVVW3K7PXMQNQYG
 slug: atari-2600
 name: Atari 2600
 manufacturer: atari
+form_factor: console
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Atari_2600
 sources:

@@ -3,7 +3,9 @@ id: dev_01M9TNT221FV2BN2JCTR91NE21
 slug: plum-audio-1uo-c
 name: Plum Audio 1uO_c
 manufacturer: plum-audio
-form_factor: eurorack
+form_factor: eurorack-1u
+categories:
+  - utility
 sources:
   - https://www.tindie.com/products/plumaudio/1uo_c-1u-ornament-and-crime-eurorack
 notes: A 1U Ornament & Crime. Also sold as the 1uO_c mk2 and, in Intellijel 1U format, the 1uO_c 4ROBOTS.

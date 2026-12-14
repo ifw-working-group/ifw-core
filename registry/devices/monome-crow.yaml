@@ -5,8 +5,8 @@ name: monome / Whimsical Raps crow
 manufacturer: monome
 made_with:
   - whimsical-raps
-platform: stm32f722
 form_factor: eurorack
+platform: stm32f722
 links:
   homepage: https://monome.org/docs/crow/
 sources:

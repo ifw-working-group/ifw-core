@@ -3,5 +3,7 @@ id: dev_01M9TNAAJ9MPQQZ2515QSTP82H
 slug: behringer-sp1200x
 name: Behringer SP1200X
 manufacturer: behringer
+categories:
+  - drum-machine
 sources:
   - https://altstrument.org/devices/behringer-sp1200x

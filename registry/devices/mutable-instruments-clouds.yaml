@@ -4,6 +4,9 @@ slug: mutable-instruments-clouds
 name: Mutable Instruments Clouds
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - effects
+  - synth
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/
 sources:

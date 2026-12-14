@@ -3,7 +3,8 @@ id: dev_01M9TNAAG2CWEBK1XMHSWDNQDZ
 slug: akai-apc-mini-mk2
 name: Akai Professional APC mini mk2
 manufacturer: akai-professional
-form_factor: controller
+categories:
+  - controller
 links:
   homepage: https://www.akaipro.com/apc-mini-mk2
 sources:

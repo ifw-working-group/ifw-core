@@ -3,7 +3,9 @@ id: dev_01M9TNAARES09XZMJ8FEN1XDQA
 slug: megacmd
 name: MegaCMD
 manufacturer: megacommand-project
-form_factor: controller
+categories:
+  - controller
+  - sequencer
 variant_of: megacommand
 links:
   homepage: https://jmamma.github.io/MCL/

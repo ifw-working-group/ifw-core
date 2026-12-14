@@ -3,6 +3,8 @@ id: dev_01M9TNAANYVCGZTR22WHY0X64Z
 slug: lexicon-reflex
 name: Lexicon Reflex
 manufacturer: lexicon
+categories:
+  - effects
 links:
   homepage: https://lexiconpro.com/en/products/reflex
 sources:

@@ -4,6 +4,9 @@ slug: akai-mpc-sample
 name: Akai Professional MPC Sample
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
+  - sequencer
 links:
   homepage: https://www.akaipro.com/mpc-sample
 sources:

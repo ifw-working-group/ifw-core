@@ -3,6 +3,8 @@ id: dev_01M9TNAAN36B9AE7Q24W340FHH
 slug: korg-dw-8000
 name: Korg DW-8000
 manufacturer: korg
+categories:
+  - synth
 links:
   homepage: https://www.korg.com/us/support/download/product/1/309/
 sources:

@@ -3,6 +3,9 @@ id: dev_01M9TNAATD12XJJKZ5TH0YXACS
 slug: novation-circuit-mono-station
 name: Novation Circuit Mono Station
 manufacturer: novation
+categories:
+  - synth
+  - sequencer
 links:
   homepage: https://novationmusic.com/products/circuit-mono-station
 sources:

@@ -3,6 +3,8 @@ id: dev_01M9TNAAZDHZTKFTQ3RDZ5MY25
 slug: waldorf-blofeld
 name: Waldorf Blofeld
 manufacturer: waldorf
+categories:
+  - synth
 links:
   homepage: https://waldorfmusic.com/blofeld/
 sources:

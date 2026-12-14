@@ -4,6 +4,8 @@ slug: akai-mpc-one-plus
 name: Akai MPC One+
 manufacturer: akai-professional
 series: MPC
+categories:
+  - sampler
 variant_of: akai-mpc-one
 links:
   homepage: https://www.akaipro.com/mpc-one-plus/

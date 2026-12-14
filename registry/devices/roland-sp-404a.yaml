@@ -3,6 +3,10 @@ id: dev_01M9TNAAW9KDN667FY6QWVDV9G
 slug: roland-sp-404a
 name: Roland SP-404A
 manufacturer: roland
+categories:
+  - sampler
+  - sequencer
+  - effects
 variant_of: roland-sp-404
 links:
   homepage: https://www.roland.com/global/products/sp-404sx/

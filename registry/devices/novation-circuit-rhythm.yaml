@@ -3,6 +3,9 @@ id: dev_01M9TNAATECC5DZXPHGTQ6E18F
 slug: novation-circuit-rhythm
 name: Novation Circuit Rhythm
 manufacturer: novation
+categories:
+  - sampler
+  - drum-machine
 links:
   homepage: https://novationmusic.com/products/circuit-rhythm
 sources:

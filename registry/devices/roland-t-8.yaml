@@ -3,6 +3,9 @@ id: dev_01M9TNAAWEBEN8A0CRNW5JW8G4
 slug: roland-t-8
 name: Roland T-8
 manufacturer: roland
+categories:
+  - drum-machine
+  - sequencer
 links:
   homepage: https://www.roland.com/global/products/t-8/
 sources:

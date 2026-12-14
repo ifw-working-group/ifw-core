@@ -4,6 +4,9 @@ slug: noise-engineering-legio
 name: Noise Engineering Legio
 manufacturer: noise-engineering
 form_factor: eurorack
+categories:
+  - effects
+  - synth
 platform: daisy-seed
 links:
   homepage: https://noiseengineering.us/pages/world-of-legio

@@ -3,6 +3,8 @@ id: dev_01M9TNAAKDTVJ5Q5DGNR1STFB6
 slug: dadamachines-tbd-16
 name: dadamachines tbd-16
 manufacturer: dadamachines
+categories:
+  - groovebox
 platform: esp32-p4
 processors:
   - platform: rp2350

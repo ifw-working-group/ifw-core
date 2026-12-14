@@ -3,6 +3,8 @@ id: dev_01M9TNAAQH1BHJ8ZBDFX9CZGFN
 slug: loud-usbsid-pico
 name: LouD USBSID-Pico
 manufacturer: loud
+categories:
+  - synth
 links:
   homepage: https://usbsid.loudai.nl
 sources:

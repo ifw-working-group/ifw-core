@@ -4,6 +4,9 @@ slug: akai-mpc-key-37
 name: Akai MPC Key 37
 manufacturer: akai-professional
 series: MPC
+form_factor: keyboard
+categories:
+  - sampler
 links:
   homepage: https://www.akaipro.com/mpc-key-37/
 sources:

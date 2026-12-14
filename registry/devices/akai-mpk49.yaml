@@ -3,7 +3,9 @@ id: dev_01M9TNAAGMQ1SVD0R4AE12QE8Q
 slug: akai-mpk49
 name: Akai Professional MPK49
 manufacturer: akai-professional
-form_factor: controller
+form_factor: keyboard
+categories:
+  - controller
 sources:
   - https://altstrument.org/devices/akai-mpk49
   - https://web.archive.org/web/20170704190456/http://www.akaipro.com:80/product/mpk49

@@ -4,6 +4,8 @@ slug: mutable-instruments-edges
 name: Mutable Instruments Edges
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - synth
 platform: atxmega32a4u
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/

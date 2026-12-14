@@ -5,6 +5,8 @@ name: Zoom MS-70CDR
 manufacturer: zoom
 series: MultiStomp
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

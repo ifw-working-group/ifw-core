@@ -3,6 +3,9 @@ id: dev_01M9TNAAGRAWA1FG78EKMCY35J
 slug: akai-s3000xl
 name: Akai S3000XL
 manufacturer: akai-professional
+form_factor: rack
+categories:
+  - sampler
 variant_of: akai-s3000
 sources:
   - https://altstrument.org/devices/akai-s3000

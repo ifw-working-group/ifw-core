@@ -3,6 +3,8 @@ id: dev_01M9TNAAHSJSMERTT8PQ1MVCRT
 slug: axs-instruments-weasel
 name: .axs instruments WEASEL
 manufacturer: axs-instruments
+categories:
+  - synth
 platform: daisy-seed
 sources:
   - https://altstrument.org/devices/axs-instruments-weasel

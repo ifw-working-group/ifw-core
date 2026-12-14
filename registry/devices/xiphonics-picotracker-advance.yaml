@@ -3,6 +3,8 @@ id: dev_01M9TNAAZPWQB4R6S0CNXZKVHN
 slug: xiphonics-picotracker-advance
 name: xiphonics picoTracker Advance
 manufacturer: xiphonics
+categories:
+  - groovebox
 platform: stm32h743
 succeeds: xiphonics-picotracker
 links:

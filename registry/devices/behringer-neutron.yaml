@@ -3,5 +3,7 @@ id: dev_01M9TNAAJ5SMW4E1MGXS9CWNZK
 slug: behringer-neutron
 name: Behringer Neutron
 manufacturer: behringer
+categories:
+  - synth
 sources:
   - https://altstrument.org/devices/behringer-neutron

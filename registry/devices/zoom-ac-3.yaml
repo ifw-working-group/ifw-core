@@ -4,6 +4,8 @@ slug: zoom-ac-3
 name: Zoom AC-3
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://zoomcorp.com/en/us/
 sources:

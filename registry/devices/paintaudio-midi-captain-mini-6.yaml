@@ -3,7 +3,9 @@ id: dev_01M9TNAATVWP6S6WBJSPNRTSP1
 slug: paintaudio-midi-captain-mini-6
 name: PaintAudio MIDI Captain Mini 6
 manufacturer: paintaudio
-form_factor: controller
+form_factor: pedal
+categories:
+  - controller
 links:
   homepage: https://paintaudio.com/
 sources:

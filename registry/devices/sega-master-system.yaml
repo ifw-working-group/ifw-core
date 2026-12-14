@@ -3,6 +3,9 @@ id: dev_01M9TNAAWP3V8FR36ESPT56PDP
 slug: sega-master-system
 name: Sega Master System
 manufacturer: sega
+form_factor: console
+categories:
+  - game-console
 links:
   homepage: https://en.wikipedia.org/wiki/Master_System
 sources:

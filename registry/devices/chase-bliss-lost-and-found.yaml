@@ -4,6 +4,8 @@ slug: chase-bliss-lost-and-found
 name: Chase Bliss Lost + Found
 manufacturer: chase-bliss
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.chasebliss.com/lost-and-found
 sources:

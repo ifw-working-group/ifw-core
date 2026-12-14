@@ -3,6 +3,8 @@ id: dev_01M9TNAAK10D149E44M82P76AZ
 slug: clavia-nord-lead-a1
 name: Clavia Nord Lead A1
 manufacturer: clavia
+categories:
+  - synth
 links:
   homepage: https://www.nordkeyboards.com/products/nord-lead-a1
 sources:

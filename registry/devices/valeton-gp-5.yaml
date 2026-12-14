@@ -4,6 +4,8 @@ slug: valeton-gp-5
 name: Valeton GP-5
 manufacturer: valeton
 form_factor: pedal
+categories:
+  - effects
 links:
   homepage: https://www.valeton.net/product/gp-5/
 sources:

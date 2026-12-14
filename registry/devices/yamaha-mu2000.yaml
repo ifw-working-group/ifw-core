@@ -3,6 +3,9 @@ id: dev_01M9TNAAZSXQ44M2EHJS3TP9BX
 slug: yamaha-mu2000
 name: Yamaha MU2000
 manufacturer: yamaha
+categories:
+  - synth
+  - sampler
 processors:
   - name: Hitachi SH7043
     role: main

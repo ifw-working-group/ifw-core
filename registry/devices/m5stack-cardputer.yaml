@@ -5,8 +5,8 @@ name: M5Stack Cardputer
 aliases:
   - cardputer
 manufacturer: m5stack
-platform: m5stack-stamp-s3
 form_factor: handheld
+platform: m5stack-stamp-s3
 released: 2023
 links:
   docs: https://docs.m5stack.com/en/core/Cardputer

@@ -3,6 +3,8 @@ id: dev_01M9TNAAVRFNGCQ8PWNG8XTGNF
 slug: roland-integra-7
 name: Roland INTEGRA-7
 manufacturer: roland
+categories:
+  - synth
 links:
   homepage: https://www.roland.com/global/products/integra-7/
 sources:

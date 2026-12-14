@@ -3,6 +3,8 @@ id: dev_01M9TNAB03KWPTWXVRQWYWXE1P
 slug: zoom-livetrak-l6
 name: Zoom LiveTrak L6
 manufacturer: zoom
+categories:
+  - mixer
 links:
   homepage: https://zoomcorp.com/en/us/digital-mixer-multi-track-recorders/digital-mixer-recorder/livetrak-l6-final/
 sources:

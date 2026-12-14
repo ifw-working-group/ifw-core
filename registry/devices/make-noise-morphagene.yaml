@@ -6,6 +6,8 @@ manufacturer: make-noise
 made_with:
   - soundhack
 form_factor: eurorack
+categories:
+  - sampler
 links:
   homepage: https://www.makenoisemusic.com/modules/morphagene/
 sources:
