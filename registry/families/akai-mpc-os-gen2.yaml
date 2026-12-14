@@ -3,6 +3,7 @@ id: fam_01M9TPQ9AJ86F75EJK9P8SA9B6
 slug: akai-mpc-os-gen2
 name: Akai MPC OS Gen2 (aarch64)
 manufacturer: akai-professional
+scope: plugin
 description: MPC OS plugins built for 64-bit aarch64 run on all of these second-generation MPC OS devices.
 members:
   - akai-mpc-live-iii

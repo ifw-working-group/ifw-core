@@ -3,6 +3,7 @@ id: fam_01M9TNAB0P6XCDQJ8663GYE6D5
 slug: critter-and-guitari-organelle
 name: Critter & Guitari Organelle (OS 5)
 manufacturer: critter-and-guitari
+scope: firmware
 description: Organelle OS 5.x runs on the Organelle M, S and S2 from one disk image.
 members:
   - critter-and-guitari-organelle-m

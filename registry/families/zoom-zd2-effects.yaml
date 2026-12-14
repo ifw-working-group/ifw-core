@@ -3,6 +3,7 @@ id: fam_01M9TNAB0T6Y229C13H2E1MP50
 slug: zoom-zd2-effects
 name: Zoom ZD2 effect pedals
 manufacturer: zoom
+scope: plugin
 description: These pedals load the same ZD2 effect files; ZDL pedals cannot use them.
 members:
   - zoom-g3n

@@ -5,6 +5,7 @@ name: Korg logue SDK 1 units
 aliases:
   - logue-sdk-1
 manufacturer: korg
+scope: plugin
 description: User units (oscillators and effects) built with logue SDK 1.x for one of these run on all of them, when the SDK versions match.
 members:
   - korg-prologue

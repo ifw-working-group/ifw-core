@@ -3,6 +3,7 @@ id: fam_01M9TPCM3S4SKY3KKWW5NXTA4V
 slug: sony-psp-software
 name: PSP software
 manufacturer: sony
+scope: rom
 description: PSP software runs on the PSP and, through its PSP emulation, on the PS Vita.
 members:
   - sony-psp

@@ -108,6 +108,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a tag that is an alias of a `features` term (`ifw fix` moves it), or looks like a respelling of a common tag
 - an `x-<site>` block that repeats a core field
 - a hardware reference to a record that was merged into another (`ifw fix` writes the one it was merged into) or withdrawn
+- a `full-replacement` or `framework` whose `hosts` names a family that shares only plugins or ROMs (spec §5)
 
 **Versions and releases**
 - a `recommended_version` that is not a known release
@@ -181,7 +182,8 @@ The manufacturer, device, family and platform records in [registry/](registry/) 
 
 - **Adding** a record is a pull request: run `pnpm registry:new <mfr|dev|fam|plt> <slug> "<Name>"` to mint its id, fill in the fields, and list the pages that back them in `sources`. `pnpm test` checks the record and how it links to the others. Anyone may propose one; a manufacturer's own pull request about its products is the strongest source.
 - **Ids are permanent.** They are never changed, reused or deleted. A rename moves the old slug into `aliases`; a duplicate gets `replaced_by`; a mistake gets `status: withdrawn`.
-- **Families** need a source showing that one firmware build runs on every member.
+- **Families** need a source showing that one build runs on every member, and a `scope` saying what that build is: system firmware, plugins, or ROMs.
+- **Designs** (`kind: design` platforms) are for open hardware that several makers build. A maker's build is a device whose `platform` is the design.
 - **Later,** records may come from manufacturers or another shared mechanism the group agrees on. Ids stay the same whatever the source, which is why they are minted rather than derived from names.
 
 ### `features` vocabulary

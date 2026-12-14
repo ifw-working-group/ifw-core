@@ -376,6 +376,49 @@ export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPE
   );
 }
 
+/**
+ * The devices a host reference covers (spec §5): a device covers itself; a
+ * family covers what its members cover; a platform of kind `design` covers
+ * every device built to it; any other platform covers only the device that
+ * is the platform itself (the Daisy Seed you buy), not the products built
+ * around it. Sorted by slug.
+ */
+export function devicesCovered(record: HardwareRecord, reg = registry()): HardwareRecord[] {
+  const out = new Set<HardwareRecord>();
+  const visit = (r: HardwareRecord | undefined, seen: Set<string>) => {
+    if (!r || seen.has(r.id)) return;
+    seen.add(r.id);
+    if (r.type === 'dev') out.add(r);
+    else if (r.type === 'fam') for (const id of r.refs.members ?? []) visit(reg.byId.get(id), seen);
+    else if (r.type === 'plt') {
+      const design = r.data.kind === 'design';
+      for (const d of reg.records) {
+        if (d.type === 'dev' && d.refs.platform === r.id && (design || d.slug === r.slug)) out.add(d);
+      }
+    }
+  };
+  visit(record, new Set());
+  return [...out].sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+/** Firmware types that replace or underlie the system firmware, so they need a host that runs the same firmware. */
+const SYSTEM_FIRMWARE_TYPES = ['full-replacement', 'framework'];
+
+/**
+ * A `hosts` reference that names a family whose members share less than the
+ * entry needs: a full replacement or framework listed for a family that only
+ * shares plugins or ROMs. Undefined when there is nothing to say.
+ */
+export function hostScopeProblem(ref: string, firmwareType: unknown, reg = registry()): string | undefined {
+  if (typeof firmwareType !== 'string' || !SYSTEM_FIRMWARE_TYPES.includes(firmwareType)) return undefined;
+  const result = resolveHardware(ref, HOST_TYPES, reg);
+  if (!result.ok || result.record.type !== 'fam') return undefined;
+  const scope = result.record.data.scope;
+  if (scope === 'firmware' || typeof scope !== 'string') return undefined;
+  const what = scope === 'plugin' ? 'plugins that the stock firmware loads' : 'ROMs and programs';
+  return `\`${ref}\` is a family whose members share ${what}, not system firmware, so a \`${firmwareType}\` doesn't run on all of them. List the devices or platforms it was built for`;
+}
+
 /** The families a device or platform belongs to (membership is listed on the family). */
 export function familiesOf(record: HardwareRecord, reg = registry()): HardwareRecord[] {
   return reg.records.filter((r) => r.type === 'fam' && r.refs.members?.includes(record.id));
@@ -397,6 +440,8 @@ export function hardwareIndex(reg = registry()): Record<string, Record<string, u
           const families = familiesOf(record, reg).map((f) => f.id);
           if (families.length) entry.families = families;
         }
+        // What naming this record in `hosts` covers (spec §5).
+        if (type === 'fam' || type === 'plt') entry.covers = devicesCovered(record, reg).map((d) => d.id);
         return entry;
       });
   }

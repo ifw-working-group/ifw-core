@@ -5,7 +5,7 @@ name: O.R.N.8 (Ornament & Crime, Teensy 4.1)
 aliases:
   - orn8
   - o-c-t41
-kind: board
+kind: design
 based_on: teensy-4-1
 manufacturer: ornament-and-crime-open-hardware
 links:

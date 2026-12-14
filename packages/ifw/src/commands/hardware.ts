@@ -3,6 +3,7 @@ import { fail } from '../lib/args.js';
 import {
   TYPE_DIRS,
   TYPE_NAMES,
+  devicesCovered,
   familiesOf,
   hardwareIndex,
   registry,
@@ -80,7 +81,13 @@ export default defineCommand({
       if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
       if (record.refs.platform) facts.push(`on ${slug(record.refs.platform)}`);
       if (record.refs.based_on) facts.push(`on ${slug(record.refs.based_on)}`);
+      const SHARES: Record<string, string> = { firmware: 'shares firmware', plugin: 'shares plugins', rom: 'shares ROMs' };
+      if (record.type === 'fam' && typeof record.data.scope === 'string') facts.push(SHARES[record.data.scope] ?? `shares ${record.data.scope}`);
       if (record.refs.members) facts.push(`members: ${record.refs.members.map(slug).join(', ')}`);
+      if (record.type === 'plt' && record.data.kind === 'design') {
+        const covered = devicesCovered(record, reg);
+        if (covered.length) facts.push(`built by: ${covered.map((d) => d.slug).join(', ')}`);
+      }
       const families = record.type === 'dev' || record.type === 'plt' ? familiesOf(record, reg) : [];
       if (families.length) facts.push(`in ${families.map((f) => f.slug).join(', ')}`);
       if (record.aliases.length) facts.push(`also: ${record.aliases.join(', ')}`);

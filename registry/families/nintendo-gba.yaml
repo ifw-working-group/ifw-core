@@ -3,6 +3,7 @@ id: fam_01M9TPCM3Q17594N83ERPV3VKZ
 slug: nintendo-gba
 name: Game Boy Advance software
 manufacturer: nintendo
+scope: rom
 description: The Game Boy Advance SP and Micro are later versions of the same hardware and run the same ROMs.
 members:
   - nintendo-game-boy-advance

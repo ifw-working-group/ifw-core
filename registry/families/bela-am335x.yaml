@@ -3,6 +3,7 @@ id: fam_01M9TNAB0QH5GXDAZG345A1N8A
 slug: bela-am335x
 name: Bela image (TI AM335x boards)
 manufacturer: bela
+scope: firmware
 description: Bela, Bela Mini and the Salt and Pepper modules run the same Bela image line, built by bela-image-builder.
 members:
   - bela

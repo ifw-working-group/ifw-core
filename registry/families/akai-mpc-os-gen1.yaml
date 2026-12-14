@@ -3,6 +3,7 @@ id: fam_01M9TPCM3TAQ1GBXFGZ0HVW7KK
 slug: akai-mpc-os-gen1
 name: Akai MPC OS Gen1 (armv7)
 manufacturer: akai-professional
+scope: plugin
 description: MPC OS plugins built for 32-bit armv7 run on all of these first-generation MPC OS devices.
 members:
   - akai-force

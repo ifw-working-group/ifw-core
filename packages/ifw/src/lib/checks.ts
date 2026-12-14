@@ -17,7 +17,7 @@ import parseSpdx from 'spdx-expression-parse';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
 import { listTags } from './git.js';
-import { checkHardwareRef, hardwareSites, registrySeeded } from './hardware.js';
+import { checkHardwareRef, hardwareSites, hostScopeProblem, registrySeeded } from './hardware.js';
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
 import { matchVersionKey, resolveInstall } from './resolve.js';
@@ -125,10 +125,12 @@ function unquotedVersionKeys(doc: InfoDocument, data: FieldMap): Diagnostic[] {
 }
 
 /** Hardware references in one layer, resolved against the shared hardware lists. */
-function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string): Diagnostic[] {
+function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string, firmwareType?: unknown): Diagnostic[] {
   if (!registrySeeded()) return [];
   const out: Diagnostic[] = [];
   for (const site of hardwareSites(layer, base)) {
+    const scope = site.field === 'hosts' ? hostScopeProblem(site.ref, layer.firmware_type ?? firmwareType) : undefined;
+    if (scope) out.push(at(doc, 'warning', site.pointer, scope, 'core'));
     const finding = checkHardwareRef(site.ref, site.types);
     if (!finding) continue;
     const message = site.key !== undefined ? `key \`${site.key}\`: ${finding.message}` : finding.message;
@@ -251,10 +253,10 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   }
 
   // ---- hardware, against the shared lists ----
-  out.push(...hardwareChecks(doc, data, ''));
+  out.push(...hardwareChecks(doc, data, '', entry.firmware_type));
   if (isMap(data.versions)) {
     for (const [key, layer] of Object.entries(data.versions)) {
-      if (isMap(layer)) out.push(...hardwareChecks(doc, layer, `/versions/${escapeKey(key)}`));
+      if (isMap(layer)) out.push(...hardwareChecks(doc, layer, `/versions/${escapeKey(key)}`, entry.firmware_type));
     }
   }
 

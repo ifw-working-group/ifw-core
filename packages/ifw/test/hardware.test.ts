@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
-import { checkHardwareRef, hardwareIndex, hardwareSites, loadRegistry, resolveHardware, suggestHardware } from '../src/lib/hardware.js';
+import { checkHardwareRef, devicesCovered, hardwareIndex, hardwareSites, hostScopeProblem, loadRegistry, resolveHardware, suggestHardware } from '../src/lib/hardware.js';
 import { fixText } from '../src/lib/fix.js';
 import { CORE_URL, check, cli, errors, infos, messages, minimal, warnings, withTempDir, writeTree } from './helpers.js';
 
@@ -39,7 +39,7 @@ const BASE: Rec[] = [
   { type: 'dev', n: 1, slug: 'acme-synth', manufacturer: 'acme', aliases: ['synth-one'], platform: 'rp2040' },
   { type: 'dev', n: 2, slug: 'acme-synth-mk2', manufacturer: 'acme', variant_of: 'acme-synth' },
   { type: 'dev', n: 3, slug: 'acme-old', manufacturer: 'acme', replaced_by: 'acme-synth' },
-  { type: 'fam', n: 0, slug: 'acme-synths', description: 'Same build.', members: ['acme-synth', 'acme-synth-mk2', id('dev', 0)] },
+  { type: 'fam', n: 0, slug: 'acme-synths', scope: 'firmware', description: 'Same build.', members: ['acme-synth', 'acme-synth-mk2', id('dev', 0)] },
 ];
 
 async function withRegistry<T>(records: Rec[], fn: (reg: ReturnType<typeof loadRegistry>) => T): Promise<T> {
@@ -64,7 +64,7 @@ describe('loadRegistry', () => {
 
   test('a device and its own platform may share a slug and aliases; nothing else may', async () => {
     await withRegistry(BASE, (reg) => assert.equal(reg.problems.length, 0, problems(reg)));
-    const clash: Rec[] = [...BASE, { type: 'fam', n: 1, slug: 'acme-synth', description: 'x', members: ['acme-board'] }];
+    const clash: Rec[] = [...BASE, { type: 'fam', n: 1, slug: 'acme-synth', scope: 'firmware', description: 'x', members: ['acme-board'] }];
     await withRegistry(clash, (reg) => assert.match(problems(reg), /`acme-synth` names more than one record/));
     const alias: Rec[] = [...BASE, { type: 'plt', n: 2, slug: 'other', kind: 'soc', aliases: ['synth-one'] }];
     await withRegistry(alias, (reg) => assert.match(problems(reg), /`synth-one` names more than one record/));
@@ -94,7 +94,7 @@ describe('loadRegistry', () => {
       [
         ...BASE,
         { type: 'dev', n: 5, slug: 'bad-refs', manufacturer: 'nobody', platform: 'acme-synth', variant_of: 'rp2040' },
-        { type: 'fam', n: 1, slug: 'bad-family', description: 'x', members: ['acme', 'acme-synth', 'acme-synth'] },
+        { type: 'fam', n: 1, slug: 'bad-family', scope: 'firmware', description: 'x', members: ['acme', 'acme-synth', 'acme-synth'] },
       ],
       (reg) => {
         const text = problems(reg);
@@ -183,6 +183,47 @@ describe('resolveHardware', () => {
     }));
 });
 
+describe('devicesCovered', () => {
+  const DESIGN: Rec[] = [
+    ...BASE,
+    { type: 'plt', n: 2, slug: 'open-design', kind: 'design', based_on: 'rp2040' },
+    { type: 'dev', n: 5, slug: 'maker-a-build', manufacturer: 'acme', platform: 'open-design' },
+    { type: 'dev', n: 6, slug: 'maker-b-build', manufacturer: 'acme', platform: 'open-design' },
+    { type: 'fam', n: 1, slug: 'mixed', scope: 'plugin', description: 'x', members: ['acme-board', 'open-design', 'acme-synth'] },
+  ];
+  const covered = (slug: string, type: 'dev' | 'fam' | 'plt', reg: ReturnType<typeof loadRegistry>) =>
+    devicesCovered(reg.records.find((r) => r.slug === slug && r.type === type)!, reg).map((d) => d.slug);
+
+  test('a design covers every build; a module or board covers only itself', () =>
+    withRegistry(DESIGN, (reg) => {
+      assert.equal(reg.problems.length, 0, problems(reg));
+      assert.deepEqual(covered('open-design', 'plt', reg), ['maker-a-build', 'maker-b-build']);
+      // acme-synth is built on rp2040, but an SoC covers no product built around it.
+      assert.deepEqual(covered('rp2040', 'plt', reg), []);
+      // A board covers its paired device only.
+      assert.deepEqual(covered('acme-board', 'plt', reg), ['acme-board']);
+      assert.deepEqual(covered('acme-synth', 'dev', reg), ['acme-synth']);
+    }));
+
+  test('a family covers what its members cover, and the index lists it', () =>
+    withRegistry(DESIGN, (reg) => {
+      assert.deepEqual(covered('mixed', 'fam', reg), ['acme-board', 'acme-synth', 'maker-a-build', 'maker-b-build']);
+      const index = hardwareIndex(reg);
+      const family = index.families!.find((f) => f.slug === 'mixed')!;
+      assert.equal((family.covers as string[]).length, 4);
+      const design = index.platforms!.find((p) => p.slug === 'open-design')!;
+      assert.deepEqual(design.covers, [id('dev', 5), id('dev', 6)]);
+    }));
+
+  test('a full replacement on a plugin family is a problem; on a firmware family, or a plugin, it is not', () =>
+    withRegistry(DESIGN, (reg) => {
+      assert.match(hostScopeProblem('mixed', 'full-replacement', reg)!, /share plugins that the stock firmware loads, not system firmware/);
+      assert.equal(hostScopeProblem('mixed', 'user-plugin', reg), undefined);
+      assert.equal(hostScopeProblem('acme-synths', 'full-replacement', reg), undefined);
+      assert.equal(hostScopeProblem('acme-synth', 'full-replacement', reg), undefined);
+    }));
+});
+
 describe('hardwareSites', () => {
   test('finds every place a layer names hardware', () => {
     const sites = hardwareSites({
@@ -250,6 +291,13 @@ describe('ifw check: hardware references', () => {
     const fixed = await fixText('info.yaml', `schema: ${CORE_URL}\nid: ent_${ID}0\nname: A\nhosts:\n  - device: nts-1 # mine\n    tested: [{ version: "1.0", result: works }]\n`);
     assert.deepEqual(fixed.changes, ['hosts: `nts-1` -> `korg-nts-1`']);
     assert.match(fixed.text, /- device: korg-nts-1 # mine\n {4}tested:/);
+  });
+
+  test('a full replacement listing a plugin family warns', async () => {
+    const r = await check({ ...minimal(), firmware_type: 'full-replacement', hosts: ['korg-logue-sdk-1'] });
+    assert.match(messages(r), /warning: hosts\[0\]: `korg-logue-sdk-1` is a family whose members share plugins/);
+    const plugin = await check({ ...minimal(), firmware_type: 'user-plugin', hosts: ['korg-logue-sdk-1'] });
+    assert.equal(warnings(plugin).length, 0, messages(plugin));
   });
 
   test('`.ifw.yaml` defaults are checked too', async () => {

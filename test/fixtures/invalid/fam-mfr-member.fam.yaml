@@ -2,5 +2,6 @@ schema: https://instrument-firmware.example/fam/v1.json
 id: fam_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 slug: wrong
 name: Wrong
+scope: firmware
 description: A manufacturer is not a member.
 members: [mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C]

@@ -3,6 +3,7 @@ id: fam_01M9TPCM3RBEWGAQ441ZPD9FTR
 slug: nintendo-ds-software
 name: Nintendo DS software
 manufacturer: nintendo
+scope: rom
 description: DS ROMs run on the DS and on the 3DS.
 members:
   - nintendo-ds

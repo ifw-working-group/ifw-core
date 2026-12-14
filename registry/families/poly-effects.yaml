@@ -3,6 +3,7 @@ id: fam_01M9TPCM3N8KD1ES47NZ6SPZXP
 slug: poly-effects
 name: Poly Effects pedal firmware
 manufacturer: poly-effects
+scope: firmware
 description: Beebo, Hector and the earlier Digit share one firmware.
 members:
   - poly-effects-beebo

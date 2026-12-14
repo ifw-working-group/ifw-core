@@ -4,7 +4,7 @@ slug: ornament-and-crime-t4
 name: Ornament & Crime (Teensy 4.0)
 aliases:
   - o-c-t4
-kind: board
+kind: design
 based_on: teensy-4-0
 manufacturer: ornament-and-crime-open-hardware
 sources:

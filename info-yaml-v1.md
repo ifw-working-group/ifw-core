@@ -464,8 +464,8 @@ What `hosts` and `works_with` name lives in four lists published by the schema r
 |---|---|---|---|
 | Manufacturer | `mfr_` | A company, group or person that makes hardware. Never a host. | `korg`, `electrosmith`, `espressif` |
 | Device | `dev_` | Hardware someone buys or builds and puts firmware on, or a tool such as a programmer. A revision (an MK II) is its own device, with `variant_of`. | `korg-nts-1`, `korg-nts-1-mk2`, `daisy-patch`, `st-link` |
-| Family | `fam_` | Devices and platforms that run the same firmware build. A device may be in several families; membership is listed on the family. | |
-| Platform | `plt_` | A compute target firmware is built for: an SoC (`kind: soc`), a module that carries one (`module`), or a board (`board`). `based_on` points down a layer. | `rp2040`, `esp32-s3`, `daisy-seed`, `raspberry-pi-pico` |
+| Family | `fam_` | Devices and platforms that run the same build of something; `scope` says what (below). A device may be in several families; membership is listed on the family. | `plinky`, `korg-logue-sdk-1`, `nintendo-ds-software` |
+| Platform | `plt_` | A target firmware is built for: an SoC (`kind: soc`), a module that carries one (`module`), a board (`board`), or a design (`design`): complete open hardware that several makers build. `based_on` points at what it is built on. | `rp2040`, `daisy-seed`, `raspberry-pi-pico`, `ornament-and-crime` |
 
 **Ids, slugs and aliases.** Every record has:
 
@@ -478,7 +478,28 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 
 **One name, one record.** Slugs and aliases are unique across devices, families and platforms, with one exception. A product that is also a platform (a Daisy Seed, a Raspberry Pi Pico) has a device record and a platform record with the same slug (and may give both the same aliases), and the device's `platform` names that platform. The bare slug names the device; the id names either one. Manufacturers have their own namespace.
 
-**Resolution.** A reference in an entry is an id (`dev_`, `fam_` or `plt_`), a slug or an alias. It resolves to the record with that id, slug or alias, then follows `replaced_by`. In `install.requires_hardware`, only devices resolve. A family in `hosts` means the entry runs on every member.
+**Resolution.** A reference in an entry is an id (`dev_`, `fam_` or `plt_`), a slug or an alias. It resolves to the record with that id, slug or alias, then follows `replaced_by`. In `install.requires_hardware`, only devices resolve.
+
+**What a host covers.** Naming a record in `hosts` says the entry runs on these devices:
+
+| Host | Covers |
+|---|---|
+| a device | that device only. A revision (`variant_of`) is not covered by its original, or the other way round |
+| a family | every device its members cover |
+| a platform of kind `design` | every device built to it, whoever made it (`ornament-and-crime`: mxmxmx's o_C, Plum Audio's OCP X…) |
+| a platform of kind `soc`, `module` or `board` | the platform itself: the bare module or board you can buy (its paired device), or anything built for the chip in general. Not the products built around it: firmware for a bare `daisy-seed` doesn't run on a Versio or a Pod, whose controls are wired differently. List those devices, or a family |
+
+`ifw hardware <name>` shows what a design or family covers, and `ifw hardware --json` lists it under `covers`.
+
+**Family scope.** A family says what its members share:
+
+- `firmware`: the same system firmware image. A full replacement, framework or app built for one member runs on all of them (Plinky and Plinky+, the Organelle M, S and S2).
+- `plugin`: the same add-ons, which each member's stock firmware loads, while the stock firmware itself differs (logue SDK 1 units, Zoom ZDL effects, Akai MPC OS Gen1 plugins).
+- `rom`: the same programs, loaded from a cartridge, card or disk (DS ROMs on a 3DS, PSP software on a Vita).
+
+A `full-replacement` or `framework` that names a `plugin` or `rom` family in `hosts` is a warning: it only runs where its firmware does.
+
+**Platform or family?** Use a platform for the target a build is made for: a chip, a module, a board, or an open design. Use a family when finished products share builds across their own firmware, whatever is inside them. A product built around a platform names it in `platform`; that says what is inside, not that the platform's firmware runs on it, except for a `design`.
 
 | Reference | `ifw check` | `ifw fix` |
 |---|---|---|
@@ -486,6 +507,7 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 | an alias | info | writes the slug |
 | a record with `replaced_by` | warning | writes the replacement |
 | a withdrawn record | warning | — |
+| a `plugin` or `rom` family in `hosts` of a `full-replacement` or `framework` | warning | — |
 | nothing, a manufacturer, or the wrong type | error | — |
 
 **Cross-references.** Records may carry identifiers from other registries under `refs`, checked for format only: MIDI SysEx manufacturer ids, USB vendor and product ids, MIDI identity codes, ModularGrid numbers, VCV Rack slugs, fwupd GUIDs, Wikidata items, and SDK target names (ESP-IDF, pico-sdk, libDaisy, PlatformIO, Arduino, Zephyr, CMSIS). None of them identifies a record: USB vendor ids are shared, MIDI ids cost money, and a MIDI "device family" is a product line, not a family here.
