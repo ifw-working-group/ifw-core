@@ -5,7 +5,10 @@ name: Lexicon
 country: US
 links:
   homepage: https://lexiconpro.com/
+refs:
+  midi_sysex_id: "06"
 sources:
   - https://altstrument.org/manufacturers/lexicon
   - https://lexiconpro.com/
   - https://en.wikipedia.org/wiki/Lexicon_(company)
+  - https://midi.org/sysexidtable

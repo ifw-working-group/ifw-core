@@ -5,7 +5,12 @@ name: Elektron
 country: SE
 links:
   homepage: https://www.elektron.se/
+refs:
+  midi_sysex_id: 00 20 3C
+  wikidata: Q1327044
 sources:
   - https://altstrument.org/manufacturers/elektron
   - https://www.elektron.se/
   - https://en.wikipedia.org/wiki/Elektron_(company)
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1327044

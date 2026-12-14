@@ -10,6 +10,9 @@ categories:
 platform: nintendo-cpu-agb
 variant_of: nintendo-game-boy-advance
 released: 2005
+refs:
+  wikidata: Q865012
 sources:
   - https://altstrument.org/devices/nintendo-game-boy-advance
   - https://en.wikipedia.org/wiki/Game_Boy_Micro
+  - https://www.wikidata.org/wiki/Q865012

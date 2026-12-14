@@ -5,7 +5,12 @@ name: Ableton
 country: DE
 links:
   homepage: https://www.ableton.com/
+refs:
+  midi_sysex_id: 00 21 1D
+  wikidata: Q322379
 sources:
   - https://altstrument.org/manufacturers/ableton
   - https://www.ableton.com/
   - https://en.wikipedia.org/wiki/Ableton
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q322379

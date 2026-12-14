@@ -5,7 +5,12 @@ name: Clavia
 country: SE
 links:
   homepage: https://www.nordkeyboards.com/
+refs:
+  midi_sysex_id: "33"
+  wikidata: Q1099064
 sources:
   - https://altstrument.org/manufacturers/clavia
   - https://www.nordkeyboards.com/
   - https://en.wikipedia.org/wiki/Clavia
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1099064

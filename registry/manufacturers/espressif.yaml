@@ -5,10 +5,12 @@ name: Espressif Systems
 country: CN
 links:
   homepage: https://www.espressif.com/
-sources:
-  - https://github.com/espressif/usb-pids
 refs:
   usb_vids:
     - 303a
   devicetree_prefix: esp
+  wikidata: Q21095035
 notes: The Linux devicetree prefix is `esp`; Zephyr uses `espressif`.
+sources:
+  - https://github.com/espressif/usb-pids
+  - https://www.wikidata.org/wiki/Q21095035

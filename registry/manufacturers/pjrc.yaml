@@ -5,6 +5,9 @@ name: PJRC
 country: US
 links:
   homepage: https://www.pjrc.com/
+notes: Teensy boards use the shared USB vendor id 16c0, which is not PJRC's own.
+refs:
+  wikidata: Q139814147
 sources:
   - https://www.pjrc.com/about/contact.html
-notes: Teensy boards use the shared USB vendor id 16c0, which is not PJRC's own.
+  - https://www.wikidata.org/wiki/Q139814147

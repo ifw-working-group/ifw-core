@@ -5,7 +5,10 @@ name: Meris
 country: US
 links:
   homepage: https://meris.us/
+refs:
+  midi_sysex_id: 00 02 10
 sources:
   - https://altstrument.org/manufacturers/meris
   - https://meris.us/
   - https://meris.us/pages/about
+  - https://midi.org/sysexidtable

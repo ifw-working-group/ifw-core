@@ -5,7 +5,10 @@ name: GS Music
 country: AR
 links:
   homepage: https://www.gsmusic.com/
+refs:
+  midi_sysex_id: 00 21 62
 sources:
   - https://altstrument.org/manufacturers/gs-music
   - https://www.gsmusic.com/
   - https://www.gsmusic.com/contact
+  - https://midi.org/sysexidtable

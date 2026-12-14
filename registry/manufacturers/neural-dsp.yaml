@@ -5,7 +5,12 @@ name: Neural DSP
 country: FI
 links:
   homepage: https://neuraldsp.com/
+refs:
+  midi_sysex_id: 00 21 7C
+  wikidata: Q126688714
 sources:
   - https://altstrument.org/manufacturers/neural-dsp
   - https://neuraldsp.com/
   - https://en.wikipedia.org/wiki/Neural_DSP
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q126688714

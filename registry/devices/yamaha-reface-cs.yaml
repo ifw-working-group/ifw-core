@@ -12,7 +12,10 @@ processors:
   - platform: mb9af141
     role: panel
 released: 2015
+refs:
+  wikidata: Q65119162
 sources:
   - https://altstrument.org/devices/yamaha-reface-dx
   - http://sandsoftwaresound.net/inside-reface-dx-and-cs/
   - https://en.wikipedia.org/wiki/Yamaha_Reface
+  - https://www.wikidata.org/wiki/Q65119162

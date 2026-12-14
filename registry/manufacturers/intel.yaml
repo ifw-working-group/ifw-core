@@ -5,5 +5,8 @@ name: Intel
 country: US
 links:
   homepage: https://www.intel.com/
+refs:
+  wikidata: Q248
 sources:
   - https://www.intel.com/
+  - https://www.wikidata.org/wiki/Q248

@@ -7,7 +7,11 @@ based_on: atmega4809
 manufacturer: arduino
 links:
   docs: https://docs.arduino.cc/hardware/nano-every/
-sources:
-  - https://docs.arduino.cc/hardware/nano-every/
 refs:
   arduino_fqbn: arduino:megaavr:nona4809
+  platformio:
+    platform: atmelmegaavr
+    board: nano_every
+sources:
+  - https://docs.arduino.cc/hardware/nano-every/
+  - https://github.com/platformio/platform-atmelmegaavr/blob/develop/boards/nano_every.json

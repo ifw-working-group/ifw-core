@@ -9,10 +9,14 @@ based_on: imxrt1062
 manufacturer: pjrc
 links:
   homepage: https://www.pjrc.com/store/teensy40.html
-sources:
-  - https://docs.piolabs.com/hardware/boards/teensy/teensy40
 refs:
   arduino_fqbn: teensy:avr:teensy40
   platformio:
     platform: teensy
     board: teensy40
+  zephyr_board: teensy40
+  wikidata: Q140621398
+sources:
+  - https://docs.piolabs.com/hardware/boards/teensy/teensy40
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/pjrc/teensy4/board.yml
+  - https://www.wikidata.org/wiki/Q140621398

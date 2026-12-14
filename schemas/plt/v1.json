@@ -33,9 +33,10 @@
       "errorMessage": "must be a known core (see $defs/arch), or a list of two or more; propose a new one in a pull request"
     },
     "refs": {
-      "description": "The platform's names in SDKs and build tools. Checked for format only.",
+      "description": "The platform's names in SDKs and build tools, and its Wikidata item. Checked for format only.",
       "type": "object",
       "properties": {
+        "wikidata": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/wikidata" },
         "idf_target": { "description": "ESP-IDF IDF_TARGET.", "type": "string", "pattern": "^esp32[a-z0-9]*$" },
         "pico_board": { "description": "pico-sdk PICO_BOARD.", "type": "string", "pattern": "^[a-z0-9_]+$" },
         "libdaisy_board": { "description": "libDaisy board name.", "type": "string", "pattern": "^[a-z0-9_]+$" },

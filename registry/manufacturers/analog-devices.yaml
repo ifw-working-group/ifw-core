@@ -7,5 +7,10 @@ aliases:
 country: US
 links:
   homepage: https://www.analog.com/
+refs:
+  midi_sysex_id: 00 01 22
+  wikidata: Q484930
 sources:
   - https://www.analog.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q484930

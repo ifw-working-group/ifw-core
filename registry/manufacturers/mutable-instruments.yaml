@@ -4,6 +4,9 @@ slug: mutable-instruments
 name: Mutable Instruments
 links:
   homepage: https://mutable-instruments.net/
+refs:
+  midi_sysex_id: 00 21 02
 sources:
   - https://altstrument.org/manufacturers/mutable-instruments
   - https://mutable-instruments.net/
+  - https://midi.org/sysexidtable

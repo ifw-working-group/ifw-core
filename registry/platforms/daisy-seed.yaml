@@ -7,8 +7,12 @@ based_on: stm32h750
 manufacturer: electrosmith
 links:
   docs: https://docs.daisy.audio/hardware/Seed/
+refs:
+  libdaisy_board: daisy_seed
+  platformio:
+    platform: ststm32
+    board: electrosmith_daisy
 sources:
   - https://docs.daisy.audio/hardware/Seed/
   - https://github.com/electro-smith/libDaisy/tree/master/src
-refs:
-  libdaisy_board: daisy_seed
+  - https://github.com/platformio/platform-ststm32/blob/develop/boards/electrosmith_daisy.json

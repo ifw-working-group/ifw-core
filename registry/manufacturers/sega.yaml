@@ -5,7 +5,10 @@ name: Sega
 country: JP
 links:
   homepage: https://www.sega.com/
+refs:
+  wikidata: Q122741
 sources:
   - https://altstrument.org/manufacturers/sega
   - https://www.sega.com/
   - https://en.wikipedia.org/wiki/Sega
+  - https://www.wikidata.org/wiki/Q122741

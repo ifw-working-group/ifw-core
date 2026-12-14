@@ -6,7 +6,12 @@ parent: focusrite
 country: US
 links:
   homepage: https://sequential.com/
+refs:
+  midi_sysex_id: "01"
+  wikidata: Q1435418
 sources:
   - https://altstrument.org/manufacturers/sequential-circuits
   - https://sequential.com/
   - https://en.wikipedia.org/wiki/Sequential_(company)
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1435418

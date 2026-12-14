@@ -5,5 +5,10 @@ name: NVIDIA
 country: US
 links:
   homepage: https://www.nvidia.com/
+refs:
+  midi_sysex_id: 00 00 7A
+  wikidata: Q182477
 sources:
   - https://www.nvidia.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q182477

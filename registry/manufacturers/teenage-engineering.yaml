@@ -5,6 +5,11 @@ name: Teenage Engineering
 country: SE
 links:
   homepage: https://teenage.engineering/
+refs:
+  midi_sysex_id: 00 20 76
+  wikidata: Q19883064
 sources:
   - https://altstrument.org/manufacturers/teenage-engineering
   - https://teenage.engineering/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q19883064

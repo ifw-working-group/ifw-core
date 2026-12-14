@@ -4,5 +4,8 @@ slug: motorola
 name: Motorola
 notes: Its semiconductor business became Freescale, now part of NXP.
 country: US
+refs:
+  wikidata: Q259011
 sources:
   - https://en.wikipedia.org/wiki/Motorola
+  - https://www.wikidata.org/wiki/Q259011

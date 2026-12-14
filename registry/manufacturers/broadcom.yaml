@@ -5,5 +5,8 @@ name: Broadcom
 country: US
 links:
   homepage: https://www.broadcom.com/
+refs:
+  wikidata: Q790060
 sources:
   - https://www.broadcom.com/
+  - https://www.wikidata.org/wiki/Q790060

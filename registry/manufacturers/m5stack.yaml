@@ -7,5 +7,7 @@ links:
   homepage: https://m5stack.com/
 refs:
   devicetree_prefix: m5stack
+  wikidata: Q98115297
 sources:
   - https://m5stack.com/about-us
+  - https://www.wikidata.org/wiki/Q98115297

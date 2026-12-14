@@ -5,7 +5,10 @@ name: Synthstrom Audible
 country: NZ
 links:
   homepage: https://synthstrom.com/
+refs:
+  midi_sysex_id: 00 21 7B
 sources:
   - https://altstrument.org/manufacturers/synthstrom-audible
   - https://synthstrom.com/
   - https://synthstrom.com/about/
+  - https://midi.org/sysexidtable

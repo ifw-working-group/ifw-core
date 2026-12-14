@@ -4,6 +4,9 @@ slug: bela
 name: Bela
 links:
   homepage: https://bela.io/
+refs:
+  midi_sysex_id: 00 21 3E
 sources:
   - https://altstrument.org/manufacturers/bela
   - https://bela.io/
+  - https://midi.org/sysexidtable

@@ -5,5 +5,8 @@ name: Variscite
 country: IL
 links:
   homepage: https://www.variscite.com/
+refs:
+  wikidata: Q27926008
 sources:
   - https://www.variscite.com/
+  - https://www.wikidata.org/wiki/Q27926008

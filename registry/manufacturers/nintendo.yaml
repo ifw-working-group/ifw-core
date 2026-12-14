@@ -5,7 +5,10 @@ name: Nintendo
 country: JP
 links:
   homepage: https://www.nintendo.com/
+refs:
+  wikidata: Q8093
 sources:
   - https://altstrument.org/manufacturers/nintendo
   - https://www.nintendo.com/
   - https://en.wikipedia.org/wiki/Nintendo
+  - https://www.wikidata.org/wiki/Q8093

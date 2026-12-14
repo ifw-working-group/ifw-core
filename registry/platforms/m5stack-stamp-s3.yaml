@@ -10,5 +10,14 @@ based_on: esp32-s3
 manufacturer: m5stack
 links:
   docs: https://docs.m5stack.com/en/core/StampS3
+refs:
+  zephyr_board: m5stack_stamps3
+  platformio:
+    platform: espressif32
+    board: m5stack-stamps3
+  arduino_fqbn: esp32:esp32:m5stack_stamp_s3
 sources:
   - https://docs.m5stack.com/en/core/StampS3
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/m5stack/m5stack_stamps3/board.yml
+  - https://github.com/platformio/platform-espressif32/blob/develop/boards/m5stack-stamps3.json
+  - https://github.com/espressif/arduino-esp32/blob/master/boards.txt

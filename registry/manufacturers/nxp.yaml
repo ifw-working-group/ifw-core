@@ -5,9 +5,11 @@ name: NXP Semiconductors
 country: NL
 links:
   homepage: https://www.nxp.com/
-sources:
-  - http://www.linux-usb.org/usb.ids
 refs:
   usb_vids:
     - 1fc9
   devicetree_prefix: nxp
+  wikidata: Q1155668
+sources:
+  - http://www.linux-usb.org/usb.ids
+  - https://www.wikidata.org/wiki/Q1155668

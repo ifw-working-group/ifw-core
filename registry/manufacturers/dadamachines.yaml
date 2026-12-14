@@ -5,7 +5,10 @@ name: dadamachines
 country: DE
 links:
   homepage: https://dadamachines.com/
+refs:
+  midi_sysex_id: 00 21 3D
 sources:
   - https://altstrument.org/manufacturers/dadamachines
   - https://dadamachines.com/
   - https://dadamachines.com/imprint/
+  - https://midi.org/sysexidtable

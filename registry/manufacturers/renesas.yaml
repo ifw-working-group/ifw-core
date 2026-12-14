@@ -5,5 +5,8 @@ name: Renesas Electronics
 country: JP
 links:
   homepage: https://www.renesas.com/
+refs:
+  wikidata: Q1196269
 sources:
   - https://www.renesas.com/
+  - https://www.wikidata.org/wiki/Q1196269

@@ -5,5 +5,8 @@ name: Radxa
 country: CN
 links:
   homepage: https://radxa.com/
+refs:
+  wikidata: Q17637462
 sources:
   - https://radxa.com/
+  - https://www.wikidata.org/wiki/Q17637462

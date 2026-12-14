@@ -5,5 +5,8 @@ name: ASRock
 country: TW
 links:
   homepage: https://www.asrock.com/
+refs:
+  wikidata: Q93894
 sources:
   - https://www.asrock.com/
+  - https://www.wikidata.org/wiki/Q93894

@@ -5,7 +5,10 @@ name: OXI Instruments
 country: ES
 links:
   homepage: https://oxiinstruments.com/
+refs:
+  midi_sysex_id: 00 21 5B
 sources:
   - https://altstrument.org/manufacturers/oxi-instruments
   - https://oxiinstruments.com/
   - https://oxiinstruments.com/legal-advice
+  - https://midi.org/sysexidtable

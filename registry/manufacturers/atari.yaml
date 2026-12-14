@@ -4,6 +4,9 @@ slug: atari
 name: Atari
 links:
   homepage: https://www.atari.com/
+refs:
+  midi_sysex_id: 00 00 58
 sources:
   - https://altstrument.org/manufacturers/atari
   - https://www.atari.com/
+  - https://midi.org/sysexidtable

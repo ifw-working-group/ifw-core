@@ -5,7 +5,10 @@ name: Zoom
 country: JP
 links:
   homepage: https://zoomcorp.com/
+refs:
+  midi_sysex_id: "52"
 sources:
   - https://altstrument.org/manufacturers/zoom
   - https://zoomcorp.com/
   - https://en.wikipedia.org/wiki/Zoom_Corporation
+  - https://midi.org/sysexidtable

@@ -6,7 +6,12 @@ parent: inmusic
 country: US
 links:
   homepage: https://www.moogmusic.com/
+refs:
+  midi_sysex_id: "04"
+  wikidata: Q1650528
 sources:
   - https://altstrument.org/manufacturers/moog-music
   - https://www.moogmusic.com/
   - https://en.wikipedia.org/wiki/Moog_Music
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1650528

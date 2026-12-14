@@ -12,6 +12,8 @@ refs:
   midi_sysex_id: 00 20 29
   usb_vids:
     - "1235"
+  wikidata: Q2140485
+notes: A Focusrite brand. The MIDI and USB ids are shared with Focusrite.
 sources:
   - https://midi.org/sysexidtable
-notes: A Focusrite brand. The MIDI and USB ids are shared with Focusrite.
+  - https://www.wikidata.org/wiki/Q2140485

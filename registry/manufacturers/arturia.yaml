@@ -5,7 +5,12 @@ name: Arturia
 country: FR
 links:
   homepage: https://www.arturia.com/
+refs:
+  midi_sysex_id: 00 20 6B
+  wikidata: Q2865926
 sources:
   - https://altstrument.org/manufacturers/arturia
   - https://www.arturia.com/
   - https://en.wikipedia.org/wiki/Arturia
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q2865926

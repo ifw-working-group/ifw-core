@@ -13,7 +13,10 @@ platform: ricoh-2a03
 released: 1985
 links:
   homepage: https://en.wikipedia.org/wiki/Nintendo_Entertainment_System
+refs:
+  wikidata: Q172742
 sources:
   - https://altstrument.org/devices/nintendo-nes
   - https://www.nesdev.org/wiki/CPU
   - https://en.wikipedia.org/wiki/Nintendo_Entertainment_System
+  - https://www.wikidata.org/wiki/Q172742

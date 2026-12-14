@@ -5,7 +5,10 @@ name: Anbernic
 country: CN
 links:
   homepage: https://anbernic.com/
+refs:
+  wikidata: Q97162281
 sources:
   - https://altstrument.org/manufacturers/anbernic
   - https://anbernic.com/
   - https://en.wikipedia.org/wiki/Anbernic
+  - https://www.wikidata.org/wiki/Q97162281

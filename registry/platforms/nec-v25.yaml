@@ -4,5 +4,8 @@ slug: nec-v25
 name: NEC V25
 kind: soc
 manufacturer: nec
+refs:
+  wikidata: Q6953433
 sources:
   - https://github.com/yuyoi/super-Gp-16-Rosetta-OS
+  - https://www.wikidata.org/wiki/Q6953433

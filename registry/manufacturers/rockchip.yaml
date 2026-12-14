@@ -5,5 +5,8 @@ name: Rockchip
 country: CN
 links:
   homepage: https://www.rock-chips.com/
+refs:
+  wikidata: Q1187307
 sources:
   - https://www.rock-chips.com/
+  - https://www.wikidata.org/wiki/Q1187307

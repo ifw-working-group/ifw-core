@@ -5,7 +5,10 @@ name: monome
 country: US
 links:
   homepage: https://monome.org/
+refs:
+  wikidata: Q3321167
 sources:
   - https://altstrument.org/manufacturers/monome
   - https://monome.org/
   - https://en.wikipedia.org/wiki/Monome
+  - https://www.wikidata.org/wiki/Q3321167

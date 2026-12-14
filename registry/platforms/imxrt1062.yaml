@@ -8,5 +8,8 @@ aliases:
 kind: soc
 manufacturer: nxp
 arch: cortex-m7
+refs:
+  wikidata: Q139814230
 sources:
   - https://www.nxp.com/products/processors-and-microcontrollers/arm-microcontrollers/i-mx-rt-crossover-mcus/i-mx-rt1060-crossover-mcu-with-arm-cortex-m7-core:i.MX-RT1060
+  - https://www.wikidata.org/wiki/Q139814230

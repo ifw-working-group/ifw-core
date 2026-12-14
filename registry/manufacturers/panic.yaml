@@ -5,7 +5,10 @@ name: Panic
 country: US
 links:
   homepage: https://panic.com/
+refs:
+  wikidata: Q7131061
 sources:
   - https://altstrument.org/manufacturers/panic
   - https://panic.com/
   - https://en.wikipedia.org/wiki/Panic_Inc.
+  - https://www.wikidata.org/wiki/Q7131061

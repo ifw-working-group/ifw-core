@@ -8,5 +8,8 @@ country: DE
 links:
   homepage: https://www.infineon.com/
 notes: Owns Cypress, whose FM4 MCUs came from Spansion and Fujitsu.
+refs:
+  wikidata: Q311394
 sources:
   - https://www.infineon.com/
+  - https://www.wikidata.org/wiki/Q311394

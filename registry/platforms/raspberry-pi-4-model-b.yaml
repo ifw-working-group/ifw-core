@@ -10,5 +10,8 @@ based_on: bcm2711
 manufacturer: raspberry-pi
 links:
   homepage: https://www.raspberrypi.com/products/raspberry-pi-4-model-b/
+refs:
+  zephyr_board: rpi_4b
 sources:
   - https://www.raspberrypi.com/products/raspberry-pi-4-model-b/
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/raspberrypi/rpi_4b/board.yml

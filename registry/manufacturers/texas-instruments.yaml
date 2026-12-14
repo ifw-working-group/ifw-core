@@ -9,5 +9,7 @@ links:
   homepage: https://www.ti.com/
 refs:
   devicetree_prefix: ti
+  wikidata: Q193412
 sources:
   - https://www.ti.com/
+  - https://www.wikidata.org/wiki/Q193412

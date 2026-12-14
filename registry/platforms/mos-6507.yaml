@@ -4,5 +4,8 @@ slug: mos-6507
 name: MOS 6507
 kind: soc
 manufacturer: mos-technology
+refs:
+  wikidata: Q1196571
 sources:
   - https://www.ifixit.com/Teardown/Atari+2600+Teardown/3541
+  - https://www.wikidata.org/wiki/Q1196571

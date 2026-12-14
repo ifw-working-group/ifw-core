@@ -7,7 +7,9 @@ aliases:
 kind: soc
 manufacturer: espressif
 arch: riscv
-sources:
-  - https://github.com/espressif/esp-idf
 refs:
   idf_target: esp32h2
+  wikidata: Q109653775
+sources:
+  - https://github.com/espressif/esp-idf
+  - https://www.wikidata.org/wiki/Q109653775

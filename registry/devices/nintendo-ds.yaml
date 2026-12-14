@@ -7,6 +7,9 @@ form_factor: handheld
 categories:
   - game-console
 released: 2004
+refs:
+  wikidata: Q170323
 sources:
   - https://altstrument.org/devices/nintendo-ds
   - https://en.wikipedia.org/wiki/Nintendo_DS
+  - https://www.wikidata.org/wiki/Q170323

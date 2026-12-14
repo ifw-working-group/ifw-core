@@ -11,8 +11,10 @@ refs:
   usb:
     - vid_pid: 0483:df11
       mode: bootloader
+  wikidata: Q116233383
 sources:
   - https://altstrument.org/devices/behringer-neutron
   - https://github.com/mrf-r/Neutron
   - https://github.com/mrf-r/Neutron/blob/master/neutr_cube/neutr_src/manual.txt
   - https://factmag.com/2018/02/07/behringer-neutron-synth-price-release-date
+  - https://www.wikidata.org/wiki/Q116233383

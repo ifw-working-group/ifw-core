@@ -5,6 +5,9 @@ name: PocketBeagle 2
 kind: board
 manufacturer: beagleboard
 arch: cortex-a53
+notes: TI AM62-series SoC.
+refs:
+  zephyr_board: pocketbeagle_2
 sources:
   - https://altstrument.org/devices/bela
-notes: TI AM62-series SoC.
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/beagle/pocketbeagle_2/board.yml

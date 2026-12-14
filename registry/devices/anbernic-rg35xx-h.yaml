@@ -11,7 +11,10 @@ variant_of: anbernic-rg35xx
 released: 2024
 links:
   homepage: https://anbernic.com/products/rg35xx
+refs:
+  wikidata: Q124004757
 sources:
   - https://altstrument.org/devices/anbernic-rg35xx
   - https://win.anbernic.com/product/364.html
   - https://en.wikipedia.org/wiki/Anbernic
+  - https://www.wikidata.org/wiki/Q124004757

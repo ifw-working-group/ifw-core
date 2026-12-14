@@ -12,6 +12,9 @@ platform: teensy-4-0
 released: 2019
 links:
   homepage: https://www.pjrc.com/store/teensy40.html
+refs:
+  wikidata: Q140621398
 sources:
   - https://docs.piolabs.com/hardware/boards/teensy/teensy40
   - https://hackaday.com/2020/05/11/new-teensy-4-1-arrives-with-100-mbps-ethernet-high-speed-usb-8-mb-flash
+  - https://www.wikidata.org/wiki/Q140621398

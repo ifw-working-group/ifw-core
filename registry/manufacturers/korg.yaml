@@ -9,5 +9,7 @@ refs:
   midi_sysex_id: "42"
   usb_vids:
     - "0944"
+  wikidata: Q386773
 sources:
   - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q386773

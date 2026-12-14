@@ -3,5 +3,10 @@ id: mfr_01M9TTX9RJWGQAFMVYMB5FVAT1
 slug: fujitsu
 name: Fujitsu
 country: JP
+refs:
+  midi_sysex_id: 4B
+  wikidata: Q186394
 sources:
   - https://en.wikipedia.org/wiki/Fujitsu
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q186394

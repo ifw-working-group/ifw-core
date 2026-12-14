@@ -4,5 +4,8 @@ slug: z80
 name: Zilog Z80
 kind: soc
 manufacturer: zilog
+refs:
+  wikidata: Q203315
 sources:
   - https://github.com/mamedev/mame/blob/master/src/mame/moog/memorymoog.cpp
+  - https://www.wikidata.org/wiki/Q203315

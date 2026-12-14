@@ -4,6 +4,9 @@ slug: modal-electronics
 name: Modal Electronics
 links:
   homepage: https://modalelectronics.com/
+refs:
+  midi_sysex_id: 00 21 07
 sources:
   - https://altstrument.org/manufacturers/modal-electronics
   - https://modalelectronics.com/
+  - https://midi.org/sysexidtable

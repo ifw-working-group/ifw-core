@@ -5,7 +5,12 @@ name: Kurzweil
 country: US
 links:
   homepage: https://kurzweil.com/
+refs:
+  midi_sysex_id: "07"
+  wikidata: Q495548
 sources:
   - https://altstrument.org/manufacturers/kurzweil
   - https://kurzweil.com/
   - https://en.wikipedia.org/wiki/Kurzweil_Music_Systems
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q495548

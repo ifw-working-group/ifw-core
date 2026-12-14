@@ -9,5 +9,8 @@ based_on: bcm2712
 manufacturer: raspberry-pi
 links:
   homepage: https://www.raspberrypi.com/products/raspberry-pi-5/
+refs:
+  zephyr_board: rpi_5
 sources:
   - https://www.raspberrypi.com/products/raspberry-pi-5/
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/raspberrypi/rpi_5/board.yml

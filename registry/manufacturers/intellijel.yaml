@@ -3,6 +3,9 @@ id: mfr_01M9TNAABM58NEW3S5MDNZ8E6D
 slug: intellijel
 name: Intellijel
 country: CA
+refs:
+  midi_sysex_id: 00 02 14
 sources:
   - https://altstrument.org/devices/intellijel-sealegs
   - https://intellijel.com/privacy-policy/
+  - https://midi.org/sysexidtable
