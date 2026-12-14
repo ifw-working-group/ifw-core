@@ -18,7 +18,6 @@ refs:
     - vid_pid: 16c0:0478
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/alex-kokoschka-step-mother
   - https://github.com/AlexKokoschka/StepMother
   - https://github.com/AlexKokoschka/StepDaddy/blob/main/firmware/StepMother/tools/build_teensy.py
   - https://github.com/AlexKokoschka/StepDaddy/blob/main/updater/README.md

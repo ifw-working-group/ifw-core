@@ -6,4 +6,4 @@ kind: board
 based_on: stm32f427
 manufacturer: axoloti
 sources:
-  - https://altstrument.org/devices/roffa-logics-algoradix
+  - https://web.archive.org/web/20230730215137/http://www.axoloti.com/product/axoloti-core/

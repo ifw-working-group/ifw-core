@@ -10,5 +10,4 @@ platform: arduino-nano
 links:
   homepage: https://github.com/E103-designs/ALTERIA
 sources:
-  - https://altstrument.org/devices/e103-designs-alteria
   - https://github.com/E103-designs/ALTERIA

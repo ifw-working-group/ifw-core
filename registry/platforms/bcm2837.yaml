@@ -6,4 +6,4 @@ kind: soc
 manufacturer: broadcom
 arch: cortex-a53
 sources:
-  - https://altstrument.org/devices/monome-norns
+  - https://www.raspberrypi.com/documentation/computers/processors.html

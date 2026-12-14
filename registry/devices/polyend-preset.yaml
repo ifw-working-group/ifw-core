@@ -10,5 +10,4 @@ platform: mk20dx256
 links:
   homepage: https://polyend.com/
 sources:
-  - https://altstrument.org/devices/polyend-preset
   - https://polyend.com/

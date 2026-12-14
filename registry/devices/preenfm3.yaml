@@ -17,7 +17,6 @@ refs:
     - vid_pid: 0483:572a
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/preenfm3
   - https://ixox.fr/preenfm2/
   - https://github.com/Ixox/preenfm3/blob/master/firmware/Src/usbd_desc_midi.c
   - https://github.com/Ixox/preenfm3/blob/master/scripts/create_object.sh

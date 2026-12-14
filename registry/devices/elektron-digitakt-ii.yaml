@@ -20,7 +20,6 @@ refs:
     - vid_pid: 1935:0b2b
       mode: app
 sources:
-  - https://altstrument.org/devices/elektron-digitakt-ii
   - https://www.elektron.se/explore/digitakt-ii
   - https://github.com/dagargo/overwitch/blob/master/res/devices.json
   - https://en.wikipedia.org/wiki/Elektron_(company)

@@ -6,6 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/detroit-underground-du-ino
-  - https://altstrument.org/devices/e103-designs-alteria
-  - https://altstrument.org/devices/e103-designs-eurotrack
+  - https://www.microchip.com/en-us/product/ATmega328P

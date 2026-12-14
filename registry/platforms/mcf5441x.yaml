@@ -6,6 +6,4 @@ kind: soc
 manufacturer: nxp
 arch: coldfire
 sources:
-  - https://altstrument.org/devices/elektron-digitakt
-  - https://altstrument.org/devices/elektron-analog-rytm
-  - https://altstrument.org/devices/elektron-digitone
+  - https://www.nxp.com/products/MCF5441X

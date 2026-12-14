@@ -7,5 +7,4 @@ categories:
   - groovebox
 platform: var-som-mx8m-mini
 sources:
-  - https://altstrument.org/devices/behringer-kick
   - https://github.com/MusicTribeOpenSource/0700-AAM/blob/main/Linux/buildroot/configs/KTKick_defconfig

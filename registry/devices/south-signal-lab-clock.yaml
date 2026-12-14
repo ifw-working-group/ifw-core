@@ -15,6 +15,5 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/south-signal-lab-clock
   - https://southsignallab.com/hardware/clock/
   - https://github.com/napolitano/eurorack-clock-firmware/blob/main/docs/FIRMWARE_UPDATE.md

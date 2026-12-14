@@ -10,5 +10,4 @@ platform: gd32f405
 links:
   homepage: https://oxiinstruments.com/oxi-e16
 sources:
-  - https://altstrument.org/devices/oxi-instruments-e16
   - https://oxiinstruments.com/oxi-e16

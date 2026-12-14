@@ -16,7 +16,6 @@ refs:
     - vid_pid: 2367:0002
       mode: app
 sources:
-  - https://altstrument.org/devices/teenage-engineering-op-1
   - https://github.com/Tolsi/op1dumps
   - http://www.linux-usb.org/usb.ids
   - https://en.wikipedia.org/wiki/Teenage_Engineering_OP-1

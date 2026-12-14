@@ -14,4 +14,4 @@ members:
   - zoom-ms-60b
   - zoom-ms-70cdr
 sources:
-  - https://altstrument.org/devices/zoom-multistomp
+  - https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor

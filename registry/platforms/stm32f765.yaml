@@ -6,5 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m7
 sources:
-  - https://altstrument.org/devices/erica-synths-lxr-02
-  - https://altstrument.org/devices/erica-synths-lxr-drum-module
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f765zi.html

@@ -9,5 +9,4 @@ platform: esp32-s3
 links:
   homepage: https://github.com/simonmueller-git/ChordBox
 sources:
-  - https://altstrument.org/devices/simonmueller-git-chordbox
   - https://github.com/simonmueller-git/ChordBox

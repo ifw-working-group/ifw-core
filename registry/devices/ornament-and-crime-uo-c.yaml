@@ -20,5 +20,4 @@ refs:
       mode: bootloader
 sources:
   - https://github.com/jakplugg/uO_c
-  - https://altstrument.org/devices/ornament-and-crime
 notes: The 8HP DIY layout by jakplugg, built with a Teensy 3.2 or a Teensy 4.0.

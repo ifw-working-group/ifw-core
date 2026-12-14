@@ -8,4 +8,4 @@ arch: cortex-a9
 aliases:
   - rz-a1l
 sources:
-  - https://altstrument.org/devices/synthstrom-deluge
+  - https://www.renesas.com/en/products/rz-a1l

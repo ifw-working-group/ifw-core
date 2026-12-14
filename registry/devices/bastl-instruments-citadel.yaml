@@ -16,7 +16,6 @@ refs:
     - vid_pid: 2e8a:0003
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/bastl-instruments-citadel
   - https://bastl-instruments.com/eurorack/modules/citadel-alchemist
   - https://github.com/bastl-instruments/kastle2/blob/main/README.md
   - https://github.com/ddf/kastle2/blob/main/TOOLCHAIN_INSTALL.md

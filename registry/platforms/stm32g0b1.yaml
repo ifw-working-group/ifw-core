@@ -6,4 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m0plus
 sources:
-  - https://altstrument.org/devices/arturia-minilab-3
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32g0b1re.html

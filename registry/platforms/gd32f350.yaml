@@ -6,4 +6,4 @@ kind: soc
 manufacturer: gigadevice
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/behringer-aq64l
+  - https://www.gigadevice.com/product/mcu/entry-level-mcus/gd32f3x0-series/gd32f350

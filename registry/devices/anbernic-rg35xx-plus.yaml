@@ -14,7 +14,6 @@ links:
 refs:
   wikidata: Q123824979
 sources:
-  - https://altstrument.org/devices/anbernic-rg35xx
   - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts
   - https://en.wikipedia.org/wiki/Anbernic
   - https://www.wikidata.org/wiki/Q123824979

@@ -2,5 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TRFTGXT3D06MAP0E4XXCT2
 slug: cuvave
 name: Cuvave
+parent: sinco
 sources:
-  - https://altstrument.org/devices/m-vave-cube-baby
+  - https://web.archive.org/web/20220119081945/http://www.cuvave.com/
+  - https://www.m-vave.com/about.html

@@ -8,5 +8,4 @@ platform: sam3x8e
 links:
   homepage: https://www.nozoid.com/nozori-68
 sources:
-  - https://altstrument.org/devices/nozori
   - https://nozoid.com/update-your-synth/

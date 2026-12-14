@@ -19,7 +19,6 @@ refs:
     - vid_pid: 1c75:020b
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/arturia-minilab-3
   - https://www.arturia.com/products/hybrid-synths/minilab-3/overview
   - https://github.com/akumanara/openlab-minilab3/blob/main/README.md
   - https://github.com/akumanara/openlab-minilab3/blob/main/docs/hardware-rev-b.md

@@ -6,4 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/bela-gliss
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32g491re.html

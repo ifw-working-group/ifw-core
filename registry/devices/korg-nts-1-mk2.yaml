@@ -22,6 +22,5 @@ refs:
 sources:
   - https://www.korg.com/us/products/synthesizers/nts_1_mk2/index.php
   - https://github.com/korginc/logue-sdk
-  - https://altstrument.org/devices/korg-nts-1-mkii
   - http://www.linux-usb.org/usb.ids
 notes: "Not firmware-compatible with the NTS-1: logue SDK units for it are built with SDK 2 for a different platform."

@@ -9,4 +9,3 @@ manufacturer: texas-instruments
 arch: cortex-a8
 sources:
   - https://www.beagleboard.org/boards/beaglebone-black
-  - https://altstrument.org/devices/bela

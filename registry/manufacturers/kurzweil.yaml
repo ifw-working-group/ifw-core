@@ -9,7 +9,6 @@ refs:
   midi_sysex_id: "07"
   wikidata: Q495548
 sources:
-  - https://altstrument.org/manufacturers/kurzweil
   - https://kurzweil.com/
   - https://en.wikipedia.org/wiki/Kurzweil_Music_Systems
   - https://midi.org/sysexidtable

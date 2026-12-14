@@ -11,5 +11,4 @@ platform: mcf5441x
 links:
   homepage: https://www.elektron.se/support-downloads/modelcycles
 sources:
-  - https://altstrument.org/devices/elektron-model-cycles
   - https://www.elektron.se/support-downloads/modelcycles

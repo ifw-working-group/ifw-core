@@ -9,6 +9,5 @@ categories:
 platform: rk3566
 released: 2025
 sources:
-  - https://altstrument.org/devices/miyoo-miyoo-flip
   - https://github.com/knulli-cfw/knulli.org/blob/main/docs/devices/miyoo/flip.md
   - https://retrododo.com/miyoo-flip-is-officially-up-for-sale-ships-in-early-january/

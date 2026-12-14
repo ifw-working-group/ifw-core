@@ -9,6 +9,5 @@ links:
 refs:
   midi_sysex_id: 00 03 0F
 sources:
-  - https://altstrument.org/manufacturers/mowry-stringed-instruments
   - https://warbl.xyz/
   - https://midi.org/sysexidtable

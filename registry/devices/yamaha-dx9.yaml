@@ -9,6 +9,5 @@ categories:
 platform: hd63b03
 released: 1983
 sources:
-  - https://altstrument.org/devices/yamaha-dx9
   - https://github.com/ajxs/yamaha_dx9_rom_disassembly
   - https://en.wikipedia.org/wiki/Yamaha_DX9

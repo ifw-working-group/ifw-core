@@ -11,7 +11,6 @@ released: 1983
 refs:
   wikidata: Q1274997
 sources:
-  - https://altstrument.org/devices/korg-poly-800
   - https://github.com/mamedev/mame/blob/master/src/mame/korg/poly800.cpp
   - https://en.wikipedia.org/wiki/Korg_Poly-800
   - https://www.wikidata.org/wiki/Q1274997

@@ -17,7 +17,6 @@ refs:
     - vid_pid: 2e8a:000f
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/atov-faderpunk
   - https://atov.de/products/faderpunk
   - https://github.com/ATOVproject/faderpunk/blob/main/configurator/src/landing/App.tsx
   - https://github.com/ATOVproject/faderpunk/blob/main/docs/fpapp.md

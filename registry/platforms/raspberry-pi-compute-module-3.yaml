@@ -9,5 +9,4 @@ kind: module
 based_on: bcm2837
 manufacturer: raspberry-pi
 sources:
-  - https://altstrument.org/devices/monome-norns
-  - https://altstrument.org/devices/critter-and-guitari-organelle
+  - https://www.raspberrypi.com/documentation/computers/compute-module.html

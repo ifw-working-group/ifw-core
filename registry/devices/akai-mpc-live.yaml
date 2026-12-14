@@ -16,6 +16,5 @@ released: 2017
 links:
   homepage: https://www.akaipro.com/products/collections/mpc/
 sources:
-  - https://altstrument.org/devices/akai-mpc-live
   - https://niklasnisbeth.gitlab.io/mpc-internals/
   - https://www.soundonsound.com/news/akai-launch-standalone-mpc-x-mpc-live

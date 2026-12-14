@@ -11,5 +11,4 @@ platform: imxrt1051
 links:
   homepage: https://polyend.com/tracker-mini/
 sources:
-  - https://altstrument.org/devices/polyend-tracker-mini
   - https://github.com/polyend/tracker-ce

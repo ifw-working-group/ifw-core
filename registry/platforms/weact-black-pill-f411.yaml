@@ -14,6 +14,5 @@ refs:
     platform: ststm32
     board: blackpill_f411ce
 sources:
-  - https://altstrument.org/devices/axs-instruments-dclk
   - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/weact/blackpill_f411ce/board.yml
   - https://github.com/platformio/platform-ststm32/blob/develop/boards/blackpill_f411ce.json

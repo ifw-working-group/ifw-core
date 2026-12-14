@@ -10,5 +10,4 @@ platform: arduino-nano
 links:
   homepage: https://freemodular.org/modules/Quantizer/
 sources:
-  - https://altstrument.org/devices/free-modular-quantizer
   - https://freemodular.org/modules/Quantizer/

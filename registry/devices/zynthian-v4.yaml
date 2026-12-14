@@ -17,7 +17,6 @@ refs:
     - vid_pid: 1209:5242
       mode: app
 sources:
-  - https://altstrument.org/devices/zynthian
   - https://zynthian.org/
   - https://github.com/zynthian/zynthian-sys/blob/vangelis/sbin/setup_usb_gadget.sh
   - https://synthanatomy.com/2020/07/zynthian-v4-open-synth-platform-adds-more-cpu-power-control-options-more.html

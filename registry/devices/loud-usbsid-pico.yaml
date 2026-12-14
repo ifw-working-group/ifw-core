@@ -18,7 +18,6 @@ refs:
     - vid_pid: 2e8a:000f
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/loud-usbsid-pico
   - https://github.com/LouDnl/USBSID-Pico
   - https://github.com/LouDnl/USBSID-Pico/blob/master/src/usb_descriptors.c
   - https://github.com/LouDnl/USBSID-Pico/blob/master/doc/USBSID-Pico-firmware-manual.adoc

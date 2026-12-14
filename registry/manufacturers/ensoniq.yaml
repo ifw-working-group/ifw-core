@@ -7,7 +7,6 @@ refs:
   midi_sysex_id: 0F
   wikidata: Q952362
 sources:
-  - https://altstrument.org/manufacturers/ensoniq
   - https://en.wikipedia.org/wiki/Ensoniq
   - https://midi.org/sysexidtable
   - https://www.wikidata.org/wiki/Q952362

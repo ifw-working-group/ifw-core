@@ -13,6 +13,5 @@ links:
   source: https://github.com/mxmxmx/O_C
 sources:
   - https://github.com/mxmxmx/O_C
-  - https://altstrument.org/devices/ornament-and-crime
   - https://firmware.phazerville.com/
 notes: The open Ornament & Crime design (mxmxmx), built by many makers in several sizes. Builds for it target the Teensy 3.2; Teensy 4.0 and 4.1 builds are separate platforms.

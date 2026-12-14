@@ -8,7 +8,6 @@ links:
 refs:
   midi_sysex_id: "44"
 sources:
-  - https://altstrument.org/manufacturers/casio
   - https://www.casio.com/intl/
   - https://en.wikipedia.org/wiki/Casio
   - https://midi.org/sysexidtable

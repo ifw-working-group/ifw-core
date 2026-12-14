@@ -12,6 +12,5 @@ released: 2024
 links:
   homepage: https://anbernic.com/products/rg35xx
 sources:
-  - https://altstrument.org/devices/anbernic-rg35xx
   - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-2024.dts
   - https://www.gizmochina.com/2024/03/28/anbernics-rg35xx-handheld-launch/

@@ -8,7 +8,6 @@ links:
 refs:
   midi_sysex_id: 00 48 04
 sources:
-  - https://altstrument.org/manufacturers/sonicware
   - https://sonicware.jp/
   - https://sonicware.jp/pages/companyprofile
   - https://midi.org/sysexidtable

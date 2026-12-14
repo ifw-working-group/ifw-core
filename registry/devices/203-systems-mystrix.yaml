@@ -16,7 +16,6 @@ refs:
     - vid_pid: 0203:00a1
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/203-systems-mystrix
   - https://203.io/products/mystrix
   - https://github.com/203-Systems/MatrixOS/blob/main/Devices/Mystrix1/MatrixOSConfig.h
   - https://github.com/203-Systems/Matrix-Bootloader/blob/master/ports/espressif/boards/mystrix/board.h

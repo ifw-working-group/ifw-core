@@ -5,5 +5,4 @@ name: warft_ctrl
 kind: person
 country: DE
 sources:
-  - https://altstrument.org/devices/warft-ctrl-toern
   - https://toern.live/

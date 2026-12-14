@@ -9,6 +9,5 @@ categories:
 platform: z80
 released: 1982
 sources:
-  - https://altstrument.org/devices/sequential-prophet-600
   - https://github.com/gligli/p600fw
   - https://www.vintagesynth.com/sequential-circuits/prophet-600

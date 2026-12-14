@@ -6,4 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m7
 sources:
-  - https://altstrument.org/devices/xiphonics-picotracker-advance
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32h743-753.html

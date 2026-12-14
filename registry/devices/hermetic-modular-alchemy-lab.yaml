@@ -14,6 +14,5 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/hermetic-modular-alchemy-lab
   - https://hermeticmodular.com/modules/alchemy-lab
   - https://hermeticmodular.com/program

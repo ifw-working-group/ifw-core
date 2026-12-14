@@ -6,5 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/irijule-theoryboard-thy333
-  - https://altstrument.org/devices/sonic-potions-lxr
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html

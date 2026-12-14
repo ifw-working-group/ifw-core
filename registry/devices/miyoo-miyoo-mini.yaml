@@ -9,6 +9,5 @@ categories:
 platform: ssd202d
 released: 2021
 sources:
-  - https://altstrument.org/devices/miyoo-miyoo-mini
   - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sigmastar/mstar-infinity2m-ssd202d-miyoo-mini.dts
   - https://retrogamecorps.com/2021/12/21/review-miyoo-mini/

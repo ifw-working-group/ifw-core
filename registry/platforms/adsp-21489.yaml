@@ -6,4 +6,4 @@ kind: soc
 manufacturer: analog-devices
 arch: sharc
 sources:
-  - https://altstrument.org/devices/line-6-amplifi-tt
+  - https://www.analog.com/en/products/adsp-21489.html

@@ -6,5 +6,5 @@ kind: board
 based_on: am3358
 manufacturer: beagleboard
 sources:
-  - https://altstrument.org/devices/bela
+  - https://www.beagleboard.org/boards/pocketbeagle-original
 notes: Its OSD3358 system-in-package carries an AM3358.

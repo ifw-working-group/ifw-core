@@ -14,5 +14,4 @@ sources:
   - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
   - https://github.com/sd88me/mpc-vst-plugins
   - https://cdn.inmusicbrands.com/Software/MPC/MOPN4PCOPEN/MPC%203.10.1%20-%20Release%20Notes.pdf
-  - https://altstrument.org/firmware/akai-mpc-live/plugin-manager
 notes: Gen1 devices take armv7 builds instead. The MPC Sample runs its own OS, not MPC OS, and is in neither family.

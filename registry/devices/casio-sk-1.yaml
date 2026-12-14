@@ -9,6 +9,5 @@ categories:
 platform: msm6283
 released: 1985
 sources:
-  - https://altstrument.org/devices/casio-sk-1
   - https://github.com/mamedev/mame/blob/master/src/mame/casio/sk1.cpp
   - https://en.wikipedia.org/wiki/Casio_SK-1

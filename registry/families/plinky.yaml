@@ -9,4 +9,4 @@ members:
   - plinky-plinky
   - plinky-plinky-plus
 sources:
-  - https://altstrument.org/devices/plinky-plinky
+  - https://github.com/plinkysynth/plinky_public/blob/main/release_notes.md

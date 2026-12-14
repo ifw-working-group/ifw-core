@@ -6,5 +6,4 @@ kind: soc
 manufacturer: bouffalo-lab
 arch: riscv
 sources:
-  - https://altstrument.org/devices/ultra-palace-m0ss-101
-  - https://altstrument.org/devices/ultra-palace-m0ss-201
+  - https://github.com/bouffalolab/bl_docs/blob/main/BL616_DS/en/BL616_BL618_DS_1.5_en.pdf

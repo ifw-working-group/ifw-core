@@ -6,4 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/mutable-instruments-branches
+  - https://www.microchip.com/en-us/product/ATmega88

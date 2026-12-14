@@ -12,5 +12,4 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/meloaudio-midi-commander
   - https://github.com/harvie256/midi-commander-custom/blob/main/README.md

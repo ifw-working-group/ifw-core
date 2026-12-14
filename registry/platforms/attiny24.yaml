@@ -6,4 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/monome-walk
+  - https://www.microchip.com/en-us/product/ATtiny24

@@ -10,5 +10,4 @@ platform: arduino-nano
 links:
   homepage: https://github.com/E103-designs/euroTrack
 sources:
-  - https://altstrument.org/devices/e103-designs-eurotrack
   - https://github.com/E103-designs/euroTrack

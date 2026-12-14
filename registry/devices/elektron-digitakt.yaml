@@ -10,5 +10,4 @@ platform: mcf5441x
 links:
   homepage: https://www.elektron.se/explore/digitakt
 sources:
-  - https://altstrument.org/devices/elektron-digitakt
   - https://www.elektron.se/explore/digitakt

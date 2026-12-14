@@ -19,5 +19,4 @@ processors:
 links:
   homepage: https://www.elektron.se/support-downloads/monomachine
 sources:
-  - https://altstrument.org/devices/elektron-monomachine
   - https://github.com/mamedev/mame/blob/master/src/mame/elektron/elektronmono.cpp

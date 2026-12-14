@@ -11,5 +11,4 @@ platform: raspberry-pi-compute-module-4
 links:
   homepage: https://sonulab.com/stompstationpro/
 sources:
-  - https://altstrument.org/devices/sonulab-stompstation-pro
   - https://sonulab.com/stompstationpro/

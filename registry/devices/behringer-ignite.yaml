@@ -10,5 +10,4 @@ processors:
   - name: MCU (part not named; Ignite_MCU.hex)
     role: panel
 sources:
-  - https://altstrument.org/devices/behringer-ignite
   - https://github.com/MusicTribeOpenSource/0716-AAF/blob/main/Linux/buildroot/configs/Ignite_defconfig

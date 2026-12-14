@@ -11,5 +11,4 @@ platform: esp32-s3
 links:
   homepage: https://docs.m5stack.com/en/core/StickS3
 sources:
-  - https://altstrument.org/devices/m5stack-sticks3
   - https://docs.m5stack.com/en/core/StickS3

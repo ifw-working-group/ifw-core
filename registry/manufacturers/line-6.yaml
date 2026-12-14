@@ -9,7 +9,6 @@ links:
 refs:
   midi_sysex_id: 00 01 0C
 sources:
-  - https://altstrument.org/manufacturers/line-6
   - https://line6.com/
   - https://en.wikipedia.org/wiki/Line_6_(company)
   - https://midi.org/sysexidtable

@@ -21,7 +21,6 @@ refs:
     - vid_pid: 1fc9:000c
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/line-6-hx-effects
   - https://line6.com/hx-effects/
   - https://scottlynn73.github.io/hx-effects-nam-lite/flasher.js
   - https://line6.com/timeline/

@@ -17,7 +17,6 @@ refs:
     - vid_pid: 03eb:2ff6
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/monome-white-whale
   - https://monome.org/docs/whitewhale/
   - https://monome.org/docs/modular/update/
   - https://cdm.link/white-whale-makes-monome-amazing-modular-step-sequencer/

@@ -10,4 +10,5 @@ members:
   - monome-norns-shield
   - okyeron-fates
 sources:
-  - https://altstrument.org/devices/monome-norns
+  - https://monome.org/docs/norns/shield/
+  - https://github.com/okyeron/fates/blob/master/README.md

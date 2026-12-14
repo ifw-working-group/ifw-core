@@ -11,5 +11,4 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/axs-instruments-dclk
   - https://github.com/joebmz98/DCLK-Flasher/blob/main/index.html

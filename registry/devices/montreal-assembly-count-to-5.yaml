@@ -14,6 +14,5 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/montreal-assembly-count-to-5
   - https://mtlasm.com/product/count-to-5/
   - https://mtlasm.blogspot.com/p/count.html

@@ -15,7 +15,6 @@ refs:
     - vid_pid: 03eb:2ff6
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/monome-teletype
   - https://monome.org/docs/teletype/
   - https://monome.org/docs/modular/update/
   - https://monome.org/past/teletype.html

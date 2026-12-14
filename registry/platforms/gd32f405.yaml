@@ -6,5 +6,4 @@ kind: soc
 manufacturer: gigadevice
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/behringer-bcr32
-  - https://altstrument.org/devices/oxi-instruments-e16
+  - https://www.gigadevice.com/product/mcu/high-performance-mcus/gd32f4xx-series/gd32f405

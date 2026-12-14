@@ -3,4 +3,5 @@ id: mfr_01M9TRFTGMRPH940D8VNEDZGNW
 slug: sourcebox
 name: Sourcebox
 sources:
-  - https://altstrument.org/devices/freds-lab-octane
+  - https://sourcebox.de/
+  - https://www.fredslab.net/en/octane-hub.php

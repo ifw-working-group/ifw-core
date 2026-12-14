@@ -6,4 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/lpzw-modules-tram8
+  - https://www.microchip.com/en-us/product/ATmega8A

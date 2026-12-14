@@ -6,4 +6,4 @@ kind: soc
 manufacturer: nordic-semiconductor
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/teenage-engineering-sp-1
+  - https://www.nordicsemi.com/Products/nRF52840

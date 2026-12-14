@@ -15,7 +15,6 @@ refs:
     - vid_pid: 16d0:0ce2
       mode: app
 sources:
-  - https://altstrument.org/devices/synthstrom-deluge
   - https://synthstrom.com/product/deluge/
   - https://github.com/SynthstromAudible/DelugeFirmware/blob/community/src/deluge/io/midi/r_usb_pmidi_descriptor.c
   - https://www.synthtopia.com/content/2017/05/19/synthstrom-deluge-review/

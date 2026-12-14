@@ -10,4 +10,6 @@ members:
   - zynthian-v5
   - zynthian-v4
 sources:
-  - https://altstrument.org/devices/zynthian
+  - https://wiki.zynthian.org/Zynthian_Software
+  - https://github.com/zynthian/zynthian-sys/blob/vangelis/sbin/zynthian_autoconfig.py
+  - https://zynthian.org/

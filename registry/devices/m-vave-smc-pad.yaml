@@ -12,6 +12,5 @@ refs:
     - vid_pid: 1209:0002
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/m-vave-smc-pad
   - https://www.m-vave.com/product.html?id=smc-pad
   - https://github.com/fedepaj/open-smc-pad/blob/main/fw/boot/usb_desc.c

@@ -15,7 +15,6 @@ refs:
     - vid_pid: 1397:00bc
       mode: app
 sources:
-  - https://altstrument.org/devices/behringer-bcr2000
   - http://willem.engen.nl/projects/bc2000-dev/
   - https://github.com/Teufeuleu/bcontrol-apple-silicon-fix/blob/main/README.md
   - https://www.musicradar.com/music-tech/behringers-daft-punk-approved-cult-classic-midi-controller-has-been-reborn-as-the-bcr32-and-now-its-a-hardware-sequencer-too

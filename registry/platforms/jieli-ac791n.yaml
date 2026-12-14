@@ -9,7 +9,6 @@ kind: soc
 manufacturer: jieli
 arch: pi32v2
 sources:
-  - https://altstrument.org/devices/m-vave-fm-1
-  - https://altstrument.org/devices/m-vave-smk-37
-  - https://altstrument.org/devices/donner-pocket-x
-notes: Part of JieLi's AC79 series. Firmware for one device on it is ported to another by replacing its board layer, so sharing the chip does not make them a family.
+  - https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK
+  - https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK/blob/release/AC79NN_SDK_V1.2.0/apps/demo/demo_hello/board/wl82/Makefile
+notes: Part of JieLi's AC79 series. Devices built on it don't run each other's firmware as-is, so sharing the chip doesn't make them a family.

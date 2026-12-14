@@ -14,6 +14,5 @@ processors:
     role: panel
 released: 1986
 sources:
-  - https://altstrument.org/devices/roland-jx-10
   - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp
   - https://en.wikipedia.org/wiki/Roland_JX-10

@@ -14,6 +14,5 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/roffa-logics-algoradix
   - https://github.com/Gianducaconte/algoradix-hardware
   - https://github.com/Gianducaconte/algoradix-firmware/blob/main/docs/flashing.md

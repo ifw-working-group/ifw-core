@@ -10,7 +10,6 @@ refs:
   midi_sysex_id: 00 20 1F
   wikidata: Q7669809
 sources:
-  - https://altstrument.org/manufacturers/tc-electronic
   - https://www.tcelectronic.com/
   - https://en.wikipedia.org/wiki/TC_Electronic
   - https://midi.org/sysexidtable

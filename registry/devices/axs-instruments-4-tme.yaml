@@ -11,5 +11,4 @@ refs:
     - vid_pid: 0483:df11
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/axs-instruments-4-tme
   - https://github.com/joebmz98/4-TME-Flasher/blob/main/index.html

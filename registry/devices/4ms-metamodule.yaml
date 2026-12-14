@@ -9,6 +9,5 @@ released: 2024
 links:
   homepage: https://metamodule.info
 sources:
-  - https://altstrument.org/devices/4ms-metamodule
   - https://github.com/4ms/metamodule/blob/main/firmware/cmake/arch_mp15xa7.cmake
   - https://synthanatomy.com/2024/08/superbooth-24-4ms-metamodule-puts-the-power-of-software-modules-in-eurorack.html

@@ -8,7 +8,6 @@ links:
 refs:
   midi_sysex_id: "41"
 sources:
-  - https://altstrument.org/manufacturers/roland
   - https://www.roland.com/
   - https://en.wikipedia.org/wiki/Roland_Corporation
   - https://midi.org/sysexidtable

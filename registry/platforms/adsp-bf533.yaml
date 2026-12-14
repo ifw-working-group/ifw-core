@@ -8,4 +8,4 @@ kind: soc
 manufacturer: analog-devices
 arch: blackfin
 sources:
-  - https://altstrument.org/devices/monome-aleph
+  - https://www.analog.com/en/products/adsp-bf533.html

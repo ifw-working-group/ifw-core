@@ -9,5 +9,4 @@ notes: TI AM62-series SoC.
 refs:
   zephyr_board: pocketbeagle_2
 sources:
-  - https://altstrument.org/devices/bela
   - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/beagle/pocketbeagle_2/board.yml

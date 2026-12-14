@@ -10,5 +10,6 @@ members:
   - critter-and-guitari-organelle-s
   - critter-and-guitari-organelle-s2
 sources:
-  - https://altstrument.org/devices/critter-and-guitari-organelle
+  - https://docs.critterandguitari.com/Organelle/og_sms2/
+  - https://forum.critterandguitari.com/t/new-organelle-os-v5/11291
 notes: The original Organelle is not supported by OS 5.

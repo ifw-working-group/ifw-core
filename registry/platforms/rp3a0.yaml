@@ -7,5 +7,4 @@ manufacturer: raspberry-pi
 arch: cortex-a53
 sources:
   - https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/
-  - https://altstrument.org/devices/ultra-palace-m0ss-416
 notes: A system-in-package with a BCM2710A1 and 512 MB of RAM, used in the Raspberry Pi Zero 2 W.

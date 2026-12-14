@@ -6,4 +6,4 @@ kind: soc
 manufacturer: nxp
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/polyend-preset
+  - https://www.nxp.com/products/K20_72

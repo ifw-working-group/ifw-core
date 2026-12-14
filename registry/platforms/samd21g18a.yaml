@@ -6,4 +6,5 @@ kind: soc
 manufacturer: microchip
 arch: cortex-m0plus
 sources:
-  - https://altstrument.org/devices/dadamachines-automat
+  - https://www.microchip.com/en-us/product/ATSAMD21G18
+  - https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf

@@ -12,5 +12,4 @@ platform: stm32f103
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/
 sources:
-  - https://altstrument.org/devices/mutable-instruments-peaks
   - https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/

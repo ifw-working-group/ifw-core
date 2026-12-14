@@ -16,7 +16,6 @@ refs:
     - vid_pid: 2e8a:0003
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/xiphonics-picotracker
   - https://xiphonics.com/products/picotracker-pcb-kit
   - https://github.com/xiphonics/picoTracker/blob/master/sources/Adapters/picoTracker/usb/usb_descriptors.c
   - https://github.com/xiphonics/picoTracker/blob/master/usermanual/pico-edition/content/pages/device.md

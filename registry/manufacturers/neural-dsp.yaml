@@ -9,7 +9,6 @@ refs:
   midi_sysex_id: 00 21 7C
   wikidata: Q126688714
 sources:
-  - https://altstrument.org/manufacturers/neural-dsp
   - https://neuraldsp.com/
   - https://en.wikipedia.org/wiki/Neural_DSP
   - https://midi.org/sysexidtable

@@ -8,7 +8,6 @@ links:
 refs:
   midi_sysex_id: 00 21 2A
 sources:
-  - https://altstrument.org/manufacturers/sonic-potions
   - http://www.sonic-potions.com/
   - https://www.sonic-potions.com/contact
   - https://midi.org/sysexidtable

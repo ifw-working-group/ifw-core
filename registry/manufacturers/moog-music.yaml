@@ -10,7 +10,6 @@ refs:
   midi_sysex_id: "04"
   wikidata: Q1650528
 sources:
-  - https://altstrument.org/manufacturers/moog-music
   - https://www.moogmusic.com/
   - https://en.wikipedia.org/wiki/Moog_Music
   - https://midi.org/sysexidtable

@@ -7,6 +7,5 @@ links:
 refs:
   midi_sysex_id: 00 01 77
 sources:
-  - https://altstrument.org/manufacturers/nektar
   - https://nektartech.com/
   - https://midi.org/sysexidtable

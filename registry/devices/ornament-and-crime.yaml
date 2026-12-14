@@ -17,7 +17,6 @@ refs:
     - vid_pid: 16c0:0478
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/ornament-and-crime
   - https://github.com/mxmxmx/O_C
   - https://github.com/tronstoner/O_C-TronSphere/blob/main/docs/BUILD.md
 notes: The original 14HP DIY module by mxmxmx, with a Teensy 3.2. Builds by other makers are their own devices on the Ornament & Crime platforms.

@@ -6,4 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/megacommand
+  - https://www.microchip.com/en-us/product/ATmega2560

@@ -8,5 +8,5 @@ arch:
   - cortex-m4
   - cortex-m0
 sources:
-  - https://altstrument.org/devices/line-6-hx-stomp
+  - https://www.nxp.com/products/LPC4350FET256
 notes: A Cortex-M4 with a Cortex-M0 coprocessor core.

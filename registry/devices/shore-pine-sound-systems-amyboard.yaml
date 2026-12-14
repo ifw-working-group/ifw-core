@@ -16,7 +16,6 @@ refs:
     - vid_pid: 303a:1001
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/shore-pine-sound-systems-amyboard
   - https://www.amyboard.com/
   - https://github.com/shorepine/tulipcc/blob/main/docs/amyboard/troubleshooting.md
   - https://github.com/shorepine/tulipcc/blob/main/tulip/amyboardweb/static/esptool/js/script.js

@@ -18,6 +18,4 @@ members:
 sources:
   - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
   - https://github.com/sd88me/mpc-vst-plugins
-  - https://altstrument.org/firmware/akai-mpc-live/plugin-manager
-  - https://altstrument.org/devices/akai-mpc-live
 notes: Gen2 devices take aarch64 builds and are the akai-mpc-os-gen2 family. The MPC Sample runs its own OS, not MPC OS, and is in neither family.

@@ -12,5 +12,4 @@ platform: rp2354
 links:
   homepage: https://www.fredslab.net/en/octane-hub.php
 sources:
-  - https://altstrument.org/devices/freds-lab-octane
   - https://www.fredslab.net/en/octane-hub.php

@@ -9,5 +9,4 @@ platform: esp32-s3
 links:
   homepage: https://203.io/products/operator-deposit
 sources:
-  - https://altstrument.org/devices/203-systems-nullperator
   - https://203.io/products/operator-deposit

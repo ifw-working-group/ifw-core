@@ -13,5 +13,4 @@ links:
   source: https://github.com/okyeron/fates
 sources:
   - https://github.com/okyeron/fates
-  - https://altstrument.org/devices/monome-norns
 notes: A DIY norns-compatible audio and UI board for a Raspberry Pi 3 Model B+ or Pi 4 Model B. It runs norns with its own disk image.

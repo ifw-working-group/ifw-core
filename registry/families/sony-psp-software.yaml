@@ -9,6 +9,6 @@ members:
   - sony-psp
   - sony-ps-vita
 sources:
-  - https://altstrument.org/devices/sony-psp
-  - https://altstrument.org/devices/sony-ps-vita
+  - https://www.playstation.com/ja-jp/support/hardware/psvita-games/
+  - https://blog.playstation.com/2012/05/15/more-psp-titles-and-minis-coming-to-ps-vita-starting-today/
 notes: The Vita runs PSP software with some limits.

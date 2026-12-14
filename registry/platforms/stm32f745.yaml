@@ -6,4 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m7
 sources:
-  - https://altstrument.org/devices/novation-circuit-tracks
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f745zg.html

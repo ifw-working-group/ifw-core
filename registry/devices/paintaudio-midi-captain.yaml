@@ -18,7 +18,6 @@ refs:
     - vid_pid: 2e8a:0003
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/paintaudio-midi-captain
   - https://github.com/paulhamsh/PaintaudioMidiCaptain
   - https://github.com/Maikuh/open-captain/blob/main/site/content/docs/docs/getting-started.md
   - https://paintaudio.com/

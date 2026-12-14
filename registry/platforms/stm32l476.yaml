@@ -6,4 +6,4 @@ kind: soc
 manufacturer: stmicroelectronics
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/plinky-plinky
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32l476rg.html

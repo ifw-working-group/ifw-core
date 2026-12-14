@@ -6,4 +6,4 @@ kind: soc
 manufacturer: artery
 arch: cortex-m4
 sources:
-  - https://altstrument.org/devices/akai-mpk-mini-iv
+  - https://www.arterychip.com/en/product/AT32F405.jsp

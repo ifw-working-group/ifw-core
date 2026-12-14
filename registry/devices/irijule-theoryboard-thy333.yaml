@@ -9,5 +9,4 @@ platform: stm32f407
 links:
   homepage: https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy
 sources:
-  - https://altstrument.org/devices/irijule-theoryboard-thy333
   - https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy

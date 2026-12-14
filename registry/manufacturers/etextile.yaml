@@ -5,6 +5,5 @@ name: eTextile
 kind: project
 country: FR
 sources:
-  - https://altstrument.org/devices/etextile-synthesizer
   - https://github.com/eTextile
   - https://github.com/eTextile/Synth

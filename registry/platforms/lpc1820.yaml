@@ -6,4 +6,4 @@ kind: soc
 manufacturer: nxp
 arch: cortex-m3
 sources:
-  - https://altstrument.org/devices/line-6-amplifi-tt
+  - https://www.nxp.com/products/LPC1820FBD144

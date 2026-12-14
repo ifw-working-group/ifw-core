@@ -6,4 +6,4 @@ kind: soc
 manufacturer: analog-devices
 arch: sharc-plus
 sources:
-  - https://altstrument.org/devices/elektron-digitakt-ii
+  - https://www.analog.com/en/products/adsp-21569.html

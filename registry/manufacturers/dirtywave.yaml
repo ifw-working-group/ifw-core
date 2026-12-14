@@ -7,6 +7,5 @@ links:
 refs:
   midi_sysex_id: 00 02 61
 sources:
-  - https://altstrument.org/manufacturers/dirtywave
   - https://dirtywave.com/
   - https://midi.org/sysexidtable

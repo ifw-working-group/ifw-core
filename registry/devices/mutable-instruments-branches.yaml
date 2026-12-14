@@ -11,5 +11,4 @@ platform: atmega88
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/
 sources:
-  - https://altstrument.org/devices/mutable-instruments-branches
   - https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/

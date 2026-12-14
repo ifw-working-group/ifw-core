@@ -8,4 +8,5 @@ categories:
   - synth
 platform: daisy-seed
 sources:
-  - https://altstrument.org/devices/axs-instruments-drm
+  - https://github.com/joebmz98/DRM-Digital-Drum-Synthesiser
+  - https://github.com/joebmz98/WEASEL-West-Coast-Synthesiser

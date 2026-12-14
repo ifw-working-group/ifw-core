@@ -10,5 +10,4 @@ platform: stm32g431
 links:
   homepage: https://www.supersynthesis.com/products/2opfm
 sources:
-  - https://altstrument.org/devices/super-synthesis-2opfm
   - https://www.supersynthesis.com/products/2opfm

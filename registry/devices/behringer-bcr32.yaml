@@ -17,6 +17,5 @@ refs:
     - vid_pid: 1397:12ce
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/behringer-bcr32
   - https://www.behringer.com/en/products/0715-AAW
   - https://github.com/MusicTribeOpenSource/0715-AAW/blob/main/docs/BCR32_Firmware_Update_Protocol.md

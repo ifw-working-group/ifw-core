@@ -6,4 +6,5 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/mutable-instruments-edges
+  - https://www.microchip.com/en-us/product/ATxmega32A4U
+  - https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8387-8-and16-bit-AVR-Microcontroller-XMEGA-A4U_Datasheet.pdf

@@ -7,4 +7,4 @@ categories:
   - synth
 platform: daisy-seed
 sources:
-  - https://altstrument.org/devices/axs-instruments-weasel
+  - https://github.com/joebmz98/WEASEL-West-Coast-Synthesiser

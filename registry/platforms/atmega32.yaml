@@ -8,5 +8,4 @@ arch: avr
 aliases:
   - atmega32a
 sources:
-  - https://altstrument.org/devices/meeblip-anode
-  - https://altstrument.org/devices/meeblip-se
+  - https://www.microchip.com/en-us/product/ATmega32

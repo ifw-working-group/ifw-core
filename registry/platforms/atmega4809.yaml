@@ -6,4 +6,4 @@ kind: soc
 manufacturer: microchip
 arch: avr
 sources:
-  - https://altstrument.org/devices/mystic-circuits-idum
+  - https://www.microchip.com/en-us/product/ATmega4809

@@ -16,7 +16,6 @@ refs:
     - vid_pid: 1235:0138
       mode: app
 sources:
-  - https://altstrument.org/devices/novation-circuit-rhythm
   - https://novationmusic.com/products/circuit-rhythm
   - https://github.com/llcoolkm/arrhythmia/blob/main/docs/dev/hardware.md
   - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

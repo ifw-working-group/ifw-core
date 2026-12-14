@@ -16,7 +16,6 @@ refs:
     - vid_pid: 1209:8474
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/shantea-opendeck
   - https://github.com/shanteacontrols/OpenDeck/blob/master/README.md
   - https://github.com/shanteacontrols/OpenDeck/blob/master/app/firmware/usb.conf
   - https://github.com/shanteacontrols/OpenDeck/blob/master/app/bootloader/usb.conf

@@ -13,6 +13,5 @@ refs:
     - vid_pid: 1397:00bc
       mode: app
 sources:
-  - https://altstrument.org/devices/behringer-bcf2000
   - https://www.behringer.com/en/products/0808-AAB
   - http://www.linux-usb.org/usb.ids

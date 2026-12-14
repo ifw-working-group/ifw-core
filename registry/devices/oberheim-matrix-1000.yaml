@@ -8,5 +8,4 @@ categories:
   - synth
 platform: mc6809
 sources:
-  - https://altstrument.org/devices/oberheim-matrix-1000
   - https://gliglisynth.blogspot.com/2014/08/new-synth-hacking-project-faster-cpu.html

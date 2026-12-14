@@ -18,7 +18,6 @@ refs:
     - vid_pid: 1fc9:000c
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/line-6-hx-stomp-xl
   - https://line6.com/hx-stomp-xl/
   - https://github.com/torvalds/linux/blob/master/sound/usb/format.c
   - https://nocaseguy.github.io/hx-stomp-nam-lite/web/ramrun.js

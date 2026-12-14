@@ -16,7 +16,6 @@ refs:
     - vid_pid: 03eb:2ff6
       mode: bootloader
 sources:
-  - https://altstrument.org/devices/monome-ansible
   - https://monome.org/docs/ansible/
   - https://monome.org/docs/modular/update/
   - https://monome.org/past/ansible.html

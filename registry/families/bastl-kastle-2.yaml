@@ -9,5 +9,4 @@ members:
   - bastl-instruments-kastle-2
   - bastl-instruments-citadel
 sources:
-  - https://altstrument.org/devices/bastl-instruments-citadel
-  - https://altstrument.org/firmware/bastl-instruments-kastle-2/wave-bard
+  - https://github.com/bastl-instruments/kastle2/blob/main/README.md
