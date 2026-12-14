@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22XV73TP7P8K2KQPN69
+slug: roland-a-01
+name: Roland A-01
+manufacturer: roland
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/

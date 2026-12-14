@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT228G6GPRQBZZMP870J3
+slug: anbernic-rg28xx
+name: Anbernic RG28XX
+manufacturer: anbernic
+form_factor: handheld
+links:
+  homepage: https://anbernic.com/products/rg28xx
+sources:
+  - https://anbernic.com/products/rg28xx
+  - https://altstrument.org/devices/anbernic-rg35xx
+notes: Allwinner H700, like the later RG35XX models.

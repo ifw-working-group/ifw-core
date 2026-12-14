@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22GBE1PP0PS47R8EGES
+slug: zoom-g2x-four
+name: Zoom G2X FOUR
+manufacturer: zoom
+form_factor: pedal
+sources:
+  - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+notes: Effect file format not confirmed, so not in a Zoom effects family yet.

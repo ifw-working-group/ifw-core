@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22EV1K2GG9Q84RWT4JK
+slug: zoom-b1x-four
+name: Zoom B1X FOUR
+manufacturer: zoom
+form_factor: pedal
+sources:
+  - https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor
+  - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/

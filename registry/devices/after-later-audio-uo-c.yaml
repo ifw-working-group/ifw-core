@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT223NS7VREPTR7KGX6AB
+slug: after-later-audio-uo-c
+name: After Later Audio uO_C
+manufacturer: after-later-audio
+platform: ornament-and-crime-t4
+form_factor: eurorack
+sources:
+  - https://firmware.phazerville.com/
+notes: Sold in 8HP and 1U versions.

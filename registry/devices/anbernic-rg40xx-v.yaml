@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22AC5HEABP3CXYC17R0
+slug: anbernic-rg40xx-v
+name: Anbernic RG40XX V
+manufacturer: anbernic
+form_factor: handheld
+links:
+  homepage: https://win.anbernic.com/product/451.html
+sources:
+  - https://win.anbernic.com/product/451.html
+  - https://altstrument.org/devices/anbernic-rg35xx
+notes: Allwinner H700.

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22R3QMEAAXY24772GKG
+slug: zoom-ms-80ir-plus
+name: Zoom MS-80IR+
+manufacturer: zoom
+form_factor: pedal
+sources:
+  - https://github.com/mungewell/zoom-zt2
+notes: Only partly supported by the ZD2 tools.

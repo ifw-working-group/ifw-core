@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNT21X2N8ZN1F8WDR3TJ69
+slug: ornament-and-crime-t4
+name: Ornament & Crime (Teensy 4.0)
+aliases:
+  - o-c-t4
+kind: board
+based_on: teensy-4-0
+manufacturer: ornament-and-crime-open-hardware
+sources:
+  - https://raw.githubusercontent.com/djphazer/O_C-Phazerville/HEAD/README.md
+  - https://firmware.phazerville.com/
+notes: An Ornament & Crime (usually the 8HP uO_C layout) fitted with a Teensy 4.0 instead of a 3.2.

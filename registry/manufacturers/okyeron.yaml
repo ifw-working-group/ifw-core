@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNT2262EN5X545K3B99QMP
+slug: okyeron
+name: okyeron
+links:
+  source: https://github.com/okyeron
+sources:
+  - https://github.com/okyeron/fates

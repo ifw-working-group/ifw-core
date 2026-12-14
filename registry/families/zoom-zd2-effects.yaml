@@ -5,13 +5,17 @@ name: Zoom ZD2 effect pedals
 manufacturer: zoom
 description: These pedals load the same ZD2 effect files; ZDL pedals cannot use them.
 members:
-  - zoom-g3x
   - zoom-g3n
   - zoom-g3xn
   - zoom-g5n
   - zoom-b3n
   - zoom-ac-2
   - zoom-ac-3
+  - zoom-g1-four
+  - zoom-g1x-four
+  - zoom-b1-four
+  - zoom-b1x-four
 sources:
   - https://altstrument.org/devices/zoom-multistomp
-notes: Zoom's Four series also uses ZD2 and is not listed yet.
+  - https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor
+notes: The G3X is left out until its format is confirmed. The G2 FOUR, B2 FOUR, G6, G11 and B6 are likely ZD2 but not confirmed.

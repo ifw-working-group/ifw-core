@@ -266,9 +266,17 @@ describe('ifw hardware', () => {
   test('searches by name and lists matches by type', () => {
     const r = cli(['hardware', 'daisy']);
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /devices\n\s+daisy-field[\s\S]*\n\s+daisy-seed /);
+    assert.match(r.stdout, /devices\n[\s\S]*\n\s+daisy-field [\s\S]*\n\s+daisy-seed /);
+    // Devices built on a Daisy platform match too.
+    assert.match(r.stdout, /noise-engineering-versio/);
     assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; on daisy-seed/);
     assert.match(r.stdout, /platforms\n[\s\S]*daisy-patch-sm/);
+  });
+
+  test('finds devices built on a matching platform', () => {
+    const r = cli(['hardware', 'ornament', '--type', 'dev']);
+    assert.match(r.stdout, /plum-audio-ocp-x\s+Plum Audio OCP X/);
+    assert.match(r.stdout, /after-later-audio-uo-c/);
   });
 
   test('--type and --json', () => {

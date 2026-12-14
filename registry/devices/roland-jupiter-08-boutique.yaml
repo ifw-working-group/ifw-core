@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT233QW9MHH33MST2K2YV
+slug: roland-jupiter-08-boutique
+name: Roland JUPITER-08
+manufacturer: roland
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/

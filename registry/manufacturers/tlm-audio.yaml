@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNT21VR1K1J4P55TTAGKKW
+slug: tlm-audio
+name: TLM Audio
+sources:
+  - https://firmware.phazerville.com/

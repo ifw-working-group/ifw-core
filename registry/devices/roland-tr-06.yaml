@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT230ZQKRY7EWP0X3TAFX
+slug: roland-tr-06
+name: Roland TR-06
+manufacturer: roland
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/

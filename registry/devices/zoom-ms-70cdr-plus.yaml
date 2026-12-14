@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22Q73951WQDN3WFXFSX
+slug: zoom-ms-70cdr-plus
+name: Zoom MS-70CDR+
+manufacturer: zoom
+variant_of: zoom-ms-70cdr
+form_factor: pedal
+sources:
+  - https://github.com/mungewell/zoom-zt2
+notes: Only partly supported by the ZD2 tools.

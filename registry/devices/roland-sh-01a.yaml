@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22YT1SM64F7AF3NND77
+slug: roland-sh-01a
+name: Roland SH-01A
+manufacturer: roland
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/

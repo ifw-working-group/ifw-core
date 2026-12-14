@@ -361,7 +361,7 @@ export function suggestHardware(ref: string, types: HardwareType[] = HOST_TYPES,
   return scored.sort((a, b) => a.score - b.score || a.slug.localeCompare(b.slug)).slice(0, 3).map((s) => s.slug);
 }
 
-/** Records whose slug, alias, name or id contains `query`, or whose manufacturer's slug or name does. */
+/** Records whose slug, alias, name or id contains `query`, or whose manufacturer's or platform's does. */
 export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPES, reg = registry()): HardwareRecord[] {
   const q = query.toLowerCase();
   const matches = (record: HardwareRecord | undefined): boolean =>
@@ -369,7 +369,10 @@ export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPE
   return reg.records.filter(
     (record) =>
       types.includes(record.type) &&
-      (!q || matches(record) || (record.refs.manufacturer !== undefined && matches(reg.byId.get(record.refs.manufacturer)))),
+      (!q ||
+        matches(record) ||
+        (record.refs.manufacturer !== undefined && matches(reg.byId.get(record.refs.manufacturer))) ||
+        (record.refs.platform !== undefined && matches(reg.byId.get(record.refs.platform)))),
   );
 }
 

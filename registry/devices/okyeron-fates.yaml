@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT227MDCN2XEMWKB6M3K8
+slug: okyeron-fates
+name: Fates (DAC board for Raspberry Pi)
+aliases:
+  - fates
+manufacturer: okyeron
+links:
+  source: https://github.com/okyeron/fates
+sources:
+  - https://github.com/okyeron/fates
+  - https://altstrument.org/devices/monome-norns
+notes: A DIY norns-compatible audio and UI board for a Raspberry Pi 3 Model B+ or Pi 4 Model B. It runs norns with its own disk image.

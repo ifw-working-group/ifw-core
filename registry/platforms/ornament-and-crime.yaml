@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNT21W9GS8S4F1K5B429XA
+slug: ornament-and-crime
+name: Ornament & Crime (Teensy 3.2)
+aliases:
+  - o-c
+  - o-c-t3
+kind: board
+based_on: teensy-3-2
+manufacturer: ornament-and-crime-open-hardware
+links:
+  homepage: https://ornament-and-cri.me/
+  source: https://github.com/mxmxmx/O_C
+sources:
+  - https://github.com/mxmxmx/O_C
+  - https://altstrument.org/devices/ornament-and-crime
+  - https://firmware.phazerville.com/
+notes: The open Ornament & Crime design (mxmxmx), built by many makers in several sizes. Builds for it target the Teensy 3.2; Teensy 4.0 and 4.1 builds are separate platforms.
