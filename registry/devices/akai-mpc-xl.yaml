@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPQ9AF9CFPMM8R7RSGS04T
+slug: akai-mpc-xl
+name: Akai MPC XL
+manufacturer: akai-professional
+released: 2026
+links:
+  homepage: https://www.akaipro.com/mpc-xl/
+sources:
+  - https://www.akaipro.com/mpc-xl/
+  - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
+  - https://support.akaipro.com/en/support/solutions/articles/69000875625-mpc-xl-frequently-asked-questions

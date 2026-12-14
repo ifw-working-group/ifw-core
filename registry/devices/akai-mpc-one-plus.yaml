@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPQ9ABSZK9MXW8EMMSSZXW
+slug: akai-mpc-one-plus
+name: Akai MPC One+
+manufacturer: akai-professional
+variant_of: akai-mpc-one
+links:
+  homepage: https://www.akaipro.com/mpc-one-plus/
+sources:
+  - https://www.akaipro.com/mpc-one-plus/
+  - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
