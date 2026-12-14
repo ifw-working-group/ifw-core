@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JNTV0FJZTX4EET6PJR
+slug: daisy-seed
+name: Daisy Seed
+kind: module
+based_on: stm32h750
+manufacturer: electrosmith
+links:
+  docs: https://docs.daisy.audio/hardware/Seed/
+sources:
+  - https://docs.daisy.audio/hardware/Seed/
+  - https://github.com/electro-smith/libDaisy/tree/master/src
+refs:
+  libdaisy_board: daisy_seed

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KEP5JZQCQS69X9QNSR
+slug: daisy-field
+name: Daisy Field
+manufacturer: electrosmith
+platform: daisy-seed
+form_factor: desktop
+status: discontinued
+links:
+  docs: https://docs.daisy.audio/product/Daisy-Field/
+sources:
+  - https://docs.daisy.audio/product/Daisy-Field/

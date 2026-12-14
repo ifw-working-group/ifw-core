@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65J23ZKK7CE57JDDDH9E
+slug: espressif
+name: Espressif Systems
+country: CN
+links:
+  homepage: https://www.espressif.com/
+sources:
+  - https://github.com/espressif/usb-pids
+refs:
+  usb_vids:
+    - 303a
+  devicetree_prefix: esp
+notes: The Linux devicetree prefix is `esp`; Zephyr uses `espressif`.

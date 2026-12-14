@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65J4CXBKB28EV0F42R7Y
+slug: pjrc
+name: PJRC
+country: US
+links:
+  homepage: https://www.pjrc.com/
+sources:
+  - https://www.pjrc.com/about/contact.html
+notes: Teensy boards use the shared USB vendor id 16c0, which is not PJRC's own.

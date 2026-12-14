@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: empty
+name: Empty
+description: Nothing.
+members: []

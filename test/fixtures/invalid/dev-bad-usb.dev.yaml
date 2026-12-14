@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: korg-nts-1
+name: Korg NTS-1
+manufacturer: korg
+refs: { usb: [{ vid_pid: "0x0944:0x0213" }] }

@@ -16,7 +16,7 @@ An `info.yaml` describes one firmware or tool project, in the project's own repo
 - **Core fields:** the top-level keys this spec defines (§2). Facts only (§1.1).
 - **Extension fields:** keys inside an `x-<site>:` block, defined by that site (§3).
 - **Forge:** the service hosting the repo (GitHub, Codeberg, GitLab…). Not to be confused with a host.
-- **Host:** a device, variant or platform an entry runs on (`hosts`). Devices, variants and platforms are nodes of the RFC 0001 §5.2 hardware graph, published by the schema repo and named by slug, alias or id; `ifw check` resolves `hosts`, `works_with` devices and `artifacts[].host` against it.
+- **Host:** a device, family or platform an entry runs on (`hosts`). They are records in the shared hardware lists (§5), published by the schema repo and named by slug, alias or id; `ifw check` resolves `hosts`, `works_with` devices, `artifacts[].host`, `requires_stock` keys and `install.requires_hardware` against them. A hardware revision (a variant) is a device of its own.
 - **Locator:** the field that says where an artifact's bytes are: `file`, `release_asset`, `url` or `parts`. With method `purchase` or `installer`, a `url` is a page to buy or install from, not the bytes, and it takes no `sha256`.
 - **Derived fact:** a fact that comes from git or the forge, not from the author. Not core: consumers read it there, and nothing in the repo records it (§2.4).
 - **Repo:** the repo (or monorepo folder) hosting the `info.yaml`, the derived `repo`. Not to be confused with `source`, where the code lives when it isn't there.
@@ -126,9 +126,10 @@ project_status: "Active"              # OPTIONAL. Author attestation only (§1.1
                                       # state (Active, Maintenance mode, WIP…). Sites still derive their own activity status.
 
 # ---- what it runs on (RFC §5.2) ----
-hosts:                                # REQUIRED for firmware. Devices, variants or platforms, by shared slug, alias or id.
+hosts:                                # REQUIRED for firmware. Devices, families or platforms from the shared hardware
+                                      # lists (§5), by slug, alias or id. `ifw hardware <name>` searches them.
                                       # For a tool: only boards it runs on itself as firmware (e.g. m5stack-cardputer).
-  - device: korg-nts-1-mk2            # a hardware revision is a variant, named directly
+  - device: korg-nts-1-mk2            # a hardware revision is a device of its own (a variant), named directly
     tested:                           # OPTIONAL. The author ran this version on this host.
       - version: "1.3.0"              # a known release (§4.3)
         result: works                 # works | broken. Community reports are aggregator data, not here.
@@ -153,13 +154,14 @@ same_as: [https://patchstorage.com/example-firmware/]   # OPTIONAL. This project
 # ---- getting it onto the device ----
 # OPTIONAL. Install facts behind risk (RFC §5.4); each site derives its own level.
 # Defaults for every artifact; an artifact's or part's `install` overrides them per key.
-# Device facts (mechanisms offered, bootloader access, recovery) live on the hardware
-# graph. What the firmware writes at runtime (self-update…) is a `features` term.
+# Device facts (mechanisms offered, bootloader access, recovery) belong on the device's
+# record in the hardware lists (§5), not here. What the firmware writes at runtime
+# (self-update…) is a `features` term.
 install:
   mechanism: [usb-dfu]                # OPTIONAL. The path used: usb-dfu | uf2 | sd-card | midi-sysex | web-installer | vendor-updater | swd-jtag | other
   writes: [app-region]                # OPTIONAL. Every region overwritten: app-region | bootloader | full-flash | external-storage-only | user-data | calibration | unknown
   preserves: [user-data]              # OPTIONAL. Documented to stay intact: user-data | calibration. In neither list: unknown.
-  requires_hardware: [st-link]        # OPTIONAL. dev_hardware slugs (RFC §5.2) needed beyond the device's own port.
+  requires_hardware: [st-link]        # OPTIONAL. Devices (§5) needed beyond the device's own port, such as a programmer.
 
 # OPTIONAL. The ways to get it, one item each. With none, availability is derived (§2.4).
 artifacts:
@@ -453,6 +455,42 @@ id  = "ent_" + base32(first 16 bytes of SHA-256(UTF-8 key))
 The GitHub topic `instrument-firmware` (for now). Crawlers search for it, and site request forms can also accept a repo URL. The topic marks the repo; the entries in it are found by walking its tree (§4.1).
 
 In v1 the schema repo's crawler searches GitHub only. Projects on other forges (Codeberg, GitLab, SourceHut, a plain website) are added by URL through a site's request form. Later additions: topic crawling on Codeberg/Forgejo and GitLab, and a well-known URL (`/.well-known/instrument-firmware.yaml`) for sites with no forge.
+
+## 5. Hardware lists
+
+What `hosts` and `works_with` name lives in four lists published by the schema repo, in [registry/](registry/): one YAML file per record, each checked by its own JSON Schema. They are the RFC 0001 §5.2 hardware graph. For now the lists live in the schema repo and change by pull request; later they may be sourced from manufacturers or another shared mechanism, without changing ids.
+
+| Type | Prefix | What it is | Examples |
+|---|---|---|---|
+| Manufacturer | `mfr_` | A company, group or person that makes hardware. Never a host. | `korg`, `electrosmith`, `espressif` |
+| Device | `dev_` | Hardware someone buys or builds and puts firmware on, or a tool such as a programmer. A revision (an MK II) is its own device, with `variant_of`. | `korg-nts-1`, `korg-nts-1-mk2`, `daisy-patch`, `st-link` |
+| Family | `fam_` | Devices and platforms that run the same firmware build. A device may be in several families; membership is listed on the family. | |
+| Platform | `plt_` | A compute target firmware is built for: an SoC (`kind: soc`), a module that carries one (`module`), or a board (`board`). `based_on` points down a layer. | `rp2040`, `esp32-s3`, `daisy-seed`, `raspberry-pi-pico` |
+
+**Ids, slugs and aliases.** Every record has:
+
+- an `id`: its prefix, `_`, and 26 Crockford base32 characters (as `ent_`, §4.4), minted once when the record is added and never changed or reused;
+- a `slug`: lowercase kebab-case, the name authors write, and the record's file name;
+- a `name`: for display, free to change;
+- `aliases`: earlier slugs and common respellings.
+
+A rename changes the slug and moves the old one into `aliases`, so files that use it keep resolving. Two records that turn out to be the same are merged: the one that goes gets `replaced_by`, and references to it resolve to the other. A record added by mistake gets `status: withdrawn`. Ids are never deleted.
+
+**One name, one record.** Slugs and aliases are unique across devices, families and platforms, with one exception. A product that is also a platform (a Daisy Seed, a Raspberry Pi Pico) has a device record and a platform record with the same slug (and may give both the same aliases), and the device's `platform` names that platform. The bare slug names the device; the id names either one. Manufacturers have their own namespace.
+
+**Resolution.** A reference in an entry is an id (`dev_`, `fam_` or `plt_`), a slug or an alias. It resolves to the record with that id, slug or alias, then follows `replaced_by`. In `install.requires_hardware`, only devices resolve. A family in `hosts` means the entry runs on every member.
+
+| Reference | `ifw check` | `ifw fix` |
+|---|---|---|
+| a slug or id | — | — |
+| an alias | info | writes the slug |
+| a record with `replaced_by` | warning | writes the replacement |
+| a withdrawn record | warning | — |
+| nothing, a manufacturer, or the wrong type | error | — |
+
+**Cross-references.** Records may carry identifiers from other registries under `refs`, checked for format only: MIDI SysEx manufacturer ids, USB vendor and product ids, MIDI identity codes, ModularGrid numbers, VCV Rack slugs, fwupd GUIDs, Wikidata items, and SDK target names (ESP-IDF, pico-sdk, libDaisy, PlatformIO, Arduino, Zephyr, CMSIS). None of them identifies a record: USB vendor ids are shared, MIDI ids cost money, and a MIDI "device family" is a product line, not a family here.
+
+Device facts (install mechanisms offered, bootloader access, recovery paths) will be added to device records in a later version.
 
 ## Appendix A. Term definitions (draft)
 

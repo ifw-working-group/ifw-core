@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/plt/v1.json",
+  "title": "Platform record v1",
+  "description": "One platform in the shared hardware lists (registry/platforms/<slug>.yaml): a compute target firmware is built for. `kind` says which layer: an SoC (rp2040, esp32-s3), a module that carries one (daisy-seed, daisy-patch-sm), or a board (raspberry-pi-pico). A module or board points at its SoC with `based_on`. See info-yaml-v1.md §5.",
+  "type": "object",
+  "allOf": [{ "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/record" }],
+  "properties": {
+    "schema": {
+      "const": "https://instrument-firmware.example/plt/v1.json",
+      "errorMessage": "must be `https://instrument-firmware.example/plt/v1.json`"
+    },
+    "id": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltId" },
+    "replaced_by": {
+      "description": "The record this one duplicates or was merged into.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
+    },
+    "kind": { "enum": ["soc", "module", "board"] },
+    "based_on": {
+      "description": "The platform this one is built on: a module's or board's SoC, or a board's module.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
+    },
+    "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
+    "arch": {
+      "description": "CPU architecture or core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, xtensa-lx6, xtensa-lx7, riscv…",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug"
+    },
+    "refs": {
+      "description": "The platform's names in SDKs and build tools. Checked for format only.",
+      "type": "object",
+      "properties": {
+        "idf_target": { "description": "ESP-IDF IDF_TARGET.", "type": "string", "pattern": "^esp32[a-z0-9]*$" },
+        "pico_board": { "description": "pico-sdk PICO_BOARD.", "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "libdaisy_board": { "description": "libDaisy board name.", "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "zephyr_board": { "description": "Zephyr board target.", "type": "string", "pattern": "^[a-z0-9_]+(?:/[a-z0-9_]+)*$" },
+        "cmsis_dname": { "description": "CMSIS-Pack Dname.", "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "arduino_fqbn": {
+          "description": "Arduino fully qualified board name, vendor:arch:board.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$",
+          "errorMessage": "must be `vendor:arch:board`, such as `rp2040:rp2040:rpipico`"
+        },
+        "platformio": {
+          "type": "object",
+          "properties": {
+            "platform": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+            "board": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$" }
+          },
+          "required": ["platform"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["kind"],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KMZYY4HW4XKT3MXF35
+slug: teensy-4-0
+name: Teensy 4.0
+aliases:
+  - teensy40
+manufacturer: pjrc
+platform: teensy-4-0
+form_factor: dev-board
+links:
+  homepage: https://www.pjrc.com/store/teensy40.html
+sources:
+  - https://docs.piolabs.com/hardware/boards/teensy/teensy40

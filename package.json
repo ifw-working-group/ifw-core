@@ -8,7 +8,8 @@
     "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "ifw": "tsx packages/ifw/src/cli.ts",
-    "test:ifw": "pnpm --filter instrument-firmware test"
+    "test:ifw": "pnpm --filter instrument-firmware test",
+    "registry:new": "tsx scripts/registry-new.ts"
   },
   "devDependencies": {
     "@types/node": "^22",

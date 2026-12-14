@@ -262,10 +262,10 @@
       "errorMessage": "must be `ent_` followed by 26 Crockford base32 characters; `ifw fix` writes one"
     },
     "hardwareRef": {
-      "description": "A device, variant or platform by slug, alias or shared id. Resolved against the shared device list by ifw.",
+      "description": "A device (variants are devices), family or platform from the shared hardware lists (registry/), by slug, alias or id (`dev_`, `fam_` or `plt_`). Resolved by ifw.",
       "type": "string",
-      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|[a-z]{3}_[0-9A-HJKMNP-TV-Z]{26})$",
-      "errorMessage": "must be a kebab-case slug or alias such as `korg-nts-1`, or a shared id such as `dev_01J…`"
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|(?:dev|fam|plt)_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a kebab-case slug or alias such as `korg-nts-1`, or a `dev_`, `fam_` or `plt_` id"
     },
     "kebab": {
       "type": "string",

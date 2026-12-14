@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65JYHFRV7TGJ94NRD5VR
+slug: korg-nts-1
+name: Korg NTS-1 digital kit
+aliases:
+  - nts-1
+  - nutekt-nts-1
+manufacturer: korg
+form_factor: desktop
+released: 2019
+links:
+  homepage: https://www.korg.com/us/products/dj/nts_1/
+sources:
+  - https://www.korg.com/us/products/dj/nts_1/
+  - https://github.com/korginc/logue-sdk

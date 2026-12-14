@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: daisy-patch-sm-based
+name: Daisy Patch SM modules
+description: Modules built on the Daisy Patch SM that run the same build.
+members: [daisy-patch-init, dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C, plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C]

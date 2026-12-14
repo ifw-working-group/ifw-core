@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65J8THEE8G5VVDYFZQXT
+slug: rp2040
+name: Raspberry Pi RP2040
+kind: soc
+manufacturer: raspberry-pi
+arch: cortex-m0plus
+sources:
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html

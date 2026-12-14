@@ -1,0 +1,293 @@
+/**
+ * The shared hardware lists: the loader's rules across records (against small
+ * fixture registries written here), resolution, and what `ifw check`, `ifw fix`
+ * and `ifw hardware` do with hardware references (against the real registry/).
+ */
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { stringify } from 'yaml';
+import { checkHardwareRef, hardwareIndex, hardwareSites, loadRegistry, resolveHardware, suggestHardware } from '../src/lib/hardware.js';
+import { fixText } from '../src/lib/fix.js';
+import { CORE_URL, check, cli, errors, infos, messages, minimal, warnings, withTempDir, writeTree } from './helpers.js';
+
+const ID = '01JDXK8Q2V7N3R5T6Y8Z9A0B1';
+/** A distinct, valid id per record: `dev_…0`, `dev_…1`… */
+const id = (prefix: string, n: number) => `${prefix}_${ID}${'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[n]}`;
+const URLS = { mfr: 'mfr', dev: 'dev', fam: 'fam', plt: 'plt' } as const;
+const DIRS = { mfr: 'manufacturers', dev: 'devices', fam: 'families', plt: 'platforms' } as const;
+
+type Rec = { type: keyof typeof DIRS; n: number; slug: string; file?: string } & Record<string, unknown>;
+
+function files(records: Rec[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const { type, n, file, ...rest } of records) {
+    out[`${DIRS[type]}/${file ?? rest.slug}.yaml`] = stringify({
+      schema: `https://instrument-firmware.example/${URLS[type]}/v1.json`,
+      id: id(type, n),
+      name: rest.slug,
+      ...rest,
+    });
+  }
+  return out;
+}
+
+const BASE: Rec[] = [
+  { type: 'mfr', n: 0, slug: 'acme' },
+  { type: 'plt', n: 0, slug: 'rp2040', kind: 'soc' },
+  { type: 'plt', n: 1, slug: 'acme-board', aliases: ['ab'], kind: 'board', based_on: 'rp2040', manufacturer: 'acme' },
+  { type: 'dev', n: 0, slug: 'acme-board', aliases: ['ab'], manufacturer: 'acme', platform: 'acme-board', form_factor: 'dev-board' },
+  { type: 'dev', n: 1, slug: 'acme-synth', manufacturer: 'acme', aliases: ['synth-one'], platform: 'rp2040' },
+  { type: 'dev', n: 2, slug: 'acme-synth-mk2', manufacturer: 'acme', variant_of: 'acme-synth' },
+  { type: 'dev', n: 3, slug: 'acme-old', manufacturer: 'acme', replaced_by: 'acme-synth' },
+  { type: 'fam', n: 0, slug: 'acme-synths', description: 'Same build.', members: ['acme-synth', 'acme-synth-mk2', id('dev', 0)] },
+];
+
+async function withRegistry<T>(records: Rec[], fn: (reg: ReturnType<typeof loadRegistry>) => T): Promise<T> {
+  return withTempDir(async (dir) => {
+    await writeTree(dir, files(records));
+    return fn(loadRegistry(dir));
+  });
+}
+
+const problems = (reg: ReturnType<typeof loadRegistry>) => reg.problems.map((p) => `${p.file}: ${p.message}`).join('\n');
+
+describe('loadRegistry', () => {
+  test('a consistent registry has no problems, and references are normalised to ids', () =>
+    withRegistry(BASE, (reg) => {
+      assert.equal(reg.problems.length, 0, problems(reg));
+      const synth = reg.records.find((r) => r.slug === 'acme-synth-mk2')!;
+      assert.equal(synth.refs.manufacturer, id('mfr', 0));
+      assert.equal(synth.refs.variant_of, id('dev', 1));
+      const family = reg.records.find((r) => r.type === 'fam')!;
+      assert.deepEqual(family.refs.members, [id('dev', 1), id('dev', 2), id('dev', 0)]);
+    }));
+
+  test('a device and its own platform may share a slug and aliases; nothing else may', async () => {
+    await withRegistry(BASE, (reg) => assert.equal(reg.problems.length, 0, problems(reg)));
+    const clash: Rec[] = [...BASE, { type: 'fam', n: 1, slug: 'acme-synth', description: 'x', members: ['acme-board'] }];
+    await withRegistry(clash, (reg) => assert.match(problems(reg), /`acme-synth` names more than one record/));
+    const alias: Rec[] = [...BASE, { type: 'plt', n: 2, slug: 'other', kind: 'soc', aliases: ['synth-one'] }];
+    await withRegistry(alias, (reg) => assert.match(problems(reg), /`synth-one` names more than one record/));
+    // Not the device's platform: a clash.
+    const unpaired: Rec[] = BASE.map((r) => (r.type === 'dev' && r.n === 0 ? { ...r, platform: 'rp2040' } : r));
+    await withRegistry(unpaired, (reg) => assert.match(problems(reg), /`acme-board` names more than one record/));
+  });
+
+  test('duplicate ids, wrong file names and schema problems', () =>
+    withRegistry(
+      [
+        ...BASE,
+        { type: 'dev', n: 1, slug: 'copy', manufacturer: 'acme' },
+        { type: 'dev', n: 5, slug: 'misnamed', file: 'other-name', manufacturer: 'acme' },
+        { type: 'dev', n: 6, slug: 'no-maker' },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /devices\/copy\.yaml: the id `dev_\w+` is already used by devices\/acme-synth\.yaml/);
+        assert.match(text, /devices\/other-name\.yaml: the file name must be the slug: `misnamed\.yaml`/);
+        assert.match(text, /devices\/no-maker\.yaml: \/: must have required property 'manufacturer'/);
+      },
+    ));
+
+  test('references must resolve to the right type', () =>
+    withRegistry(
+      [
+        ...BASE,
+        { type: 'dev', n: 5, slug: 'bad-refs', manufacturer: 'nobody', platform: 'acme-synth', variant_of: 'rp2040' },
+        { type: 'fam', n: 1, slug: 'bad-family', description: 'x', members: ['acme', 'acme-synth', 'acme-synth'] },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /`manufacturer`: `nobody` is not a manufacturer in the registry/);
+        // `acme-synth` has no platform record, and an alias isn't a platform.
+        assert.match(text, /`platform`: `acme-synth` is a device \(devices\/acme-synth\.yaml\), not a platform/);
+        assert.match(text, /`variant_of`: `rp2040` is a platform \(platforms\/rp2040\.yaml\), not a device/);
+        assert.match(text, /`members`: `acme` is a manufacturer \(manufacturers\/acme\.yaml\), not a device or platform/);
+      },
+    ));
+
+  test('loops in variant_of, based_on and replaced_by', () =>
+    withRegistry(
+      [
+        { type: 'mfr', n: 0, slug: 'acme' },
+        { type: 'dev', n: 0, slug: 'a', manufacturer: 'acme', variant_of: 'b' },
+        { type: 'dev', n: 1, slug: 'b', manufacturer: 'acme', variant_of: 'a' },
+        { type: 'plt', n: 0, slug: 'p', kind: 'soc', based_on: 'p' },
+        { type: 'dev', n: 2, slug: 'c', manufacturer: 'acme', replaced_by: 'd' },
+        { type: 'dev', n: 3, slug: 'd', manufacturer: 'acme', replaced_by: 'c' },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /`variant_of` loops: (a → b → a|b → a → b)/);
+        assert.match(text, /`based_on` names the record itself/);
+        assert.match(text, /`replaced_by` loops/);
+      },
+    ));
+
+  test('a missing directory is an empty registry', () => {
+    const reg = loadRegistry('/nonexistent/registry/');
+    assert.equal(reg.records.length, 0);
+    assert.equal(reg.problems.length, 0);
+  });
+});
+
+describe('resolveHardware', () => {
+  test('by slug, alias and id; the device wins a slug it shares with its platform', () =>
+    withRegistry(BASE, (reg) => {
+      const bySlug = resolveHardware('acme-synth', undefined, reg);
+      assert.ok(bySlug.ok && bySlug.via === 'slug' && bySlug.record.id === id('dev', 1));
+      const byAlias = resolveHardware('synth-one', undefined, reg);
+      assert.ok(byAlias.ok && byAlias.via === 'alias' && byAlias.record.slug === 'acme-synth');
+      const byId = resolveHardware(id('plt', 0), undefined, reg);
+      assert.ok(byId.ok && byId.via === 'id' && byId.record.slug === 'rp2040');
+      const shared = resolveHardware('acme-board', undefined, reg);
+      assert.ok(shared.ok && shared.record.type === 'dev');
+      const sharedAlias = resolveHardware('ab', undefined, reg);
+      assert.ok(sharedAlias.ok && sharedAlias.record.type === 'dev' && sharedAlias.via === 'alias');
+      const platformOnly = resolveHardware('acme-board', ['plt'], reg);
+      assert.ok(platformOnly.ok && platformOnly.record.type === 'plt');
+      const family = resolveHardware('acme-synths', undefined, reg);
+      assert.ok(family.ok && family.record.type === 'fam');
+    }));
+
+  test('follows replaced_by, and reports the wrong type and unknown names', () =>
+    withRegistry(BASE, (reg) => {
+      const merged = resolveHardware('acme-old', undefined, reg);
+      assert.ok(merged.ok && merged.record.slug === 'acme-synth' && merged.replaced?.slug === 'acme-old');
+      const maker = resolveHardware('acme', undefined, reg);
+      assert.ok(!maker.ok && maker.reason === 'type' && maker.record?.type === 'mfr');
+      const family = resolveHardware('acme-synths', ['dev'], reg);
+      assert.ok(!family.ok && family.reason === 'type');
+      const unknown = resolveHardware('acme-synht', undefined, reg);
+      assert.ok(!unknown.ok && unknown.reason === 'unknown');
+      assert.equal(unknown.suggestions[0], 'acme-synth');
+    }));
+
+  test('suggestions: near misses, respellings and containment, never merged records', () =>
+    withRegistry(BASE, (reg) => {
+      assert.deepEqual(suggestHardware('acmesynth', undefined, reg).slice(0, 1), ['acme-synth']);
+      assert.ok(suggestHardware('synth', undefined, reg).includes('acme-synth'));
+      assert.ok(!suggestHardware('acme-ol', undefined, reg).includes('acme-old'));
+      assert.deepEqual(suggestHardware('zzzzzz', undefined, reg), []);
+    }));
+
+  test('the index normalises references and lists each device’s families', () =>
+    withRegistry(BASE, (reg) => {
+      const index = hardwareIndex(reg);
+      assert.deepEqual(Object.keys(index), ['manufacturers', 'devices', 'families', 'platforms']);
+      const synth = index.devices!.find((d) => d.slug === 'acme-synth')!;
+      assert.equal(synth.manufacturer, id('mfr', 0));
+      assert.equal(synth.platform, id('plt', 0));
+      assert.deepEqual(synth.families, [id('fam', 0)]);
+      assert.ok(!('schema' in synth));
+    }));
+});
+
+describe('hardwareSites', () => {
+  test('finds every place a layer names hardware', () => {
+    const sites = hardwareSites({
+      hosts: ['a', { device: 'b' }],
+      works_with: [{ device: 'c' }, { entry: 'ent_x' }],
+      install: { requires_hardware: ['d'] },
+      artifacts: [
+        { host: 'e', requires_stock: { f: '>=1' }, install: { requires_hardware: ['g'] }, parts: [{ install: { requires_hardware: ['h'] } }] },
+        { host: ['i', 'j'], requires_stock: '>=1' },
+      ],
+    });
+    assert.deepEqual(
+      sites.map((s) => `${s.pointer}${s.key ? `#${s.key}` : ''}=${s.ref}:${s.types.join('|')}`),
+      [
+        '/hosts/0=a:dev|fam|plt',
+        '/hosts/1/device=b:dev|fam|plt',
+        '/works_with/0/device=c:dev|fam|plt',
+        '/install/requires_hardware/0=d:dev',
+        '/artifacts/0/host=e:dev|fam|plt',
+        '/artifacts/0/requires_stock#f=f:dev|fam|plt',
+        '/artifacts/0/install/requires_hardware/0=g:dev',
+        '/artifacts/0/parts/0/install/requires_hardware/0=h:dev',
+        '/artifacts/1/host/0=i:dev|fam|plt',
+        '/artifacts/1/host/1=j:dev|fam|plt',
+      ],
+    );
+  });
+});
+
+// The rest runs against the real registry/ at the repo root.
+describe('ifw check: hardware references', () => {
+  test('known slugs pass', async () => {
+    const r = await check(minimal());
+    assert.equal(errors(r).length + warnings(r).length, 0, messages(r));
+  });
+
+  test('an unknown host is an error, with suggestions', async () => {
+    const r = await check({ ...minimal(), hosts: ['korg-nts1'] });
+    assert.match(messages(r), /error: hosts\[0\]: `korg-nts1` is not in the shared hardware lists\. Did you mean `korg-nts-1`/);
+  });
+
+  test('a manufacturer is not a host, and requires_hardware takes devices only', async () => {
+    const r = await check({ ...minimal(), hosts: ['korg'], install: { requires_hardware: ['rp2040'] } });
+    assert.match(messages(r), /error: hosts\[0\]: `korg` is a manufacturer \(Korg\), not a device, family or platform/);
+    assert.match(messages(r), /error: install\.requires_hardware\[0\]: `rp2040` is a platform \(.*\), not a device/);
+  });
+
+  test('every site is checked, in `versions` layers too', async () => {
+    const r = await check({
+      ...minimal(),
+      works_with: [{ device: 'nope-1' }],
+      artifacts: [{ file: 'a.bin', host: ['nope-2'], requires_stock: { 'nope-3': '>=1' } }],
+      versions: { '1.0': { hosts: ['nope-4'] } },
+    });
+    const text = messages(r);
+    for (const where of ['works_with[0].device: `nope-1`', 'artifacts[0].host[0]: `nope-2`', 'artifacts[0].requires_stock.nope-3: key `nope-3`', 'versions."1.0".hosts[0]: `nope-4`']) {
+      assert.ok(text.includes(where), `expected ${where} in\n${text}`);
+    }
+  });
+
+  test('an alias is an info that ifw fix rewrites to the slug, keeping the object form', async () => {
+    const r = await check({ ...minimal(), hosts: [{ device: 'nts-1', tested: [{ version: '1.0', result: 'works' }] }] });
+    assert.equal(errors(r).length + warnings(r).length, 0, messages(r));
+    assert.ok(infos(r).some((d) => d.path === 'hosts[0].device' && /another name for `korg-nts-1`/.test(d.message) && d.fixable));
+    const fixed = await fixText('info.yaml', `schema: ${CORE_URL}\nid: ent_${ID}0\nname: A\nhosts:\n  - device: nts-1 # mine\n    tested: [{ version: "1.0", result: works }]\n`);
+    assert.deepEqual(fixed.changes, ['hosts: `nts-1` -> `korg-nts-1`']);
+    assert.match(fixed.text, /- device: korg-nts-1 # mine\n {4}tested:/);
+  });
+
+  test('`.ifw.yaml` defaults are checked too', async () => {
+    const r = await check({ schema: 'https://instrument-firmware.example/ifw/v1.json', defaults: { hosts: ['not-a-device'] } }, {}, 'defaults');
+    assert.match(messages(r), /error: defaults\.hosts\[0\]: `not-a-device` is not in the shared hardware lists/);
+  });
+
+  test('checkHardwareRef gives nothing for a current slug or id', () => {
+    assert.equal(checkHardwareRef('korg-nts-1'), undefined);
+  });
+});
+
+describe('ifw hardware', () => {
+  test('searches by name and lists matches by type', () => {
+    const r = cli(['hardware', 'daisy']);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /devices\n\s+daisy-field[\s\S]*\n\s+daisy-seed /);
+    assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; on daisy-seed/);
+    assert.match(r.stdout, /platforms\n[\s\S]*daisy-patch-sm/);
+  });
+
+  test('--type and --json', () => {
+    const r = cli(['hardware', '--type', 'mfr', '--json']);
+    assert.equal(r.status, 0, r.stderr);
+    const out = JSON.parse(r.stdout) as Record<string, { slug: string }[]>;
+    assert.deepEqual(Object.keys(out), ['manufacturers']);
+    assert.ok(out.manufacturers!.some((m) => m.slug === 'korg'));
+  });
+
+  test('the whole index as JSON', () => {
+    const r = cli(['hardware', '--json']);
+    const out = JSON.parse(r.stdout) as Record<string, { id: string; manufacturer?: string }[]>;
+    const nts = out.devices!.find((d) => (d as unknown as { slug: string }).slug === 'korg-nts-1')!;
+    assert.match(nts.manufacturer!, /^mfr_/);
+  });
+
+  test('says so when nothing matches, and rejects an unknown type', () => {
+    assert.match(cli(['hardware', 'zzzz-nothing']).stdout, /Nothing in the shared hardware lists matches/);
+    assert.notEqual(cli(['hardware', '--type', 'widget']).status, 0);
+  });
+});

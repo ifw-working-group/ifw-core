@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K5HSN63Z9BX4X7Z7Q2
+slug: st-link
+name: ST-LINK in-circuit debugger/programmer
+aliases:
+  - stlink
+  - st-link-v2
+  - stlink-v3
+manufacturer: stmicroelectronics
+form_factor: programmer
+links:
+  homepage: https://www.st.com/en/development-tools/st-link-v2.html
+sources:
+  - https://www.st.com/en/development-tools/st-link-v2.html
+  - https://www.st.com/en/development-tools/stlink-v3set.html
+notes: Any ST-LINK probe (V2, V3). Programs STM32 and STM8 parts over SWD.

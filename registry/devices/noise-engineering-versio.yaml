@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KGEMF7QYC7XQKREH1F
+slug: noise-engineering-versio
+name: Noise Engineering Versio
+aliases:
+  - versio
+manufacturer: noise-engineering
+platform: daisy-seed
+form_factor: eurorack
+links:
+  homepage: https://noiseengineering.us/pages/world-of-versio
+sources:
+  - https://noiseengineering.us/pages/world-of-versio
+  - https://github.com/electro-smith/libDaisy/tree/master/src
+notes: One hardware platform sold with different firmware and panels (Imitor, Desmodus, Lacrima…); every Versio firmware runs on any Versio module.

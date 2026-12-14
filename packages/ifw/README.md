@@ -65,10 +65,11 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | --- | --- |
 | `ifw init [dir]` | Writes `info.yaml`, prefilled from the README, LICENSE, package.json and git, with a pinned `id`. Fields a `.ifw.yaml` above already sets are left out. `--yes` skips prompts and leaves `# TODO` lines. `--for <site>` adds a commented stub of that site's block. `--skills` installs the agent skill. `--offline` mints the id without asking the forge. |
 | `ifw check [paths...]` | Checks entries and `.ifw.yaml` files. A directory means every entry under it, with the `.ifw.yaml` files above each. `--resolved` prints the resolved entries, `--at <version>` resolves for a version, `--schema <file>` uses a local extension schema, `--online` downloads extension schemas, asks unknown hosts whether they are forges, and reads the forge's releases, `--strict` fails on warnings, `--format pretty, json or github`. `ifw validate` is the same command. |
-| `ifw fix [paths...]` | Pins an `id`, adds `schema`, quotes numeric versions (including `versions` keys), renames `targets` and `runs_on`, normalises tags. Works inside `.ifw.yaml` defaults too. `--dry-run` lists the changes. |
+| `ifw fix [paths...]` | Pins an `id`, adds `schema`, quotes numeric versions (including `versions` keys), renames `targets` and `runs_on`, normalises tags, writes hardware slugs for aliases and merged records. Works inside `.ifw.yaml` defaults too. `--dry-run` lists the changes. |
 | `ifw publish` | Adds the `instrument-firmware` topic to the GitHub repo, so crawlers find it (spec §4.5). Every entry has to pass `check` first. |
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
-| `ifw schema [info, ifw or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
+| `ifw schema [info, ifw, mfr, dev, fam, plt or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
+| `ifw hardware [name]` | Searches the shared hardware lists (manufacturers, devices, families, platforms) by slug, alias, name, id or manufacturer. `--type mfr|dev|fam|plt` limits it to one type. `--json` prints the records with references normalised to ids; with no name, the whole index. |
 | `ifw vocabulary` | Lists the `features` terms, once the vocabulary is seeded. |
 | `ifw plugins` | Lists site plugins. `ifw plugins check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
@@ -84,13 +85,13 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 
 **Rules a schema can't express** are in [src/lib/checks.ts](src/lib/checks.ts):
 
-- **Entries:** id rules by forge, SPDX expressions, evaluative words, repo paths, `release_asset` off a forge (written in the file or inherited from `.ifw.yaml`), format and mechanism clashes, regions both written and preserved, and `versions` keys (unquoted, overlapping ranges, matching no release, an `install` every artifact overrides). With `--online`, a `release_asset` pattern that matches several assets in a release, including patterns inherited from `.ifw.yaml` defaults.
+- **Entries:** hardware references (`hosts`, `works_with` devices, `artifacts[].host`, `requires_stock` keys, `install.requires_hardware`, in every `versions` layer and in `.ifw.yaml` defaults) resolved against the hardware lists, id rules by forge, SPDX expressions, evaluative words, repo paths, `release_asset` off a forge (written in the file or inherited from `.ifw.yaml`), format and mechanism clashes, regions both written and preserved, and `versions` keys (unquoted, overlapping ranges, matching no release, an `install` every artifact overrides). With `--online`, a `release_asset` pattern that matches several assets in a release, including patterns inherited from `.ifw.yaml` defaults.
 - **Across a repo:** `info.yaml` and `info.yml` together, a tag claimed by two entries, entries with no `release_tags`, `entries` patterns that match nothing, a default every entry overrides.
 
 **Not checked yet**, because the data doesn't exist or it needs the forge:
 
-- resolving `hosts`, `works_with` and `installed_by` against the shared device list or other entries;
-- whether a host device offers a mechanism;
+- resolving `installed_by` and `works_with` entries against other entries;
+- whether a host device offers a mechanism (device records have no mechanisms yet);
 - forks that copied an `id`.
 
 ## Extensions and site plugins
@@ -111,6 +112,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 
 ## Where this goes beyond or falls short of the spec
 
+- **The hardware lists** are read from `registry/` at the repo root (or the directory `IFW_REGISTRY` names); a packed copy of the package carries its own. Without them, hardware references aren't resolved.
 - **The vocabulary isn't seeded.** `ifw` reads it from `vocabulary/features.json` at the repo root (or `IFW_VOCABULARY`) once it exists. Until then `features` takes any kebab-case term, as the schema says.
 - **The evaluative-word list** in `data/evaluative.json` is `ifw`'s own heuristic, not part of the spec.
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.

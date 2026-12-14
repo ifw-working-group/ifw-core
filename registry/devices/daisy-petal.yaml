@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KFFMXBCB5BJKPTXZ02
+slug: daisy-petal
+name: Daisy Petal
+manufacturer: electrosmith
+platform: daisy-seed
+form_factor: pedal
+status: discontinued
+sources:
+  - https://daisy.audio/pages/legacy
+  - https://github.com/electro-smith/libDaisy/tree/master/src

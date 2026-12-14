@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: korg-nts-1-mk2
+name: Korg NTS-1 digital kit mkII
+aliases: [nts-1-mk2]
+status: active
+manufacturer: mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+variant_of: korg-nts-1
+platform: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+form_factor: desktop
+released: 2024
+links: { homepage: "https://www.korg.com/", purchase: "https://example.com/buy" }
+sources: ["https://www.korg.com/"]
+refs:
+  usb:
+    - { vid_pid: "0944:0213", mode: app }
+    - { vid_pid: "0483:df11", mode: bootloader }
+  midi_identity: { family_code: 1, model_code: 2 }
+  modulargrid: 123
+  vcv: { plugin: Example, module: NTS1 }
+  fwupd: { guids: ["2082b5e0-7a64-478a-b1b2-e3404fab6dad"], protocol: org.usb.dfu }
+  wikidata: Q1

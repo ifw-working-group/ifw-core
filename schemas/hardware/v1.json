@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/hardware/v1.json",
+  "title": "Shared hardware lists v1: common definitions",
+  "description": "Definitions shared by the four hardware list schemas: manufacturers (mfr/v1.json), devices (dev/v1.json), families (fam/v1.json) and platforms (plt/v1.json). Each record is one YAML file under registry/. A record has a permanent opaque id (type prefix + 26 Crockford base32 characters), a slug that authors write and that may be renamed (the old slug becomes an alias), and a display name. See info-yaml-v1.md §5. Uses the same `ifw` keywords as info/v1.json.",
+  "$defs": {
+    "record": {
+      "description": "Fields every hardware record has. Each type schema adds its own `schema`, `id` and type-specific fields.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "description": "What authors write in `hosts`. Kebab-case, and the file's name. A rename moves the old slug into `aliases`; the id never changes.",
+          "$ref": "#/$defs/slug"
+        },
+        "name": { "description": "Display name. May change.", "type": "string", "minLength": 1 },
+        "aliases": {
+          "description": "Former slugs and common respellings, resolved to this record.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "status": {
+          "description": "active (default), discontinued (no longer made, still real hardware), or withdrawn (the record was a mistake; references warn).",
+          "enum": ["active", "discontinued", "withdrawn"]
+        },
+        "links": { "$ref": "#/$defs/links" },
+        "sources": {
+          "description": "Pages that back this record's facts, for review.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/url" }
+        },
+        "notes": { "description": "Short Markdown.", "type": "string", "minLength": 1 }
+      },
+      "required": ["schema", "id", "slug", "name"],
+      "patternProperties": {
+        "^x-[a-z0-9]+(?:-[a-z0-9]+)*$": { "type": "object" }
+      }
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "errorMessage": "must be lowercase kebab-case, such as `korg-nts-1`"
+    },
+    "mfrId": {
+      "description": "mfr_ + 26 Crockford base32 characters, uppercase.",
+      "type": "string",
+      "pattern": "^mfr_[0-9A-HJKMNP-TV-Z]{26}$",
+      "errorMessage": "must be `mfr_` followed by 26 Crockford base32 characters; `pnpm registry:new` mints one"
+    },
+    "devId": {
+      "description": "dev_ + 26 Crockford base32 characters, uppercase.",
+      "type": "string",
+      "pattern": "^dev_[0-9A-HJKMNP-TV-Z]{26}$",
+      "errorMessage": "must be `dev_` followed by 26 Crockford base32 characters; `pnpm registry:new` mints one"
+    },
+    "famId": {
+      "description": "fam_ + 26 Crockford base32 characters, uppercase.",
+      "type": "string",
+      "pattern": "^fam_[0-9A-HJKMNP-TV-Z]{26}$",
+      "errorMessage": "must be `fam_` followed by 26 Crockford base32 characters; `pnpm registry:new` mints one"
+    },
+    "pltId": {
+      "description": "plt_ + 26 Crockford base32 characters, uppercase.",
+      "type": "string",
+      "pattern": "^plt_[0-9A-HJKMNP-TV-Z]{26}$",
+      "errorMessage": "must be `plt_` followed by 26 Crockford base32 characters; `pnpm registry:new` mints one"
+    },
+    "mfrRef": {
+      "description": "A manufacturer by slug, alias or id. ifw checks that it exists.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|mfr_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a manufacturer slug such as `korg`, or a `mfr_` id"
+    },
+    "devRef": {
+      "description": "A device by slug, alias or id. ifw checks that it exists.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|dev_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a device slug such as `korg-nts-1`, or a `dev_` id"
+    },
+    "famRef": {
+      "description": "A family by slug, alias or id. ifw checks that it exists.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|fam_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a family slug, or a `fam_` id"
+    },
+    "pltRef": {
+      "description": "A platform by slug, alias or id. ifw checks that it exists.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|plt_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a platform slug such as `rp2040`, or a `plt_` id"
+    },
+    "memberRef": {
+      "description": "A device or platform by slug, alias or id. ifw checks that it exists.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|(?:dev|plt)_[0-9A-HJKMNP-TV-Z]{26})$",
+      "errorMessage": "must be a device or platform slug, or a `dev_` or `plt_` id"
+    },
+    "url": { "type": "string", "format": "uri" },
+    "links": {
+      "description": "Known keys: homepage, docs, purchase, source. Any other lowercase snake_case key is allowed.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+        "errorMessage": "link names are lowercase snake_case"
+      },
+      "additionalProperties": { "$ref": "#/$defs/url" }
+    },
+    "wikidata": {
+      "description": "A Wikidata item id.",
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$",
+      "errorMessage": "must be a Wikidata item id such as `Q12345`"
+    },
+    "usbVid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{4}$",
+      "errorMessage": "must be 4 lowercase hex digits, such as `1209`"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K93ECCH8WF5E8K0FRS
+slug: daisy-patch-sm
+name: Daisy Patch SM
+aliases:
+  - daisy-patch-submodule
+manufacturer: electrosmith
+platform: daisy-patch-sm
+form_factor: dev-board
+links:
+  docs: https://docs.daisy.audio/hardware/PatchSM/
+sources:
+  - https://docs.daisy.audio/hardware/PatchSM/

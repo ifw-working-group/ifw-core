@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K8XJR38F13WSZMY4J6
+slug: daisy-seed
+name: Daisy Seed
+manufacturer: electrosmith
+platform: daisy-seed
+form_factor: dev-board
+links:
+  homepage: https://daisy.audio/
+  docs: https://docs.daisy.audio/hardware/Seed/
+sources:
+  - https://docs.daisy.audio/hardware/Seed/

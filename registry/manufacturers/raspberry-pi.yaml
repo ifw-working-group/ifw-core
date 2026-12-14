@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65J0JGFY0FT592HB11EZ
+slug: raspberry-pi
+name: Raspberry Pi
+country: GB
+links:
+  homepage: https://www.raspberrypi.com/
+sources:
+  - https://github.com/raspberrypi/usb-pid
+refs:
+  usb_vids:
+    - 2e8a
+  devicetree_prefix: raspberrypi

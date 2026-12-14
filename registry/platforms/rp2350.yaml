@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65J9VJZ0F1MQ9SZSQPPK
+slug: rp2350
+name: Raspberry Pi RP2350
+kind: soc
+manufacturer: raspberry-pi
+arch: cortex-m33
+sources:
+  - https://www.raspberrypi.com/products/rp2350/
+notes: Two Arm Cortex-M33 cores and two Hazard3 RISC-V cores; firmware picks one architecture.

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KA47T69QYWEEMRRHQG
+slug: daisy-patch
+name: Daisy Patch
+manufacturer: electrosmith
+platform: daisy-seed
+form_factor: eurorack
+status: discontinued
+links:
+  docs: https://docs.daisy.audio/product/Daisy-Patch/
+sources:
+  - https://docs.daisy.audio/product/Daisy-Patch/
+  - https://daisy.audio/pages/legacy

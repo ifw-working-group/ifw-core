@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JJ04VY1DRWFSPA3FM0
+slug: esp32-c6
+name: ESP32-C6
+aliases:
+  - esp32c6
+kind: soc
+manufacturer: espressif
+arch: riscv
+sources:
+  - https://github.com/espressif/esp-idf
+refs:
+  idf_target: esp32c6

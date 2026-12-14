@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K0NQAVPPW360XKC6GY
+slug: korg-nts-1-mk2
+name: Korg NTS-1 digital kit mkII
+aliases:
+  - nts-1-mk2
+  - korg-nts-1-mkii
+manufacturer: korg
+variant_of: korg-nts-1
+form_factor: desktop
+released: 2024
+links:
+  homepage: https://www.korg.com/us/products/synthesizers/nts_1_mk2/
+sources:
+  - https://www.korg.com/us/products/synthesizers/nts_1_mk2/index.php
+  - https://github.com/korginc/logue-sdk
+notes: "Not firmware-compatible with the NTS-1: logue SDK units for it are built with SDK 2 for a different platform."

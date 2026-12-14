@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JC3AXTT2RT7CTG66RM
+slug: imxrt1062
+name: NXP i.MX RT1062
+aliases:
+  - mimxrt1062
+  - i-mx-rt1062
+kind: soc
+manufacturer: nxp
+arch: cortex-m7
+sources:
+  - https://www.nxp.com/products/processors-and-microcontrollers/arm-microcontrollers/i-mx-rt-crossover-mcus/i-mx-rt1060-crossover-mcu-with-arm-cortex-m7-core:i.MX-RT1060

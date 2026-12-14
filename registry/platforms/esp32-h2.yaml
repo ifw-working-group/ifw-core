@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JKZHDRX1D79P3DXVXN
+slug: esp32-h2
+name: ESP32-H2
+aliases:
+  - esp32h2
+kind: soc
+manufacturer: espressif
+arch: riscv
+sources:
+  - https://github.com/espressif/esp-idf
+refs:
+  idf_target: esp32h2

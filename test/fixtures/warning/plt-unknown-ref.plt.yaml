@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: rp2040
+name: RP2040
+kind: soc
+refs: { mbed_target: RASPBERRY_PI_PICO }

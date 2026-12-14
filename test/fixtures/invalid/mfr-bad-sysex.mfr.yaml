@@ -1,0 +1,5 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: korg
+name: Korg
+refs: { midi_sysex_id: "0x42" }

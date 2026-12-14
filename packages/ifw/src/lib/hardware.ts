@@ -1,0 +1,503 @@
+/**
+ * The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`),
+ * families (`fam_`) and platforms (`plt_`), one YAML file per record under
+ * `registry/` (spec §5). `hosts`, `works_with` devices, `artifacts[].host`,
+ * `requires_stock` keys and `install.requires_hardware` resolve against them.
+ *
+ * A record has a permanent id, a slug that may be renamed (the old slug
+ * becomes an alias) and a display name. References inside the registry
+ * (`manufacturer`, `variant_of`, `platform`, `based_on`, `members`,
+ * `replaced_by`) may use a slug, alias or id; the loader normalises them to
+ * ids. Slugs and aliases are one namespace across devices, families and
+ * platforms, except that a device and the platform it is built on may share a
+ * slug, and aliases with it (a Daisy Seed is both): the name then names the
+ * device.
+ * Manufacturers have a namespace of their own, since they are never hosts.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ErrorObject } from 'ajv';
+import { parse } from 'yaml';
+import { isMap, type FieldMap } from './diagnostics.js';
+import { idPattern } from './identity.js';
+import { REGISTRY_DIR } from './paths.js';
+import { HARDWARE_TYPES, schemaUrl, specValidator, type HardwareType } from './schema.js';
+
+export type { HardwareType } from './schema.js';
+
+/** The directory under `registry/` that holds each type. */
+export const TYPE_DIRS: Record<HardwareType, string> = {
+  mfr: 'manufacturers',
+  dev: 'devices',
+  fam: 'families',
+  plt: 'platforms',
+};
+
+export const TYPE_NAMES: Record<HardwareType, string> = {
+  mfr: 'manufacturer',
+  dev: 'device',
+  fam: 'family',
+  plt: 'platform',
+};
+
+/** The types an entry may name where a host is expected. */
+export const HOST_TYPES: HardwareType[] = ['dev', 'fam', 'plt'];
+
+/** Fields of a record that refer to other records, and the types they may name. */
+const REFERENCE_FIELDS: Record<string, HardwareType[] | 'same'> = {
+  manufacturer: ['mfr'],
+  variant_of: ['dev'],
+  platform: ['plt'],
+  based_on: ['plt'],
+  members: ['dev', 'plt'],
+  replaced_by: 'same',
+};
+
+const ANY_ID = /^(mfr|dev|fam|plt)_[0-9A-HJKMNP-TV-Z]{26}$/;
+
+export interface HardwareRecord {
+  type: HardwareType;
+  id: string;
+  slug: string;
+  name: string;
+  aliases: string[];
+  status: 'active' | 'discontinued' | 'withdrawn';
+  /** Path relative to the registry directory, e.g. `devices/korg-nts-1.yaml`. */
+  file: string;
+  /** The file as written. */
+  data: FieldMap;
+  /** Reference fields, normalised to ids. Unresolvable references are left out. */
+  refs: { manufacturer?: string; variant_of?: string; platform?: string; based_on?: string; replaced_by?: string; members?: string[] };
+}
+
+export interface RegistryProblem {
+  severity: 'error' | 'warning';
+  /** Path relative to the registry directory. */
+  file: string;
+  message: string;
+}
+
+export interface Registry {
+  dir: string;
+  records: HardwareRecord[];
+  byId: Map<string, HardwareRecord>;
+  /** Slugs and aliases of devices, families and platforms. */
+  hostNames: Map<string, HardwareRecord[]>;
+  /** Slugs and aliases of manufacturers. */
+  mfrNames: Map<string, HardwareRecord[]>;
+  problems: RegistryProblem[];
+}
+
+const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []);
+
+function schemaMessage(error: ErrorObject): string {
+  const parent = error.parentSchema as Record<string, unknown> | undefined;
+  const custom = parent?.errorMessage;
+  const where = error.instancePath || '/';
+  if (error.keyword === 'unevaluatedProperties' || error.keyword === 'additionalProperties') {
+    const params = error.params as Record<string, unknown>;
+    return `${where}: unknown field \`${String(params.unevaluatedProperty ?? params.additionalProperty)}\``;
+  }
+  return `${where}: ${typeof custom === 'string' ? custom : error.message}`;
+}
+
+function schemaProblems(type: HardwareType, file: string, data: unknown): RegistryProblem[] {
+  const validate = specValidator(type);
+  if (validate(data)) return [];
+  const errors = validate.errors ?? [];
+  // An errorMessage replaces the failures raised beneath it, as in `ifw check`.
+  const replaced = errors.filter((e) => typeof (e.parentSchema as Record<string, unknown> | undefined)?.errorMessage === 'string').map((e) => `${e.schemaPath}/`);
+  const seen = new Set<string>();
+  const out: RegistryProblem[] = [];
+  for (const error of errors) {
+    if (error.keyword === 'if' || replaced.some((prefix) => error.schemaPath.startsWith(prefix))) continue;
+    const unknownKey = error.keyword === 'unevaluatedProperties' || error.keyword === 'additionalProperties';
+    const message = schemaMessage(error);
+    if (seen.has(message)) continue;
+    seen.add(message);
+    out.push({ severity: unknownKey ? 'warning' : 'error', file, message });
+  }
+  return out;
+}
+
+function addName(map: Map<string, HardwareRecord[]>, name: string, record: HardwareRecord): void {
+  const list = map.get(name) ?? [];
+  if (!list.includes(record)) list.push(record);
+  map.set(name, list);
+}
+
+/** Read a registry directory. Problems are collected, never thrown. */
+export function loadRegistry(dir = REGISTRY_DIR): Registry {
+  const registry: Registry = { dir, records: [], byId: new Map(), hostNames: new Map(), mfrNames: new Map(), problems: [] };
+  const problem = (file: string, message: string, severity: RegistryProblem['severity'] = 'error') =>
+    registry.problems.push({ severity, file, message });
+  if (!existsSync(dir)) return registry;
+
+  for (const type of HARDWARE_TYPES) {
+    const typeDir = join(dir, TYPE_DIRS[type]);
+    if (!existsSync(typeDir)) continue;
+    for (const name of readdirSync(typeDir).sort()) {
+      if (!/\.ya?ml$/.test(name)) continue;
+      const file = `${TYPE_DIRS[type]}/${name}`;
+      let data: unknown;
+      try {
+        data = parse(readFileSync(join(typeDir, name), 'utf8'), { version: '1.2', maxAliasCount: 100 });
+      } catch (error) {
+        problem(file, `does not parse as YAML: ${(error as Error).message}`);
+        continue;
+      }
+      if (!isMap(data)) {
+        problem(file, 'is not a YAML mapping');
+        continue;
+      }
+      if (data.schema !== schemaUrl(type)) {
+        problem(file, `\`schema\` must be \`${schemaUrl(type)}\`: files in ${TYPE_DIRS[type]}/ are ${TYPE_NAMES[type]} records`);
+      }
+      registry.problems.push(...schemaProblems(type, file, data));
+      if (typeof data.id !== 'string' || !idPattern(type).test(data.id) || typeof data.slug !== 'string') continue;
+      if (name.replace(/\.ya?ml$/, '') !== data.slug) problem(file, `the file name must be the slug: \`${data.slug}.yaml\``);
+      const status = data.status === 'discontinued' || data.status === 'withdrawn' ? data.status : 'active';
+      const record: HardwareRecord = {
+        type,
+        id: data.id,
+        slug: data.slug,
+        name: typeof data.name === 'string' ? data.name : data.slug,
+        aliases: strings(data.aliases),
+        status,
+        file,
+        data,
+        refs: {},
+      };
+      const other = registry.byId.get(record.id);
+      if (other) {
+        problem(file, `the id \`${record.id}\` is already used by ${other.file}; ids are never shared or reused`);
+        continue;
+      }
+      registry.byId.set(record.id, record);
+      registry.records.push(record);
+      const names = type === 'mfr' ? registry.mfrNames : registry.hostNames;
+      for (const key of [record.slug, ...record.aliases]) addName(names, key, record);
+    }
+  }
+
+  checkNames(registry, problem);
+  for (const record of registry.records) normaliseRefs(registry, record, problem);
+  checkChains(registry, problem);
+  return registry;
+}
+
+/** A dev and the plt it is built on may share a slug; nothing else may share a slug or alias. */
+function checkNames(registry: Registry, problem: (file: string, message: string) => void): void {
+  for (const [names, scope] of [
+    [registry.hostNames, 'devices, families and platforms'],
+    [registry.mfrNames, 'manufacturers'],
+  ] as const) {
+    for (const [name, records] of names) {
+      if (records.length < 2) continue;
+      if (isPairedSlug(registry, name, records)) continue;
+      const files = records.map((r) => r.file).join(', ');
+      problem(records[1]!.file, `\`${name}\` names more than one record (${files}); slugs and aliases are unique across ${scope}`);
+    }
+  }
+}
+
+/**
+ * True when `records` are one device and the platform it is built on, both
+ * named `name` (by slug or alias) and sharing their slug.
+ */
+function isPairedSlug(registry: Registry, name: string, records: HardwareRecord[]): boolean {
+  if (records.length !== 2) return false;
+  const dev = records.find((r) => r.type === 'dev');
+  const plt = records.find((r) => r.type === 'plt');
+  if (!dev || !plt || dev.slug !== plt.slug) return false;
+  const platform = dev.data.platform;
+  return platform === plt.id || platform === plt.slug || (typeof platform === 'string' && plt.aliases.includes(platform));
+}
+
+/** Find a record by slug, alias or id among `types`, without following `replaced_by`. */
+function find(registry: Registry, ref: string, types: HardwareType[]): { record?: HardwareRecord; via?: 'id' | 'slug' | 'alias'; elsewhere?: HardwareRecord } {
+  if (ANY_ID.test(ref)) {
+    const record = registry.byId.get(ref);
+    if (!record) return {};
+    return types.includes(record.type) ? { record, via: 'id' } : { elsewhere: record };
+  }
+  const candidates = [...(registry.hostNames.get(ref) ?? []), ...(registry.mfrNames.get(ref) ?? [])];
+  const allowed = candidates.filter((r) => types.includes(r.type));
+  // The device wins a slug it shares with its platform.
+  const record = allowed.find((r) => r.type === 'dev') ?? allowed[0];
+  if (record) return { record, via: record.slug === ref ? 'slug' : 'alias' };
+  return candidates.length ? { elsewhere: candidates[0] } : {};
+}
+
+function normaliseRefs(registry: Registry, record: HardwareRecord, problem: (file: string, message: string) => void): void {
+  for (const [field, allowed] of Object.entries(REFERENCE_FIELDS)) {
+    const value = record.data[field];
+    if (value === undefined) continue;
+    const types = allowed === 'same' ? [record.type] : allowed;
+    const resolveOne = (ref: unknown): string | undefined => {
+      if (typeof ref !== 'string') return undefined;
+      const found = find(registry, ref, types);
+      if (found.record) return found.record.id;
+      const wanted = types.map((t) => TYPE_NAMES[t]).join(' or ');
+      if (found.elsewhere) problem(record.file, `\`${field}\`: \`${ref}\` is a ${TYPE_NAMES[found.elsewhere.type]} (${found.elsewhere.file}), not a ${wanted}`);
+      else problem(record.file, `\`${field}\`: \`${ref}\` is not a ${wanted} in the registry`);
+      return undefined;
+    };
+    if (field === 'members') {
+      const ids = strings(value).map(resolveOne).filter((id): id is string => !!id);
+      const twice = ids.filter((id, i) => ids.indexOf(id) !== i);
+      if (twice.length) problem(record.file, `\`members\` names ${registry.byId.get(twice[0]!)!.slug} more than once`);
+      record.refs.members = [...new Set(ids)];
+    } else {
+      const id = resolveOne(value);
+      if (id === record.id) problem(record.file, `\`${field}\` names the record itself`);
+      else if (id) (record.refs as Record<string, string>)[field] = id;
+    }
+  }
+}
+
+/** `variant_of`, `based_on` and `replaced_by` must not loop. */
+function checkChains(registry: Registry, problem: (file: string, message: string) => void): void {
+  for (const field of ['variant_of', 'based_on', 'replaced_by'] as const) {
+    const reported = new Set<string>();
+    for (const start of registry.records) {
+      const seen: HardwareRecord[] = [];
+      let current: HardwareRecord | undefined = start;
+      while (current) {
+        if (seen.includes(current)) {
+          const loop = seen.slice(seen.indexOf(current));
+          const key = loop.map((r) => r.id).sort().join();
+          if (!reported.has(key)) {
+            reported.add(key);
+            problem(current.file, `\`${field}\` loops: ${[...loop, current].map((r) => r.slug).join(' → ')}`);
+          }
+          break;
+        }
+        seen.push(current);
+        const next: string | undefined = current.refs[field];
+        current = next ? registry.byId.get(next) : undefined;
+      }
+    }
+  }
+}
+
+let cached: Registry | undefined;
+
+/** The registry `ifw` checks against: `registry/` at the repo root, or the directory IFW_REGISTRY names. */
+export function registry(): Registry {
+  cached ??= loadRegistry();
+  return cached;
+}
+
+export const registrySeeded = (reg = registry()): boolean => reg.records.length > 0;
+
+export type Resolution =
+  | {
+      ok: true;
+      record: HardwareRecord;
+      via: 'id' | 'slug' | 'alias';
+      /** Set when the reference named a record that was merged into `record`. */
+      replaced?: HardwareRecord;
+    }
+  | {
+      ok: false;
+      /** `unknown`: nothing has this name. `type`: a record of a type not allowed here. `loop`: a `replaced_by` chain that never ends. */
+      reason: 'unknown' | 'type' | 'loop';
+      record?: HardwareRecord;
+      suggestions: string[];
+    };
+
+/** Resolve a reference from an entry: by id, slug or alias, following `replaced_by`. */
+export function resolveHardware(ref: string, types: HardwareType[] = HOST_TYPES, reg = registry()): Resolution {
+  const found = find(reg, ref, types);
+  if (!found.record) {
+    return found.elsewhere
+      ? { ok: false, reason: 'type', record: found.elsewhere, suggestions: [] }
+      : { ok: false, reason: 'unknown', suggestions: suggestHardware(ref, types, reg) };
+  }
+  let record = found.record;
+  const visited = new Set<string>([record.id]);
+  while (record.refs.replaced_by) {
+    const next = reg.byId.get(record.refs.replaced_by);
+    if (!next || visited.has(next.id)) return { ok: false, reason: 'loop', record: found.record, suggestions: [] };
+    visited.add(next.id);
+    record = next;
+  }
+  return record === found.record
+    ? { ok: true, record, via: found.via! }
+    : { ok: true, record, via: found.via!, replaced: found.record };
+}
+
+function distance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let previous = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const current = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+      previous = current;
+    }
+  }
+  return row[b.length]!;
+}
+
+/** Up to three slugs close to `ref`: near misses first, then names that contain it or that it contains. */
+export function suggestHardware(ref: string, types: HardwareType[] = HOST_TYPES, reg = registry()): string[] {
+  const query = ref.toLowerCase();
+  const squash = (s: string) => s.replace(/[^a-z0-9]/g, '');
+  const scored: { slug: string; score: number }[] = [];
+  for (const record of reg.records) {
+    if (!types.includes(record.type) || record.status === 'withdrawn' || record.refs.replaced_by) continue;
+    let best = Infinity;
+    for (const name of [record.slug, ...record.aliases]) {
+      const d = distance(query, name);
+      if (d <= Math.max(2, Math.floor(name.length / 4))) best = Math.min(best, d);
+      else if (squash(name) === squash(query)) best = Math.min(best, 1);
+      else if (query.length >= 3 && (name.includes(query) || query.includes(name))) best = Math.min(best, 10 + Math.abs(name.length - query.length));
+    }
+    if (best < Infinity && !scored.some((s) => s.slug === record.slug)) scored.push({ slug: record.slug, score: best });
+  }
+  return scored.sort((a, b) => a.score - b.score || a.slug.localeCompare(b.slug)).slice(0, 3).map((s) => s.slug);
+}
+
+/** Records whose slug, alias, name or id contains `query`, or whose manufacturer's slug or name does. */
+export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPES, reg = registry()): HardwareRecord[] {
+  const q = query.toLowerCase();
+  const matches = (record: HardwareRecord | undefined): boolean =>
+    !!record && [record.slug, record.name, record.id, ...record.aliases].some((s) => s.toLowerCase().includes(q));
+  return reg.records.filter(
+    (record) =>
+      types.includes(record.type) &&
+      (!q || matches(record) || (record.refs.manufacturer !== undefined && matches(reg.byId.get(record.refs.manufacturer)))),
+  );
+}
+
+/** The families a device or platform belongs to (membership is listed on the family). */
+export function familiesOf(record: HardwareRecord, reg = registry()): HardwareRecord[] {
+  return reg.records.filter((r) => r.type === 'fam' && r.refs.members?.includes(record.id));
+}
+
+/**
+ * The machine-readable lists, grouped by type, with every reference
+ * normalised to an id and each device's and platform's families added.
+ */
+export function hardwareIndex(reg = registry()): Record<string, Record<string, unknown>[]> {
+  const out: Record<string, Record<string, unknown>[]> = {};
+  for (const type of HARDWARE_TYPES) {
+    out[TYPE_DIRS[type]] = reg.records
+      .filter((r) => r.type === type)
+      .map((record) => {
+        const { schema: _schema, ...data } = record.data;
+        const entry: Record<string, unknown> = { ...data, ...record.refs };
+        if (type === 'dev' || type === 'plt') {
+          const families = familiesOf(record, reg).map((f) => f.id);
+          if (families.length) entry.families = families;
+        }
+        return entry;
+      });
+  }
+  return out;
+}
+
+/** One place in an `info.yaml` layer that names hardware. */
+export interface HardwareSite {
+  /** JSON pointer of the value; for a map key, of the map holding it. */
+  pointer: string;
+  /** Set when the reference is a map key (`requires_stock`), not a value. */
+  key?: string;
+  ref: string;
+  /** The field, for messages: `hosts`, `works_with`, `artifacts[].host`… */
+  field: string;
+  types: HardwareType[];
+}
+
+const isRecord = (value: unknown): value is FieldMap => isMap(value);
+const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+
+/**
+ * Every hardware reference in one layer of an entry: the file itself, a
+ * `versions` override or `.ifw.yaml` defaults. `base` is the layer's pointer.
+ */
+export function hardwareSites(layer: FieldMap, base = ''): HardwareSite[] {
+  const out: HardwareSite[] = [];
+  const add = (pointer: string, ref: unknown, field: string, types: HardwareType[] = HOST_TYPES) => {
+    if (typeof ref === 'string') out.push({ pointer, ref, field, types });
+  };
+  const requiresHardware = (install: unknown, pointer: string, field: string) => {
+    if (!isRecord(install)) return;
+    asList(install.requires_hardware).forEach((ref, i) => add(`${pointer}/requires_hardware/${i}`, ref, field, ['dev']));
+  };
+
+  asList(layer.hosts).forEach((host, i) => {
+    if (isRecord(host)) add(`${base}/hosts/${i}/device`, host.device, 'hosts');
+    else add(`${base}/hosts/${i}`, host, 'hosts');
+  });
+  asList(layer.works_with).forEach((item, i) => {
+    if (isRecord(item)) add(`${base}/works_with/${i}/device`, item.device, 'works_with');
+  });
+  requiresHardware(layer.install, `${base}/install`, 'install.requires_hardware');
+  asList(layer.artifacts).forEach((artifact, i) => {
+    if (!isRecord(artifact)) return;
+    const pointer = `${base}/artifacts/${i}`;
+    if (Array.isArray(artifact.host)) artifact.host.forEach((ref, j) => add(`${pointer}/host/${j}`, ref, 'artifacts[].host'));
+    else add(`${pointer}/host`, artifact.host, 'artifacts[].host');
+    if (isRecord(artifact.requires_stock)) {
+      for (const key of Object.keys(artifact.requires_stock)) {
+        out.push({ pointer: `${pointer}/requires_stock`, key, ref: key, field: 'artifacts[].requires_stock', types: HOST_TYPES });
+      }
+    }
+    requiresHardware(artifact.install, `${pointer}/install`, 'install.requires_hardware');
+    asList(artifact.parts).forEach((part, j) => {
+      if (isRecord(part)) requiresHardware(part.install, `${pointer}/parts/${j}/install`, 'install.requires_hardware');
+    });
+  });
+  return out;
+}
+
+export interface HardwareFinding {
+  severity: 'error' | 'warning' | 'info';
+  message: string;
+  /** The reference `ifw fix` writes instead, when there is one right answer. */
+  replacement?: string;
+}
+
+const list = (refs: string[]): string => refs.map((r) => `\`${r}\``).join(', ');
+
+/** What to say about one reference, or nothing when it names a current record by slug or id. */
+export function checkHardwareRef(ref: string, types: HardwareType[] = HOST_TYPES, reg = registry()): HardwareFinding | undefined {
+  const result = resolveHardware(ref, types, reg);
+  const wanted = types.map((t) => TYPE_NAMES[t]);
+  const wantedText = wanted.length > 1 ? `${wanted.slice(0, -1).join(', ')} or ${wanted.at(-1)}` : wanted[0];
+  if (!result.ok) {
+    if (result.reason === 'type') {
+      const what = TYPE_NAMES[result.record!.type];
+      return { severity: 'error', message: `\`${ref}\` is a ${what} (${result.record!.name}), not a ${wantedText}` };
+    }
+    if (result.reason === 'loop') return { severity: 'error', message: `\`${ref}\` can't be resolved: its \`replaced_by\` chain loops in the shared hardware lists` };
+    const near = result.suggestions.length ? ` Did you mean ${list(result.suggestions)}?` : '';
+    return {
+      severity: 'error',
+      message: `\`${ref}\` is not in the shared hardware lists.${near} \`ifw hardware <name>\` searches them; to add hardware, open an issue on the spec repo`,
+    };
+  }
+  const written = ANY_ID.test(ref) ? (r: HardwareRecord) => r.id : (r: HardwareRecord) => r.slug;
+  if (result.replaced) {
+    return {
+      severity: 'warning',
+      message: `\`${ref}\` (${result.replaced.name}) was merged into \`${result.record.slug}\` (${result.record.name}); use that`,
+      replacement: written(result.record),
+    };
+  }
+  if (result.record.status === 'withdrawn') {
+    return { severity: 'warning', message: `\`${ref}\` was withdrawn from the shared hardware lists${result.record.data.notes ? `: ${String(result.record.data.notes)}` : ''}` };
+  }
+  if (result.via === 'alias') {
+    return {
+      severity: 'info',
+      message: `\`${ref}\` is another name for \`${result.record.slug}\` (${result.record.name}); \`ifw fix\` writes the slug`,
+      replacement: result.record.slug,
+    };
+  }
+  return undefined;
+}

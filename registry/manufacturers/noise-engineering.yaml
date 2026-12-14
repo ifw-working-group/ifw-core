@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65HZ4K0CTBDEG6XP9D7D
+slug: noise-engineering
+name: Noise Engineering
+country: US
+links:
+  homepage: https://noiseengineering.us/
+sources:
+  - https://noiseengineering.us/pages/about

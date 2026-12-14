@@ -47,18 +47,25 @@ export function computeId(host: string, repoId: string | number, dir: string): s
   return `ent_${base32(digest.subarray(0, 16)).slice(0, 26)}`;
 }
 
-/** A new ULID-based id, for a file with no forge repository behind it. */
-export function mintId(now = Date.now()): string {
+/**
+ * A new ULID-based id, for a file with no forge repository behind it. The
+ * shared hardware lists mint theirs the same way, with their own prefix
+ * (`mfr`, `dev`, `fam`, `plt`).
+ */
+export function mintId(now = Date.now(), prefix = 'ent'): string {
   let time = '';
   let rest = now;
   for (let i = 0; i < 10; i++) {
     time = ALPHABET[rest % 32] + time;
     rest = Math.floor(rest / 32);
   }
-  return `ent_${time}${base32(randomBytes(10))}`;
+  return `${prefix}_${time}${base32(randomBytes(10))}`;
 }
 
-export const ID_PATTERN = /^ent_[0-9A-HJKMNP-TV-Z]{26}$/;
+/** `<prefix>_` and 26 Crockford base32 characters. */
+export const idPattern = (prefix: string): RegExp => new RegExp(`^${prefix}_[0-9A-HJKMNP-TV-Z]{26}$`);
+
+export const ID_PATTERN = idPattern('ent');
 
 export type ForgeKind = 'github' | 'gitlab' | 'forgejo';
 

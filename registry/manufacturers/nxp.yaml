@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65J7VYSQH5TX0JRBXX7W
+slug: nxp
+name: NXP Semiconductors
+country: NL
+links:
+  homepage: https://www.nxp.com/
+sources:
+  - http://www.linux-usb.org/usb.ids
+refs:
+  usb_vids:
+    - 1fc9
+  devicetree_prefix: nxp

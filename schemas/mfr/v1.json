@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/mfr/v1.json",
+  "title": "Manufacturer record v1",
+  "description": "One manufacturer in the shared hardware lists (registry/manufacturers/<slug>.yaml): a company, group or person that makes devices or platforms. Never a host itself. See info-yaml-v1.md §5.",
+  "type": "object",
+  "allOf": [{ "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/record" }],
+  "properties": {
+    "schema": {
+      "const": "https://instrument-firmware.example/mfr/v1.json",
+      "errorMessage": "must be `https://instrument-firmware.example/mfr/v1.json`"
+    },
+    "id": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrId" },
+    "replaced_by": {
+      "description": "The record this one duplicates or was merged into.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "errorMessage": "must be a two-letter ISO 3166-1 code such as `JP`"
+    },
+    "refs": {
+      "description": "Identifiers in other registries. Checked for format only.",
+      "type": "object",
+      "properties": {
+        "midi_sysex_id": {
+          "description": "MIDI Association / AMEI SysEx manufacturer id: one byte, or three bytes starting 00, as uppercase hex separated by spaces.",
+          "type": "string",
+          "pattern": "^(?:[0-7][0-9A-F]|00 [0-7][0-9A-F] [0-7][0-9A-F])$",
+          "errorMessage": "must be one byte (`42`) or three bytes starting `00` (`00 20 29`), uppercase hex"
+        },
+        "usb_vids": {
+          "description": "USB vendor ids the manufacturer owns. Informational: shared VIDs (pid.codes 1209, PJRC 16c0) don't identify a maker.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/usbVid" }
+        },
+        "wikidata": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/wikidata" },
+        "modulargrid_vendor": { "description": "ModularGrid vendor number.", "type": "integer", "minimum": 1 },
+        "devicetree_prefix": {
+          "description": "Linux devicetree vendor prefix (Documentation/devicetree/bindings/vendor-prefixes.yaml).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*$",
+          "errorMessage": "must be a lowercase devicetree vendor prefix such as `espressif`"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "unevaluatedProperties": false
+}

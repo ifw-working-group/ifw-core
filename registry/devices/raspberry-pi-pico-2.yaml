@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KK1NFFCHPWJZNXFCE2
+slug: raspberry-pi-pico-2
+name: Raspberry Pi Pico 2
+aliases:
+  - pico2
+  - pico-2
+manufacturer: raspberry-pi
+platform: raspberry-pi-pico-2
+form_factor: dev-board
+released: 2024
+links:
+  docs: https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+sources:
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html

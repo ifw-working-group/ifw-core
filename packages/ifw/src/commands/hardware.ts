@@ -1,0 +1,106 @@
+import { defineCommand } from 'citty';
+import { fail } from '../lib/args.js';
+import {
+  TYPE_DIRS,
+  TYPE_NAMES,
+  familiesOf,
+  hardwareIndex,
+  registry,
+  registrySeeded,
+  searchHardware,
+  type HardwareRecord,
+  type HardwareType,
+} from '../lib/hardware.js';
+import { REGISTRY_DIR } from '../lib/paths.js';
+import { paint } from '../lib/report.js';
+import { HARDWARE_TYPES } from '../lib/schema.js';
+
+const TYPE_ALIASES: Record<string, HardwareType> = {
+  mfr: 'mfr',
+  manufacturer: 'mfr',
+  manufacturers: 'mfr',
+  dev: 'dev',
+  device: 'dev',
+  devices: 'dev',
+  fam: 'fam',
+  family: 'fam',
+  families: 'fam',
+  plt: 'plt',
+  platform: 'plt',
+  platforms: 'plt',
+};
+
+export default defineCommand({
+  meta: {
+    name: 'hardware',
+    description: 'Search the shared hardware lists: the manufacturers, devices, families and platforms `hosts` and `works_with` name.',
+  },
+  args: {
+    query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids and manufacturers. Omit to list everything.' },
+    type: { type: 'string', description: 'Only one type: mfr, dev, fam or plt.' },
+    json: { type: 'boolean', description: 'Print the matching records as JSON, references normalised to ids (with no query: the whole index).' },
+  },
+  run({ args }) {
+    let types: HardwareType[] = HARDWARE_TYPES;
+    if (args.type) {
+      const type = TYPE_ALIASES[String(args.type).toLowerCase()];
+      if (!type) return fail(`no hardware type \`${args.type}\`: use mfr, dev, fam or plt`);
+      types = [type];
+    }
+    const reg = registry();
+    if (!registrySeeded(reg)) {
+      console.log(paint('dim', `No hardware lists found at ${REGISTRY_DIR} (or the directory IFW_REGISTRY names).`));
+      return;
+    }
+    const query = args.query ? String(args.query) : '';
+    const found = searchHardware(query, types, reg);
+
+    if (args.json) {
+      if (!query && types.length === HARDWARE_TYPES.length) {
+        console.log(JSON.stringify(hardwareIndex(reg), null, 2));
+        return;
+      }
+      const ids = new Set(found.map((r) => r.id));
+      const index = hardwareIndex(reg);
+      const out: Record<string, unknown[]> = {};
+      for (const type of types) out[TYPE_DIRS[type]] = index[TYPE_DIRS[type]]!.filter((r) => ids.has(String(r.id)));
+      console.log(JSON.stringify(out, null, 2));
+      return;
+    }
+
+    if (!found.length) {
+      console.log(`Nothing in the shared hardware lists matches \`${query}\`. To add hardware, open an issue on the spec repo.`);
+      return;
+    }
+    const slug = (id: string | undefined) => (id ? reg.byId.get(id)?.slug : undefined);
+    const describe = (record: HardwareRecord): string => {
+      const facts: string[] = [];
+      if (record.refs.manufacturer) facts.push(`by ${slug(record.refs.manufacturer)}`);
+      if (record.type === 'plt' && typeof record.data.kind === 'string') facts.push(record.data.kind);
+      if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
+      if (record.refs.platform) facts.push(`on ${slug(record.refs.platform)}`);
+      if (record.refs.based_on) facts.push(`on ${slug(record.refs.based_on)}`);
+      if (record.refs.members) facts.push(`members: ${record.refs.members.map(slug).join(', ')}`);
+      const families = record.type === 'dev' || record.type === 'plt' ? familiesOf(record, reg) : [];
+      if (families.length) facts.push(`in ${families.map((f) => f.slug).join(', ')}`);
+      if (record.aliases.length) facts.push(`also: ${record.aliases.join(', ')}`);
+      if (record.refs.replaced_by) facts.push(`merged into ${slug(record.refs.replaced_by)}`);
+      if (record.status !== 'active') facts.push(record.status);
+      return facts.join('; ');
+    };
+    for (const type of types) {
+      const records = found.filter((r) => r.type === type).sort((a, b) => a.slug.localeCompare(b.slug));
+      if (!records.length) continue;
+      console.log(paint('bold', `${TYPE_NAMES[type]}s`.replace(/ys$/, 'ies')));
+      const width = Math.max(...records.map((r) => r.slug.length));
+      for (const record of records) {
+        console.log(`  ${paint('bold', record.slug.padEnd(width))}  ${record.name}  ${paint('dim', record.id)}`);
+        const facts = describe(record);
+        if (facts) console.log(`  ${' '.repeat(width)}  ${paint('dim', facts)}`);
+      }
+    }
+    if (types.some((t) => t !== 'mfr')) {
+      console.log(paint('dim', '\n`hosts` and `works_with` take a device, family or platform slug (or id). Manufacturers are never hosts.'));
+    }
+  },
+});
