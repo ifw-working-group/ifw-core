@@ -4,5 +4,8 @@ slug: roland-sh-01a
 name: Roland SH-01A
 manufacturer: roland
 series: Boutique
+categories:
+  - synth
 sources:
   - https://www.roland.com/us/promos/roland_boutique/
+  - https://www.roland.com/global/products/sh-01a/

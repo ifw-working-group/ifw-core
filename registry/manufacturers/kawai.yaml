@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAABPMSWZCR0PSMAAQVQW
 slug: kawai
 name: Kawai
+country: JP
 links:
   homepage: https://www.kawai-global.com/
 sources:
   - https://altstrument.org/manufacturers/kawai
   - https://www.kawai-global.com/
+  - https://en.wikipedia.org/wiki/Kawai_Musical_Instruments

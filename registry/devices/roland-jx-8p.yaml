@@ -12,6 +12,8 @@ processors:
     role: coprocessor
   - name: NEC uPD7537 display MCU
     role: panel
+released: 1985
 sources:
   - https://altstrument.org/devices/roland-jx-8p
   - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp
+  - https://en.wikipedia.org/wiki/Roland_JX-8P

@@ -5,8 +5,10 @@ name: Akai Professional APC64
 manufacturer: akai-professional
 categories:
   - controller
+released: 2023
 links:
   homepage: https://www.akaipro.com/apc64
 sources:
   - https://altstrument.org/devices/akai-apc64
   - https://www.akaipro.com/apc64
+  - https://www.kvraudio.com/news/akai-professional-releases-apc64-pad-controller-for-ableton-58957

@@ -6,8 +6,10 @@ status: discontinued
 manufacturer: korg
 categories:
   - synth
+released: 2001
 links:
   homepage: https://www.korg.com/de/products/synthesizers/karma/
 sources:
   - https://altstrument.org/devices/korg-karma
   - https://www.korg.com/de/products/synthesizers/karma/
+  - https://en.wikipedia.org/wiki/Korg_KARMA

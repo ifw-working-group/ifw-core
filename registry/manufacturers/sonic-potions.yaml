@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAD20Z4HK758NBE9KW4P
 slug: sonic-potions
 name: Sonic Potions
+country: DE
 links:
   homepage: http://www.sonic-potions.com/
 sources:
   - https://altstrument.org/manufacturers/sonic-potions
   - http://www.sonic-potions.com/
+  - https://www.sonic-potions.com/contact

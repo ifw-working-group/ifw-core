@@ -3,6 +3,7 @@ id: dev_01M9TNAAKCFNDBRA6JQTP29CP5
 slug: dadamachines-automat
 name: dadamachines automat
 manufacturer: dadamachines
+form_factor: desktop
 categories:
   - controller
 platform: samd21g18a

@@ -7,8 +7,10 @@ form_factor: handheld
 categories:
   - game-console
 platform: allwinner-v3s
+released: 2023
 links:
   homepage: https://anbernic.com/
 sources:
   - https://altstrument.org/devices/anbernic-rg-nano
   - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/allwinner/sun8i-v3s-anbernic-rg-nano.dts
+  - https://www.notebookcheck.net/Anbernic-RG-Nano-starts-as-new-gaming-handheld-with-Game-Boy-Pocket-styling-for-US-59-99.725648.0.html

@@ -6,8 +6,10 @@ manufacturer: yamaha
 form_factor: keyboard
 categories:
   - synth
+released: 1983
 links:
   homepage: https://usa.yamaha.com/products/contents/music_production/synth_50th/chronology/index01.html
 sources:
   - https://altstrument.org/devices/yamaha-dx7
   - https://usa.yamaha.com/products/contents/music_production/synth_50th/chronology/index01.html
+  - https://en.wikipedia.org/wiki/Yamaha_DX7

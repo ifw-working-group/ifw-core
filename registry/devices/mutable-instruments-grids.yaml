@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - sequencer
 platform: atmega328p
+released: 2013
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/
 sources:

@@ -3,8 +3,15 @@ id: dev_01M9TNAAZBT1DCA3B0AKBF1SAX
 slug: vox-vt40x
 name: Vox Valvetronix VT40X
 manufacturer: vox
+series: VTX
+form_factor: amplifier
+categories:
+  - amplifier
+  - amp-modeler
+released: 2015
 links:
   homepage: https://voxamps.com/de/produkt/vt40x/
 sources:
   - https://altstrument.org/devices/vox-valvetronix-vtx
   - https://voxamps.com/de/produkt/vt40x/
+  - https://www.premierguitar.com/articles/23360-vox-announces-the-vt20x-vt40x-and-vt100x-amplifiers

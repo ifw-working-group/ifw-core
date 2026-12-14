@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAAZS6THNG518FMVX4W2
 slug: cleveland-music-co
 name: Cleveland Music Co.
+country: US
 links:
   homepage: https://clevelandmusicco.com/
 sources:
   - https://altstrument.org/manufacturers/cleveland-music-co
   - https://clevelandmusicco.com/
+  - https://clevelandmusicco.com/policies/contact-information

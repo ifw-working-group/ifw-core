@@ -8,8 +8,10 @@ categories:
   - game-console
 platform: allwinner-h700
 variant_of: anbernic-rg35xx
+released: 2024
 links:
   homepage: https://anbernic.com/products/rg35xx
 sources:
   - https://altstrument.org/devices/anbernic-rg35xx
   - https://win.anbernic.com/product/364.html
+  - https://en.wikipedia.org/wiki/Anbernic

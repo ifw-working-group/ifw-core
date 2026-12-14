@@ -3,6 +3,9 @@ id: dev_01M9TNAAYB76YNBGM3B1AGTQ4A
 slug: synthux-simple-designer
 name: Synthux Academy Simple Designer
 manufacturer: synthux-academy
+form_factor: board
+categories:
+  - dev-board
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/simple-designer-kit

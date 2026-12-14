@@ -6,5 +6,7 @@ manufacturer: akai-professional
 form_factor: rack
 categories:
   - sampler
+released: 1988
 sources:
   - https://altstrument.org/devices/akai-s1000
+  - https://en.wikipedia.org/wiki/Akai_S1000

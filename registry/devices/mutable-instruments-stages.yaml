@@ -5,7 +5,10 @@ name: Mutable Instruments Stages
 status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - utility
 platform: stm32f373
+released: 2018
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/
 sources:

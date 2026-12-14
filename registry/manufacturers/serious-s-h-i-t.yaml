@@ -2,6 +2,8 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACZC7HN4Q4WM1S812MV
 slug: serious-s-h-i-t
 name: Serious S.H.I.T.
+kind: person
+country: IL
 links:
   homepage: https://willbearfruits.github.io/
 sources:

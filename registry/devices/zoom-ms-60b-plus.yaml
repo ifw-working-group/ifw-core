@@ -5,7 +5,11 @@ name: Zoom MS-60B+
 manufacturer: zoom
 series: MultiStomp
 form_factor: pedal
+categories:
+  - effects
 variant_of: zoom-ms-60b
+released: 2024
 sources:
   - https://github.com/mungewell/zoom-zt2
+  - https://guitarworld.com/news/zoom-ms-60bplus
 notes: Only partly supported by the ZD2 tools.

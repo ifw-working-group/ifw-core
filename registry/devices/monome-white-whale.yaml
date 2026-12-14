@@ -4,10 +4,12 @@ slug: monome-white-whale
 name: monome white whale
 status: discontinued
 manufacturer: monome
+series: trilogy
 form_factor: eurorack
 categories:
   - sequencer
 platform: at32uc3b
+released: 2014
 links:
   homepage: https://monome.org/docs/whitewhale/
 refs:
@@ -18,3 +20,5 @@ sources:
   - https://altstrument.org/devices/monome-white-whale
   - https://monome.org/docs/whitewhale/
   - https://monome.org/docs/modular/update/
+  - https://cdm.link/white-whale-makes-monome-amazing-modular-step-sequencer/
+  - https://monome.org/past.html

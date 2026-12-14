@@ -10,6 +10,7 @@ categories:
   - synth
 platform: stm32h743
 succeeds: mutable-instruments-clouds
+released: 2021
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/
 sources:

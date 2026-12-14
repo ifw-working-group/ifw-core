@@ -7,6 +7,7 @@ form_factor: eurorack
 categories:
   - utility
 platform: at32uc3b
+released: 2015
 links:
   homepage: https://monome.org/docs/teletype/
 refs:
@@ -17,3 +18,4 @@ sources:
   - https://altstrument.org/devices/monome-teletype
   - https://monome.org/docs/teletype/
   - https://monome.org/docs/modular/update/
+  - https://monome.org/past/teletype.html

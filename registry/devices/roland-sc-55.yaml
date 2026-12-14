@@ -3,10 +3,14 @@ id: dev_01M9TNAAW66T46HNS21P7B3S00
 slug: roland-sc-55
 name: Roland Sound Canvas SC-55
 manufacturer: roland
+series: Sound Canvas
+form_factor: rack
 categories:
   - synth
+released: 1991
 links:
   homepage: https://www.roland.com/global/roland-50th-anniversary/1990s/
 sources:
   - https://altstrument.org/devices/roland-sc-55
   - https://www.roland.com/global/roland-50th-anniversary/1990s/
+  - https://en.wikipedia.org/wiki/Roland_Sound_Canvas

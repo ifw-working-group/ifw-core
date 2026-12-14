@@ -4,6 +4,8 @@ slug: wgd-modular-loewenzahnhonig
 name: wgd modular löwenzahnhonig
 manufacturer: wgd-modular
 form_factor: eurorack
+categories:
+  - effects
 platform: daisy-seed
 links:
   homepage: https://wgdmodular.de/module/loewenzahnhonig/

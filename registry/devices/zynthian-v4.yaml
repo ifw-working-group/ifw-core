@@ -3,11 +3,13 @@ id: dev_01M9TNAB0NB3B76B1B328HMVFZ
 slug: zynthian-v4
 name: Zynthian V4
 manufacturer: zynthian
+form_factor: desktop
 categories:
   - sampler
   - effects
   - synth
 platform: raspberry-pi-4-model-b
+released: 2020
 links:
   homepage: https://zynthian.org/
 refs:
@@ -18,3 +20,4 @@ sources:
   - https://altstrument.org/devices/zynthian
   - https://zynthian.org/
   - https://github.com/zynthian/zynthian-sys/blob/vangelis/sbin/setup_usb_gadget.sh
+  - https://synthanatomy.com/2020/07/zynthian-v4-open-synth-platform-adds-more-cpu-power-control-options-more.html

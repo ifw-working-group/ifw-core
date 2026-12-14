@@ -4,6 +4,9 @@ slug: zoom-b6
 name: Zoom B6
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
 sources:
   - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+  - https://zoomcorp.com/en/gb/multi-effects/bass-effects/b6/
 notes: Effect file format not confirmed, so not in a Zoom effects family yet.

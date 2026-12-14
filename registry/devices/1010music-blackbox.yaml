@@ -3,10 +3,14 @@ id: dev_01M9TNAAFK7R10782X2JPRB9T2
 slug: 1010music-blackbox
 name: 1010music Blackbox
 manufacturer: 1010music
+form_factor: desktop
 categories:
   - sampler
+released: 2019
 links:
   homepage: https://1010music.com/product/blackbox
 sources:
   - https://altstrument.org/devices/1010music-blackbox
   - https://1010music.com/product/blackbox
+  - https://www.musicradar.com/news/synthplex-2019-1010-music-unleashes-desktop-groovebox-sampler-blackbox
+  - https://www.synthtopia.com/content/2019/06/03/1010music-blackbox-touchscreen-sampler-now-available/

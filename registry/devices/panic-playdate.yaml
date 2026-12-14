@@ -10,8 +10,10 @@ platform: stm32f746
 processors:
   - platform: esp32
     role: wireless
+released: 2022
 links:
   homepage: https://play.date/
 sources:
   - https://altstrument.org/devices/panic-playdate
   - https://www.ifixit.com/Teardown/Playdate+Teardown/143811
+  - https://en.wikipedia.org/wiki/Playdate_(console)

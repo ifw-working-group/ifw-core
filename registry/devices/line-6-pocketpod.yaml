@@ -3,11 +3,14 @@ id: dev_01M9TNAAPKSRTY4XVX0SR5Y7HG
 slug: line-6-pocketpod
 name: Line 6 PocketPOD
 manufacturer: line-6
+series: POD
 form_factor: pedal
 categories:
   - effects
+released: 2007
 links:
   homepage: https://line6.com/legacy/
 sources:
   - https://altstrument.org/devices/line-6-pod-classic
   - https://line6.com/legacy/
+  - https://line6.com/timeline/

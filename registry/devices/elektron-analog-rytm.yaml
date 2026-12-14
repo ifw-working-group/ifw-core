@@ -3,11 +3,14 @@ id: dev_01M9TNAAKQAYVMJAXVY8GKYVHB
 slug: elektron-analog-rytm
 name: Elektron Analog Rytm
 manufacturer: elektron
+form_factor: desktop
 categories:
   - drum-machine
 platform: mcf5441x
+released: 2014
 links:
   homepage: https://www.elektron.se/explore/analog-rytm-mkii
 sources:
   - https://altstrument.org/devices/elektron-analog-rytm
   - https://www.elektron.se/explore/analog-rytm-mkii
+  - https://en.wikipedia.org/wiki/Elektron_(company)

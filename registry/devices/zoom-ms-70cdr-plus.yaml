@@ -5,7 +5,11 @@ name: Zoom MS-70CDR+
 manufacturer: zoom
 series: MultiStomp
 form_factor: pedal
+categories:
+  - effects
 variant_of: zoom-ms-70cdr
+released: 2024
 sources:
   - https://github.com/mungewell/zoom-zt2
+  - https://musicradar.com/news/zoom-ms-70cdrplus-multi-effects-pedal
 notes: Only partly supported by the ZD2 tools.

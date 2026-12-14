@@ -4,6 +4,10 @@ slug: expert-sleepers-disting-mk4
 name: Expert Sleepers disting mk4
 manufacturer: expert-sleepers
 form_factor: eurorack
+categories:
+  - utility
+  - effects
+released: 2017
 links:
   homepage: https://www.expert-sleepers.co.uk/disting.html
 sources:

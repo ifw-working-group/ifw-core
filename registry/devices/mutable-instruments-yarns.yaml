@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - midi-interface
 platform: stm32f103
+released: 2014
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/
 sources:

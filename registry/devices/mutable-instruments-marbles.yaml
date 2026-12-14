@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - sampler
 platform: stm32f405
+released: 2018
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/
 sources:

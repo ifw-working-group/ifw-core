@@ -3,9 +3,12 @@ id: dev_01M9TNAAZRK3S94FZA1SWQ63JY
 slug: yamaha-dx9
 name: Yamaha DX9
 manufacturer: yamaha
+form_factor: keyboard
 categories:
   - synth
 platform: hd63b03
+released: 1983
 sources:
   - https://altstrument.org/devices/yamaha-dx9
   - https://github.com/ajxs/yamaha_dx9_rom_disassembly
+  - https://en.wikipedia.org/wiki/Yamaha_DX9

@@ -2,5 +2,8 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAE6PH3T2YP0TM1XN315
 slug: warft-ctrl
 name: warft_ctrl
+kind: person
+country: DE
 sources:
   - https://altstrument.org/devices/warft-ctrl-toern
+  - https://toern.live/

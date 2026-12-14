@@ -6,11 +6,14 @@ manufacturer: teenage-engineering
 made_with:
   - capcom
 series: Pocket Operator
+form_factor: handheld
 categories:
   - sampler
 variant_of: teenage-engineering-po-33
+released: 2020
 links:
   homepage: https://teenage.engineering/store/po-133-street-fighter
 sources:
   - https://altstrument.org/devices/teenage-engineering-po-133
   - https://teenage.engineering/store/po-133-street-fighter
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

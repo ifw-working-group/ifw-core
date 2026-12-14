@@ -3,6 +3,7 @@ id: dev_01M9TNAAYFD0KREXEHKW34GHWD
 slug: tasty-chips-gr-1
 name: Tasty Chips Electronics GR-1
 manufacturer: tasty-chips-electronics
+form_factor: desktop
 categories:
   - synth
   - effects
@@ -12,3 +13,4 @@ links:
 sources:
   - https://altstrument.org/devices/tasty-chips-gr-1
   - https://www.tastychips.nl/gr-1-support/
+  - https://www.soundonsound.com/reviews/tasty-chips-gr-1

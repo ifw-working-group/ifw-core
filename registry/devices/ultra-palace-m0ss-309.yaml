@@ -3,6 +3,7 @@ id: dev_01M9TNAAZ4JDCEJYS5SS0SJ9GT
 slug: ultra-palace-m0ss-309
 name: Ultra Palace M0SS-309
 manufacturer: ultra-palace
+series: M0SS
 categories:
   - synth
 platform: rp3a0
@@ -11,3 +12,4 @@ links:
 sources:
   - https://altstrument.org/devices/ultra-palace-m0ss-309
   - https://www.ultrapalace.com/product-page/m0ss-309
+  - https://synthanatomy.com/2026/02/m0ss-the-little-button-synth-gets-three-multi-synthesis-siblings.html

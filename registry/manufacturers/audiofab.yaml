@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAAH5NZGZWX7786HKAKM
 slug: audiofab
 name: Audiofab
+country: CA
 links:
   homepage: https://audiofab.com/
 sources:

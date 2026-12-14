@@ -8,8 +8,10 @@ form_factor: board
 categories:
   - dev-board
 platform: pocketbeagle
+released: 2018
 links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/
 sources:
   - https://altstrument.org/devices/bela
   - https://bela.io/products/bela-gem-stereo-and-multi/
+  - https://blog.bela.io/introducing-bela-mini/

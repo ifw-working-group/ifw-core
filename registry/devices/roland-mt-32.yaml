@@ -3,10 +3,14 @@ id: dev_01M9TNAAW2BPMK2XZA74NX11MF
 slug: roland-mt-32
 name: Roland MT-32
 manufacturer: roland
+form_factor: desktop
 categories:
   - synth
+released: 1987
 links:
   homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
 sources:
   - https://altstrument.org/devices/roland-mt-32
   - https://www.roland.com/global/roland-50th-anniversary/1980s/
+  - https://www.vintagesynth.com/roland/mt-32
+  - https://en.wikipedia.org/wiki/Roland_MT-32

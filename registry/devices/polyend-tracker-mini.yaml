@@ -4,6 +4,7 @@ slug: polyend-tracker-mini
 name: Polyend Tracker Mini
 manufacturer: polyend
 series: Tracker
+form_factor: handheld
 categories:
   - groovebox
 platform: imxrt1051

@@ -3,6 +3,7 @@ id: dev_01M9TNAAQH1BHJ8ZBDFX9CZGFN
 slug: loud-usbsid-pico
 name: LouD USBSID-Pico
 manufacturer: loud
+form_factor: board
 categories:
   - synth
 platform: raspberry-pi-pico

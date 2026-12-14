@@ -4,5 +4,10 @@ slug: roland-tr-06
 name: Roland TR-06
 manufacturer: roland
 series: Boutique
+form_factor: desktop
+categories:
+  - drum-machine
 sources:
   - https://www.roland.com/us/promos/roland_boutique/
+  - https://altstrument.org/devices/roland-boutique
+  - https://www.roland.com/global/products/tr-06/

@@ -4,7 +4,10 @@ slug: teenage-engineering-po-137
 name: Teenage Engineering PO-137 Rick and Morty
 manufacturer: teenage-engineering
 series: Pocket Operator
+form_factor: handheld
 categories:
   - synth
+released: 2019
 sources:
   - https://altstrument.org/devices/teenage-engineering-po-137
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

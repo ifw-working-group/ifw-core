@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAB7Q8B5M4NV3CC25W5N
 slug: elektron
 name: Elektron
+country: SE
 links:
   homepage: https://www.elektron.se/
 sources:
   - https://altstrument.org/manufacturers/elektron
   - https://www.elektron.se/
+  - https://en.wikipedia.org/wiki/Elektron_(company)

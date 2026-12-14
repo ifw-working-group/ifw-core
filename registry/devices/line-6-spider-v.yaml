@@ -3,8 +3,14 @@ id: dev_01M9TNAAQ56J4YWRAMBQXAE9A3
 slug: line-6-spider-v
 name: Line 6 Spider V
 manufacturer: line-6
+form_factor: amplifier
+categories:
+  - amplifier
+  - amp-modeler
+released: 2016
 links:
   homepage: https://line6.com/spider-v-mkii/
 sources:
   - https://altstrument.org/devices/line-6-spider-v
   - https://line6.com/spider-v-mkii/
+  - https://line6.com/timeline/

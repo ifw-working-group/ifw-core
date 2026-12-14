@@ -4,6 +4,7 @@ slug: elektron-model-cycles
 name: Elektron Model:Cycles
 manufacturer: elektron
 series: Model
+form_factor: desktop
 categories:
   - groovebox
 platform: mcf5441x

@@ -6,8 +6,10 @@ manufacturer: anbernic
 form_factor: handheld
 categories:
   - game-console
+released: 2022
 links:
   homepage: https://anbernic.com/products/rg35xx
 sources:
   - https://altstrument.org/devices/anbernic-rg35xx
   - https://anbernic.com/products/rg35xx
+  - https://www.notebookcheck.net/Anbernic-RG35XX-3-5-inch-retro-gaming-handheld-orderable-from-US-59-99-in-three-colours.679347.0.html

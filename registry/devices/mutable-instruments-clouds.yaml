@@ -9,6 +9,7 @@ categories:
   - effects
   - synth
 platform: stm32f405
+released: 2015
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/
 sources:

@@ -6,8 +6,10 @@ manufacturer: roland
 form_factor: rack
 categories:
   - synth
+released: 1999
 links:
   homepage: https://www.roland.com/global/products/jv-1010/
 sources:
   - https://altstrument.org/devices/roland-jv-1010
   - https://www.roland.com/global/products/jv-1010/
+  - https://www.vintagesynth.com/roland/jv-1010

@@ -7,7 +7,10 @@ manufacturer: monome
 made_with:
   - whimsical-raps
 form_factor: eurorack
+categories:
+  - utility
 platform: stm32f722
+released: 2019
 links:
   homepage: https://monome.org/docs/crow/
 refs:
@@ -21,3 +24,4 @@ sources:
   - https://monome.org/docs/crow/
   - https://github.com/monome/crow/blob/main/usbd/usbd_desc.c
   - https://github.com/monome/crow/blob/main/Makefile
+  - https://monome.org/past/crow.html

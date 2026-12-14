@@ -5,6 +5,7 @@ name: Novation Launchpad X
 aliases:
   - launchpad-x
 manufacturer: novation
+series: Launchpad
 form_factor: desktop
 categories:
   - controller
@@ -13,3 +14,4 @@ links:
   homepage: https://novationmusic.com/products/launchpad-x
 sources:
   - https://novationmusic.com/products/launchpad-x
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

@@ -4,6 +4,7 @@ slug: roland-jx-03
 name: Roland JX-03
 manufacturer: roland
 series: Boutique
+form_factor: desktop
 categories:
   - synth
   - drum-machine

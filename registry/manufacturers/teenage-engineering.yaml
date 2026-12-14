@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAADEVW9AN56WJ2S8T712
 slug: teenage-engineering
 name: Teenage Engineering
+country: SE
 links:
   homepage: https://teenage.engineering/
 sources:

@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACM8CYW1EA9NV7XKSQ2
 slug: panic
 name: Panic
+country: US
 links:
   homepage: https://panic.com/
 sources:
   - https://altstrument.org/manufacturers/panic
   - https://panic.com/
+  - https://en.wikipedia.org/wiki/Panic_Inc.

@@ -5,9 +5,9 @@ name: Korg
 country: JP
 links:
   homepage: https://www.korg.com/
-sources:
-  - https://midi.org/sysexidtable
 refs:
   midi_sysex_id: "42"
   usb_vids:
     - "0944"
+sources:
+  - https://midi.org/sysexidtable

@@ -4,6 +4,9 @@ slug: expert-sleepers-disting-nt
 name: Expert Sleepers disting NT
 manufacturer: expert-sleepers
 form_factor: eurorack
+categories:
+  - effects
+  - utility
 links:
   homepage: https://www.expert-sleepers.co.uk/distingNT.html
 sources:

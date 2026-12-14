@@ -7,8 +7,10 @@ form_factor: eurorack
 categories:
   - effects
 platform: daisy-patch-sm
+released: 2023
 links:
   homepage: https://zlosynth.com/kaseta
 sources:
   - https://altstrument.org/devices/zlosynth-kaseta
   - https://zlosynth.com/kaseta
+  - https://modulargrid.net/u/vendors/view/1022

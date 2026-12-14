@@ -10,8 +10,10 @@ platform: mcf5441x
 processors:
   - platform: mcf5441x
     role: coprocessor
+released: 2019
 links:
   homepage: https://www.elektron.se/explore/digitone
 sources:
   - https://altstrument.org/devices/elektron-digitone
   - https://www.elektron.se/explore/digitone
+  - https://en.wikipedia.org/wiki/Elektron_(company)

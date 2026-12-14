@@ -7,6 +7,7 @@ form_factor: console
 categories:
   - game-console
 platform: z80
+released: 1986
 links:
   homepage: https://en.wikipedia.org/wiki/Master_System
 sources:

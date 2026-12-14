@@ -4,8 +4,11 @@ slug: bela-trails
 name: Bela Trails
 manufacturer: bela
 form_factor: eurorack
+categories:
+  - controller
 links:
   homepage: https://bela.io/products/trails
 sources:
   - https://altstrument.org/devices/bela-trails
   - https://bela.io/products/trails
+  - https://bela.io/products/trails/

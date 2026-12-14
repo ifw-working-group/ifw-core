@@ -5,7 +5,10 @@ name: Mutable Instruments Rings
 status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - synth
 platform: stm32f405
+released: 2015
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/
 sources:

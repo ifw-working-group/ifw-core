@@ -7,5 +7,7 @@ form_factor: keyboard
 categories:
   - synth
 platform: mcf5441x
+released: 2013
 sources:
   - https://altstrument.org/devices/elektron-analog-keys
+  - https://en.wikipedia.org/wiki/Elektron_(company)

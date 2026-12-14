@@ -8,8 +8,10 @@ platform_options:
   - raspberry-pi-3-model-b
   - raspberry-pi-3-model-b-plus
   - raspberry-pi-4-model-b
+released: 2019
 links:
   homepage: https://monome.org/docs/norns/
 sources:
   - https://altstrument.org/devices/monome-norns
   - https://monome.org/docs/norns/
+  - https://monome.org/past/shield.html

@@ -3,6 +3,7 @@ id: dev_01M9TNAAKTAHD4101NN1FF29BE
 slug: elektron-digitakt-ii
 name: Elektron Digitakt II
 manufacturer: elektron
+form_factor: desktop
 categories:
   - sampler
 processors:
@@ -11,6 +12,7 @@ processors:
   - platform: adsp-21569
     role: dsp
 succeeds: elektron-digitakt
+released: 2024
 links:
   homepage: https://www.elektron.se/explore/digitakt-ii
 refs:
@@ -21,3 +23,4 @@ sources:
   - https://altstrument.org/devices/elektron-digitakt-ii
   - https://www.elektron.se/explore/digitakt-ii
   - https://github.com/dagargo/overwitch/blob/master/res/devices.json
+  - https://en.wikipedia.org/wiki/Elektron_(company)

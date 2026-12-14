@@ -3,11 +3,14 @@ id: dev_01M9TNAAYJ4VNCN27893ZWK555
 slug: teenage-engineering-ep-133
 name: Teenage Engineering EP-133 K.O. II
 manufacturer: teenage-engineering
+form_factor: desktop
 categories:
   - sampler
   - sequencer
+released: 2023
 links:
   homepage: https://teenage.engineering/products/ep-133
 sources:
   - https://altstrument.org/devices/teenage-engineering-ep-133
   - https://teenage.engineering/products/ep-133
+  - https://www.soundonsound.com/news/teenage-engineerings-ep-133-ko-ii-sampler

@@ -3,10 +3,12 @@ id: dev_01M9TNAAT58TPMX3CPMREFD5YN
 slug: nintendo-game-boy
 name: Nintendo Game Boy
 manufacturer: nintendo
+series: Game Boy
 form_factor: handheld
 categories:
   - game-console
 platform: sharp-lr35902
+released: 1989
 sources:
   - https://altstrument.org/devices/nintendo-game-boy
   - https://en.wikipedia.org/wiki/Game_Boy

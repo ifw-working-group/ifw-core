@@ -8,10 +8,10 @@ parent: focusrite
 country: GB
 links:
   homepage: https://novationmusic.com/
-sources:
-  - https://midi.org/sysexidtable
 refs:
   midi_sysex_id: 00 20 29
   usb_vids:
     - "1235"
+sources:
+  - https://midi.org/sysexidtable
 notes: A Focusrite brand. The MIDI and USB ids are shared with Focusrite.

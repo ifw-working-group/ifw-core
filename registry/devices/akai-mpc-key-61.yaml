@@ -4,11 +4,14 @@ slug: akai-mpc-key-61
 name: Akai MPC Key 61
 manufacturer: akai-professional
 series: MPC
+form_factor: keyboard
 categories:
   - sampler
 platform: rk3288
+released: 2022
 links:
   homepage: https://www.akaipro.com/products/collections/mpc/
 sources:
   - https://altstrument.org/devices/akai-mpc-live
   - https://github.com/DeathCamel58/denon-reverse-engineering/blob/master/Writerside/snippets/dts/rk3288-az01-acvm.dts
+  - https://www.akaipro.com/press/akai-professional-announces-its-first-standalone-production-keyboard-synthesizer-mpc-key-61.html

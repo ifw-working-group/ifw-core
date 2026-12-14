@@ -7,8 +7,10 @@ form_factor: board
 categories:
   - dev-board
 platform: beaglebone-black
+released: 2016
 links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/
 sources:
   - https://altstrument.org/devices/bela
   - https://bela.io/products/bela-gem-stereo-and-multi/
+  - https://learn.bela.io/products/bela-boards/bela/

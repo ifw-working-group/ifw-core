@@ -4,6 +4,8 @@ slug: after-later-audio-monsoon
 name: After Later Audio Monsoon
 manufacturer: after-later-audio
 form_factor: eurorack
+categories:
+  - effects
 platform: stm32f405
 links:
   homepage: https://afterlateraudio.com/products/monsoon

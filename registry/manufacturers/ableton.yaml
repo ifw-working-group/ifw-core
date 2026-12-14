@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAA86ZFBPP2RGJG478K5
 slug: ableton
 name: Ableton
+country: DE
 links:
   homepage: https://www.ableton.com/
 sources:
   - https://altstrument.org/manufacturers/ableton
   - https://www.ableton.com/
+  - https://en.wikipedia.org/wiki/Ableton

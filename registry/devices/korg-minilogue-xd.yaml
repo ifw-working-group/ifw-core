@@ -7,6 +7,8 @@ form_factor: keyboard
 categories:
   - synth
 platform: stm32f401
+released: 2019
 sources:
   - https://github.com/korginc/logue-sdk
   - https://altstrument.org/devices/korg-minilogue-xd
+  - https://en.wikipedia.org/wiki/Korg_Minilogue

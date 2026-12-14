@@ -4,6 +4,8 @@ slug: bela-salt-plus
 name: Bela Salt+
 manufacturer: bela
 form_factor: eurorack
+categories:
+  - dev-board
 expands:
   - bela-salt
 links:

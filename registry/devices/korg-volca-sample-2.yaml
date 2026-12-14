@@ -7,8 +7,10 @@ series: volca
 categories:
   - sampler
 succeeds: korg-volca-sample
+released: 2020
 links:
   homepage: https://www.korg.com/us/products/dj/volca_sample2/
 sources:
   - https://altstrument.org/devices/korg-volca-sample-2
   - https://www.korg.com/us/products/dj/volca_sample2/
+  - https://www.shimamura.co.jp/update/dtm-recording/2020/08/dl-137946/

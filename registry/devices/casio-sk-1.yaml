@@ -3,9 +3,12 @@ id: dev_01M9TNAAJVBPDY6ZA0NY7Y2G2A
 slug: casio-sk-1
 name: Casio SK-1
 manufacturer: casio
+form_factor: keyboard
 categories:
   - sampler
 platform: msm6283
+released: 1985
 sources:
   - https://altstrument.org/devices/casio-sk-1
   - https://github.com/mamedev/mame/blob/master/src/mame/casio/sk1.cpp
+  - https://en.wikipedia.org/wiki/Casio_SK-1

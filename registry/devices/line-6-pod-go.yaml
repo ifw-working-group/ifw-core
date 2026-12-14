@@ -6,8 +6,10 @@ manufacturer: line-6
 form_factor: pedal
 categories:
   - effects
+released: 2020
 links:
   homepage: https://line6.com/podgo/
 sources:
   - https://altstrument.org/devices/line-6-pod-go
   - https://line6.com/podgo/
+  - https://line6.com/timeline/

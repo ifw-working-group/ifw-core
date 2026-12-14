@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAADQF10X83CZQZ6R4CBD
 slug: yamaha
 name: Yamaha
+country: JP
 links:
   homepage: https://www.yamaha.com/
 sources:
   - https://altstrument.org/manufacturers/yamaha
   - https://www.yamaha.com/
+  - https://en.wikipedia.org/wiki/Yamaha_Corporation

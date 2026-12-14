@@ -3,6 +3,7 @@ id: dev_01M9TNAAMJNWXDR2WXKD0HPQZY
 slug: faderfox-uc4
 name: Faderfox UC4
 manufacturer: faderfox
+form_factor: desktop
 categories:
   - controller
 links:

@@ -6,6 +6,7 @@ status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
 platform: stm32f103
+released: 2015
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/streams/
 sources:

@@ -4,6 +4,8 @@ slug: roland-gp-16
 name: Roland GP-16
 manufacturer: roland
 form_factor: rack
+categories:
+  - effects
 platform: nec-v25
 sources:
   - https://altstrument.org/devices/roland-gp-16

@@ -3,8 +3,10 @@ id: mfr_01M9TNAACY8431QDZ56CZK08S9
 slug: sequential-circuits
 name: Sequential Circuits
 parent: focusrite
+country: US
 links:
   homepage: https://sequential.com/
 sources:
   - https://altstrument.org/manufacturers/sequential-circuits
   - https://sequential.com/
+  - https://en.wikipedia.org/wiki/Sequential_(company)

@@ -3,7 +3,10 @@ id: dev_01M9TNAAVTKEEA0C5SR6NRG19J
 slug: roland-jd-990
 name: Roland JD-990
 manufacturer: roland
+form_factor: rack
 categories:
   - synth
+released: 1993
 sources:
   - https://altstrument.org/devices/roland-jd-990
+  - https://en.wikipedia.org/wiki/Roland_JD-800

@@ -3,11 +3,14 @@ id: dev_01M9TNAAK4RVWDKQHSZRZJX83W
 slug: critter-and-guitari-etc
 name: Critter & Guitari ETC (ETC Television Center)
 manufacturer: critter-and-guitari
+form_factor: desktop
 categories:
   - synth
   - video
+released: 2017
 links:
   homepage: https://github.com/critterandguitari/ETC_Manual
 sources:
   - https://altstrument.org/devices/critter-and-guitari-etc
   - https://github.com/critterandguitari/ETC_Manual
+  - https://factmag.com/2017/04/18/critter-guitari-etc-video-synth

@@ -6,8 +6,10 @@ manufacturer: 1010music
 form_factor: eurorack
 categories:
   - sampler
+released: 2020
 links:
   homepage: https://1010music.com/product/bitbox-micro
 sources:
   - https://altstrument.org/devices/1010music-bitbox-micro
   - https://1010music.com/product/bitbox-micro
+  - https://www.synthtopia.com/content/2020/04/25/1010music-intros-bitbox-micro-eurorack-sampler-module/

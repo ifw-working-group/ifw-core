@@ -3,6 +3,8 @@ id: dev_01M9TNAAMEZ1G1ECMC7FRHY7YR
 slug: etextile-synthesizer
 name: eTextile Synthesizer
 manufacturer: etextile
+categories:
+  - controller
 platform: teensy-4-0
 links:
   homepage: https://synth.etextile.org/

@@ -9,7 +9,9 @@ form_factor: eurorack
 categories:
   - dev-board
 platform: daisy-patch-sm
+released: 2022
 links:
   docs: https://docs.daisy.audio/product/Daisy-Patch-Init/
 sources:
   - https://docs.daisy.audio/product/Daisy-Patch-Init/
+  - https://www.synthtopia.com/content/2022/01/25/electrosmith-intros-40-platform-for-creating-dsp-based-eurorack-modules/

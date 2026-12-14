@@ -3,10 +3,13 @@ id: dev_01M9TNAARYZ9JD7VEZT8902EAN
 slug: monome-arc
 name: monome arc
 manufacturer: monome
+form_factor: desktop
 categories:
   - controller
+released: 2011
 links:
   homepage: https://monome.org/docs/arc/
 sources:
   - https://altstrument.org/devices/monome-arc
   - https://monome.org/docs/arc/
+  - https://en.wikipedia.org/wiki/Monome

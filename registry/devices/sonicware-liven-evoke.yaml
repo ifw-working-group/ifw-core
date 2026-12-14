@@ -3,6 +3,7 @@ id: dev_01M9TNAAXHRVM5Q5YA5YHW1S9V
 slug: sonicware-liven-evoke
 name: Sonicware LIVEN Evoke
 manufacturer: sonicware
+series: LIVEN
 categories:
   - synth
   - effects

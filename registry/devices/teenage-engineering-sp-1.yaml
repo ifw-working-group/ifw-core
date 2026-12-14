@@ -3,6 +3,7 @@ id: dev_01M9TNAAYX6GVNKWZP3X1F47BS
 slug: teenage-engineering-sp-1
 name: Teenage Engineering SP-1
 manufacturer: teenage-engineering
+form_factor: handheld
 platform: nrf52840
 sources:
   - https://altstrument.org/devices/teenage-engineering-sp-1

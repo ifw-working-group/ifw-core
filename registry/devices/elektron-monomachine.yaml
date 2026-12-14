@@ -6,6 +6,7 @@ aliases:
   - elektron-monomachine-sfx-6
 status: discontinued
 manufacturer: elektron
+form_factor: keyboard
 categories:
   - synth
   - sequencer

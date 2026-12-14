@@ -3,6 +3,7 @@ id: dev_01M9TNAAX019CAP26721NCA7W8
 slug: shantea-opendeck
 name: Shantea Controls OpenDeck boards
 manufacturer: shantea-controls
+form_factor: board
 categories:
   - controller
 platform: rp2040

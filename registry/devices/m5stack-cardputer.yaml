@@ -6,6 +6,8 @@ aliases:
   - cardputer
 manufacturer: m5stack
 form_factor: handheld
+categories:
+  - dev-board
 platform: m5stack-stamp-s3
 released: 2023
 links:

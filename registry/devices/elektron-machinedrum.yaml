@@ -3,6 +3,7 @@ id: dev_01M9TNAAKYRJ1HYWF6QJRM55WZ
 slug: elektron-machinedrum
 name: Elektron Machinedrum
 manufacturer: elektron
+form_factor: desktop
 categories:
   - drum-machine
   - sequencer

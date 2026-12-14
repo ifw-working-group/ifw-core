@@ -3,8 +3,10 @@ id: mfr_01M9TNAADCJGVNA7FFEGVWY9G1
 slug: tc-electronic
 name: TC Electronic
 parent: music-tribe
+country: DK
 links:
   homepage: https://www.tcelectronic.com/
 sources:
   - https://altstrument.org/manufacturers/tc-electronic
   - https://www.tcelectronic.com/
+  - https://en.wikipedia.org/wiki/TC_Electronic

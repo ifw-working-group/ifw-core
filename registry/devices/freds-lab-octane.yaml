@@ -5,6 +5,7 @@ name: Fred's Lab Octane
 manufacturer: fred-s-lab
 made_with:
   - sourcebox
+form_factor: desktop
 categories:
   - midi-interface
 platform: rp2354

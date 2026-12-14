@@ -2,5 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAB8D06D031Z5KFB8VNX
 slug: ensoniq
 name: Ensoniq
+country: US
 sources:
   - https://altstrument.org/manufacturers/ensoniq
+  - https://en.wikipedia.org/wiki/Ensoniq

@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - synth
 platform: stm32f103
+released: 2013
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/braids/
 sources:

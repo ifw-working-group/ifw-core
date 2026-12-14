@@ -3,6 +3,7 @@ id: dev_01M9TNAAKGC6PH6DY69WJKXMA7
 slug: dirtywave-m8
 name: Dirtywave M8 Headless
 manufacturer: dirtywave
+form_factor: board
 categories:
   - groovebox
 platform: teensy-4-1

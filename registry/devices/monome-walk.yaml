@@ -4,9 +4,14 @@ slug: monome-walk
 name: monome walk
 manufacturer: monome
 form_factor: eurorack
+categories:
+  - utility
 platform: attiny24
+released: 2015
 links:
   homepage: https://monome.org/docs/walk/
 sources:
   - https://altstrument.org/devices/monome-walk
   - https://monome.org/docs/walk/
+  - https://monome.org/past.html
+  - https://cdm.link/2015/06/teletype-eurorack-monome-nerdiest-module-ever/

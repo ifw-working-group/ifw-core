@@ -3,10 +3,13 @@ id: dev_01M9TNAANAZYTA7VEERN6J57T5
 slug: korg-minilogue
 name: Korg minilogue
 manufacturer: korg
+form_factor: keyboard
 categories:
   - synth
+released: 2016
 links:
   homepage: https://www.korg.com/us/products/synthesizers/minilogue/
 sources:
   - https://altstrument.org/devices/korg-minilogue
   - https://www.korg.com/us/products/synthesizers/minilogue/
+  - https://en.wikipedia.org/wiki/Korg_Minilogue

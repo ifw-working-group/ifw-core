@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAAW0RCBKB6458N0JPSR
 slug: casio
 name: Casio
+country: JP
 links:
   homepage: https://www.casio.com/intl/
 sources:
   - https://altstrument.org/manufacturers/casio
   - https://www.casio.com/intl/
+  - https://en.wikipedia.org/wiki/Casio

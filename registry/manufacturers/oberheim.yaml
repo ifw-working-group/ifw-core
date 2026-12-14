@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACHF7MR3TBFDE8PMFE4
 slug: oberheim
 name: Oberheim
+country: US
 links:
   homepage: https://oberheim.com/
 sources:
   - https://altstrument.org/manufacturers/oberheim
   - https://oberheim.com/
+  - https://en.wikipedia.org/wiki/Oberheim_Electronics

@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - synth
 platform: atxmega32a4u
+released: 2013
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/
 sources:

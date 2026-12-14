@@ -3,6 +3,7 @@ id: dev_01M9TNAAM3CX0A0Z6NRRZDC7XB
 slug: elektron-octatrack
 name: Elektron Octatrack
 manufacturer: elektron
+form_factor: desktop
 categories:
   - sampler
 processors:
@@ -10,8 +11,10 @@ processors:
     role: main
   - name: Motorola DSP56300-family DSP
     role: dsp
+released: 2010
 links:
   homepage: https://www.elektron.se/explore/octatrack-mkii
 sources:
   - https://altstrument.org/devices/elektron-octatrack
   - https://www.elektron.se/explore/octatrack-mkii
+  - https://en.wikipedia.org/wiki/Elektron_(company)

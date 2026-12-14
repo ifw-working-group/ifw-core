@@ -9,7 +9,9 @@ form_factor: board
 categories:
   - dev-board
 platform: daisy-patch-sm
+released: 2022
 links:
   docs: https://docs.daisy.audio/hardware/PatchSM/
 sources:
   - https://docs.daisy.audio/hardware/PatchSM/
+  - https://www.synthtopia.com/content/2022/01/25/electrosmith-intros-40-platform-for-creating-dsp-based-eurorack-modules/

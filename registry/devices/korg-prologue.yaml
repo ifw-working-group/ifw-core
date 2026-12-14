@@ -7,7 +7,9 @@ form_factor: keyboard
 categories:
   - synth
 platform: stm32f401
+released: 2018
 sources:
   - https://github.com/korginc/logue-sdk
   - https://altstrument.org/devices/korg-prologue
+  - https://www.korg.com/us/products/synthesizers/prologue/
 notes: Made in 8- and 16-voice versions.

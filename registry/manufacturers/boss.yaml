@@ -3,8 +3,10 @@ id: mfr_01M9TNAAARB1ZAKYYDAMHQVJ9P
 slug: boss
 name: Boss
 parent: roland
+country: JP
 links:
   homepage: https://www.boss.info/
 sources:
   - https://altstrument.org/manufacturers/boss
   - https://www.boss.info/
+  - https://en.wikipedia.org/wiki/Boss_Corporation

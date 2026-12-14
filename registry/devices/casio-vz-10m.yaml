@@ -3,9 +3,11 @@ id: dev_01M9TNAAJXAE0VQGMNK78BZXQQ
 slug: casio-vz-10m
 name: Casio VZ-10M
 manufacturer: casio
+form_factor: rack
 categories:
   - synth
   - effects
 variant_of: casio-vz-1
 sources:
   - https://altstrument.org/devices/casio-vz-1
+  - https://www.vintagesynth.com/casio/vz-1

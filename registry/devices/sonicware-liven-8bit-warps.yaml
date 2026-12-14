@@ -3,6 +3,7 @@ id: dev_01M9TNAAXEH80DAB6JRCC4X7DW
 slug: sonicware-liven-8bit-warps
 name: Sonicware LIVEN 8bit warps
 manufacturer: sonicware
+series: LIVEN
 categories:
   - synth
   - looper

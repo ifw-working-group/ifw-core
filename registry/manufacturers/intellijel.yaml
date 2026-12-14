@@ -2,5 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAABM58NEW3S5MDNZ8E6D
 slug: intellijel
 name: Intellijel
+country: CA
 sources:
   - https://altstrument.org/devices/intellijel-sealegs
+  - https://intellijel.com/privacy-policy/

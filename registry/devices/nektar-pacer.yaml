@@ -6,6 +6,8 @@ manufacturer: nektar
 form_factor: pedal
 categories:
   - controller
+released: 2018
 sources:
   - https://altstrument.org/devices/nektar-pacer
   - https://web.archive.org/web/20190723112243/https://nektartech.com/pacer-midi-daw-footswitch-controller/
+  - https://www.kvraudio.com/news/nektar-technology-announces-pacer---daw-and-midi-footswitch-controller-40700

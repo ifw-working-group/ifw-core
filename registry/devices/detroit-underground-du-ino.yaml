@@ -4,6 +4,8 @@ slug: detroit-underground-du-ino
 name: Detroit Underground DU-INO
 manufacturer: detroit-underground
 form_factor: eurorack
+categories:
+  - utility
 platform: arduino-uno
 links:
   homepage: https://github.com/logickworkshop/du-ino

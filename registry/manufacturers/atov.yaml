@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAA7E025BKKEX650EJ6D
 slug: atov
 name: ATOV
+country: DE
 links:
   homepage: https://atov.de/
 sources:
   - https://altstrument.org/manufacturers/atov
   - https://atov.de/
+  - https://atov.de/policies/legal-notice

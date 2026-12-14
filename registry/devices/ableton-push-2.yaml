@@ -5,5 +5,7 @@ name: Ableton Push 2
 manufacturer: ableton
 categories:
   - controller
+released: 2015
 sources:
   - https://altstrument.org/devices/ableton-push-2
+  - https://en.wikipedia.org/wiki/Ableton

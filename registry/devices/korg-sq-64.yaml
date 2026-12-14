@@ -3,11 +3,15 @@ id: dev_01M9TNAANJV0PZ1JGBQ31K88WS
 slug: korg-sq-64
 name: Korg SQ-64
 manufacturer: korg
+form_factor: desktop
 categories:
   - controller
   - sequencer
+released: 2021
 links:
   homepage: https://www.korg.com/us/products/dj/sq_64/
 sources:
   - https://altstrument.org/devices/korg-sq-64
   - https://www.korg.com/us/products/dj/sq_64/
+  - https://www.soundonsound.com/node/4923730
+  - https://www.musicradar.com/news/korgs-sq-64-is-a-powerful-polyphonic-step-sequencer-for-your-synths-and-drum-machines

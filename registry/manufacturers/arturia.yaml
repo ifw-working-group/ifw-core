@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAAF6XV48G35AH85BBXJ
 slug: arturia
 name: Arturia
+country: FR
 links:
   homepage: https://www.arturia.com/
 sources:
   - https://altstrument.org/manufacturers/arturia
   - https://www.arturia.com/
+  - https://en.wikipedia.org/wiki/Arturia

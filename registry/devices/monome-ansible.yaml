@@ -5,7 +5,10 @@ name: monome ansible
 status: discontinued
 manufacturer: monome
 form_factor: eurorack
+categories:
+  - sequencer
 platform: at32uc3b
+released: 2016
 links:
   homepage: https://monome.org/docs/ansible/
 refs:
@@ -16,3 +19,4 @@ sources:
   - https://altstrument.org/devices/monome-ansible
   - https://monome.org/docs/ansible/
   - https://monome.org/docs/modular/update/
+  - https://monome.org/past/ansible.html

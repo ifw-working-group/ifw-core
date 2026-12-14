@@ -3,8 +3,10 @@ id: mfr_01M9TNAADK8DNXB3V8H44VYGCF
 slug: vox
 name: Vox
 parent: korg
+country: GB
 links:
   homepage: https://voxamps.com/
 sources:
   - https://altstrument.org/manufacturers/vox
   - https://voxamps.com/
+  - https://en.wikipedia.org/wiki/Vox_(musical_equipment)

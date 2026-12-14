@@ -4,6 +4,8 @@ slug: attowatt-i2c2midi
 name: attowatt i2c2midi
 manufacturer: attowatt
 form_factor: eurorack
+categories:
+  - midi-interface
 links:
   homepage: https://github.com/attowatt/i2c2midi
 sources:

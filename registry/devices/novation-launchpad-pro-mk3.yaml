@@ -3,12 +3,15 @@ id: dev_01M9TNAATJCWXJJGASY3BA066F
 slug: novation-launchpad-pro-mk3
 name: Novation Launchpad Pro MK3
 manufacturer: novation
+series: Launchpad
 form_factor: desktop
 categories:
   - controller
   - sequencer
+released: 2020
 links:
   homepage: https://novationmusic.com/products/launchpad-x
 sources:
   - https://altstrument.org/devices/novation-launchpad
   - https://novationmusic.com/products/launchpad-x
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

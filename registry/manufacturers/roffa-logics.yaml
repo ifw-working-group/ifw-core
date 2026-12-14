@@ -2,5 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACSD2AVWZANNYGVJE1T
 slug: roffa-logics
 name: Roffa Logics
+country: NL
 sources:
   - https://altstrument.org/devices/roffa-logics-algoradix
+  - https://github.com/Gianducaconte

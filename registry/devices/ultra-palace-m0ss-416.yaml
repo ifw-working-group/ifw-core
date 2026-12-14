@@ -3,6 +3,7 @@ id: dev_01M9TNAAZ5Q0CD80Q73TRZJ5Z3
 slug: ultra-palace-m0ss-416
 name: Ultra Palace M0SS-416
 manufacturer: ultra-palace
+series: M0SS
 categories:
   - synth
 platform: rp3a0
@@ -11,3 +12,4 @@ links:
 sources:
   - https://altstrument.org/devices/ultra-palace-m0ss-416
   - https://www.ultrapalace.com/product-page/m0ss-416
+  - https://synthanatomy.com/2026/02/m0ss-the-little-button-synth-gets-three-multi-synthesis-siblings.html

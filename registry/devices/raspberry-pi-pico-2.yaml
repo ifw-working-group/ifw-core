@@ -6,6 +6,7 @@ aliases:
   - pico2
   - pico-2
 manufacturer: raspberry-pi
+series: Pico
 form_factor: board
 categories:
   - dev-board

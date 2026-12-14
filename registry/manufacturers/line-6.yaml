@@ -3,8 +3,10 @@ id: mfr_01M9TNAABT64GEWPKNCNVVAXHP
 slug: line-6
 name: Line 6
 parent: yamaha
+country: US
 links:
   homepage: https://line6.com/
 sources:
   - https://altstrument.org/manufacturers/line-6
   - https://line6.com/
+  - https://en.wikipedia.org/wiki/Line_6_(company)

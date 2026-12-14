@@ -3,6 +3,7 @@ id: dev_01M9TNAAZ82583N62D56FKZ5AM
 slug: valeton-gp-5
 name: Valeton GP-5
 manufacturer: valeton
+series: GP
 form_factor: pedal
 categories:
   - effects
@@ -10,8 +11,11 @@ platform: bp1048
 processors:
   - name: Cortex-M4F DSP (part not stated)
     role: dsp
+released: 2025
 links:
   homepage: https://www.valeton.net/product/gp-5/
 sources:
   - https://altstrument.org/devices/valeton-gp-5
   - https://github.com/OpenGP5/OpenGP5
+  - https://www.soundonsound.com/reviews/valeton-gp-5
+  - https://www.valeton.net/product/gp-5/

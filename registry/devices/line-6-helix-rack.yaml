@@ -12,8 +12,10 @@ platform: adsp-21469
 processors:
   - platform: adsp-21469
     role: dsp
+released: 2016
 links:
   homepage: https://line6.com/helix/
 sources:
   - https://altstrument.org/devices/line-6-helix
   - https://line6.com/support/topic/16438-some-questions-about-the-helixs-dsp-power-and-the-selling-point/
+  - https://line6.com/timeline/

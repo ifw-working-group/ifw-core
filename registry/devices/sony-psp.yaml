@@ -10,8 +10,10 @@ platform: allegrex
 processors:
   - name: Media Engine (MIPS32 R4k-based core)
     role: coprocessor
+released: 2004
 links:
   homepage: https://en.wikipedia.org/wiki/PlayStation_Portable
 sources:
   - https://altstrument.org/devices/sony-psp
   - https://en.wikipedia.org/wiki/PlayStation_Portable_hardware
+  - https://en.wikipedia.org/wiki/PlayStation_Portable

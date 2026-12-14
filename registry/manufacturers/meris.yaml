@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAC4K8TA622TJHRJFCC8
 slug: meris
 name: Meris
+country: US
 links:
   homepage: https://meris.us/
 sources:
   - https://altstrument.org/manufacturers/meris
   - https://meris.us/
+  - https://meris.us/pages/about

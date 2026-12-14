@@ -7,8 +7,10 @@ form_factor: pedal
 categories:
   - effects
 variant_of: line-6-pod-go
+released: 2021
 links:
   homepage: https://line6.com/podgo/
 sources:
   - https://altstrument.org/devices/line-6-pod-go
   - https://line6.com/podgo/
+  - https://line6.com/timeline/

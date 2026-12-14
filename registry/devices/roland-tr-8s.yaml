@@ -3,10 +3,13 @@ id: dev_01M9TNAAWHE92E04XJB3NXH9WZ
 slug: roland-tr-8s
 name: Roland TR-8S
 manufacturer: roland
+series: AIRA
 categories:
   - drum-machine
+released: 2018
 links:
   homepage: https://www.roland.com/global/products/tr-8s/
 sources:
   - https://altstrument.org/devices/roland-tr-8s
   - https://www.roland.com/global/products/tr-8s/
+  - https://en.wikipedia.org/wiki/Roland_TR-808

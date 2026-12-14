@@ -3,9 +3,12 @@ id: dev_01M9TNAATECC5DZXPHGTQ6E18F
 slug: novation-circuit-rhythm
 name: Novation Circuit Rhythm
 manufacturer: novation
+series: Circuit
+form_factor: desktop
 categories:
   - sampler
   - drum-machine
+released: 2021
 links:
   homepage: https://novationmusic.com/products/circuit-rhythm
 refs:
@@ -16,3 +19,4 @@ sources:
   - https://altstrument.org/devices/novation-circuit-rhythm
   - https://novationmusic.com/products/circuit-rhythm
   - https://github.com/llcoolkm/arrhythmia/blob/main/docs/dev/hardware.md
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

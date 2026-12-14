@@ -8,8 +8,10 @@ categories:
   - sampler
 platform: rk3288
 variant_of: akai-mpc-live
+released: 2020
 links:
   homepage: https://www.akaipro.com/products/collections/mpc/
 sources:
   - https://altstrument.org/devices/akai-mpc-live
   - https://github.com/DeathCamel58/denon-reverse-engineering/blob/master/Writerside/snippets/dts/rk3288-az01-acvb.dts
+  - https://sonicstate.com/amped/2020/05/14/akai-introduces-the-mpc-live-ii/

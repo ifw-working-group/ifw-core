@@ -3,6 +3,7 @@ id: dev_01M9TNAASCY9YEBV0PX7T7T911
 slug: mowry-stringed-instruments-warbl
 name: Mowry Stringed Instruments WARBL
 manufacturer: mowry-stringed-instruments
+form_factor: handheld
 categories:
   - controller
 platform: atmega32u4

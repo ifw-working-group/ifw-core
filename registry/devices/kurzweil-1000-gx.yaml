@@ -3,6 +3,8 @@ id: dev_01M9TNAANW8N0NVFVWFPH4M4SP
 slug: kurzweil-1000-gx
 name: Kurzweil 1000 GX
 manufacturer: kurzweil
+series: K1000
+form_factor: rack
 categories:
   - synth
 links:

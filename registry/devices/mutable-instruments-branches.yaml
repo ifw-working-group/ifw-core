@@ -5,6 +5,8 @@ name: Mutable Instruments Branches
 status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
+categories:
+  - utility
 platform: atmega88
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/

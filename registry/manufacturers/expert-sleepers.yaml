@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAABAZMKG2Y1Q9TZXQH59
 slug: expert-sleepers
 name: Expert Sleepers
+country: GB
 links:
   homepage: https://www.expert-sleepers.co.uk/
 sources:
   - https://altstrument.org/manufacturers/expert-sleepers
   - https://www.expert-sleepers.co.uk/
+  - https://www.expert-sleepers.co.uk/about.html

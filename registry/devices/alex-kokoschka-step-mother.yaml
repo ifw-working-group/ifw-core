@@ -3,6 +3,7 @@ id: dev_01M9TNAAGY16JP1N6F4JCS2FW6
 slug: alex-kokoschka-step-mother
 name: Alex Kokoschka Step Mother
 manufacturer: alex-kokoschka
+form_factor: desktop
 categories:
   - controller
   - sequencer

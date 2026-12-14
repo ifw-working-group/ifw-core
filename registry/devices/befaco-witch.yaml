@@ -5,10 +5,13 @@ name: Befaco Witch
 manufacturer: befaco
 made_with:
   - rebel-technology
-form_factor: eurorack
+categories:
+  - synth
 platform: stm32f427
+released: 2021
 links:
   homepage: https://www.befaco.org/lich/
 sources:
   - https://altstrument.org/devices/befaco-lich
   - https://github.com/RebelTechnology/OpenWare/blob/master/Witch/Witch.ioc
+  - https://www.gearnews.com/rebel-technology-witch-4-engine-polyphonic-synthesizer-with-programmable-dsp

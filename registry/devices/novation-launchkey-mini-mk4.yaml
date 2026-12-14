@@ -3,11 +3,14 @@ id: dev_01M9TNAATGENV65RM8K0BAQTEH
 slug: novation-launchkey-mini-mk4
 name: Novation Launchkey Mini MK4
 manufacturer: novation
+series: Launchkey
 form_factor: keyboard
 categories:
   - controller
+released: 2024
 links:
   homepage: https://novationmusic.com/products/launchkey-mini-25
 sources:
   - https://altstrument.org/devices/novation-launchkey-mini-mk4
   - https://novationmusic.com/products/launchkey-mini-25
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

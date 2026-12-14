@@ -3,11 +3,13 @@ id: dev_01M9TPCM3GAXEH2W31HGC90WR8
 slug: nintendo-game-boy-micro
 name: Nintendo Game Boy Micro
 manufacturer: nintendo
+series: Game Boy
 form_factor: handheld
 categories:
   - game-console
 platform: nintendo-cpu-agb
 variant_of: nintendo-game-boy-advance
+released: 2005
 sources:
   - https://altstrument.org/devices/nintendo-game-boy-advance
   - https://en.wikipedia.org/wiki/Game_Boy_Micro

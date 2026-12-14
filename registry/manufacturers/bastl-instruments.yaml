@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAAJA3EPTNQNKTMNGNEZ
 slug: bastl-instruments
 name: Bastl Instruments
+country: CZ
 links:
   homepage: https://bastl-instruments.com/
 sources:
   - https://altstrument.org/manufacturers/bastl-instruments
   - https://bastl-instruments.com/
+  - https://bastl-instruments.com/about

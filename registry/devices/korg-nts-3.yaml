@@ -8,6 +8,7 @@ form_factor: pedal
 categories:
   - effects
 platform: stm32h725
+released: 2024
 links:
   homepage: https://www.korg.com/us/products/dj/nts_3/
 sources:

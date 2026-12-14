@@ -3,12 +3,15 @@ id: dev_01M9TNAAW7MDX9F6N8V10HT2SG
 slug: roland-sp-404
 name: Roland SP-404
 manufacturer: roland
+form_factor: desktop
 categories:
   - sampler
   - sequencer
   - effects
+released: 2005
 links:
   homepage: https://www.roland.com/global/products/sp-404sx/
 sources:
   - https://altstrument.org/devices/roland-sp-404
   - https://www.roland.com/global/products/sp-404sx/
+  - https://en.wikipedia.org/wiki/Roland_SP-404

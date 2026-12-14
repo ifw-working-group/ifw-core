@@ -4,6 +4,8 @@ slug: bela-pepper
 name: Bela Pepper
 manufacturer: bela
 form_factor: eurorack
+categories:
+  - dev-board
 platform: beaglebone-black
 succeeds: bela-salt
 links:

@@ -3,10 +3,13 @@ id: dev_01M9TNAAN817R9EGD444J5J8G0
 slug: korg-microkorg
 name: Korg microKORG
 manufacturer: korg
+form_factor: keyboard
 categories:
   - synth
+released: 2002
 links:
   homepage: https://www.korg.com/us/products/synthesizers/microkorg/
 sources:
   - https://altstrument.org/devices/korg-microkorg
   - https://www.korg.com/us/products/synthesizers/microkorg/
+  - https://en.wikipedia.org/wiki/Korg_microKORG

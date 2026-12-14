@@ -3,6 +3,7 @@ id: dev_01M9TNAAMZ4M92SVRTBHZS3XXM
 slug: kawai-k1m
 name: Kawai K1m
 manufacturer: kawai
+form_factor: desktop
 categories:
   - synth
 variant_of: kawai-k1

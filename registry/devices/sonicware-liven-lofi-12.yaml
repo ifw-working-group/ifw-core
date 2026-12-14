@@ -3,6 +3,7 @@ id: dev_01M9TNAAXJFVVARNXC8ZMH8G1B
 slug: sonicware-liven-lofi-12
 name: Sonicware LIVEN Lofi-12
 manufacturer: sonicware
+series: LIVEN
 categories:
   - sampler
   - sequencer

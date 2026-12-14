@@ -7,6 +7,7 @@ manufacturer: behringer
 categories:
   - controller
 platform: ml671000
+released: 2004
 links:
   homepage: https://www.behringer.com/en/products/0808-AAA
 refs:
@@ -17,3 +18,4 @@ sources:
   - https://altstrument.org/devices/behringer-bcr2000
   - http://willem.engen.nl/projects/bc2000-dev/
   - https://github.com/Teufeuleu/bcontrol-apple-silicon-fix/blob/main/README.md
+  - https://www.musicradar.com/music-tech/behringers-daft-punk-approved-cult-classic-midi-controller-has-been-reborn-as-the-bcr32-and-now-its-a-hardware-sequencer-too

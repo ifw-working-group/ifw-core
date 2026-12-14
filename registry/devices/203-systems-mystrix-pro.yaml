@@ -6,6 +6,7 @@ manufacturer: 203-systems
 categories:
   - controller
 platform: esp32-s3
+released: 2024
 links:
   homepage: https://203.io/products/mystrix-pro
 refs:
@@ -19,3 +20,4 @@ sources:
   - https://203.io/products/mystrix-pro
   - https://github.com/203-Systems/MatrixOS/blob/main/Devices/Mystrix1/MatrixOSConfig.h
   - https://github.com/203-Systems/Matrix-Bootloader/blob/master/ports/espressif/boards/mystrix/board.h
+  - https://synthtopia.com/content/2024/12/19/introducing-mystrix-an-open-source-smart-grid-controller

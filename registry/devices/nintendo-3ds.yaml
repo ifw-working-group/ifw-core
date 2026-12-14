@@ -10,6 +10,8 @@ platform: nintendo-cpu-ctr
 processors:
   - name: ARM946 core in CPU CTR (134 MHz)
     role: coprocessor
+released: 2011
 sources:
   - https://altstrument.org/devices/nintendo-3ds
   - https://www.3dbrew.org/wiki/Hardware
+  - https://en.wikipedia.org/wiki/Nintendo_3DS

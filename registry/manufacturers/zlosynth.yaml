@@ -2,6 +2,8 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAADSCV082RF44WXRPE3T
 slug: zlosynth
 name: Zlosynth
+kind: person
+country: CZ
 links:
   homepage: https://zlosynth.com/
 sources:

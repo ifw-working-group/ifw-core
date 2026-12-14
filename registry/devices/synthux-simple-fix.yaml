@@ -3,6 +3,9 @@ id: dev_01M9TNAAYCN2RA5DKVBV2V1VCZ
 slug: synthux-simple-fix
 name: Synthux Academy Simple Fix
 manufacturer: synthux-academy
+form_factor: board
+categories:
+  - dev-board
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/kit-simple-fix

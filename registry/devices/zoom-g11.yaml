@@ -4,6 +4,10 @@ slug: zoom-g11
 name: Zoom G11
 manufacturer: zoom
 form_factor: pedal
+categories:
+  - effects
+released: 2020
 sources:
   - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+  - https://www.premierguitar.com/zoom-releases-the-g11-multi-effects-unit
 notes: Effect file format not confirmed, so not in a Zoom effects family yet.

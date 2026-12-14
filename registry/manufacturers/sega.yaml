@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACXGYHC2846MN8JSXEA
 slug: sega
 name: Sega
+country: JP
 links:
   homepage: https://www.sega.com/
 sources:
   - https://altstrument.org/manufacturers/sega
   - https://www.sega.com/
+  - https://en.wikipedia.org/wiki/Sega

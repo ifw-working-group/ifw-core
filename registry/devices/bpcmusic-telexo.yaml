@@ -6,6 +6,8 @@ aliases:
   - bpcmusic-txo
 manufacturer: brendon-cassidy-bpcmusic
 form_factor: eurorack
+categories:
+  - utility
 platform: teensy-3-2
 expands:
   - monome-teletype

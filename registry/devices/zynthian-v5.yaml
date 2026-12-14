@@ -3,11 +3,13 @@ id: dev_01M9TNAB0MVR7AVF0ZCTWZ82XY
 slug: zynthian-v5
 name: Zynthian V5
 manufacturer: zynthian
+form_factor: desktop
 categories:
   - sampler
   - effects
   - synth
 platform: raspberry-pi-4-model-b
+released: 2023
 links:
   homepage: https://zynthian.org/
 refs:
@@ -18,3 +20,4 @@ sources:
   - https://altstrument.org/devices/zynthian
   - https://zynthian.org/
   - https://github.com/zynthian/zynthian-sys/blob/vangelis/sbin/setup_usb_gadget.sh
+  - https://blog.zynthian.org/2023/07/zynthian-kit-v5-is-here/

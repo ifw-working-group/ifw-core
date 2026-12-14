@@ -6,8 +6,10 @@ manufacturer: roland
 form_factor: keyboard
 categories:
   - synth
+released: 1990
 links:
   homepage: https://www.roland.com/global/support/by_product/d-70/
 sources:
   - https://altstrument.org/devices/roland-d-70
   - https://www.roland.com/global/support/by_product/d-70/
+  - https://en.wikipedia.org/wiki/Roland_D-70

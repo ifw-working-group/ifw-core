@@ -6,10 +6,10 @@ aliases:
   - st
 links:
   homepage: https://www.st.com/
-sources:
-  - http://www.linux-usb.org/usb.ids
 refs:
   usb_vids:
     - "0483"
   devicetree_prefix: st
+sources:
+  - http://www.linux-usb.org/usb.ids
 notes: Incorporated in the Netherlands, headquartered in Geneva, so no single `country`.

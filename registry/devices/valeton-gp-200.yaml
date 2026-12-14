@@ -3,6 +3,7 @@ id: dev_01M9TNAAZ6W2SV6XPQN7EPCG2F
 slug: valeton-gp-200
 name: Valeton GP-200
 manufacturer: valeton
+series: GP
 form_factor: pedal
 categories:
   - effects
@@ -14,3 +15,4 @@ links:
 sources:
   - https://altstrument.org/devices/valeton-gp-200
   - https://gp200-reversing.hashnode.dev/inside-the-gp-200
+  - https://www.valeton.net/product/gp-200/

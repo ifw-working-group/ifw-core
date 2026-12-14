@@ -3,6 +3,8 @@ id: dev_01M9TNAAR6WJBX39TXW04JMTH1
 slug: make-noise-0-coast
 name: Make Noise 0-Coast
 manufacturer: make-noise
+series: 0-Series
+form_factor: desktop
 categories:
   - synth
 links:

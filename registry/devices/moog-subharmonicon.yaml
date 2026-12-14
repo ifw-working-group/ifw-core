@@ -6,8 +6,10 @@ manufacturer: moog-music
 form_factor: desktop
 categories:
   - synth
+released: 2020
 links:
   homepage: https://www.moogmusic.com/synthesizers/subharmonicon/
 sources:
   - https://altstrument.org/devices/moog-subharmonicon
   - https://www.moogmusic.com/synthesizers/subharmonicon/
+  - https://sonicstate.com/amped/2020/05/12/subharmonicon-a-new-moog-synthesizer/

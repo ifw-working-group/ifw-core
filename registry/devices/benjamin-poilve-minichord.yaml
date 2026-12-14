@@ -3,6 +3,7 @@ id: dev_01M9TNAAJKVGY37CBAAGFRGPSH
 slug: benjamin-poilve-minichord
 name: Benjamin Poilvé minichord
 manufacturer: benjamin-poilve
+form_factor: handheld
 categories:
   - synth
 platform: teensy-4-0

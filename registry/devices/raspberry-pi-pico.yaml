@@ -6,6 +6,7 @@ aliases:
   - pico
   - raspberry-pi-pico-h
 manufacturer: raspberry-pi
+series: Pico
 form_factor: board
 categories:
   - dev-board

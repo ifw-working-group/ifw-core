@@ -4,5 +4,8 @@ slug: roland-n-vision
 name: Roland n/vision
 manufacturer: roland
 series: Boutique
+categories:
+  - synth
 sources:
   - https://www.roland.com/us/promos/roland_boutique/
+  - https://www.roland.com/global/products/n_vision/

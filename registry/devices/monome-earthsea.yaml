@@ -4,8 +4,12 @@ slug: monome-earthsea
 name: monome earthsea
 status: discontinued
 manufacturer: monome
+series: trilogy
 form_factor: eurorack
+categories:
+  - sequencer
 platform: at32uc3b
+released: 2014
 links:
   homepage: https://monome.org/docs/earthsea/
 refs:
@@ -16,3 +20,5 @@ sources:
   - https://altstrument.org/devices/monome-earthsea
   - https://monome.org/docs/earthsea/
   - https://monome.org/docs/modular/update/
+  - https://www.synthtopia.com/content/2014/12/02/monome-earthsea-grid-enabled-shape-memory-pattern-instrument/
+  - https://monome.org/past.html

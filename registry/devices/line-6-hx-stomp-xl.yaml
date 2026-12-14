@@ -8,6 +8,7 @@ form_factor: pedal
 categories:
   - effects
 platform: adsp-21469
+released: 2021
 links:
   homepage: https://line6.com/hx-stomp-xl/
 refs:
@@ -21,3 +22,4 @@ sources:
   - https://line6.com/hx-stomp-xl/
   - https://github.com/torvalds/linux/blob/master/sound/usb/format.c
   - https://nocaseguy.github.io/hx-stomp-nam-lite/web/ramrun.js
+  - https://line6.com/timeline/

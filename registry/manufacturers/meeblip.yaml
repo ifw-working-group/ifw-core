@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAC0KKC1QMJMWXXDYNRZ
 slug: meeblip
 name: MeeBlip
+country: CA
 links:
   homepage: https://meeblip.com/
 sources:
   - https://altstrument.org/manufacturers/meeblip
   - https://meeblip.com/
+  - https://meeblip.com/pages/support

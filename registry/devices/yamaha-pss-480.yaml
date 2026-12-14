@@ -3,7 +3,11 @@ id: dev_01M9TNAAZVEZTGMQYAXV0XZ78X
 slug: yamaha-pss-480
 name: Yamaha PortaSound PSS-480
 manufacturer: yamaha
+series: PortaSound
+form_factor: keyboard
 categories:
   - synth
+released: 1988
 sources:
   - https://altstrument.org/devices/yamaha-pss-480
+  - https://en.wikipedia.org/wiki/Yamaha_PortaSound

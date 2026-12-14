@@ -3,10 +3,13 @@ id: dev_01M9TNAAQ4PSWB5BADYHMQAHZ6
 slug: line-6-jm4-looper
 name: Line 6 JM4 Looper
 manufacturer: line-6
+form_factor: pedal
 categories:
   - looper
+released: 2008
 links:
   homepage: https://line6.com/
 sources:
   - https://altstrument.org/devices/line-6-spider-jam
   - https://line6.com/
+  - https://line6.com/timeline/

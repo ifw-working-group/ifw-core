@@ -3,6 +3,8 @@ id: dev_01M9TNAAV5PGGXMH3JG801MV40
 slug: polyend-play
 name: Polyend Play
 manufacturer: polyend
+series: Play
+form_factor: desktop
 categories:
   - groovebox
 links:
@@ -10,3 +12,4 @@ links:
 sources:
   - https://altstrument.org/devices/polyend-play
   - https://polyend.com/play/
+  - https://polyend.com/play-plus/

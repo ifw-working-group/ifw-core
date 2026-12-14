@@ -6,6 +6,7 @@ manufacturer: teenage-engineering
 categories:
   - groovebox
   - video
+released: 2018
 links:
   homepage: https://teenage.engineering/products/op-z
 refs:
@@ -16,3 +17,4 @@ sources:
   - https://altstrument.org/devices/teenage-engineering-op-z
   - https://teenage.engineering/products/op-z
   - http://www.linux-usb.org/usb.ids
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

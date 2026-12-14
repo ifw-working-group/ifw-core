@@ -4,6 +4,8 @@ slug: lpzw-modules-tram8
 name: LPZW.modules TRAM8
 manufacturer: lpzw-modules
 form_factor: eurorack
+categories:
+  - utility
 platform: atmega8a
 links:
   homepage: https://github.com/kay-lpzw/TRAM8

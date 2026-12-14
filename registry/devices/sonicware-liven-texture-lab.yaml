@@ -3,6 +3,7 @@ id: dev_01M9TNAAXNHYQGHATAVQC77S2X
 slug: sonicware-liven-texture-lab
 name: Sonicware LIVEN Texture Lab
 manufacturer: sonicware
+series: LIVEN
 categories:
   - synth
   - sequencer

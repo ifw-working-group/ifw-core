@@ -3,12 +3,14 @@ id: dev_01M9TNAAW4WXMNE0PKGH3Q0XAG
 slug: roland-pro-e
 name: Roland PRO-E
 manufacturer: roland
+form_factor: keyboard
 categories:
   - synth
 platform: mc68hc11
 processors:
   - name: Intel P8098 on CK-34 voice board
     role: coprocessor
+released: 1989
 links:
   homepage: https://www.roland.com/global/support/by_product/pro-e/
 sources:

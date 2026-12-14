@@ -3,6 +3,7 @@ id: dev_01M9TNAAW32QBPQMWTS02CNXXN
 slug: roland-octa-capture
 name: Roland OCTA-CAPTURE
 manufacturer: roland
+form_factor: rack
 categories:
   - audio-interface
 links:

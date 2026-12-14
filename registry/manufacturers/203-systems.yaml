@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAAA4BEDB073KND8FVT8H
 slug: 203-systems
 name: 203 Systems
+country: US
 links:
   homepage: https://203.io/
 sources:
   - https://altstrument.org/manufacturers/203-systems
   - https://203.io/
+  - https://203.io/policies/contact-information

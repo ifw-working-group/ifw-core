@@ -4,11 +4,14 @@ slug: line-6-m13
 name: Line 6 M13
 status: discontinued
 manufacturer: line-6
+series: M-Series
 form_factor: pedal
 categories:
   - effects
+released: 2008
 links:
   homepage: https://line6.com/legacy/
 sources:
   - https://altstrument.org/devices/line-6-m-series
   - https://line6.com/legacy/
+  - https://line6.com/timeline/

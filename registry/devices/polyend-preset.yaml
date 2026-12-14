@@ -4,6 +4,8 @@ slug: polyend-preset
 name: Polyend Preset
 manufacturer: polyend
 form_factor: eurorack
+categories:
+  - utility
 platform: mk20dx256
 links:
   homepage: https://polyend.com/

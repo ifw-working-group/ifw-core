@@ -12,6 +12,7 @@ platform: mc68000
 processors:
   - platform: z80
     role: coprocessor
+released: 1988
 links:
   homepage: https://en.wikipedia.org/wiki/Sega_Genesis
 sources:

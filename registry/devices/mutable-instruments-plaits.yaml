@@ -8,6 +8,7 @@ form_factor: eurorack
 categories:
   - synth
 platform: stm32f373
+released: 2018
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/
 sources:

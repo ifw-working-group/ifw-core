@@ -4,6 +4,7 @@ slug: elektron-monomachine-sfx-60
 name: Elektron Monomachine SFX-60
 status: discontinued
 manufacturer: elektron
+form_factor: desktop
 categories:
   - synth
   - sequencer

@@ -9,7 +9,9 @@ form_factor: board
 categories:
   - dev-board
 platform: teensy-4-1
+released: 2020
 links:
   homepage: https://www.pjrc.com/store/teensy41.html
 sources:
   - https://docs.piolabs.com/hardware/boards/teensy/teensy41
+  - https://hackaday.com/2020/05/11/new-teensy-4-1-arrives-with-100-mbps-ethernet-high-speed-usb-8-mb-flash

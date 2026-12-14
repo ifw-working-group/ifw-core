@@ -11,6 +11,7 @@ platform: lpc4350
 processors:
   - name: Analog Devices SHARC
     role: dsp
+released: 2018
 links:
   homepage: https://line6.com/hx-stomp/
 refs:
@@ -24,3 +25,4 @@ sources:
   - https://line6.com/hx-stomp/
   - https://github.com/torvalds/linux/blob/master/sound/usb/format.c
   - https://nocaseguy.github.io/hx-stomp-nam-lite/web/ramrun.js
+  - https://line6.com/timeline/

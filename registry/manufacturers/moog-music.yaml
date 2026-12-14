@@ -3,8 +3,10 @@ id: mfr_01M9TNAAC9RTE3QWM43A4WE81F
 slug: moog-music
 name: Moog Music
 parent: inmusic
+country: US
 links:
   homepage: https://www.moogmusic.com/
 sources:
   - https://altstrument.org/manufacturers/moog-music
   - https://www.moogmusic.com/
+  - https://en.wikipedia.org/wiki/Moog_Music

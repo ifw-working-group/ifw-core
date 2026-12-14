@@ -3,8 +3,10 @@ id: mfr_01M9TNAAAM5Y5EGHWJZT1KFBWS
 slug: behringer
 name: Behringer
 parent: music-tribe
+country: DE
 links:
   homepage: https://www.behringer.com/
 sources:
   - https://altstrument.org/manufacturers/behringer
   - https://www.behringer.com/
+  - https://en.wikipedia.org/wiki/Behringer

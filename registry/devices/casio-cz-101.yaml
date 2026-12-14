@@ -3,8 +3,11 @@ id: dev_01M9TNAAJT4Q4BT91XEHGYEKRC
 slug: casio-cz-101
 name: Casio CZ-101
 manufacturer: casio
+form_factor: keyboard
 categories:
   - synth
   - effects
+released: 1984
 sources:
   - https://altstrument.org/devices/casio-cz-101
+  - https://en.wikipedia.org/wiki/Casio_CZ_synthesizers

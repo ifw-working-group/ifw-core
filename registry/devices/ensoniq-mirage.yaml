@@ -10,6 +10,8 @@ platform: mc6809
 processors:
   - name: Rockwell R6500/11 (keyboard controller, keyboard models)
     role: io
+released: 1984
 sources:
   - https://altstrument.org/devices/ensoniq-mirage
   - https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/enmirage.cpp
+  - https://en.wikipedia.org/wiki/Ensoniq_Mirage

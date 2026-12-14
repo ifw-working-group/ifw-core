@@ -7,9 +7,11 @@ form_factor: handheld
 categories:
   - game-console
 platform: allwinner-h700
+released: 2024
 links:
   homepage: https://anbernic.com/products/rg28xx
 sources:
   - https://anbernic.com/products/rg28xx
   - https://altstrument.org/devices/anbernic-rg35xx
+  - https://en.wikipedia.org/wiki/Anbernic
 notes: Allwinner H700, like the later RG35XX models.

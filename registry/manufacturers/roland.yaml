@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAACT5QWRPP1P68GEE9VE
 slug: roland
 name: Roland
+country: JP
 links:
   homepage: https://www.roland.com/
 sources:
   - https://altstrument.org/manufacturers/roland
   - https://www.roland.com/
+  - https://en.wikipedia.org/wiki/Roland_Corporation

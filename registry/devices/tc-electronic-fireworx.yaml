@@ -3,8 +3,11 @@ id: dev_01M9TNAAYGG0W0XMWSJRYCKFJM
 slug: tc-electronic-fireworx
 name: TC Electronic FireworX
 manufacturer: tc-electronic
+form_factor: rack
 categories:
   - effects
+released: 1998
 sources:
   - https://altstrument.org/devices/tc-electronic-fireworx
   - https://web.archive.org/web/20151222085736/http://www.tcelectronic.com/fireworx/
+  - https://www.soundonsound.com/reviews/tc-electronic-fireworx

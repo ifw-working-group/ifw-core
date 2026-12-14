@@ -7,6 +7,7 @@ form_factor: keyboard
 categories:
   - controller
 platform: stm32g0b1
+released: 2022
 links:
   homepage: https://www.arturia.com/products/hybrid-synths/minilab-3/overview
 refs:
@@ -23,3 +24,4 @@ sources:
   - https://github.com/akumanara/openlab-minilab3/blob/main/README.md
   - https://github.com/akumanara/openlab-minilab3/blob/main/docs/hardware-rev-b.md
   - https://github.com/akumanara/openlab-minilab3/blob/main/docs/update-protocol.md
+  - https://www.soundonsound.com/news/arturia-new-products-just-announced

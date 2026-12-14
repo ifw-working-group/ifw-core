@@ -12,8 +12,10 @@ processors:
   - name: Yamaha SWP30
     role: dsp
     count: 2
+released: 1999
 links:
   homepage: https://www.yamaha.com/en/about/innovation/collection/detail/2087
 sources:
   - https://altstrument.org/devices/yamaha-mu2000
   - https://www.yamaha.com/en/about/innovation/collection/detail/2087
+  - https://soundprogramming.net/synthesizers/yamaha/yamaha-mu2000/

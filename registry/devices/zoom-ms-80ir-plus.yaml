@@ -5,6 +5,10 @@ name: Zoom MS-80IR+
 manufacturer: zoom
 series: MultiStomp
 form_factor: pedal
+categories:
+  - amp-modeler
+released: 2024
 sources:
   - https://github.com/mungewell/zoom-zt2
+  - https://www.soundonsound.com/news/zoom-announce-ms-80ir-multistomp
 notes: Only partly supported by the ZD2 tools.

@@ -3,6 +3,7 @@ id: dev_01M9TNAAN9H6ZVDHRF5YG454VC
 slug: korg-microkorg-2
 name: Korg microKORG2
 manufacturer: korg
+form_factor: keyboard
 categories:
   - synth
 platform: imx6ulz

@@ -3,7 +3,10 @@ id: dev_01M9TNAAZXNNHDYP3Y0Y5RZD9E
 slug: yamaha-tenori-on
 name: Yamaha Tenori-on
 manufacturer: yamaha
+form_factor: handheld
 categories:
   - controller
+released: 2007
 sources:
   - https://altstrument.org/devices/yamaha-tenori-on
+  - https://en.wikipedia.org/wiki/Tenori-on

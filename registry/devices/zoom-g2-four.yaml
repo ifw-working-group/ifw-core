@@ -5,6 +5,10 @@ name: Zoom G2 FOUR
 manufacturer: zoom
 series: FOUR
 form_factor: pedal
+categories:
+  - effects
+released: 2022
 sources:
   - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+  - https://zoomcorp.com/ja/jp/news/G2FOUR/
 notes: Effect file format not confirmed, so not in a Zoom effects family yet.

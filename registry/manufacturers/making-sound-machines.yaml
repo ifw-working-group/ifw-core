@@ -2,5 +2,7 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAABZZR4B9WPQ05DR9AC2
 slug: making-sound-machines
 name: Making Sound Machines
+country: DE
 sources:
   - https://altstrument.org/devices/making-sound-machines-stolperbeats
+  - https://makingsoundmachines.com/impressum/

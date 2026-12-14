@@ -3,14 +3,17 @@ id: dev_01M9TNAAKVGAP5BYB5BA58Q98V
 slug: elektron-digitone
 name: Elektron Digitone
 manufacturer: elektron
+form_factor: desktop
 categories:
   - synth
 platform: mcf5441x
 processors:
   - platform: mcf5441x
     role: coprocessor
+released: 2018
 links:
   homepage: https://www.elektron.se/explore/digitone
 sources:
   - https://altstrument.org/devices/elektron-digitone
   - https://www.elektron.se/explore/digitone
+  - https://en.wikipedia.org/wiki/Elektron_(company)

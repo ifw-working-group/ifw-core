@@ -7,8 +7,10 @@ platform: at32uc3a
 processors:
   - platform: adsp-bf533
     role: dsp
+released: 2013
 links:
   homepage: https://monome.org/docs/aleph/
 sources:
   - https://altstrument.org/devices/monome-aleph
   - https://monome.org/docs/aleph/
+  - https://monome.org/past/aleph.html

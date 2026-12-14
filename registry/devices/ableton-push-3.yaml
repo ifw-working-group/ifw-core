@@ -6,8 +6,10 @@ manufacturer: ableton
 categories:
   - groovebox
 platform: core-i3-1115g4
+released: 2023
 links:
   homepage: https://www.ableton.com/en/push/
 sources:
   - https://altstrument.org/devices/ableton-push-3
   - https://www.ableton.com/en/push/tech-specs/
+  - https://en.wikipedia.org/wiki/Ableton

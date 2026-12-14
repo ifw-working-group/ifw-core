@@ -2,8 +2,10 @@ schema: https://instrument-firmware.example/mfr/v1.json
 id: mfr_01M9TNAABQ7P5FBK540WB0X4BE
 slug: kurzweil
 name: Kurzweil
+country: US
 links:
   homepage: https://kurzweil.com/
 sources:
   - https://altstrument.org/manufacturers/kurzweil
   - https://kurzweil.com/
+  - https://en.wikipedia.org/wiki/Kurzweil_Music_Systems

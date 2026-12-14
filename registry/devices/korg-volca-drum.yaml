@@ -4,11 +4,14 @@ slug: korg-volca-drum
 name: Korg volca drum
 manufacturer: korg
 series: volca
+form_factor: desktop
 categories:
   - drum-machine
   - synth
+released: 2019
 links:
   homepage: https://www.korg.com/us/products/dj/volca_drum/
 sources:
   - https://altstrument.org/devices/korg-volca-drum
   - https://www.korg.com/us/products/dj/volca_drum/
+  - https://www.soundonsound.com/node/4920577

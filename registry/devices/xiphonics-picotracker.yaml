@@ -3,6 +3,7 @@ id: dev_01M9TNAAZNR9AGJ77AJ67GMEEZ
 slug: xiphonics-picotracker
 name: xiphonics picoTracker
 manufacturer: xiphonics
+form_factor: handheld
 categories:
   - groovebox
 platform: rp2040
