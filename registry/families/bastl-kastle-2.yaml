@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3KZMJQE2BV7QM6TEQX
+slug: bastl-kastle-2
+name: Bastl Kastle 2 firmware
+manufacturer: bastl-instruments
+description: The Citadel runs the same firmware as the Kastle 2, which detects which of the two it is running on.
+members:
+  - bastl-instruments-kastle-2
+  - bastl-instruments-citadel
+sources:
+  - https://altstrument.org/devices/bastl-instruments-citadel
+  - https://altstrument.org/firmware/bastl-instruments-kastle-2/wave-bard

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3FC76ZZBE0328GQQ9J
+slug: nintendo-game-boy-advance-sp
+name: Nintendo Game Boy Advance SP
+aliases:
+  - gba-sp
+manufacturer: nintendo
+variant_of: nintendo-game-boy-advance
+sources:
+  - https://altstrument.org/devices/nintendo-game-boy-advance

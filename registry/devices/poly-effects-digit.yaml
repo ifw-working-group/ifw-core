@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3DRE4M5N74KQ1DKFEE
+slug: poly-effects-digit
+name: Poly Effects Digit
+manufacturer: poly-effects
+form_factor: pedal
+sources:
+  - https://altstrument.org/devices/poly-effects-beebo
+notes: An earlier Poly Effects pedal on the same hardware as the Beebo; its firmware was merged into the Beebo's.

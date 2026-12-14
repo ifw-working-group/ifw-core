@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3P2N99K971C635QC63
+slug: yamaha-reface-dx-cs
+name: Yamaha reface DX and CS firmware
+manufacturer: yamaha
+description: The reface DX and reface CS share one firmware file.
+members:
+  - yamaha-reface-dx
+  - yamaha-reface-cs
+sources:
+  - https://altstrument.org/devices/yamaha-reface-dx

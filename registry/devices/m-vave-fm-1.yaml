@@ -3,6 +3,7 @@ id: dev_01M9TNAAQQRM7VV1ADP0XP1BNT
 slug: m-vave-fm-1
 name: M-VAVE FM-1
 manufacturer: m-vave
+platform: jieli-ac791n
 links:
   homepage: https://www.cuvave.com/product?id=fm-1
 sources:

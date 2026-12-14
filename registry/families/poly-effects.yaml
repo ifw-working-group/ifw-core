@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3N8KD1ES47NZ6SPZXP
+slug: poly-effects
+name: Poly Effects pedal firmware
+manufacturer: poly-effects
+description: Beebo, Hector and the earlier Digit share one firmware.
+members:
+  - poly-effects-beebo
+  - poly-effects-hector
+  - poly-effects-digit
+sources:
+  - https://altstrument.org/devices/poly-effects-beebo
+  - https://altstrument.org/devices/poly-effects-hector
+  - https://altstrument.org/firmware/poly-effects-beebo/poly-effects-firmware

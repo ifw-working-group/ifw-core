@@ -1,12 +1,16 @@
 schema: https://instrument-firmware.example/fam/v1.json
 id: fam_01M9TNAB0QH5GXDAZG345A1N8A
 slug: bela-am335x
-name: Bela (BeagleBone Black and PocketBeagle)
+name: Bela image (TI AM335x boards)
 manufacturer: bela
-description: Bela and Bela Mini run the same Bela image line, built by bela-image-builder.
+description: Bela, Bela Mini and the Salt and Pepper modules run the same Bela image line, built by bela-image-builder.
 members:
   - bela
   - bela-mini
+  - bela-salt
+  - bela-pepper
 sources:
   - https://altstrument.org/devices/bela
+  - https://altstrument.org/devices/bela-salt
+  - https://altstrument.org/firmware/bela/bela-image
 notes: Bela Gem uses its own arm64 image and is not a member.

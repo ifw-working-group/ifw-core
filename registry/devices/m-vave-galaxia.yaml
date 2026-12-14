@@ -3,6 +3,7 @@ id: dev_01M9TNAAQRQF4PNMC8B2GYDR0G
 slug: m-vave-galaxia
 name: M-VAVE Galaxia
 manufacturer: m-vave
+platform: jieli-ac791n
 form_factor: pedal
 links:
   homepage: https://www.m-vave.com/product.html?id=galaxia

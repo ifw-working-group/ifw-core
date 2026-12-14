@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3GAXEH2W31HGC90WR8
+slug: nintendo-game-boy-micro
+name: Nintendo Game Boy Micro
+manufacturer: nintendo
+variant_of: nintendo-game-boy-advance
+sources:
+  - https://altstrument.org/devices/nintendo-game-boy-advance

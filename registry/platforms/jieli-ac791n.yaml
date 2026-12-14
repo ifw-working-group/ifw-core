@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TPCM3JDF4KC4MY8NKHN9T4
+slug: jieli-ac791n
+name: JieLi AC791N (WL82)
+aliases:
+  - ac791n
+  - wl82
+kind: soc
+manufacturer: jieli
+arch: pi32v2
+sources:
+  - https://altstrument.org/devices/m-vave-fm-1
+  - https://altstrument.org/devices/m-vave-smk-37
+  - https://altstrument.org/devices/donner-pocket-x
+notes: Part of JieLi's AC79 series. Firmware for one device on it is ported to another by replacing its board layer, so sharing the chip does not make them a family.
