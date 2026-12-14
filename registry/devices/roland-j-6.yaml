@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVSTN4B9HQ9JDS5ZGXC
+slug: roland-j-6
+name: Roland J-6
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/j-6/
+sources:
+  - https://altstrument.org/devices/roland-j-6

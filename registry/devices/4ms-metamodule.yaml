@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFW1QANTXC45P0ZGG50
+slug: 4ms-metamodule
+name: 4ms Company MetaModule
+manufacturer: 4ms-company
+form_factor: eurorack
+links:
+  homepage: https://metamodule.info
+sources:
+  - https://altstrument.org/devices/4ms-metamodule

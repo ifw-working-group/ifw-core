@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ7GQB6EG10HHFG3GDP
+slug: line-6-variax-300
+name: Line 6 Variax 300
+manufacturer: line-6
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://altstrument.org/devices/line-6-variax

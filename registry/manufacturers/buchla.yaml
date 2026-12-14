@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAV93WKP1DZK6AHTJKS
+slug: buchla
+name: Buchla
+links:
+  homepage: https://buchla.com/
+sources:
+  - https://altstrument.org/manufacturers/buchla

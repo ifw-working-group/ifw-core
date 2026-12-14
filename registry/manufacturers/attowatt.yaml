@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADW7335MQMD0F2HB5Q1
+slug: attowatt
+name: attowatt
+links:
+  homepage: https://github.com/attowatt
+sources:
+  - https://altstrument.org/manufacturers/attowatt

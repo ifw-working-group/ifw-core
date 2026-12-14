@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYB76YNBGM3B1AGTQ4A
+slug: synthux-simple-designer
+name: Synthux Academy Simple Designer
+manufacturer: synthux-academy
+platform: daisy-seed
+links:
+  homepage: https://synthux.academy/store/simple-designer-kit
+sources:
+  - https://altstrument.org/devices/synthux-simple-designer

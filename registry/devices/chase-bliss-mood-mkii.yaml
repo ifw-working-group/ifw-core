@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK0ZM0VG51MT1MK3HBT
+slug: chase-bliss-mood-mkii
+name: Chase Bliss MOOD MKII
+manufacturer: chase-bliss
+form_factor: pedal
+links:
+  homepage: https://www.chasebliss.com/mood-mkii
+sources:
+  - https://altstrument.org/devices/chase-bliss-mood-mkii

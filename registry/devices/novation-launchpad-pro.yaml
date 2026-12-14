@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATK0BP8NRGD6VGK9QWF
+slug: novation-launchpad-pro
+name: Novation Launchpad Pro (MK1)
+manufacturer: novation
+form_factor: controller
+links:
+  homepage: https://novationmusic.com/products/launchpad-pro
+sources:
+  - https://altstrument.org/devices/novation-launchpad-pro

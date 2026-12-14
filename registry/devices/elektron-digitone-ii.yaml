@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKXSR3AP7HKAWXP2GP6
+slug: elektron-digitone-ii
+name: Elektron Digitone II
+manufacturer: elektron
+variant_of: elektron-digitone
+links:
+  homepage: https://www.elektron.se/explore/digitone-ii
+sources:
+  - https://altstrument.org/devices/elektron-digitone-ii

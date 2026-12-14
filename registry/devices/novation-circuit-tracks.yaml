@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATFC8PJSZJ2RNYTGAMJ
+slug: novation-circuit-tracks
+name: Novation Circuit Tracks
+manufacturer: novation
+links:
+  homepage: https://novationmusic.com/products/circuit-tracks
+sources:
+  - https://altstrument.org/devices/novation-circuit-tracks

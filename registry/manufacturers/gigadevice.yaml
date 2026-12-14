@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEBPSK9BRQ1BKG5B4C6
+slug: gigadevice
+name: GigaDevice
+links:
+  homepage: https://www.gigadevice.com/

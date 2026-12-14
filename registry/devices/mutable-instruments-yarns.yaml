@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASZM111GK3CD34JFF2M
+slug: mutable-instruments-yarns
+name: Mutable Instruments Yarns
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-yarns

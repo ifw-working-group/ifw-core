@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATW8AHKRZ4FC213V3E6
+slug: paintaudio-midi-captain
+name: PaintAudio MIDI Captain (10 switches)
+manufacturer: paintaudio
+form_factor: controller
+links:
+  homepage: https://paintaudio.com/
+sources:
+  - https://altstrument.org/devices/paintaudio-midi-captain

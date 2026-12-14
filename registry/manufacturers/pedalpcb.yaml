@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACN0AGG2B5E0TZX061S
+slug: pedalpcb
+name: PedalPCB
+links:
+  homepage: https://www.pedalpcb.com/
+sources:
+  - https://altstrument.org/manufacturers/pedalpcb

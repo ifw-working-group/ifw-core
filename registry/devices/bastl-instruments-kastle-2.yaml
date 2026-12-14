@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHVM53F0P2AKJJHGAXD
+slug: bastl-instruments-kastle-2
+name: Bastl Instruments Kastle 2
+manufacturer: bastl-instruments
+platform: rp2040
+links:
+  homepage: https://bastl-instruments.com/instruments/kastle-2-alchemist
+sources:
+  - https://altstrument.org/devices/bastl-instruments-kastle-2

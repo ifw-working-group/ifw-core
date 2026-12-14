@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACKHB58NFYMEGM4V3R3
+slug: paintaudio
+name: PaintAudio
+links:
+  homepage: https://paintaudio.com/
+sources:
+  - https://altstrument.org/manufacturers/paintaudio

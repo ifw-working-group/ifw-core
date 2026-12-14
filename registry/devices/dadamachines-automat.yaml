@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKCFNDBRA6JQTP29CP5
+slug: dadamachines-automat
+name: dadamachines automat
+manufacturer: dadamachines
+platform: samd21g18a
+links:
+  homepage: https://dadamachines.com/products/automat-controller/
+sources:
+  - https://altstrument.org/devices/dadamachines-automat

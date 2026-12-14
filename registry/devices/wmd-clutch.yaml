@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZMDQTCB6JH152WCCX8
+slug: wmd-clutch
+name: WMD Clutch
+manufacturer: wmd
+form_factor: eurorack
+links:
+  homepage: https://www.wmdevices.com/products/clutch
+sources:
+  - https://altstrument.org/devices/wmd-clutch

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ6W2SV6XPQN7EPCG2F
+slug: valeton-gp-200
+name: Valeton GP-200
+manufacturer: valeton
+form_factor: pedal
+links:
+  homepage: https://www.valeton.net/product/gp-200/
+sources:
+  - https://altstrument.org/devices/valeton-gp-200

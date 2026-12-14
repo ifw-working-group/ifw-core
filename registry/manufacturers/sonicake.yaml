@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD365A0GK7F6PDRSHQH
+slug: sonicake
+name: Sonicake
+links:
+  homepage: https://www.sonicake.com/
+sources:
+  - https://altstrument.org/manufacturers/sonicake

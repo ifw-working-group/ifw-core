@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABQ7P5FBK540WB0X4BE
+slug: kurzweil
+name: Kurzweil
+links:
+  homepage: https://kurzweil.com/
+sources:
+  - https://altstrument.org/manufacturers/kurzweil

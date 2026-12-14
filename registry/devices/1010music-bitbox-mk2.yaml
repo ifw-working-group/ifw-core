@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFJQFHJ7Z1ZKFQ6Z5HV
+slug: 1010music-bitbox-mk2
+name: 1010music Bitbox mk2
+manufacturer: 1010music
+form_factor: eurorack
+links:
+  homepage: https://1010music.com/product/bitbox-mk2
+sources:
+  - https://altstrument.org/devices/1010music-bitbox-mk2

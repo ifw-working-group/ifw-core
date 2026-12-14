@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARES09XZMJ8FEN1XDQA
+slug: megacmd
+name: MegaCMD
+manufacturer: megacommand-project
+form_factor: controller
+variant_of: megacommand
+links:
+  homepage: https://jmamma.github.io/MCL/
+sources:
+  - https://altstrument.org/devices/megacommand

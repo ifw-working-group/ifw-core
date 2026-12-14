@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWP3V8FR36ESPT56PDP
+slug: sega-master-system
+name: Sega Master System
+manufacturer: sega
+links:
+  homepage: https://en.wikipedia.org/wiki/Master_System
+sources:
+  - https://altstrument.org/devices/sega-master-system-game-gear

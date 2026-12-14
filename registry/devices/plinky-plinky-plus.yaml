@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV0WYGW2XZX1NQYHF6F
+slug: plinky-plinky-plus
+name: Plinky+
+manufacturer: plinky
+variant_of: plinky-plinky
+links:
+  homepage: https://plinkysynth.com/
+sources:
+  - https://altstrument.org/devices/plinky-plinky

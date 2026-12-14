@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARXZK8M5VQZTRH8GNK8
+slug: monome-ansible
+name: monome ansible
+manufacturer: monome
+form_factor: eurorack
+platform: at32uc3b
+links:
+  homepage: https://monome.org/docs/ansible/
+sources:
+  - https://altstrument.org/devices/monome-ansible

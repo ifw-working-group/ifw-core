@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM0RQFPBAGXZRYDNEP6
+slug: elektron-model-samples
+name: Elektron Model:Samples
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/support-downloads/modelsamples
+sources:
+  - https://altstrument.org/devices/elektron-model-samples

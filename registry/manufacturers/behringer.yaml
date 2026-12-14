@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAM5Y5EGHWJZT1KFBWS
+slug: behringer
+name: Behringer
+links:
+  homepage: https://www.behringer.com/
+sources:
+  - https://altstrument.org/manufacturers/behringer

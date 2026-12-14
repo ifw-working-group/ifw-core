@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHBBH4F1SKPBFQ4JG3T
+slug: arturia-keystep-pro-chroma
+name: Arturia KeyStep Pro Chroma
+manufacturer: arturia
+form_factor: controller
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/keystep-pro-chroma/overview
+sources:
+  - https://altstrument.org/devices/arturia-keystep-pro-chroma

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYJ4VNCN27893ZWK555
+slug: teenage-engineering-ep-133
+name: Teenage Engineering EP-133 K.O. II
+manufacturer: teenage-engineering
+links:
+  homepage: https://teenage.engineering/products/ep-133
+sources:
+  - https://altstrument.org/devices/teenage-engineering-ep-133

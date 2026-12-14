@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHGPHVVW3K7PXMQNQYG
+slug: atari-2600
+name: Atari 2600
+manufacturer: atari
+links:
+  homepage: https://en.wikipedia.org/wiki/Atari_2600
+sources:
+  - https://altstrument.org/devices/atari-2600

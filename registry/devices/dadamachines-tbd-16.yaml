@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKDTVJ5Q5DGNR1STFB6
+slug: dadamachines-tbd-16
+name: dadamachines tbd-16
+manufacturer: dadamachines
+links:
+  homepage: https://dadamachines.com/products/tbd-16/
+sources:
+  - https://altstrument.org/devices/dadamachines-tbd-16

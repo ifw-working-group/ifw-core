@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP2M0NZSQCJ3DF2GHQG
+slug: line-6-dt50
+name: Line 6 DT50
+manufacturer: line-6
+links:
+  homepage: https://line6.com/
+sources:
+  - https://altstrument.org/devices/line-6-dt-series

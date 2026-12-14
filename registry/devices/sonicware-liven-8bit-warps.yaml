@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXEH80DAB6JRCC4X7DW
+slug: sonicware-liven-8bit-warps
+name: Sonicware LIVEN 8bit warps
+manufacturer: sonicware
+links:
+  homepage: https://sonicware.jp/pages/liven8bitwarps
+sources:
+  - https://altstrument.org/devices/sonicware-liven-8bit-warps

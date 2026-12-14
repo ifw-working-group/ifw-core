@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZSXQ44M2EHJS3TP9BX
+slug: yamaha-mu2000
+name: Yamaha MU2000
+manufacturer: yamaha
+links:
+  homepage: https://www.yamaha.com/en/about/innovation/collection/detail/2087
+sources:
+  - https://altstrument.org/devices/yamaha-mu2000

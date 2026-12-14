@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANF7PAP09XQ1XNKMQSA
+slug: korg-ex-800
+name: Korg EX-800
+manufacturer: korg
+variant_of: korg-poly-800
+sources:
+  - https://altstrument.org/devices/korg-poly-800

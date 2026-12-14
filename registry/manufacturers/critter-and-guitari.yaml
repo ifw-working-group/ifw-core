@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB0KG4VXVWWNGF6W0AD
+slug: critter-and-guitari
+name: Critter & Guitari
+links:
+  homepage: https://www.critterandguitari.com/
+sources:
+  - https://altstrument.org/manufacturers/critter-and-guitari

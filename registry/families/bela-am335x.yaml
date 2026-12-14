@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TNAB0QH5GXDAZG345A1N8A
+slug: bela-am335x
+name: Bela (BeagleBone Black and PocketBeagle)
+manufacturer: bela
+description: Bela and Bela Mini run the same Bela image line, built by bela-image-builder.
+members:
+  - bela
+  - bela-mini
+sources:
+  - https://altstrument.org/devices/bela
+notes: Bela Gem uses its own arm64 image and is not a member.

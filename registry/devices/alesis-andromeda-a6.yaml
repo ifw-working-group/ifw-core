@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGW0W1MAMS5KM03YWEK
+slug: alesis-andromeda-a6
+name: Alesis A6 Andromeda
+manufacturer: alesis
+links:
+  homepage: https://www.alesis.com/products/view/a6-andromeda
+sources:
+  - https://altstrument.org/devices/alesis-andromeda-a6

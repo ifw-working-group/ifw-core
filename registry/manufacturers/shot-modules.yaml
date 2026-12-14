@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACW4TH9TJES6KHA277H
+slug: shot-modules
+name: SHOT MODULES
+sources:
+  - https://altstrument.org/devices/shot-modules-wt-vco

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ2Z6WCM91ES7950Q0D
+slug: ultra-palace-m0ss-101
+name: Ultra Palace M0SS-101
+manufacturer: ultra-palace
+platform: bl616
+links:
+  homepage: https://www.ultrapalace.com/product-page/m0ss-101
+sources:
+  - https://altstrument.org/devices/ultra-palace-m0ss-101

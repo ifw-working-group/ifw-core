@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX3ZJAJS4AWEM71H84N
+slug: shot-modules-wt-vco
+name: SHOT MODULES WT VCO
+manufacturer: shot-modules
+links:
+  homepage: https://github.com/sazuma0219-sudo/wt-vco
+sources:
+  - https://altstrument.org/devices/shot-modules-wt-vco

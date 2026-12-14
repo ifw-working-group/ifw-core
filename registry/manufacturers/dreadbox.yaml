@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB5ADB67MYC4Z7SRZ80
+slug: dreadbox
+name: Dreadbox
+links:
+  homepage: https://dreadbox-fx.com/
+sources:
+  - https://altstrument.org/manufacturers/dreadbox

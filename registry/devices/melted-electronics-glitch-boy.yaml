@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARGN4QE4GWYG8CNN1H8
+slug: melted-electronics-glitch-boy
+name: Melted Electronics Glitch Boy
+manufacturer: melted-electronics
+platform: esp32
+links:
+  homepage: https://meltedelectronics.com/
+sources:
+  - https://altstrument.org/devices/melted-electronics-glitch-boy

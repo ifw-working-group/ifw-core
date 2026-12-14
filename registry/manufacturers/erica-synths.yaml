@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB9QBD6XZGX8868REGC
+slug: erica-synths
+name: Erica Synths
+links:
+  homepage: https://www.ericasynths.lv/
+sources:
+  - https://altstrument.org/manufacturers/erica-synths

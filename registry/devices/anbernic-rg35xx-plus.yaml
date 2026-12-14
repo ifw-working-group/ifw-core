@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH3JERYQ7K82A9EBS2V
+slug: anbernic-rg35xx-plus
+name: Anbernic RG35XX Plus
+manufacturer: anbernic
+variant_of: anbernic-rg35xx
+links:
+  homepage: https://anbernic.com/products/rg35xx
+sources:
+  - https://altstrument.org/devices/anbernic-rg35xx

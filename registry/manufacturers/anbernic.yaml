@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAEN0C366G2JPM909VX
+slug: anbernic
+name: Anbernic
+links:
+  homepage: https://anbernic.com/
+sources:
+  - https://altstrument.org/manufacturers/anbernic

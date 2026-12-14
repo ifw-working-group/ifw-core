@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC6GSGP65TR5GN2FC85
+slug: miyoo
+name: Miyoo
+sources:
+  - https://altstrument.org/manufacturers/miyoo

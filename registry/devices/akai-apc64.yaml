@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG39DNBHWP1AMC9M0CJ
+slug: akai-apc64
+name: Akai Professional APC64
+manufacturer: akai-professional
+form_factor: controller
+links:
+  homepage: https://www.akaipro.com/apc64
+sources:
+  - https://altstrument.org/devices/akai-apc64

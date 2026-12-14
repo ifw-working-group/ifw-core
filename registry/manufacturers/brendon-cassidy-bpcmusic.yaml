@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAASAKQNX75QJMK7FWQ1
+slug: brendon-cassidy-bpcmusic
+name: Brendon Cassidy (bpcmusic)
+links:
+  homepage: https://github.com/bpcmusic
+sources:
+  - https://altstrument.org/manufacturers/brendon-cassidy-bpcmusic

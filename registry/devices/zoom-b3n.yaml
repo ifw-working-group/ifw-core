@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0GHPECK8PHS3KCXVHP
+slug: zoom-b3n
+name: Zoom B3n
+manufacturer: zoom
+form_factor: pedal
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://altstrument.org/devices/zoom-multistomp

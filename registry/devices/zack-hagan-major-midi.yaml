@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZZ1TA3716X5M5ZRT99
+slug: zack-hagan-major-midi
+name: Zack Hagan Major MIDI
+manufacturer: zack-hagan
+form_factor: eurorack
+platform: daisy-patch-sm
+links:
+  homepage: https://zackhagan.com/major-midi/
+sources:
+  - https://altstrument.org/devices/zack-hagan-major-midi

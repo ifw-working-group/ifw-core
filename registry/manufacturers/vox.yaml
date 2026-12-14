@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADK8DNXB3V8H44VYGCF
+slug: vox
+name: Vox
+links:
+  homepage: https://voxamps.com/
+sources:
+  - https://altstrument.org/manufacturers/vox

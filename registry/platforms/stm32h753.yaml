@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEXNW8YJQG107B1Z1YP
+slug: stm32h753
+name: STM32H753
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://altstrument.org/devices/preenfm3

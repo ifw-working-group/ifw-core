@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEGT2Z4XCQNFCJ13274
+slug: stm32f103
+name: STM32F103
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m3
+sources:
+  - https://altstrument.org/devices/arturia-beatstep
+  - https://altstrument.org/devices/meloaudio-midi-commander
+  - https://altstrument.org/devices/miditech-midiface-4x4

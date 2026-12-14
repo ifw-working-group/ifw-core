@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFV2WWMXY5EC2551ZW8
+slug: 4ms-dual-looping-delay
+name: 4ms Company Dual Looping Delay
+manufacturer: 4ms-company
+form_factor: eurorack
+platform: stm32f427
+links:
+  homepage: https://4mscompany.com/dld.php
+sources:
+  - https://altstrument.org/devices/4ms-dual-looping-delay

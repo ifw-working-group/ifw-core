@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAY29HJRZQMYJKPCC7GF
+slug: suzuki-omnichord-om-84
+name: Suzuki Omnichord OM-84
+manufacturer: suzuki
+links:
+  homepage: https://www.suzuki-music.co.jp/special/omnichord_om-108/en/
+sources:
+  - https://altstrument.org/devices/suzuki-omnichord

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANDPTD1AE8ZF6V3Y490
+slug: korg-nts-3
+name: Korg Nu:Tekt NTS-3 kaoss pad kit
+manufacturer: korg
+form_factor: pedal
+platform: stm32h725
+links:
+  homepage: https://www.korg.com/us/products/dj/nts_3/
+sources:
+  - https://altstrument.org/devices/korg-nts-3

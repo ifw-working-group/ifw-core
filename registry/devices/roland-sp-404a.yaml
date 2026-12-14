@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW9KDN667FY6QWVDV9G
+slug: roland-sp-404a
+name: Roland SP-404A
+manufacturer: roland
+variant_of: roland-sp-404
+links:
+  homepage: https://www.roland.com/global/products/sp-404sx/
+sources:
+  - https://altstrument.org/devices/roland-sp-404

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACJ9V6AQ1X24YV6XPYW
+slug: ornament-and-crime-open-hardware
+name: Ornament & Crime (open hardware)
+links:
+  homepage: https://ornament-and-cri.me/
+sources:
+  - https://altstrument.org/manufacturers/ornament-and-crime-open-hardware

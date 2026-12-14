@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEECMCPAK1W7CB3QZZA
+slug: renesas
+name: Renesas Electronics
+country: JP
+links:
+  homepage: https://www.renesas.com/

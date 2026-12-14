@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGPKCMMH0R261S9XBK3
+slug: akai-s2000
+name: Akai Professional S2000
+manufacturer: akai-professional
+sources:
+  - https://altstrument.org/devices/akai-s2000
+  - https://web.archive.org/web/20010202214000/http://akaipro.com:80/products/S2000.html

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASNGETHBXT9M28FDGZ6
+slug: mutable-instruments-grids
+name: Mutable Instruments Grids
+manufacturer: mutable-instruments
+form_factor: eurorack
+platform: atmega328p
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-grids

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG0HNCCD7RB40TPFFZF
+slug: ableton-push-3
+name: Ableton Push 3 Standalone
+manufacturer: ableton
+links:
+  homepage: https://www.ableton.com/en/push/
+sources:
+  - https://altstrument.org/devices/ableton-push-3

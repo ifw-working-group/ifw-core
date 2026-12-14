@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATZJFAKERBJVRQQTS7B
+slug: plinky-plinky
+name: Plinky
+manufacturer: plinky
+platform: stm32l476
+links:
+  homepage: https://plinkysynth.com/
+sources:
+  - https://altstrument.org/devices/plinky-plinky

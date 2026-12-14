@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGNNYP94R2B70SV029V
+slug: akai-s1000
+name: Akai Professional S1000
+manufacturer: akai-professional
+sources:
+  - https://altstrument.org/devices/akai-s1000

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFEXV6GY64P1GTBDKBM
+slug: bl616
+name: Bouffalo Lab BL616
+kind: soc
+manufacturer: bouffalo-lab
+arch: riscv
+sources:
+  - https://altstrument.org/devices/ultra-palace-m0ss-101
+  - https://altstrument.org/devices/ultra-palace-m0ss-201

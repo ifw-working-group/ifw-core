@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT3PPVQA2GCEV4BCTAM
+slug: nintendo-3ds
+name: Nintendo 3DS
+manufacturer: nintendo
+sources:
+  - https://altstrument.org/devices/nintendo-3ds

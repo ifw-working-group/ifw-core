@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEJWZ2SKSG6JG8P7W48
+slug: stm32f407
+name: STM32F407
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/irijule-theoryboard-thy333
+  - https://altstrument.org/devices/sonic-potions-lxr

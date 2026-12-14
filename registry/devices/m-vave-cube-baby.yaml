@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQPPB8Y545BTEDVEMPQ
+slug: m-vave-cube-baby
+name: M-VAVE Cube Baby
+manufacturer: m-vave
+form_factor: pedal
+links:
+  homepage: https://www.cuvave.com/product?id=cube-baby
+sources:
+  - https://altstrument.org/devices/m-vave-cube-baby

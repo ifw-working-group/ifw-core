@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANJV0PZ1JGBQ31K88WS
+slug: korg-sq-64
+name: Korg SQ-64
+manufacturer: korg
+form_factor: controller
+links:
+  homepage: https://www.korg.com/us/products/dj/sq_64/
+sources:
+  - https://altstrument.org/devices/korg-sq-64

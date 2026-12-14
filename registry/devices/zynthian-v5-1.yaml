@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0KTV4KKTADWA2ECEMR
+slug: zynthian-v5-1
+name: Zynthian V5.1
+manufacturer: zynthian
+links:
+  homepage: https://zynthian.org/
+sources:
+  - https://altstrument.org/devices/zynthian

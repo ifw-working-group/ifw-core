@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT58TPMX3CPMREFD5YN
+slug: nintendo-game-boy
+name: Nintendo Game Boy
+manufacturer: nintendo
+sources:
+  - https://altstrument.org/devices/nintendo-game-boy

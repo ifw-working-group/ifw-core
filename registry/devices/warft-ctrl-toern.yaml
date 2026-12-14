@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZH4V3PYK2T7SYW0TJ6
+slug: warft-ctrl-toern
+name: warft_ctrl TŒRN
+manufacturer: warft-ctrl
+platform: teensy-4-1
+links:
+  homepage: https://toern.live/
+sources:
+  - https://altstrument.org/devices/warft-ctrl-toern

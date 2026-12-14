@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADV7AT1A6DDD6HS4P4Y
+slug: zynthian
+name: Zynthian
+links:
+  homepage: https://zynthian.org/
+sources:
+  - https://altstrument.org/manufacturers/zynthian

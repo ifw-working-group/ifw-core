@@ -3,7 +3,9 @@ id: dev_01M9TM65K1RXWJ52132V8SMPQN
 slug: korg-prologue
 name: Korg prologue
 manufacturer: korg
+platform: stm32f401
 form_factor: keyboard
 sources:
   - https://github.com/korginc/logue-sdk
+  - https://altstrument.org/devices/korg-prologue
 notes: Made in 8- and 16-voice versions.

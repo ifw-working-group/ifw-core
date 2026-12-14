@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARJ0V9PEZJT0QDGWVBX
+slug: meris-hedra
+name: Meris Hedra
+manufacturer: meris
+form_factor: pedal
+links:
+  homepage: https://meris.us/product/hedra-pedal/
+sources:
+  - https://altstrument.org/devices/meris-hedra

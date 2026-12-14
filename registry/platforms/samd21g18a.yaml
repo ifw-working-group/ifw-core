@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF8N30NJ3K2HSDXCYK5
+slug: samd21g18a
+name: SAMD21G18A
+kind: soc
+manufacturer: microchip
+arch: cortex-m0plus
+sources:
+  - https://altstrument.org/devices/dadamachines-automat

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ7ZECZARB4HYQNECT8
+slug: behringer-pro-800
+name: Behringer PRO-800
+manufacturer: behringer
+form_factor: eurorack
+platform: stm32f446
+links:
+  homepage: https://www.behringer.com/en/products/0718-ABF
+sources:
+  - https://altstrument.org/devices/behringer-pro-800

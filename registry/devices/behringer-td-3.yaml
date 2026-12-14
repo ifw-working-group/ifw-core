@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJAHA3RW2EMY6BQX5RC
+slug: behringer-td-3
+name: Behringer TD-3
+manufacturer: behringer
+links:
+  homepage: https://www.behringer.com/en/products/0718-ABP
+sources:
+  - https://altstrument.org/devices/behringer-td-3

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQK9XRVNDH0X34C5SET
+slug: m-vave-blackbox
+name: M-VAVE Blackbox
+manufacturer: m-vave
+form_factor: pedal
+links:
+  homepage: https://www.m-vave.com/product.html?id=annblack-box
+sources:
+  - https://altstrument.org/devices/m-vave-blackbox

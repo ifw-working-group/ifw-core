@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQH1BHJ8ZBDFX9CZGFN
+slug: loud-usbsid-pico
+name: LouD USBSID-Pico
+manufacturer: loud
+links:
+  homepage: https://usbsid.loudai.nl
+sources:
+  - https://altstrument.org/devices/loud-usbsid-pico

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHK2Z66GDF6X9ZS8NBD
+slug: attowatt-i2c2midi
+name: attowatt i2c2midi
+manufacturer: attowatt
+form_factor: eurorack
+links:
+  homepage: https://github.com/attowatt/i2c2midi
+sources:
+  - https://altstrument.org/devices/attowatt-i2c2midi

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYD1R5WPFW2R25MMDJ3
+slug: synthux-spotykach
+name: Synthux Academy Spotykach
+manufacturer: synthux-academy
+platform: daisy-seed
+links:
+  homepage: https://synthux.academy/store/spotykach
+sources:
+  - https://altstrument.org/devices/synthux-spotykach

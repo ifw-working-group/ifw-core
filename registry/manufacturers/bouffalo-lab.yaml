@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEDSRJQY80GGTEHCNBD
+slug: bouffalo-lab
+name: Bouffalo Lab
+links:
+  homepage: https://en.bouffalolab.com/

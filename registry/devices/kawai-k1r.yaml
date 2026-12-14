@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN0HWRXN9QFYVSSPQ84
+slug: kawai-k1r
+name: Kawai K1r
+manufacturer: kawai
+variant_of: kawai-k1
+sources:
+  - https://altstrument.org/devices/kawai-k1

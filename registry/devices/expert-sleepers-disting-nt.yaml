@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMGKK61ZC0VVCD3GAF1
+slug: expert-sleepers-disting-nt
+name: Expert Sleepers disting NT
+manufacturer: expert-sleepers
+form_factor: eurorack
+links:
+  homepage: https://www.expert-sleepers.co.uk/distingNT.html
+sources:
+  - https://altstrument.org/devices/expert-sleepers-disting-nt

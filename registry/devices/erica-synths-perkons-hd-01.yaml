@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMC29M6M5SSES6XH4F5
+slug: erica-synths-perkons-hd-01
+name: Erica Synths Pērkons HD-01
+manufacturer: erica-synths
+links:
+  homepage: https://www.ericasynths.lv/perkons-hd-01-black-2520/
+sources:
+  - https://altstrument.org/devices/erica-synths-perkons-hd-01

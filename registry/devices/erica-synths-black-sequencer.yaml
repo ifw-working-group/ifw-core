@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM9TPJHYH9J1QPVRHV7
+slug: erica-synths-black-sequencer
+name: Erica Synths Black Sequencer
+manufacturer: erica-synths
+form_factor: eurorack
+links:
+  homepage: https://www.ericasynths.lv/black-sequencer-546/
+sources:
+  - https://altstrument.org/devices/erica-synths-black-sequencer

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW2BPMK2XZA74NX11MF
+slug: roland-mt-32
+name: Roland MT-32
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
+sources:
+  - https://altstrument.org/devices/roland-mt-32

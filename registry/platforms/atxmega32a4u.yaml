@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF6FSTC1P1B6P04WEJW
+slug: atxmega32a4u
+name: ATxmega32A4U
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://altstrument.org/devices/mutable-instruments-edges

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWA70AR61QHE9CQDPAS
+slug: roland-sp-404-mkii
+name: Roland SP-404MKII
+manufacturer: roland
+variant_of: roland-sp-404
+links:
+  homepage: https://www.roland.com/global/products/sp-404mk2/
+sources:
+  - https://altstrument.org/devices/roland-sp-404-mkii

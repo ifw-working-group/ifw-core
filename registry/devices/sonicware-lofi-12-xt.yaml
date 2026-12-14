@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXQDBDXV07MBGCKGFCH
+slug: sonicware-lofi-12-xt
+name: Sonicware Lofi-12 XT
+manufacturer: sonicware
+links:
+  homepage: https://sonicware.jp/pages/lofi12xt
+sources:
+  - https://altstrument.org/devices/sonicware-lofi-12-xt

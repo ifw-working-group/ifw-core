@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATR8S231N9J4YQRDRF5
+slug: ornament-and-crime
+name: Ornament & Crime (o_C, uO_C, ORN8)
+manufacturer: ornament-and-crime-open-hardware
+form_factor: eurorack
+links:
+  homepage: https://ornament-and-cri.me/
+sources:
+  - https://altstrument.org/devices/ornament-and-crime

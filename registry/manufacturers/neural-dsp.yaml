@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACEXGG2PB7J13DTGFJJ
+slug: neural-dsp
+name: Neural DSP
+links:
+  homepage: https://neuraldsp.com/
+sources:
+  - https://altstrument.org/manufacturers/neural-dsp

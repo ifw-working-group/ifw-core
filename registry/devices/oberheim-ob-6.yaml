@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATQ7HGFF0YHZEFFBRR9
+slug: oberheim-ob-6
+name: Oberheim OB-6
+manufacturer: oberheim
+links:
+  homepage: https://sequential.com/product/ob-6/
+sources:
+  - https://altstrument.org/devices/oberheim-ob-6

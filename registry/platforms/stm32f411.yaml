@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEKW5XA3B6NRG6CS9X3
+slug: stm32f411
+name: STM32F411
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/axs-instruments-dclk
+  - https://altstrument.org/devices/axs-instruments-mc8p-mkii

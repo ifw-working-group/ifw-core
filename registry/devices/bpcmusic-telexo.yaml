@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJP8GX2K6VEN6THQCQD
+slug: bpcmusic-telexo
+name: bpcmusic TELEXo (TXo)
+manufacturer: brendon-cassidy-bpcmusic
+form_factor: eurorack
+aliases:
+  - bpcmusic-txo
+links:
+  homepage: https://github.com/bpcmusic/telex
+sources:
+  - https://altstrument.org/devices/bpcmusic-telex

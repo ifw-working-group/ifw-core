@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD8VHXXMG2M2ZEPAVS4
+slug: super-synthesis
+name: Super Synthesis
+links:
+  homepage: https://www.supersynthesis.com/
+sources:
+  - https://altstrument.org/manufacturers/super-synthesis

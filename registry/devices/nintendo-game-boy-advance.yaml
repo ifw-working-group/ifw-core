@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT69B8MF2VHNGBVANS3
+slug: nintendo-game-boy-advance
+name: Nintendo Game Boy Advance
+manufacturer: nintendo
+sources:
+  - https://altstrument.org/devices/nintendo-game-boy-advance

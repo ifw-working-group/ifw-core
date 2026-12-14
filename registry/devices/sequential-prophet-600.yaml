@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWTSB5MWRGKH8XY29SR
+slug: sequential-prophet-600
+name: Sequential Circuits Prophet-600
+manufacturer: sequential-circuits
+sources:
+  - https://altstrument.org/devices/sequential-prophet-600

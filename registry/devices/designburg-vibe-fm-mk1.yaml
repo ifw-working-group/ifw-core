@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKET3HC4CTW1DNQVS8W
+slug: designburg-vibe-fm-mk1
+name: Designburg VIBE FM Mk1
+manufacturer: designburg
+links:
+  homepage: https://thefirmwarehub.com/vibe/
+sources:
+  - https://altstrument.org/devices/designburg-vibe-fm-mk1

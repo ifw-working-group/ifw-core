@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXNHYQGHATAVQC77S2X
+slug: sonicware-liven-texture-lab
+name: Sonicware LIVEN Texture Lab
+manufacturer: sonicware
+links:
+  homepage: https://sonicware.jp/pages/liven-texturelab
+sources:
+  - https://altstrument.org/devices/sonicware-liven-texture-lab

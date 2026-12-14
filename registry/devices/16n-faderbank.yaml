@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFNBYZ6RSZ3T8GSY1HE
+slug: 16n-faderbank
+name: 16n faderbank
+manufacturer: 16n-faderbank-project
+form_factor: controller
+links:
+  homepage: https://16n-faderbank.github.io/
+sources:
+  - https://altstrument.org/devices/16n-faderbank

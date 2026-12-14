@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGJNJDVGYAKVHAA46HX
+slug: akai-mpk-mini
+name: Akai Professional MPK mini
+manufacturer: akai-professional
+form_factor: controller
+sources:
+  - https://altstrument.org/devices/akai-mpk-mini
+  - https://web.archive.org/web/20170709155223/http://akaipro.com:80/product/mpkmini

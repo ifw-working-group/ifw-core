@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC75XNYGHFKGSN7DQ13
+slug: modal-electronics
+name: Modal Electronics
+links:
+  homepage: https://modalelectronics.com/
+sources:
+  - https://altstrument.org/manufacturers/modal-electronics

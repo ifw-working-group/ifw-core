@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASVWPRXN3NXJ5XZMJ7C
+slug: mutable-instruments-streams
+name: Mutable Instruments Streams
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/streams/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-streams

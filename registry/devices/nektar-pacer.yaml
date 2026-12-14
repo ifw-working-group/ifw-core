@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT13PTCK86QHHT20D4A
+slug: nektar-pacer
+name: Nektar Pacer
+manufacturer: nektar
+form_factor: controller
+sources:
+  - https://altstrument.org/devices/nektar-pacer
+  - https://web.archive.org/web/20190723112243/https://nektartech.com/pacer-midi-daw-footswitch-controller/

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKWG2KVCBGCEZDF5977
+slug: elektron-digitone-keys
+name: Elektron Digitone Keys
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/explore/digitone
+sources:
+  - https://altstrument.org/devices/elektron-digitone

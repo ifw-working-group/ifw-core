@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAABDG05F0QHJ5F0BRPK
+slug: alesis
+name: Alesis
+links:
+  homepage: https://www.alesis.com/
+sources:
+  - https://altstrument.org/manufacturers/alesis

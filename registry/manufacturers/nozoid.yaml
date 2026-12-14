@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE23G6SB2DC4SHCF16X
+slug: nozoid
+name: nozoid
+links:
+  homepage: https://nozoid.com/
+sources:
+  - https://altstrument.org/manufacturers/nozoid

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATB5E61QFE800049E5K
+slug: novation-bass-station-ii
+name: Novation Bass Station II
+manufacturer: novation
+links:
+  homepage: https://novationmusic.com/products/bass-station-ii
+sources:
+  - https://altstrument.org/devices/novation-bass-station-ii

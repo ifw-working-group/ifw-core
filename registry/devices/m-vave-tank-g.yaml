@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR2V7EKMDSEWFQD0JWH
+slug: m-vave-tank-g
+name: M-VAVE Tank-G
+manufacturer: m-vave
+form_factor: pedal
+links:
+  homepage: https://www.m-vave.com/product.html?id=tank-g
+sources:
+  - https://altstrument.org/devices/m-vave-tank-g

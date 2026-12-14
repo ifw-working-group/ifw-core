@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKQAYVMJAXVY8GKYVHB
+slug: elektron-analog-rytm
+name: Elektron Analog Rytm
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/explore/analog-rytm-mkii
+sources:
+  - https://altstrument.org/devices/elektron-analog-rytm

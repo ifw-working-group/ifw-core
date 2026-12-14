@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW1FTDH0PHAYFSZCRTB
+slug: roland-mks-70
+name: Roland MKS-70 Super JX
+manufacturer: roland
+sources:
+  - https://altstrument.org/devices/roland-mks-70

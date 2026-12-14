@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATC3XBP0ERJKGP7CXTE
+slug: novation-circuit
+name: Novation Circuit
+manufacturer: novation
+links:
+  homepage: https://novationmusic.com/circuit/circuit
+sources:
+  - https://altstrument.org/devices/novation-circuit

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASD5GRVSXT1AJ8CD1BX
+slug: mowry-stringed-instruments-warbl2
+name: Mowry Stringed Instruments WARBL2
+manufacturer: mowry-stringed-instruments
+variant_of: mowry-stringed-instruments-warbl
+platform: nrf52840
+links:
+  homepage: https://warbl.xyz/
+sources:
+  - https://altstrument.org/devices/mowry-stringed-instruments-warbl

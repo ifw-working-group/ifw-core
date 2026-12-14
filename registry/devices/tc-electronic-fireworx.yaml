@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYGG0W0XMWSJRYCKFJM
+slug: tc-electronic-fireworx
+name: TC Electronic FireworX
+manufacturer: tc-electronic
+sources:
+  - https://altstrument.org/devices/tc-electronic-fireworx
+  - https://web.archive.org/web/20151222085736/http://www.tcelectronic.com/fireworx/

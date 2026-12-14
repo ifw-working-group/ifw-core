@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHJGM9XR1J0B31CGHX3
+slug: atov-faderpunk
+name: ATOV Faderpunk
+manufacturer: atov
+form_factor: eurorack
+platform: rp2350
+links:
+  homepage: https://atov.de/products/faderpunk
+sources:
+  - https://altstrument.org/devices/atov-faderpunk

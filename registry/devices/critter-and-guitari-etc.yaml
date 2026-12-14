@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK4RVWDKQHSZRZJX83W
+slug: critter-and-guitari-etc
+name: Critter & Guitari ETC (ETC Television Center)
+manufacturer: critter-and-guitari
+links:
+  homepage: https://github.com/critterandguitari/ETC_Manual
+sources:
+  - https://altstrument.org/devices/critter-and-guitari-etc

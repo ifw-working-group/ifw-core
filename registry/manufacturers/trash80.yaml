@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE5X37VFHBXD7EDEQET
+slug: trash80
+name: trash80
+links:
+  homepage: https://github.com/trash80
+sources:
+  - https://altstrument.org/manufacturers/trash80

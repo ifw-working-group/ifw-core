@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD644ED406K1YK47H2R
+slug: sony
+name: Sony
+links:
+  homepage: https://www.sony.com/
+sources:
+  - https://altstrument.org/manufacturers/sony

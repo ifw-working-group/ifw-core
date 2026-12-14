@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANT2KYFH07YB2KTVMXB
+slug: korg-volca-sample-2
+name: Korg volca sample2
+manufacturer: korg
+variant_of: korg-volca-sample
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_sample2/
+sources:
+  - https://altstrument.org/devices/korg-volca-sample-2

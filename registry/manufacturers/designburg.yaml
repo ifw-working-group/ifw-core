@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB1ZJA0A2D1R76DFNCN
+slug: designburg
+name: Designburg
+links:
+  homepage: https://designburg.net/
+sources:
+  - https://altstrument.org/manufacturers/designburg

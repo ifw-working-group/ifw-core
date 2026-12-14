@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB213YGT18ZAMHJGXPY
+slug: detroit-underground
+name: Detroit Underground
+links:
+  homepage: https://modulargrid.net/e/vendors/view/367
+sources:
+  - https://altstrument.org/manufacturers/detroit-underground

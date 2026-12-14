@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP855HAMPK1ZHD2MMBH
+slug: line-6-helix-stadium-xl
+name: Line 6 Helix Stadium XL
+manufacturer: line-6
+form_factor: pedal
+variant_of: line-6-helix-stadium
+links:
+  homepage: https://line6.com/helix-stadium/
+sources:
+  - https://altstrument.org/devices/line-6-helix-stadium

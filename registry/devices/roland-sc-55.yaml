@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW66T46HNS21P7B3S00
+slug: roland-sc-55
+name: Roland Sound Canvas SC-55
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/roland-50th-anniversary/1990s/
+sources:
+  - https://altstrument.org/devices/roland-sc-55

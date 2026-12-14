@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWVPXXA0RFDEKM3JXZG
+slug: sequential-prophet-5-rev4
+name: Sequential Prophet-5 Rev4
+manufacturer: sequential-circuits
+links:
+  homepage: https://sequential.com/prophet-5-10/
+sources:
+  - https://altstrument.org/devices/sequential-prophet-rev4

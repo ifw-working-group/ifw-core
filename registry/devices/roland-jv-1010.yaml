@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVWG42KHEW06AJR20TT
+slug: roland-jv-1010
+name: Roland JV-1010
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/jv-1010/
+sources:
+  - https://altstrument.org/devices/roland-jv-1010

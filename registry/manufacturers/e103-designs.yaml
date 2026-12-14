@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB6EKSJG7GQ92JEF1FH
+slug: e103-designs
+name: E103-designs
+links:
+  homepage: https://github.com/E103-designs
+sources:
+  - https://altstrument.org/manufacturers/e103-designs

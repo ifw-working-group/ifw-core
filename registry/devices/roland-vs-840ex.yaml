@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWKA3AZWRAMV8JWE35R
+slug: roland-vs-840ex
+name: Roland VS-840EX
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/vs-840ex/
+sources:
+  - https://altstrument.org/devices/roland-vs-840ex

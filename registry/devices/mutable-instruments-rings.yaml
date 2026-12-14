@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASSJX4PYNWZQX2YW1GN
+slug: mutable-instruments-rings
+name: Mutable Instruments Rings
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-rings

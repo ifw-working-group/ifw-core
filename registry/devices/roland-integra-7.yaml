@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVRFNGCQ8PWNG8XTGNF
+slug: roland-integra-7
+name: Roland INTEGRA-7
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/integra-7/
+sources:
+  - https://altstrument.org/devices/roland-integra-7

@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD75PGVVMGTE7SPRBZ5
+slug: south-signal-lab
+name: South Signal Lab
+sources:
+  - https://altstrument.org/devices/south-signal-lab-clock

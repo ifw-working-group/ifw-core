@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHPX1SFCEEGB6XSPP9W
+slug: axs-instruments-dclk
+name: .axs instruments DCLK
+manufacturer: axs-instruments
+platform: stm32f411
+sources:
+  - https://altstrument.org/devices/axs-instruments-dclk

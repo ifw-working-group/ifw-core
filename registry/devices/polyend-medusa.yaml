@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV4R53NYY699RXQYVP2
+slug: polyend-medusa
+name: Polyend Medusa
+manufacturer: polyend
+links:
+  homepage: https://polyend.com/legacy/medusa/
+sources:
+  - https://altstrument.org/devices/polyend-medusa

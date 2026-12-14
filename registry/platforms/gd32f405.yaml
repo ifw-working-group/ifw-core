@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFC6W22SR9YW535HXP0
+slug: gd32f405
+name: GD32F405
+kind: soc
+manufacturer: gigadevice
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/behringer-bcr32
+  - https://altstrument.org/devices/oxi-instruments-e16

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZWFPRS3X0MZ5ZQAG3J
+slug: yamaha-reface-dx
+name: Yamaha reface DX
+manufacturer: yamaha
+links:
+  homepage: https://usa.yamaha.com/products/music_production/synthesizers/reface/reface_dx.html
+sources:
+  - https://altstrument.org/devices/yamaha-reface-dx

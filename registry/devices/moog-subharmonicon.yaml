@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASBZPP61FRFWAJRJKCM
+slug: moog-subharmonicon
+name: Moog Music Subharmonicon
+manufacturer: moog-music
+links:
+  homepage: https://www.moogmusic.com/synthesizers/subharmonicon/
+sources:
+  - https://altstrument.org/devices/moog-subharmonicon

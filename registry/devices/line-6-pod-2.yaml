@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPH14ZE7DDJS8FPEAV5
+slug: line-6-pod-2
+name: Line 6 POD 2.0
+manufacturer: line-6
+form_factor: pedal
+variant_of: line-6-pod
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://altstrument.org/devices/line-6-pod-classic

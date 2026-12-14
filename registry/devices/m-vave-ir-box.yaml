@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQSAR0K27E90ZM6EAWG
+slug: m-vave-ir-box
+name: M-VAVE IR Box
+manufacturer: m-vave
+form_factor: pedal
+links:
+  homepage: https://www.cuvave.com/product?id=ir-box
+sources:
+  - https://altstrument.org/devices/m-vave-ir-box

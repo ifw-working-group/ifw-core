@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAERT6A5TNAEKXKC5WWR
+slug: stm32g0b1
+name: STM32G0B1
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m0plus
+sources:
+  - https://altstrument.org/devices/arturia-minilab-3

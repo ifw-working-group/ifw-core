@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWDXDGS8G9NAEBGYCMS
+slug: roland-spd-sx-pro
+name: Roland SPD-SX PRO
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/spd-sx_pro/
+sources:
+  - https://altstrument.org/devices/roland-spd-sx-pro

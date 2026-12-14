@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWM6CYF8BXG9ZKBB57E
+slug: rossum-electro-music-assimil8or
+name: Rossum Electro-Music Assimil8or
+manufacturer: rossum-electro-music
+form_factor: eurorack
+links:
+  homepage: https://www.rossum-electro.com/products/assimil8or
+sources:
+  - https://altstrument.org/devices/rossum-electro-music-assimil8or

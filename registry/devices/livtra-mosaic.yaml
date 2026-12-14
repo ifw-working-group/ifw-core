@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQFDSA7BEXMZ9DPFZ48
+slug: livtra-mosaic
+name: Livtra Mosaic
+manufacturer: livtra
+form_factor: pedal
+links:
+  homepage: https://livtramusic.com/products/mosaic
+sources:
+  - https://altstrument.org/devices/livtra-mosaic

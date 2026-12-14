@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASMP7S0TMDNJ26YA52Y
+slug: mutable-instruments-frames
+name: Mutable Instruments Frames
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-frames

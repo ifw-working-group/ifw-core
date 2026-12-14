@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWXWTETNFSJJ17RSNJD
+slug: sequential-prophet-x
+name: Sequential Circuits Prophet X
+manufacturer: sequential-circuits
+links:
+  homepage: https://sequential.com/product/prophet-x/
+sources:
+  - https://altstrument.org/devices/sequential-prophet-x

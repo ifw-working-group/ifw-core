@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH0PJCK8TF63BH3ED5N
+slug: alphatheta-cdj-3000
+name: AlphaTheta CDJ-3000
+manufacturer: alphatheta
+links:
+  homepage: https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-3000/
+sources:
+  - https://altstrument.org/devices/alphatheta-cdj-3000

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM16GAK895D216JZ9W3
+slug: elektron-monomachine
+name: Elektron Monomachine SFX-6
+manufacturer: elektron
+aliases:
+  - elektron-monomachine-sfx-6
+links:
+  homepage: https://www.elektron.se/support-downloads/monomachine
+sources:
+  - https://altstrument.org/devices/elektron-monomachine

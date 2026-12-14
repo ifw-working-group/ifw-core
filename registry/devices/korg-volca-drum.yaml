@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANNQQ0G1G9ASE25ECS8
+slug: korg-volca-drum
+name: Korg volca drum
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_drum/
+sources:
+  - https://altstrument.org/devices/korg-volca-drum

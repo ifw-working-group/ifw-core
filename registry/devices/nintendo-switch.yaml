@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT8E3MTGC3BJ4GBTRZY
+slug: nintendo-switch
+name: Nintendo Switch
+manufacturer: nintendo
+links:
+  homepage: https://www.nintendo.com/us/switch/
+sources:
+  - https://altstrument.org/devices/nintendo-switch

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHDWN3GXXHYV5J9VC3R
+slug: arturia-microfreak
+name: Arturia MicroFreak
+manufacturer: arturia
+links:
+  homepage: https://www.arturia.com/products/hardware-synths/microfreak/overview
+sources:
+  - https://altstrument.org/devices/arturia-microfreak

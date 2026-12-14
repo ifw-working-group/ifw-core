@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATADS2MMTV9FB2QPF43
+slug: noise-engineering-legio
+name: Noise Engineering Legio
+manufacturer: noise-engineering
+form_factor: eurorack
+platform: daisy-seed
+links:
+  homepage: https://noiseengineering.us/pages/world-of-legio
+sources:
+  - https://altstrument.org/devices/noise-engineering-legio

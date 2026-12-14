@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQNT0FTBKGGE93YGWCW
+slug: m-vave-chocolate-plus
+name: M-VAVE Chocolate Plus
+manufacturer: m-vave
+form_factor: controller
+variant_of: m-vave-chocolate
+links:
+  homepage: https://www.cuvave.com/product?id=chocolate-plus
+sources:
+  - https://altstrument.org/devices/m-vave-chocolate

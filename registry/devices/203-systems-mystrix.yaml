@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFRES7E2149QQM3DDFM
+slug: 203-systems-mystrix
+name: 203 Systems Mystrix
+manufacturer: 203-systems
+form_factor: controller
+platform: esp32-s3
+links:
+  homepage: https://203.io/products/mystrix
+sources:
+  - https://altstrument.org/devices/203-systems-mystrix

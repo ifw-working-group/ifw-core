@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAADXYY68KAC1X472BVZ
+slug: alphatheta
+name: AlphaTheta
+links:
+  homepage: https://alphatheta.com
+sources:
+  - https://altstrument.org/manufacturers/alphatheta

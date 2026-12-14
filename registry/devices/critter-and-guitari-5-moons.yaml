@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK34VK1DY7RWVZTAME2
+slug: critter-and-guitari-5-moons
+name: Critter & Guitari 5 Moons
+manufacturer: critter-and-guitari
+links:
+  homepage: https://www.critterandguitari.com/pages/museum
+sources:
+  - https://altstrument.org/devices/critter-and-guitari-5-moons

@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ1SQ4ZXRGD55KTNV3K
+slug: trimui-brick
+name: TrimUI Brick
+manufacturer: trimui
+sources:
+  - https://altstrument.org/devices/trimui-brick

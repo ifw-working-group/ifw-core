@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM81D6QSKFFHQX9AMW4
+slug: ensoniq-mirage
+name: Ensoniq Mirage
+manufacturer: ensoniq
+sources:
+  - https://altstrument.org/devices/ensoniq-mirage

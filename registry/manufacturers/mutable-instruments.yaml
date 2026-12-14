@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACBQKYGFNRNAA0P4KPJ
+slug: mutable-instruments
+name: Mutable Instruments
+links:
+  homepage: https://mutable-instruments.net/
+sources:
+  - https://altstrument.org/manufacturers/mutable-instruments

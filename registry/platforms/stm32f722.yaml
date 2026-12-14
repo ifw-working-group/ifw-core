@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEP32FZQ2V0WZE35557
+slug: stm32f722
+name: STM32F722
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://altstrument.org/devices/monome-crow

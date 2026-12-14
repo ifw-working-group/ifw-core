@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFGV4F5BGMR23WTPHQT
+slug: spin-fv-1
+name: Spin Semiconductor FV-1
+kind: soc
+manufacturer: spin-semiconductor
+aliases:
+  - fv-1
+notes: An audio DSP that runs programs from an external EEPROM. Used in many guitar pedals and DIY effect boards.
+sources:
+  - https://altstrument.org/devices/audiofab-easy-spin
+  - https://altstrument.org/devices/spin-fv-1

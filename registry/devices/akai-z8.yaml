@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGVD39RQMVP5Z9JGS0N
+slug: akai-z8
+name: Akai Z8
+manufacturer: akai-professional
+sources:
+  - https://altstrument.org/devices/akai-z4-z8
+  - https://web.archive.org/web/20170618073644/http://www.akaipro.com/product/z8

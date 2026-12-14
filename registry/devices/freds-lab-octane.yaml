@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMN163QJ99WR2YDJMJ0
+slug: freds-lab-octane
+name: Fred's Lab Octane
+manufacturer: fred-s-lab
+links:
+  homepage: https://www.fredslab.net/en/octane-hub.php
+sources:
+  - https://altstrument.org/devices/freds-lab-octane

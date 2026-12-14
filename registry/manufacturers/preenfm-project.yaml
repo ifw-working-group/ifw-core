@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE3AYBHHBWNR1XZ00RG
+slug: preenfm-project
+name: preenfm project
+links:
+  homepage: https://ixox.fr/preenfm2/
+sources:
+  - https://altstrument.org/manufacturers/preenfm-project

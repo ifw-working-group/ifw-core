@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAK2KQF59EQZBENEN93
+slug: befaco-rebel-technology
+name: Befaco / Rebel Technology
+links:
+  homepage: https://www.befaco.org/
+sources:
+  - https://altstrument.org/manufacturers/befaco-rebel-technology

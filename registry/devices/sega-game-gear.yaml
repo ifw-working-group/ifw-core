@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWQP5DH2D8M5E37HT36
+slug: sega-game-gear
+name: Sega Game Gear
+manufacturer: sega
+links:
+  homepage: https://en.wikipedia.org/wiki/Master_System
+sources:
+  - https://altstrument.org/devices/sega-master-system-game-gear

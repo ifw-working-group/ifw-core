@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ4JDCEJYS5SS0SJ9GT
+slug: ultra-palace-m0ss-309
+name: Ultra Palace M0SS-309
+manufacturer: ultra-palace
+links:
+  homepage: https://www.ultrapalace.com/product-page/m0ss-309
+sources:
+  - https://altstrument.org/devices/ultra-palace-m0ss-309

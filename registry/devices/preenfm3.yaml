@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVB6M0DHX26Y7QJH9W5
+slug: preenfm3
+name: preenFM3
+manufacturer: preenfm-project
+platform: stm32h753
+links:
+  homepage: https://ixox.fr/preenfm2/
+sources:
+  - https://altstrument.org/devices/preenfm3

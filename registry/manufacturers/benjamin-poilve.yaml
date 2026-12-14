@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAP4RB9ZZ42A7GVE8GN
+slug: benjamin-poilve
+name: Benjamin Poilvé
+links:
+  homepage: https://minichord.com/
+sources:
+  - https://altstrument.org/manufacturers/benjamin-poilve

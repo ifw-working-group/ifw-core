@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR58F29A8BH5KMSB8R2
+slug: m5stack-tab5
+name: M5Stack Tab5
+manufacturer: m5stack
+platform: esp32-p4
+links:
+  homepage: https://docs.m5stack.com/en/core/Tab5
+sources:
+  - https://altstrument.org/devices/m5stack-tab5

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAYP8CQQNQ21T0RC248
+slug: clavia
+name: Clavia
+links:
+  homepage: https://www.nordkeyboards.com/
+sources:
+  - https://altstrument.org/manufacturers/clavia

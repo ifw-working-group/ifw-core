@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD19S0XZPG229TBFXCK
+slug: shore-pine-sound-systems
+name: Shore Pine Sound Systems
+links:
+  homepage: https://github.com/shorepine
+sources:
+  - https://altstrument.org/manufacturers/shore-pine-sound-systems

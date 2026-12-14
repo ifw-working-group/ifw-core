@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX2Y9152JBS1GZA02WY
+slug: shore-pine-sound-systems-tulip-cc
+name: Shore Pine Sound Systems Tulip CC
+manufacturer: shore-pine-sound-systems
+platform: esp32-s3
+links:
+  homepage: https://tulip.computer/
+sources:
+  - https://altstrument.org/devices/shore-pine-sound-systems-tulip-cc

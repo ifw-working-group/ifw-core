@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV87CB7CZ3XZP0B19XT
+slug: polyend-tracker
+name: Polyend Tracker
+manufacturer: polyend
+links:
+  homepage: https://polyend.com/tracker/
+sources:
+  - https://altstrument.org/devices/polyend-tracker

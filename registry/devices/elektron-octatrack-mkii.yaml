@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM48787XSTKR19T5SH6
+slug: elektron-octatrack-mkii
+name: Elektron Octatrack MKII
+manufacturer: elektron
+variant_of: elektron-octatrack
+links:
+  homepage: https://www.elektron.se/explore/octatrack-mkii
+sources:
+  - https://altstrument.org/devices/elektron-octatrack

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF295QH3KDXXE6Q1GB0
+slug: atmega4809
+name: ATmega4809
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://altstrument.org/devices/mystic-circuits-idum

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATXGSRWE2N02W5FENWQ
+slug: panic-playdate
+name: Panic Playdate
+manufacturer: panic
+links:
+  homepage: https://play.date/
+sources:
+  - https://altstrument.org/devices/panic-playdate

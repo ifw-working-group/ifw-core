@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZEH9D595VJP3FB6DK3
+slug: waldorf-microwave-ii
+name: Waldorf Microwave II
+manufacturer: waldorf
+links:
+  homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
+sources:
+  - https://altstrument.org/devices/waldorf-microwave-xt

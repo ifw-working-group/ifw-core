@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS9H1FDW7RE8MWBW38Z
+slug: moog-matriarch
+name: Moog Music Matriarch
+manufacturer: moog-music
+links:
+  homepage: https://www.moogmusic.com/downloads/?product=Matriarch&type=Firmware+Update
+sources:
+  - https://altstrument.org/devices/moog-matriarch

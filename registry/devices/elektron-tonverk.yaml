@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM6324BD8J9CRCZN9RX
+slug: elektron-tonverk
+name: Elektron Tonverk
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/explore/tonverk
+sources:
+  - https://altstrument.org/devices/elektron-tonverk

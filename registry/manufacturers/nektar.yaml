@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACDHKBJBC0P7JYGTZKT
+slug: nektar
+name: Nektar
+links:
+  homepage: https://nektartech.com/
+sources:
+  - https://altstrument.org/manufacturers/nektar

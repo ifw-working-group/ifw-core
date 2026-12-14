@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYP12K0WVA6ZPTHYMDZ
+slug: teenage-engineering-op-xy
+name: Teenage Engineering OP-XY
+manufacturer: teenage-engineering
+links:
+  homepage: https://teenage.engineering/products/op-xy
+sources:
+  - https://altstrument.org/devices/teenage-engineering-op-xy

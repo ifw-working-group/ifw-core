@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARZGWKW2QECAED6X92Z
+slug: monome-crow
+name: monome / Whimsical Raps crow
+manufacturer: monome-whimsical-raps
+form_factor: eurorack
+platform: stm32f722
+links:
+  homepage: https://monome.org/docs/crow/
+sources:
+  - https://altstrument.org/devices/monome-crow

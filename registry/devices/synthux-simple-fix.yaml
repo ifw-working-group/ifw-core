@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYCN2RA5DKVBV2V1VCZ
+slug: synthux-simple-fix
+name: Synthux Academy Simple Fix
+manufacturer: synthux-academy
+platform: daisy-seed
+links:
+  homepage: https://synthux.academy/store/kit-simple-fix
+sources:
+  - https://altstrument.org/devices/synthux-simple-fix

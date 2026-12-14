@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAA3MP2MH0DXGRV3ASE3
+slug: 16n-faderbank-project
+name: 16n faderbank project
+links:
+  homepage: https://16n-faderbank.github.io/
+sources:
+  - https://altstrument.org/manufacturers/16n-faderbank-project

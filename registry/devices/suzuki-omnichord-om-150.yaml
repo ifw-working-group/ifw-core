@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAY4S2X3R0PZZ8SEQ7H4
+slug: suzuki-omnichord-om-150
+name: Suzuki Omnichord OM-150
+manufacturer: suzuki
+links:
+  homepage: https://www.suzuki-music.co.jp/special/omnichord_om-108/en/
+sources:
+  - https://altstrument.org/devices/suzuki-omnichord

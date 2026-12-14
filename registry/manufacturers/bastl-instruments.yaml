@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAJA3EPTNQNKTMNGNEZ
+slug: bastl-instruments
+name: Bastl Instruments
+links:
+  homepage: https://bastl-instruments.com/
+sources:
+  - https://altstrument.org/manufacturers/bastl-instruments

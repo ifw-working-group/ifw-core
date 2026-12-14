@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAST7DKNXXV95YK00N3Q
+slug: mutable-instruments-stages
+name: Mutable Instruments Stages
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-stages

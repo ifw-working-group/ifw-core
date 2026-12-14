@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJKVGY37CBAAGFRGPSH
+slug: benjamin-poilve-minichord
+name: Benjamin Poilvé minichord
+manufacturer: benjamin-poilve
+platform: teensy-4-0
+links:
+  homepage: https://minichord.com/
+sources:
+  - https://altstrument.org/devices/benjamin-poilve-minichord

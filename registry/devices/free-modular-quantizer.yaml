@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMPVGAWCQ2DXW1SK7RW
+slug: free-modular-quantizer
+name: Free Modular Quantizer
+manufacturer: free-modular
+form_factor: eurorack
+platform: atmega328p
+links:
+  homepage: https://freemodular.org/modules/Quantizer/
+sources:
+  - https://altstrument.org/devices/free-modular-quantizer

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANMMGVAAEHACRNNN7BB
+slug: korg-volca-beats
+name: Korg volca beats
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_beats/
+sources:
+  - https://altstrument.org/devices/korg-volca-beats

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXS0F91AXHJP2P216RS
+slug: sonulab-stompstation-pro
+name: Sonulab StompStation PRO
+manufacturer: sonulab
+form_factor: pedal
+links:
+  homepage: https://sonulab.com/stompstationpro/
+sources:
+  - https://altstrument.org/devices/sonulab-stompstation-pro

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYQAPV2Q1FHTPM3WQVA
+slug: teenage-engineering-op-z
+name: Teenage Engineering OP-Z
+manufacturer: teenage-engineering
+links:
+  homepage: https://teenage.engineering/products/op-z
+sources:
+  - https://altstrument.org/devices/teenage-engineering-op-z

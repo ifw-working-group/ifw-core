@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQT5X9B74EVSP6JK44M
+slug: m-vave-mk-300
+name: M-VAVE MK-300
+manufacturer: m-vave
+form_factor: pedal
+links:
+  homepage: https://www.m-vave.com/product.html?id=mk-300
+sources:
+  - https://altstrument.org/devices/m-vave-mk-300

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFAY0X7Z01JGPY76JXN
+slug: mk20dx256
+name: NXP Kinetis MK20DX256
+kind: soc
+manufacturer: nxp
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/polyend-preset

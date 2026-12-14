@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE8948CD6EYX3JGATRX
+slug: xiphonics
+name: xiphonics
+links:
+  homepage: https://xiphonics.com/
+sources:
+  - https://altstrument.org/manufacturers/xiphonics

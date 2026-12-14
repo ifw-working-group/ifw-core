@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADCJGVNA7FFEGVWY9G1
+slug: tc-electronic
+name: TC Electronic
+links:
+  homepage: https://www.tcelectronic.com/
+sources:
+  - https://altstrument.org/manufacturers/tc-electronic

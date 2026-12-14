@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFFYCT3W6VNE4VWV2T4
+slug: rza1l
+name: Renesas RZ/A1L
+kind: soc
+manufacturer: renesas
+arch: cortex-a9
+aliases:
+  - rz-a1l
+sources:
+  - https://altstrument.org/devices/synthstrom-deluge

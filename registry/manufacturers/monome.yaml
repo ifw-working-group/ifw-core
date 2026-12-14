@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE0RTS1SPXTFJ5JV5Z4
+slug: monome
+name: monome
+links:
+  homepage: https://monome.org/
+sources:
+  - https://altstrument.org/manufacturers/monome

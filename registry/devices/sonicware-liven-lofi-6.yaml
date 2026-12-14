@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXKZQ3Z1SF15FW9ZA6C
+slug: sonicware-liven-lofi-6
+name: Sonicware LIVEN Lofi-6
+manufacturer: sonicware
+sources:
+  - https://altstrument.org/devices/sonicware-liven-lofi-6

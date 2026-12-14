@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEHC5RKVNF41ZZ5MBQC
+slug: stm32f401
+name: STM32F401
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/korg-minilogue-xd
+  - https://altstrument.org/devices/korg-prologue

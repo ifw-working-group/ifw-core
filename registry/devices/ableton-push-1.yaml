@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFYCRZXEPP3PESD2HSG
+slug: ableton-push-1
+name: Ableton Push 1
+manufacturer: ableton
+form_factor: controller
+sources:
+  - https://altstrument.org/devices/ableton-push-1
+  - https://web.archive.org/web/20150104195551/https://www.ableton.com/en/push/

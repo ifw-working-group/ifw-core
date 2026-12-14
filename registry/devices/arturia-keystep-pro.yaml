@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHA44QC541HDS1R1KYK
+slug: arturia-keystep-pro
+name: Arturia KeyStep Pro
+manufacturer: arturia
+form_factor: controller
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/keystep-pro/overview
+sources:
+  - https://altstrument.org/devices/arturia-keystep-pro

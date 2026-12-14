@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXP3T8DPG5KB39CVMB9
+slug: sonicware-liven-xfm
+name: Sonicware LIVEN XFM
+manufacturer: sonicware
+links:
+  homepage: https://sonicware.jp/pages/liven-xfm
+sources:
+  - https://altstrument.org/devices/sonicware-liven-xfm

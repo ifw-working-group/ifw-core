@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMKAF4MVNPFNZ66F483
+slug: flame-instruments-fire
+name: Flame Instruments FIRE
+manufacturer: flame-instruments
+form_factor: eurorack
+links:
+  homepage: https://www.flame-instruments.de/flame2/instruments_modular.html#fire
+sources:
+  - https://altstrument.org/devices/flame-instruments-fire

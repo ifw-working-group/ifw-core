@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEATQ7DXMQHV1VP4TTQ
+slug: nordic-semiconductor
+name: Nordic Semiconductor
+aliases:
+  - nordic
+country: NO
+links:
+  homepage: https://www.nordicsemi.com/

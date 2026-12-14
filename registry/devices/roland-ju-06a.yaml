@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVFV02639XMGC5TQF32
+slug: roland-ju-06a
+name: Roland JU-06A
+manufacturer: roland
+variant_of: roland-ju-06
+links:
+  homepage: https://www.roland.com/global/categories/boutique/
+sources:
+  - https://altstrument.org/devices/roland-boutique

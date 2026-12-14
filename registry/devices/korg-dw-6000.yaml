@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN2J7NTT4BQV09QR0A8
+slug: korg-dw-6000
+name: Korg DW-6000
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/us/support/download/product/1/316/
+sources:
+  - https://altstrument.org/devices/korg-dw-6000

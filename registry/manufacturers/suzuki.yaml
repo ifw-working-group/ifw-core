@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD9Q3YZEQP0E5M6P0WZ
+slug: suzuki
+name: Suzuki
+links:
+  homepage: https://www.suzuki-music.co.jp/
+sources:
+  - https://altstrument.org/manufacturers/suzuki

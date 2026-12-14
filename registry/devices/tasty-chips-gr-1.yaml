@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYFD0KREXEHKW34GHWD
+slug: tasty-chips-gr-1
+name: Tasty Chips Electronics GR-1
+manufacturer: tasty-chips-electronics
+links:
+  homepage: https://www.tastychips.nl/gr-1-support/
+sources:
+  - https://altstrument.org/devices/tasty-chips-gr-1

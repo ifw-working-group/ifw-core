@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKGC6PH6DY69WJKXMA7
+slug: dirtywave-m8
+name: Dirtywave M8 Headless
+manufacturer: dirtywave
+platform: teensy-4-1
+links:
+  homepage: https://dirtywave.com/products/m8-tracker
+sources:
+  - https://altstrument.org/devices/dirtywave-m8

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWEBEN8A0CRNW5JW8G4
+slug: roland-t-8
+name: Roland T-8
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/t-8/
+sources:
+  - https://altstrument.org/devices/roland-t-8

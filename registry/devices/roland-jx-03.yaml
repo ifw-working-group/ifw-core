@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVHHF7D4PYEWGBC1W9B
+slug: roland-jx-03
+name: Roland JX-03
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/categories/boutique/
+sources:
+  - https://altstrument.org/devices/roland-boutique

@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADPYEZ0DKVATMME2ND9
+slug: wavebox
+name: Wavebox
+sources:
+  - https://altstrument.org/manufacturers/wavebox

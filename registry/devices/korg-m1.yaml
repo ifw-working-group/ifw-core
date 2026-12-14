@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN7B3HQTM1E0DPRJRPS
+slug: korg-m1
+name: Korg M1
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/de/products/synthesizers/m1/
+sources:
+  - https://altstrument.org/devices/korg-m1

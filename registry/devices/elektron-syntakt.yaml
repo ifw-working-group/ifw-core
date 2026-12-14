@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM5ASKX9PGVWYHGCRW9
+slug: elektron-syntakt
+name: Elektron Syntakt
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/explore/syntakt
+sources:
+  - https://altstrument.org/devices/elektron-syntakt

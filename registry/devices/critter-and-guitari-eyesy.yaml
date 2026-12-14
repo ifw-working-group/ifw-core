@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK5BMJHR0JCGEMJFTEQ
+slug: critter-and-guitari-eyesy
+name: Critter & Guitari EYESY
+manufacturer: critter-and-guitari
+links:
+  homepage: https://critterandguitari.github.io/cg-docs/EYESY/ey_os_3/
+sources:
+  - https://altstrument.org/devices/critter-and-guitari-eyesy

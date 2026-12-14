@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZPWQB4R6S0CNXZKVHN
+slug: xiphonics-picotracker-advance
+name: xiphonics picoTracker Advance
+manufacturer: xiphonics
+platform: stm32h743
+links:
+  homepage: https://xiphonics.com/products/picotracker
+sources:
+  - https://altstrument.org/devices/xiphonics-picotracker-advance

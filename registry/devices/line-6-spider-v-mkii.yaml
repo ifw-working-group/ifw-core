@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ6HJZGYYHFM8T31TSP
+slug: line-6-spider-v-mkii
+name: Line 6 Spider V MkII
+manufacturer: line-6
+variant_of: line-6-spider-v
+links:
+  homepage: https://line6.com/spider-v-mkii/
+sources:
+  - https://altstrument.org/devices/line-6-spider-v

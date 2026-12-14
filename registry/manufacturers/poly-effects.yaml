@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACQWWZN7YA6DCT24ZCP
+slug: poly-effects
+name: Poly Effects
+links:
+  homepage: https://www.polyeffects.com/
+sources:
+  - https://altstrument.org/manufacturers/poly-effects

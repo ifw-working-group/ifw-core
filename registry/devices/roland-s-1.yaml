@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW59V2A9KJ4GPZ3RMFB
+slug: roland-s-1
+name: Roland S-1
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/s-1/
+sources:
+  - https://altstrument.org/devices/roland-s-1

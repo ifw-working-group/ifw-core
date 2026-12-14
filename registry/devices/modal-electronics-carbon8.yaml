@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARTRFBM69AXW3X1YQK7
+slug: modal-electronics-carbon8
+name: Modal Electronics Carbon8
+manufacturer: modal-electronics
+links:
+  homepage: https://modalelectronics.com/carbon8/
+sources:
+  - https://altstrument.org/devices/modal-electronics-carbon8

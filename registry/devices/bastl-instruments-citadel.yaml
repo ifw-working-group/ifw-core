@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHTXMANAX7SKX07N6CZ
+slug: bastl-instruments-citadel
+name: Bastl Instruments Citadel
+manufacturer: bastl-instruments
+form_factor: eurorack
+platform: rp2040
+links:
+  homepage: https://bastl-instruments.com/eurorack/modules/citadel-alchemist
+sources:
+  - https://altstrument.org/devices/bastl-instruments-citadel

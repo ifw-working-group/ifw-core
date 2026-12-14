@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJQH52D51T9SQ7F3JB0
+slug: bpcmusic-telexi
+name: bpcmusic TELEXi (TXi)
+manufacturer: brendon-cassidy-bpcmusic
+form_factor: eurorack
+aliases:
+  - bpcmusic-txi
+links:
+  homepage: https://github.com/bpcmusic/telex
+sources:
+  - https://altstrument.org/devices/bpcmusic-telex

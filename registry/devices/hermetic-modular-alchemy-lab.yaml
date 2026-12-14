@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMVV1ZR003W5ER0FHWA
+slug: hermetic-modular-alchemy-lab
+name: Hermetic Modular Alchemy Lab
+manufacturer: hermetic-modular
+form_factor: eurorack
+platform: stm32h750
+links:
+  homepage: https://hermeticmodular.com/modules/alchemy-lab
+sources:
+  - https://altstrument.org/devices/hermetic-modular-alchemy-lab

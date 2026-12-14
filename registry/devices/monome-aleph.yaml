@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARWM8VM12YEGN9HEVFW
+slug: monome-aleph
+name: monome aleph
+manufacturer: monome
+links:
+  homepage: https://monome.org/docs/aleph/
+sources:
+  - https://altstrument.org/devices/monome-aleph

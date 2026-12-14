@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZA0P1NSE7D6CWSHPPS
+slug: vox-vt20x
+name: Vox Valvetronix VT20X
+manufacturer: vox
+links:
+  homepage: https://voxamps.com/de/produkt/vt40x/
+sources:
+  - https://altstrument.org/devices/vox-valvetronix-vtx

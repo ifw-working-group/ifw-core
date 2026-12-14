@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQWNT1QMH3WTKX3616A
+slug: m-vave-smc-mixer
+name: M-VAVE SMC-Mixer
+manufacturer: m-vave
+form_factor: controller
+links:
+  homepage: https://www.m-vave.com/product.html?id=smc-mixer
+sources:
+  - https://altstrument.org/devices/m-vave-smc-mixer

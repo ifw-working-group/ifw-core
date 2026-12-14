@@ -6,6 +6,7 @@ aliases:
   - nts-1-mk2
   - korg-nts-1-mkii
 manufacturer: korg
+platform: stm32h725
 variant_of: korg-nts-1
 form_factor: desktop
 released: 2024
@@ -14,4 +15,5 @@ links:
 sources:
   - https://www.korg.com/us/products/synthesizers/nts_1_mk2/index.php
   - https://github.com/korginc/logue-sdk
+  - https://altstrument.org/devices/korg-nts-1-mkii
 notes: "Not firmware-compatible with the NTS-1: logue SDK units for it are built with SDK 2 for a different platform."

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJN6RVD3FWVT9549G0S
+slug: boss-cube-street-ii
+name: Boss CUBE Street II
+manufacturer: boss
+links:
+  homepage: https://www.boss.info/us/products/cube_street_2/
+sources:
+  - https://altstrument.org/devices/boss-cube-street-ii

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARARSCT6Y73PKVSF9Q7
+slug: meeblip-anode
+name: MeeBlip anode
+manufacturer: meeblip
+platform: atmega32
+links:
+  homepage: https://meeblip.com/collections/all/products/meeblip-anode-synth
+sources:
+  - https://altstrument.org/devices/meeblip-anode

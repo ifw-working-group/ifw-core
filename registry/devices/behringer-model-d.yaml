@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ4HEYVSTJPYWS26S3F
+slug: behringer-model-d
+name: Behringer Model D
+manufacturer: behringer
+links:
+  homepage: https://www.behringer.com/en/products/0718-AAC
+sources:
+  - https://altstrument.org/devices/behringer-model-d

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGQ1H1Z874E18KXGFQB
+slug: akai-s3000
+name: Akai S3000
+manufacturer: akai-professional
+sources:
+  - https://altstrument.org/devices/akai-s3000
+  - https://web.archive.org/web/20000409201939/http://www.akaipro.com:80/products/S3000XL.html

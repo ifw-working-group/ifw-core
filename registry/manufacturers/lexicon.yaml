@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABSEV57K1MGVDZ6QDHX
+slug: lexicon
+name: Lexicon
+links:
+  homepage: https://lexiconpro.com/
+sources:
+  - https://altstrument.org/manufacturers/lexicon

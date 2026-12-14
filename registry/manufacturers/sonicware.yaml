@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD4AQ4RR7PVHQCPKZ1E
+slug: sonicware
+name: Sonicware
+links:
+  homepage: https://sonicware.jp/
+sources:
+  - https://altstrument.org/manufacturers/sonicware

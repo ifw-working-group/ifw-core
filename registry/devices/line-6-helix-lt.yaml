@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP5DN3FQ10NQR9JHKX7
+slug: line-6-helix-lt
+name: Line 6 Helix LT
+manufacturer: line-6
+form_factor: pedal
+links:
+  homepage: https://line6.com/helix/
+sources:
+  - https://altstrument.org/devices/line-6-helix

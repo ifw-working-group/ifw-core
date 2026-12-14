@@ -6,6 +6,7 @@ aliases:
   - nts-1
   - nutekt-nts-1
 manufacturer: korg
+platform: stm32f446
 form_factor: desktop
 released: 2019
 links:
@@ -13,3 +14,4 @@ links:
 sources:
   - https://www.korg.com/us/products/dj/nts_1/
   - https://github.com/korginc/logue-sdk
+  - https://altstrument.org/devices/korg-nts-1

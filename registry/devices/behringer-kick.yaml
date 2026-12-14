@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ33J3XZH5400H8VCHM
+slug: behringer-kick
+name: Behringer KICK
+manufacturer: behringer
+sources:
+  - https://altstrument.org/devices/behringer-kick

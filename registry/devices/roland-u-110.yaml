@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWJRFGQ5SC80AVF0BWW
+slug: roland-u-110
+name: Roland U-110
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
+sources:
+  - https://altstrument.org/devices/roland-u-110

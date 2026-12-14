@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0AZP8ACR841HCM569C
+slug: zoom-ms-60b
+name: Zoom MS-60B
+manufacturer: zoom
+form_factor: pedal
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://altstrument.org/devices/zoom-multistomp

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKYRJ1HYWF6QJRM55WZ
+slug: elektron-machinedrum
+name: Elektron Machinedrum
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/support-downloads/machinedrum
+sources:
+  - https://altstrument.org/devices/elektron-machinedrum

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ5Q0CD80Q73TRZJ5Z3
+slug: ultra-palace-m0ss-416
+name: Ultra Palace M0SS-416
+manufacturer: ultra-palace
+links:
+  homepage: https://www.ultrapalace.com/product-page/m0ss-416
+sources:
+  - https://altstrument.org/devices/ultra-palace-m0ss-416

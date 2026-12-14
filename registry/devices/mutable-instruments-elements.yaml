@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASKTFGDRY75M534SRRR
+slug: mutable-instruments-elements
+name: Mutable Instruments Elements
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-elements

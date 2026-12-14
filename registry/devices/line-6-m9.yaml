@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPESVE576XA13B3HFN0
+slug: line-6-m9
+name: Line 6 M9
+manufacturer: line-6
+form_factor: pedal
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://altstrument.org/devices/line-6-m-series

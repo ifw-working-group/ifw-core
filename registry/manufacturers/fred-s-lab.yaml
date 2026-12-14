@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABDJ8ZQHBEFDAFQMK5C
+slug: fred-s-lab
+name: Fred's Lab
+links:
+  homepage: https://www.fredslab.net/
+sources:
+  - https://altstrument.org/manufacturers/fred-s-lab

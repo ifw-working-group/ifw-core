@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKTAHD4101NN1FF29BE
+slug: elektron-digitakt-ii
+name: Elektron Digitakt II
+manufacturer: elektron
+variant_of: elektron-digitakt
+links:
+  homepage: https://www.elektron.se/explore/digitakt-ii
+sources:
+  - https://altstrument.org/devices/elektron-digitakt-ii

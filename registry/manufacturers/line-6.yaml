@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABT64GEWPKNCNVVAXHP
+slug: line-6
+name: Line 6
+links:
+  homepage: https://line6.com/
+sources:
+  - https://altstrument.org/manufacturers/line-6

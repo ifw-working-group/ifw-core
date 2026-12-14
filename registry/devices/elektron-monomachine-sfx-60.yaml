@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM201HVYFM2XT17DS0K
+slug: elektron-monomachine-sfx-60
+name: Elektron Monomachine SFX-60
+manufacturer: elektron
+variant_of: elektron-monomachine
+links:
+  homepage: https://www.elektron.se/support-downloads/monomachine
+sources:
+  - https://altstrument.org/devices/elektron-monomachine

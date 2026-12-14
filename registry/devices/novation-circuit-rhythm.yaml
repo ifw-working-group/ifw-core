@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATECC5DZXPHGTQ6E18F
+slug: novation-circuit-rhythm
+name: Novation Circuit Rhythm
+manufacturer: novation
+links:
+  homepage: https://novationmusic.com/products/circuit-rhythm
+sources:
+  - https://altstrument.org/devices/novation-circuit-rhythm

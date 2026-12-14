@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHCSKM2SP8Y5FXXX3ZH
+slug: arturia-microbrute
+name: Arturia MicroBrute
+manufacturer: arturia
+links:
+  homepage: https://www.arturia.com/products/hardware-synths/microbrute/overview
+sources:
+  - https://altstrument.org/devices/arturia-microbrute

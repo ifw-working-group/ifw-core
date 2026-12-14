@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANH9CZK9J6NQRW8K03F
+slug: korg-radias
+name: Korg RADIAS
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/us/support/download/software/1/197/3291/
+sources:
+  - https://altstrument.org/devices/korg-radias

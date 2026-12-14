@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKVGAP5BYB5BA58Q98V
+slug: elektron-digitone
+name: Elektron Digitone
+manufacturer: elektron
+links:
+  homepage: https://www.elektron.se/explore/digitone
+sources:
+  - https://altstrument.org/devices/elektron-digitone

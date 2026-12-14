@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASCY9YEBV0PX7T7T911
+slug: mowry-stringed-instruments-warbl
+name: Mowry Stringed Instruments WARBL
+manufacturer: mowry-stringed-instruments
+platform: atmega32u4
+links:
+  homepage: https://warbl.xyz/
+sources:
+  - https://altstrument.org/devices/mowry-stringed-instruments-warbl

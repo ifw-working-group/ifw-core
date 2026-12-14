@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZDHZTKFTQ3RDZ5MY25
+slug: waldorf-blofeld
+name: Waldorf Blofeld
+manufacturer: waldorf
+links:
+  homepage: https://waldorfmusic.com/blofeld/
+sources:
+  - https://altstrument.org/devices/waldorf-blofeld

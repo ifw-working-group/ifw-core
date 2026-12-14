@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGB35R36P688XP0HGBK
+slug: akai-mpc-sample
+name: Akai Professional MPC Sample
+manufacturer: akai-professional
+links:
+  homepage: https://www.akaipro.com/mpc-sample
+sources:
+  - https://altstrument.org/devices/akai-mpc-sample

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQD6FMCM726EX8ZVXF1
+slug: line-6-jtv-69
+name: Line 6 James Tyler Variax JTV-69
+manufacturer: line-6
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://altstrument.org/devices/line-6-variax

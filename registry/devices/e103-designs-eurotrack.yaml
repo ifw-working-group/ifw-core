@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKMSXR1AZDBQTG6381M
+slug: e103-designs-eurotrack
+name: E103-designs euroTrack
+manufacturer: e103-designs
+form_factor: eurorack
+platform: atmega328p
+links:
+  homepage: https://github.com/E103-designs/euroTrack
+sources:
+  - https://altstrument.org/devices/e103-designs-eurotrack

@@ -3,6 +3,8 @@ id: dev_01M9TM65K2E4HPVG5H4M8FDJEH
 slug: korg-minilogue-xd
 name: Korg minilogue xd
 manufacturer: korg
+platform: stm32f401
 form_factor: keyboard
 sources:
   - https://github.com/korginc/logue-sdk
+  - https://altstrument.org/devices/korg-minilogue-xd

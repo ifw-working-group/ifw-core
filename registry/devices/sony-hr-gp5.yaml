@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXT7TJMBZHS7AJWWGBN
+slug: sony-hr-gp5
+name: Sony HR-GP5
+manufacturer: sony
+form_factor: pedal
+links:
+  homepage: https://www.sony.com/
+sources:
+  - https://altstrument.org/devices/sony-hr-gp5

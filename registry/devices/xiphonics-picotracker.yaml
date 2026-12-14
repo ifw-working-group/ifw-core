@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZNR9AGJ77AJ67GMEEZ
+slug: xiphonics-picotracker
+name: xiphonics picoTracker
+manufacturer: xiphonics
+platform: rp2040
+links:
+  homepage: https://xiphonics.com/products/picotracker-pcb-kit
+sources:
+  - https://altstrument.org/devices/xiphonics-picotracker

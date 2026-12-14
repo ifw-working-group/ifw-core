@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ82583N62D56FKZ5AM
+slug: valeton-gp-5
+name: Valeton GP-5
+manufacturer: valeton
+form_factor: pedal
+links:
+  homepage: https://www.valeton.net/product/gp-5/
+sources:
+  - https://altstrument.org/devices/valeton-gp-5

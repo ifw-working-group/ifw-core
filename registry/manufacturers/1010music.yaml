@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAA2MFA0EKX7T2ES8RER
+slug: 1010music
+name: 1010music
+links:
+  homepage: https://1010music.com/
+sources:
+  - https://altstrument.org/manufacturers/1010music

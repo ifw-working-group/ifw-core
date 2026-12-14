@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN1TJVRQ6HG13JA1N2W
+slug: korg-drumlogue
+name: Korg drumlogue
+manufacturer: korg
+links:
+  homepage: https://www.korg.com/us/products/drums/drumlogue/
+sources:
+  - https://altstrument.org/devices/korg-drumlogue

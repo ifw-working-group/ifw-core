@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAX9R6T6STWQN3P03J7
+slug: chase-bliss
+name: Chase Bliss
+links:
+  homepage: https://www.chasebliss.com/
+sources:
+  - https://altstrument.org/manufacturers/chase-bliss

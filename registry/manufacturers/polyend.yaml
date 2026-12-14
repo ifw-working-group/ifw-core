@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACRH4E8C19FMN6E1CY6
+slug: polyend
+name: Polyend
+links:
+  homepage: https://polyend.com/
+sources:
+  - https://altstrument.org/manufacturers/polyend

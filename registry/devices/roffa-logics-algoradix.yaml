@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVCYWRYKVYKT1CGG9DG
+slug: roffa-logics-algoradix
+name: Roffa Logics Algoradix
+manufacturer: roffa-logics
+form_factor: eurorack
+platform: stm32f427
+links:
+  homepage: https://github.com/Gianducaconte/algoradix-hardware
+sources:
+  - https://altstrument.org/devices/roffa-logics-algoradix

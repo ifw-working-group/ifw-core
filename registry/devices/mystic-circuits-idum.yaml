@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT0QBJJB10RFN6C7FJM
+slug: mystic-circuits-idum
+name: Mystic Circuits IDUM
+manufacturer: mystic-circuits
+form_factor: eurorack
+platform: atmega4809
+links:
+  homepage: https://www.mysticcircuits.com/product/idum
+sources:
+  - https://altstrument.org/devices/mystic-circuits-idum

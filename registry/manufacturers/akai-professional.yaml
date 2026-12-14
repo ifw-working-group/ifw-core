@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAAN669J2Q5VB3GGGYK
+slug: akai-professional
+name: Akai Professional
+links:
+  homepage: https://www.akaipro.com/
+sources:
+  - https://altstrument.org/manufacturers/akai-professional

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADZ0CP6A0J43PS2M15P
+slug: elkayem
+name: elkayem
+links:
+  homepage: https://github.com/elkayem
+sources:
+  - https://altstrument.org/manufacturers/elkayem

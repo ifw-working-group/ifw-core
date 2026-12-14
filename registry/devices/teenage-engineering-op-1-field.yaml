@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYNZF9RFFFCS9MD7JQJ
+slug: teenage-engineering-op-1-field
+name: Teenage Engineering OP-1 Field
+manufacturer: teenage-engineering
+links:
+  homepage: https://teenage.engineering/products/op-1
+sources:
+  - https://altstrument.org/devices/teenage-engineering-op-1-field

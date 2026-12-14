@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJH44RB6Q5Y054XZH01
+slug: bela-salt-plus
+name: Bela Salt+
+manufacturer: bela
+form_factor: eurorack
+links:
+  homepage: https://learn.bela.io/products/modular/salt/
+sources:
+  - https://altstrument.org/devices/bela-salt

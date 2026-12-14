@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASYF1D94NMWB9KPBJM6
+slug: mutable-instruments-warps
+name: Mutable Instruments Warps
+manufacturer: mutable-instruments
+form_factor: eurorack
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/
+sources:
+  - https://altstrument.org/devices/mutable-instruments-warps

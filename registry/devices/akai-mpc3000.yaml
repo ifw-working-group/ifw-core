@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGG08KVRJDPY6GK1NEG
+slug: akai-mpc3000
+name: Akai Professional MPC3000
+manufacturer: akai-professional
+sources:
+  - https://altstrument.org/devices/akai-mpc3000
+  - https://web.archive.org/web/20081229001201/http://www.akaipro.com/mpc3000

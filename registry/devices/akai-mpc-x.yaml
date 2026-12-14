@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG8EGE8R9ZXQ0B84DV7
+slug: akai-mpc-x
+name: Akai MPC X
+manufacturer: akai-professional
+links:
+  homepage: https://www.akaipro.com/products/collections/mpc/
+sources:
+  - https://altstrument.org/devices/akai-mpc-live

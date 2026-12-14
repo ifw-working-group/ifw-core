@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB00GA0E213E3CWRR6TW
+slug: zlosynth-achordion
+name: Zlosynth Achordion
+manufacturer: zlosynth
+form_factor: eurorack
+platform: daisy-patch-sm
+links:
+  homepage: https://zlosynth.com/achordion
+sources:
+  - https://altstrument.org/devices/zlosynth-achordion

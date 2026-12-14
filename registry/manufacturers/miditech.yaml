@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC5PDZYE2Z26W1SPP8R
+slug: miditech
+name: Miditech
+links:
+  homepage: https://miditech.de/
+sources:
+  - https://altstrument.org/manufacturers/miditech

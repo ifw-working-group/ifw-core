@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFX16FB4SZM929XHVYG
+slug: ableton-move
+name: Ableton Move
+manufacturer: ableton
+links:
+  homepage: https://www.ableton.com/en/move/
+sources:
+  - https://altstrument.org/devices/ableton-move

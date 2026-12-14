@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKJ9Q3TQJSDF6R1A3HN
+slug: dreadbox-artemis
+name: Dreadbox Artemis
+manufacturer: dreadbox
+links:
+  homepage: https://dreadbox-fx.com/artemis/
+sources:
+  - https://altstrument.org/devices/dreadbox-artemis

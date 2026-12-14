@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZQK8NCEFDVNCW1RDY8
+slug: yamaha-dx7
+name: Yamaha DX7
+manufacturer: yamaha
+links:
+  homepage: https://usa.yamaha.com/products/contents/music_production/synth_50th/chronology/index01.html
+sources:
+  - https://altstrument.org/devices/yamaha-dx7

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TNAB0RZJ3BET6SX9KWRJFA
+slug: zynthian
+name: ZynthianOS
+manufacturer: zynthian
+description: One ZynthianOS image detects and runs on the official V5.1, V5 and V4 hardware.
+members:
+  - zynthian-v5-1
+  - zynthian-v5
+  - zynthian-v4
+sources:
+  - https://altstrument.org/devices/zynthian

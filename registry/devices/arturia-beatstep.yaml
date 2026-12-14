@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH7NQW3WH2T94X49RVD
+slug: arturia-beatstep
+name: Arturia BeatStep
+manufacturer: arturia
+form_factor: controller
+platform: stm32f103
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/beatstep/overview
+sources:
+  - https://altstrument.org/devices/arturia-beatstep

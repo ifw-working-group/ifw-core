@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARNKVC0J0D35XK7VHZT
+slug: meris-polymoon
+name: Meris Polymoon
+manufacturer: meris
+form_factor: pedal
+links:
+  homepage: https://meris.us/product/polymoon-pedal/
+sources:
+  - https://altstrument.org/devices/meris-polymoon

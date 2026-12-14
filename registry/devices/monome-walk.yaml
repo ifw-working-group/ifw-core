@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS6CCM6KGRGJEG13BQJ
+slug: monome-walk
+name: monome walk
+manufacturer: monome
+form_factor: eurorack
+platform: attiny24
+links:
+  homepage: https://monome.org/docs/walk/
+sources:
+  - https://altstrument.org/devices/monome-walk

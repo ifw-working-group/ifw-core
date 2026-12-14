@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXZJW199NDCWFMV5HWF
+slug: super-synthesis-2opfm
+name: Super Synthesis 2OPFM
+manufacturer: super-synthesis
+form_factor: eurorack
+platform: stm32g431
+links:
+  homepage: https://www.supersynthesis.com/products/2opfm
+sources:
+  - https://altstrument.org/devices/super-synthesis-2opfm

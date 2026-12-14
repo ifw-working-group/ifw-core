@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK8AY4SGMX0M9X6GV3V
+slug: critter-and-guitari-organelle-s
+name: Critter & Guitari Organelle S
+manufacturer: critter-and-guitari
+links:
+  homepage: https://www.critterandguitari.com/products/organelle-m
+sources:
+  - https://altstrument.org/devices/critter-and-guitari-organelle

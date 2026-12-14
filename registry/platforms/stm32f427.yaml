@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEMBJPP9Y8S7C1E23C0
+slug: stm32f427
+name: STM32F427
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/4ms-dual-looping-delay
+  - https://altstrument.org/devices/roffa-logics-algoradix

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS5FN4Z6G6VDMJT5C5S
+slug: monome-teletype
+name: monome teletype
+manufacturer: monome
+form_factor: eurorack
+platform: at32uc3b
+links:
+  homepage: https://monome.org/docs/teletype/
+sources:
+  - https://altstrument.org/devices/monome-teletype

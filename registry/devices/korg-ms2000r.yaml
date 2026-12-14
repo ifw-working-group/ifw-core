@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANCXCMHKAKY3YFJP8P9
+slug: korg-ms2000r
+name: Korg MS2000R
+manufacturer: korg
+variant_of: korg-ms2000
+links:
+  homepage: https://www.korg.com/de/products/synthesizers/ms2000/
+sources:
+  - https://altstrument.org/devices/korg-ms2000

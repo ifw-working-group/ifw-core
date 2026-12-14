@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADM9RB196BJJVTJZ1BD
+slug: wmd
+name: WMD
+sources:
+  - https://altstrument.org/devices/wmd-clutch

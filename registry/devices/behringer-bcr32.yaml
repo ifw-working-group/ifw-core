@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ16QP9FYK06G0PNA3P
+slug: behringer-bcr32
+name: Behringer BCR32
+manufacturer: behringer
+form_factor: controller
+platform: gd32f405
+links:
+  homepage: https://www.behringer.com/en/products/0715-AAW
+sources:
+  - https://altstrument.org/devices/behringer-bcr32

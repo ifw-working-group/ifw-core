@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAENWTCDAT5YRZPV6VX6
+slug: stm32f446
+name: STM32F446
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://altstrument.org/devices/behringer-pro-800
+  - https://altstrument.org/devices/korg-nts-1

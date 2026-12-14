@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATGENV65RM8K0BAQTEH
+slug: novation-launchkey-mini-mk4
+name: Novation Launchkey Mini MK4
+manufacturer: novation
+form_factor: controller
+links:
+  homepage: https://novationmusic.com/products/launchkey-mini-25
+sources:
+  - https://altstrument.org/devices/novation-launchkey-mini-mk4

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWGSB74P2C19GZR75G9
+slug: roland-tr-8
+name: Roland TR-8
+manufacturer: roland
+links:
+  homepage: https://www.roland.com/global/products/tr-8/
+sources:
+  - https://altstrument.org/devices/roland-tr-8

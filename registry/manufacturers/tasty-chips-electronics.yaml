@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADDKG2F7YJM9PKASRDH
+slug: tasty-chips-electronics
+name: Tasty Chips Electronics
+links:
+  homepage: https://www.tastychips.nl/
+sources:
+  - https://altstrument.org/manufacturers/tasty-chips-electronics

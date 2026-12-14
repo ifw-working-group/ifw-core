@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX5V37S392EY33SBHQH
+slug: sonic-potions-lxr
+name: Sonic Potions LXR
+manufacturer: sonic-potions
+platform: stm32f407
+links:
+  homepage: http://www.sonic-potions.com/lxr
+sources:
+  - https://altstrument.org/devices/sonic-potions-lxr

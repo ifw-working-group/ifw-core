@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMF4FKM9WPHC89EDCWQ
+slug: expert-sleepers-disting-mk4
+name: Expert Sleepers disting mk4
+manufacturer: expert-sleepers
+form_factor: eurorack
+links:
+  homepage: https://www.expert-sleepers.co.uk/disting.html
+sources:
+  - https://altstrument.org/devices/expert-sleepers-disting-mk4

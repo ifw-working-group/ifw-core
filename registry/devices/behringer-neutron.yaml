@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ5SMW4E1MGXS9CWNZK
+slug: behringer-neutron
+name: Behringer Neutron
+manufacturer: behringer
+sources:
+  - https://altstrument.org/devices/behringer-neutron

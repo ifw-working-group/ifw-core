@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR0GFT5QFNMVDGB6PBJ
+slug: m-vave-smk-37-elite
+name: M-VAVE SMK-37 Elite
+manufacturer: m-vave
+links:
+  homepage: https://www.cuvave.com/product?id=smk-37-elite
+sources:
+  - https://altstrument.org/devices/m-vave-smk-37

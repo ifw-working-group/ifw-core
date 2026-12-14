@@ -2,6 +2,8 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TM65K8XJR38F13WSZMY4J6
 slug: daisy-seed
 name: Daisy Seed
+aliases:
+  - electrosmith-daisy-seed
 manufacturer: electrosmith
 platform: daisy-seed
 form_factor: dev-board

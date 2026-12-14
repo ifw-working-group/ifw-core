@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKBG1TB3DG1NSYZXTRV
+slug: critter-and-guitari-pocket-piano-201
+name: Critter & Guitari 201 Pocket Piano
+manufacturer: critter-and-guitari
+links:
+  homepage: https://www.critterandguitari.com/pages/museum
+sources:
+  - https://altstrument.org/devices/critter-and-guitari-pocket-piano-201

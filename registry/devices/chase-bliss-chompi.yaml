@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJYA5JAJM5EK3RYN6W7
+slug: chase-bliss-chompi
+name: Chase Bliss CHOMPI
+manufacturer: chase-bliss
+platform: daisy-seed
+links:
+  homepage: https://www.chompiclub.com
+sources:
+  - https://altstrument.org/devices/chase-bliss-chompi

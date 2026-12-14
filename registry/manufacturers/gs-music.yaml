@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABFGDVCH12ZY7J019JW
+slug: gs-music
+name: GS Music
+links:
+  homepage: https://www.gsmusic.com/
+sources:
+  - https://altstrument.org/manufacturers/gs-music

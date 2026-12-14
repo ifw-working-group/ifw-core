@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJWRD35TYPFP9H8PFBK
+slug: casio-vz-1
+name: Casio VZ-1
+manufacturer: casio
+sources:
+  - https://altstrument.org/devices/casio-vz-1

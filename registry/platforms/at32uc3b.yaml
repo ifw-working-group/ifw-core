@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF75T1FY13QS193TCJN
+slug: at32uc3b
+name: AT32UC3B
+kind: soc
+manufacturer: microchip
+arch: avr32
+sources:
+  - https://altstrument.org/devices/monome-ansible
+  - https://altstrument.org/devices/monome-earthsea
+  - https://altstrument.org/devices/monome-meadowphysics

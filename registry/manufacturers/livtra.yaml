@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABV1WGX2EEK00JMJ3Z9
+slug: livtra
+name: Livtra
+links:
+  homepage: https://livtramusic.com/
+sources:
+  - https://altstrument.org/manufacturers/livtra
