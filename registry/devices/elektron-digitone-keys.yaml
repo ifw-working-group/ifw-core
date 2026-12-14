@@ -3,6 +3,10 @@ id: dev_01M9TNAAKWG2KVCBGCEZDF5977
 slug: elektron-digitone-keys
 name: Elektron Digitone Keys
 manufacturer: elektron
+platform: mcf5441x
+processors:
+  - platform: mcf5441x
+    role: coprocessor
 links:
   homepage: https://www.elektron.se/explore/digitone
 sources:

@@ -80,6 +80,11 @@ export default defineCommand({
       if (record.type === 'plt' && typeof record.data.kind === 'string') facts.push(record.data.kind);
       if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
       if (record.refs.platform) facts.push(`on ${slug(record.refs.platform)}`);
+      if (record.refs.platform_options) facts.push(`on ${record.refs.platform_options.map(slug).join(' or ')}`);
+      if (record.refs.processors?.length) {
+        const named = record.refs.processors.map((p) => `${p.count ? `${p.count}× ` : ''}${p.platform ? slug(p.platform) : p.name} (${p.role})`);
+        facts.push(`processors: ${named.join(', ')}`);
+      }
       if (record.refs.based_on) facts.push(`on ${slug(record.refs.based_on)}`);
       const SHARES: Record<string, string> = { firmware: 'shares firmware', plugin: 'shares plugins', rom: 'shares ROMs' };
       if (record.type === 'fam' && typeof record.data.scope === 'string') facts.push(SHARES[record.data.scope] ?? `shares ${record.data.scope}`);

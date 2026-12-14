@@ -25,8 +25,16 @@
     },
     "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
     "arch": {
-      "description": "CPU or DSP core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, cortex-a53, cortex-a72, xtensa-lx7, riscv, avr, sharc…",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug"
+      "description": "CPU or DSP core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, cortex-a53, cortex-a72, xtensa-lx7, riscv, avr, sharc… A list when the chip has cores of different kinds that firmware can target (the RP2350's Arm and RISC-V cores).",
+      "anyOf": [
+        { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug" },
+        {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug" }
+        }
+      ]
     },
     "refs": {
       "description": "The platform's names in SDKs and build tools. Checked for format only.",

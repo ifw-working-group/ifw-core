@@ -3,6 +3,12 @@ id: dev_01M9TNAAKYRJ1HYWF6QJRM55WZ
 slug: elektron-machinedrum
 name: Elektron Machinedrum
 manufacturer: elektron
+processors:
+  - name: Motorola ColdFire MCF5206e
+    role: main
+  - name: Motorola DSP56303
+    role: dsp
+    count: 2
 links:
   homepage: https://www.elektron.se/support-downloads/machinedrum
 sources:

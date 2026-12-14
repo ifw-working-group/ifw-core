@@ -3,6 +3,11 @@ id: dev_01M9TNAAN5535CFQW26QGWFR8W
 slug: korg-electribe-2-sampler
 name: Korg Electribe 2 Sampler
 manufacturer: korg
+processors:
+  - name: TI Sitara
+    role: main
+  - name: Analog Devices Blackfin
+    role: dsp
 variant_of: korg-electribe-2
 links:
   homepage: https://www.korg.com/us/products/dj/electribe_sampler/

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM6YNMBTAHXMWJTVWV9
+slug: at32uc3a
+name: AT32UC3A
+kind: soc
+manufacturer: microchip
+arch: avr32
+sources:
+  - https://altstrument.org/devices/monome-aleph

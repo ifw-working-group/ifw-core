@@ -3,6 +3,10 @@ id: dev_01M9TNAATFC8PJSZJ2RNYTGAMJ
 slug: novation-circuit-tracks
 name: Novation Circuit Tracks
 manufacturer: novation
+platform: stm32f745
+processors:
+  - name: Freescale DSP56724
+    role: dsp
 links:
   homepage: https://novationmusic.com/products/circuit-tracks
 sources:

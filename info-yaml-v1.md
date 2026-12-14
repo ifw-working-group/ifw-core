@@ -508,6 +508,13 @@ A `full-replacement` or `framework` that names a `plugin` or `rom` family in `ho
 | `board` | a development board or single-board computer, used on its own or inside other hardware | `raspberry-pi-pico`, `raspberry-pi-4-model-b`, `beaglebone-black`, `arduino-nano` |
 | `design` | complete open hardware that several makers build | `ornament-and-crime` |
 
+**What is inside a device.** A device's `platform` is its main processor: the chip, module or board that runs the firmware people replace. Two more fields cover hardware that doesn't fit one value:
+
+- `platform_options` replaces `platform` when the device is built with one of several platforms, and each unit has one of them (the uO_C takes a Teensy 3.2 or 4.0; a norns shield sits on a Raspberry Pi 3 or 4). A `design` among the options covers the device.
+- `processors` lists the other processors that run code of their own, each by `platform` record or by `name`, with a `role`: `dsp`, `panel` (front panel and UI), `io`, `wireless` or `coprocessor`, and `count` for more than one. When the main processor has no record, it is named here with role `main` and the device has no `platform` (an Octatrack: an unnamed ColdFire and a DSP56300).
+
+A platform's `arch` is a list when the chip has cores of different kinds that firmware can target (the RP2350's Cortex-M33 and Hazard3 RISC-V cores).
+
 **Platform or family?** Use a platform for the hardware a build is made for: a chip, a module, a board, or an open design. Use a family when finished products share builds across their own firmware, whatever is inside them. Software is never a platform: products that run the same operating system or runtime are a family, with scope `firmware` when they share its image and `plugin` when they share add-ons for it (`akai-mpc-os-gen1`, `norns`). Open system software that is itself catalogued, such as an open OS, is an entry, which other entries name in `works_with`. A product built around a platform names it in `platform`; that says what is inside, not that the platform's firmware runs on it, except for a `design`.
 
 | Reference | `ifw check` | `ifw fix` |

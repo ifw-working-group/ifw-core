@@ -6,7 +6,8 @@
  *
  * A record has a permanent id, a slug that may be renamed (the old slug
  * becomes an alias) and a display name. References inside the registry
- * (`manufacturer`, `variant_of`, `platform`, `based_on`, `members`,
+ * (`manufacturer`, `variant_of`, `platform`, `platform_options`,
+ * `processors[].platform`, `based_on`, `members`,
  * `replaced_by`) may use a slug, alias or id; the loader normalises them to
  * ids. Slugs and aliases are one namespace across devices, families and
  * platforms, except that a device and the platform it is built on may share a
@@ -50,6 +51,7 @@ const REFERENCE_FIELDS: Record<string, HardwareType[] | 'same'> = {
   platform: ['plt'],
   based_on: ['plt'],
   members: ['dev', 'plt'],
+  platform_options: ['plt'],
   replaced_by: 'same',
 };
 
@@ -67,8 +69,28 @@ export interface HardwareRecord {
   /** The file as written. */
   data: FieldMap;
   /** Reference fields, normalised to ids. Unresolvable references are left out. */
-  refs: { manufacturer?: string; variant_of?: string; platform?: string; based_on?: string; replaced_by?: string; members?: string[] };
+  refs: {
+    manufacturer?: string;
+    variant_of?: string;
+    platform?: string;
+    platform_options?: string[];
+    processors?: Processor[];
+    based_on?: string;
+    replaced_by?: string;
+    members?: string[];
+  };
 }
+
+/** A processor besides a device's main platform; `platform` is an id once normalised. */
+export interface Processor {
+  role: string;
+  platform?: string;
+  name?: string;
+  count?: number;
+}
+
+/** Fields that hold a list of references. */
+const LIST_FIELDS = new Set(['members', 'platform_options']);
 
 export interface RegistryProblem {
   severity: 'error' | 'warning';
@@ -243,17 +265,41 @@ function normaliseRefs(registry: Registry, record: HardwareRecord, problem: (fil
       else problem(record.file, `\`${field}\`: \`${ref}\` is not a ${wanted} in the registry`);
       return undefined;
     };
-    if (field === 'members') {
+    if (LIST_FIELDS.has(field)) {
       const ids = strings(value).map(resolveOne).filter((id): id is string => !!id);
       const twice = ids.filter((id, i) => ids.indexOf(id) !== i);
-      if (twice.length) problem(record.file, `\`members\` names ${registry.byId.get(twice[0]!)!.slug} more than once`);
-      record.refs.members = [...new Set(ids)];
+      if (twice.length) problem(record.file, `\`${field}\` names ${registry.byId.get(twice[0]!)!.slug} more than once`);
+      (record.refs as Record<string, string[]>)[field] = [...new Set(ids)];
     } else {
       const id = resolveOne(value);
       if (id === record.id) problem(record.file, `\`${field}\` names the record itself`);
       else if (id) (record.refs as Record<string, string>)[field] = id;
     }
   }
+  normaliseProcessors(registry, record, problem);
+}
+
+/** `processors`: each names a platform record or a chip by text; `main` only when the device has no platform. */
+function normaliseProcessors(registry: Registry, record: HardwareRecord, problem: (file: string, message: string) => void): void {
+  if (!Array.isArray(record.data.processors)) return;
+  const out: Processor[] = [];
+  record.data.processors.forEach((item: unknown, i: number) => {
+    if (!isMap(item) || typeof item.role !== 'string') return;
+    const processor: Processor = { role: item.role };
+    if (typeof item.platform === 'string') {
+      const found = find(registry, item.platform, ['plt']);
+      if (found.record) processor.platform = found.record.id;
+      else problem(record.file, `\`processors[${i}].platform\`: \`${item.platform}\` is not a platform in the registry`);
+    }
+    if (typeof item.name === 'string') processor.name = item.name;
+    if (typeof item.count === 'number') processor.count = item.count;
+    out.push(processor);
+  });
+  const mains = out.filter((p) => p.role === 'main');
+  const hasPlatform = record.data.platform !== undefined || record.data.platform_options !== undefined;
+  if (mains.length && hasPlatform) problem(record.file, '`processors` has a `main` processor, but `platform` already names it');
+  if (mains.length > 1) problem(record.file, '`processors` has more than one `main` processor; use `count`');
+  record.refs.processors = out;
 }
 
 /** `variant_of`, `based_on` and `replaced_by` must not loop. */
@@ -393,7 +439,10 @@ export function devicesCovered(record: HardwareRecord, reg = registry()): Hardwa
     else if (r.type === 'plt') {
       const design = r.data.kind === 'design';
       for (const d of reg.records) {
-        if (d.type === 'dev' && d.refs.platform === r.id && (design || d.slug === r.slug)) out.add(d);
+        if (d.type !== 'dev') continue;
+        // A design covers devices built to it, including those that may be built to it (platform_options).
+        if (design && (d.refs.platform === r.id || d.refs.platform_options?.includes(r.id))) out.add(d);
+        else if (!design && d.refs.platform === r.id && d.slug === r.slug) out.add(d);
       }
     }
   };

@@ -224,6 +224,48 @@ describe('devicesCovered', () => {
     }));
 });
 
+describe('platform_options and processors', () => {
+  const MULTI: Rec[] = [
+    ...BASE,
+    { type: 'plt', n: 2, slug: 'open-design', kind: 'design', based_on: 'rp2040' },
+    { type: 'plt', n: 3, slug: 'open-design-t4', kind: 'design' },
+    { type: 'dev', n: 5, slug: 'either-build', manufacturer: 'acme', platform_options: ['open-design', 'open-design-t4'] },
+    { type: 'dev', n: 6, slug: 'two-chips', manufacturer: 'acme', platform: 'rp2040', processors: [{ platform: 'acme-board', role: 'panel' }, { name: 'A DSP', role: 'dsp', count: 2 }] },
+  ];
+
+  test('are normalised to ids, and a design covers devices that may be built to it', () =>
+    withRegistry(MULTI, (reg) => {
+      assert.equal(reg.problems.length, 0, problems(reg));
+      const either = reg.records.find((r) => r.slug === 'either-build')!;
+      assert.deepEqual(either.refs.platform_options, [id('plt', 2), id('plt', 3)]);
+      const two = reg.records.find((r) => r.slug === 'two-chips')!;
+      assert.deepEqual(two.refs.processors, [{ role: 'panel', platform: id('plt', 1) }, { role: 'dsp', name: 'A DSP', count: 2 }]);
+      const design = reg.records.find((r) => r.slug === 'open-design-t4')!;
+      assert.deepEqual(devicesCovered(design, reg).map((d) => d.slug), ['either-build']);
+      const index = hardwareIndex(reg);
+      const twoInIndex = index.devices!.find((d) => d.slug === 'two-chips')!;
+      assert.equal((twoInIndex.processors as { platform?: string }[])[0]!.platform, id('plt', 1));
+    }));
+
+  test('a main processor is only for a device without a platform, and references must resolve', () =>
+    withRegistry(
+      [
+        ...BASE,
+        { type: 'dev', n: 5, slug: 'double-main', manufacturer: 'acme', platform: 'rp2040', processors: [{ name: 'Another', role: 'main' }] },
+        { type: 'dev', n: 6, slug: 'two-mains', manufacturer: 'acme', processors: [{ name: 'A', role: 'main' }, { name: 'B', role: 'main' }] },
+        { type: 'dev', n: 7, slug: 'bad-option', manufacturer: 'acme', platform_options: ['rp2040', 'acme-synth'] },
+        { type: 'dev', n: 8, slug: 'bad-processor', manufacturer: 'acme', processors: [{ platform: 'nowhere', role: 'dsp' }] },
+      ],
+      (reg) => {
+        const text = problems(reg);
+        assert.match(text, /double-main\.yaml: `processors` has a `main` processor, but `platform` already names it/);
+        assert.match(text, /two-mains\.yaml: `processors` has more than one `main` processor/);
+        assert.match(text, /bad-option\.yaml: `platform_options`: `acme-synth` is a device/);
+        assert.match(text, /bad-processor\.yaml: `processors\[0\]\.platform`: `nowhere` is not a platform/);
+      },
+    ));
+});
+
 describe('hardwareSites', () => {
   test('finds every place a layer names hardware', () => {
     const sites = hardwareSites({
@@ -319,6 +361,12 @@ describe('ifw hardware', () => {
     assert.match(r.stdout, /noise-engineering-versio/);
     assert.match(r.stdout, /daisy-seed\s+Daisy Seed\s+dev_\w{26}\n\s+by electrosmith; on daisy-seed/);
     assert.match(r.stdout, /platforms\n[\s\S]*daisy-patch-sm/);
+  });
+
+  test('shows platform options and processors', () => {
+    const r = cli(['hardware', 'tbd-16']);
+    assert.match(r.stdout, /on esp32-p4; processors: rp2350 \(panel\), esp32-c6 \(wireless\)/);
+    assert.match(cli(['hardware', 'norns-shield']).stdout, /on raspberry-pi-3-model-b or raspberry-pi-3-model-b-plus or raspberry-pi-4-model-b/);
   });
 
   test('finds devices built on a matching platform', () => {

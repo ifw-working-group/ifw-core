@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RKZCAB3PMH2YEYFRZG8
+slug: adsp-21489
+name: Analog Devices ADSP-21489 (SHARC)
+kind: soc
+manufacturer: analog-devices
+arch: sharc
+sources:
+  - https://altstrument.org/devices/line-6-amplifi-tt

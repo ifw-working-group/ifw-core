@@ -5,6 +5,9 @@ name: Fates (DAC board for Raspberry Pi)
 aliases:
   - fates
 manufacturer: okyeron
+platform_options:
+  - raspberry-pi-3-model-b-plus
+  - raspberry-pi-4-model-b
 links:
   source: https://github.com/okyeron/fates
 sources:

@@ -4,6 +4,9 @@ slug: sonic-potions-lxr
 name: Sonic Potions LXR
 manufacturer: sonic-potions
 platform: stm32f407
+processors:
+  - platform: atmega644
+    role: panel
 links:
   homepage: http://www.sonic-potions.com/lxr
 sources:

@@ -3,6 +3,11 @@ id: dev_01M9TNAAKTAHD4101NN1FF29BE
 slug: elektron-digitakt-ii
 name: Elektron Digitakt II
 manufacturer: elektron
+processors:
+  - name: NXP ColdFire
+    role: main
+  - platform: adsp-21569
+    role: dsp
 variant_of: elektron-digitakt
 links:
   homepage: https://www.elektron.se/explore/digitakt-ii

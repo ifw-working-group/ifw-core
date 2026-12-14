@@ -3,6 +3,10 @@ id: dev_01M9TNAAKVGAP5BYB5BA58Q98V
 slug: elektron-digitone
 name: Elektron Digitone
 manufacturer: elektron
+platform: mcf5441x
+processors:
+  - platform: mcf5441x
+    role: coprocessor
 links:
   homepage: https://www.elektron.se/explore/digitone
 sources:

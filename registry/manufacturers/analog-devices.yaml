@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TR5RKWDK0DJHHDW4JDJFAF
+slug: analog-devices
+name: Analog Devices
+aliases:
+  - adi
+country: US
+links:
+  homepage: https://www.analog.com/

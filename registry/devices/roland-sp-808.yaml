@@ -3,6 +3,11 @@ id: dev_01M9TNAAWBGRCGWHSB1W80KGNC
 slug: roland-sp-808
 name: Roland SP-808 Groove Sampler
 manufacturer: roland
+processors:
+  - name: Renesas H8S
+    role: main
+  - name: Roland ESP2
+    role: dsp
 links:
   homepage: https://www.roland.com/global/products/sp-808/
 sources:

@@ -6,10 +6,13 @@ aliases:
   - uo-c
   - micro-o-c
 manufacturer: ornament-and-crime-open-hardware
+platform_options:
+  - ornament-and-crime
+  - ornament-and-crime-t4
 form_factor: eurorack
 links:
   source: https://github.com/jakplugg/uO_c
 sources:
   - https://github.com/jakplugg/uO_c
   - https://altstrument.org/devices/ornament-and-crime
-notes: The 8HP DIY layout by jakplugg. Built with a Teensy 3.2 (platform `ornament-and-crime`) or a Teensy 4.0 (`ornament-and-crime-t4`), so it names no single platform.
+notes: The 8HP DIY layout by jakplugg, built with a Teensy 3.2 or a Teensy 4.0.

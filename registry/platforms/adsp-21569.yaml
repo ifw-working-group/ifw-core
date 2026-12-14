@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RKYNWSP3MA2BTHK5M59
+slug: adsp-21569
+name: Analog Devices ADSP-21569 (SHARC+)
+kind: soc
+manufacturer: analog-devices
+arch: sharc-plus
+sources:
+  - https://altstrument.org/devices/elektron-digitakt-ii

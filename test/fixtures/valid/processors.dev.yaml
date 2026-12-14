@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: dadamachines-tbd-16
+name: dadamachines tbd-16
+manufacturer: dadamachines
+platform: esp32-p4
+processors:
+  - { platform: rp2350, role: panel }
+  - { platform: esp32-c6, role: wireless }
+  - { name: Some DSP, role: dsp, count: 2 }

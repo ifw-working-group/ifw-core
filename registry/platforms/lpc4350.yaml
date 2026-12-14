@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM1WF7QQG3TFT34R9G0
+slug: lpc4350
+name: NXP LPC4350
+kind: soc
+manufacturer: nxp
+arch:
+  - cortex-m4
+  - cortex-m0
+sources:
+  - https://altstrument.org/devices/line-6-hx-stomp
+notes: A Cortex-M4 with a Cortex-M0 coprocessor core.

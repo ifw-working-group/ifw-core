@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: both-names
+name: Both names
+manufacturer: acme
+processors:
+  - { platform: rp2040, name: RP2040, role: io }

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RKXMD86KWX4NQXX4Y0A
+slug: mcf5441x
+name: NXP ColdFire MCF5441x
+kind: soc
+manufacturer: nxp
+arch: coldfire
+sources:
+  - https://altstrument.org/devices/elektron-digitakt
+  - https://altstrument.org/devices/elektron-analog-rytm
+  - https://altstrument.org/devices/elektron-digitone

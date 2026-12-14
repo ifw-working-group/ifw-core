@@ -4,6 +4,9 @@ slug: m5stack-tab5
 name: M5Stack Tab5
 manufacturer: m5stack
 platform: esp32-p4
+processors:
+  - platform: esp32-c6
+    role: wireless
 links:
   homepage: https://docs.m5stack.com/en/core/Tab5
 sources:

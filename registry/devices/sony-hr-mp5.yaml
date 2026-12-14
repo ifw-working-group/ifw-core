@@ -3,6 +3,11 @@ id: dev_01M9TNAAXVDRSJ18Q49QAVVSX1
 slug: sony-hr-mp5
 name: Sony HR-MP5
 manufacturer: sony
+processors:
+  - name: Hitachi H8/500
+    role: main
+  - name: TI TMS57002
+    role: dsp
 form_factor: pedal
 links:
   homepage: https://www.sony.com/

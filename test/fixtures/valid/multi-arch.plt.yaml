@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: rp2350
+name: Raspberry Pi RP2350
+kind: soc
+arch: [cortex-m33, hazard3]

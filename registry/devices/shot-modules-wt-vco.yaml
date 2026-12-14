@@ -3,6 +3,10 @@ id: dev_01M9TNAAX3ZJAJS4AWEM71H84N
 slug: shot-modules-wt-vco
 name: SHOT MODULES WT VCO
 manufacturer: shot-modules
+platform: rp2350
+processors:
+  - platform: pic16f18426
+    role: coprocessor
 links:
   homepage: https://github.com/sazuma0219-sudo/wt-vco
 sources:
