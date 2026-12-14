@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAS0HD92F1Q9FKXTQ8YR
+slug: mc68331
+name: Motorola MC68331
+kind: soc
+manufacturer: motorola
+arch: m68k
+sources:
+  - https://theusualsuspects.io/technical/xenia

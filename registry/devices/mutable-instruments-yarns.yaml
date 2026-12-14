@@ -6,7 +6,9 @@ manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
   - midi-interface
+platform: stm32f103
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/
 sources:
   - https://altstrument.org/devices/mutable-instruments-yarns
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/

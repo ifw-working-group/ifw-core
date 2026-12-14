@@ -8,7 +8,9 @@ categories:
   - effects
   - drum-machine
   - looper
+platform: imxrt1062
 links:
   homepage: https://www.valeton.net/product/gp-200/
 sources:
   - https://altstrument.org/devices/valeton-gp-200
+  - https://gp200-reversing.hashnode.dev/inside-the-gp-200

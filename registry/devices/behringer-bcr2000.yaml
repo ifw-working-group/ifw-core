@@ -5,7 +5,9 @@ name: Behringer BCR2000
 manufacturer: behringer
 categories:
   - controller
+platform: ml671000
 links:
   homepage: https://www.behringer.com/en/products/0808-AAA
 sources:
   - https://altstrument.org/devices/behringer-bcr2000
+  - http://willem.engen.nl/projects/bc2000-dev/

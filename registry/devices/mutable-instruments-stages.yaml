@@ -4,7 +4,9 @@ slug: mutable-instruments-stages
 name: Mutable Instruments Stages
 manufacturer: mutable-instruments
 form_factor: eurorack
+platform: stm32f373
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/
 sources:
   - https://altstrument.org/devices/mutable-instruments-stages
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/

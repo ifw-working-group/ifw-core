@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARRE9ACZ9JDHHRBX01W
+slug: pic32mz2048efg
+name: Microchip PIC32MZ2048EFG
+kind: soc
+manufacturer: microchip
+arch: pic32
+sources:
+  - https://rven.se/prophet-x/

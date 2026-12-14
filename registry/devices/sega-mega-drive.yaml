@@ -8,7 +8,12 @@ manufacturer: sega
 form_factor: console
 categories:
   - game-console
+platform: mc68000
+processors:
+  - platform: z80
+    role: coprocessor
 links:
   homepage: https://en.wikipedia.org/wiki/Sega_Genesis
 sources:
   - https://altstrument.org/devices/sega-mega-drive
+  - https://en.wikipedia.org/wiki/Sega_Genesis

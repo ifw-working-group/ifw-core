@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQFASRCD4CP5W85A90Y
+slug: intel-8031
+name: Intel 8031 (MCS-51)
+kind: soc
+manufacturer: intel
+sources:
+  - https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=9

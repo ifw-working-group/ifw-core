@@ -6,7 +6,9 @@ manufacturer: polyend
 series: Tracker
 categories:
   - groovebox
+platform: mk66fx1m0
 links:
   homepage: https://polyend.com/tracker/
 sources:
   - https://altstrument.org/devices/polyend-tracker
+  - https://github.com/polyend/tracker-ce

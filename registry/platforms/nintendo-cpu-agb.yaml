@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR8NX4F6DQHGAJJ32AT
+slug: nintendo-cpu-agb
+name: Nintendo CPU AGB (Game Boy Advance SoC)
+kind: soc
+manufacturer: nintendo
+arch: arm7tdmi
+sources:
+  - https://problemkaputt.de/gbatek.htm

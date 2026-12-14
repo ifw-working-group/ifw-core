@@ -6,5 +6,7 @@ manufacturer: roland
 form_factor: rack
 categories:
   - synth
+platform: i8097
 sources:
   - https://altstrument.org/devices/roland-d-110
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp

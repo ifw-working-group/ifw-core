@@ -6,7 +6,9 @@ manufacturer: atari
 form_factor: handheld
 categories:
   - game-console
+platform: 65sc02
 links:
   homepage: https://en.wikipedia.org/wiki/Atari_Lynx
 sources:
   - https://altstrument.org/devices/atari-lynx
+  - https://atarilynxdev.net/doku.php/lynx:start

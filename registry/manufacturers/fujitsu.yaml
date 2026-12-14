@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RJWGQAFMVYMB5FVAT1
+slug: fujitsu
+name: Fujitsu
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/Fujitsu

@@ -6,5 +6,7 @@ manufacturer: miyoo
 form_factor: handheld
 categories:
   - game-console
+platform: ssd202d
 sources:
   - https://altstrument.org/devices/miyoo-miyoo-mini
+  - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sigmastar/mstar-infinity2m-ssd202d-miyoo-mini.dts

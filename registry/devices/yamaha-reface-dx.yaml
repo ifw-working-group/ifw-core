@@ -5,7 +5,12 @@ name: Yamaha reface DX
 manufacturer: yamaha
 categories:
   - synth
+platform: yamaha-ssp2
+processors:
+  - platform: mb9af141
+    role: panel
 links:
   homepage: https://usa.yamaha.com/products/music_production/synthesizers/reface/reface_dx.html
 sources:
   - https://altstrument.org/devices/yamaha-reface-dx
+  - http://sandsoftwaresound.net/inside-reface-dx-and-cs/

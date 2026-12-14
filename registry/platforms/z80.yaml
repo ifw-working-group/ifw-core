@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR568CWF9J3KWZWTGFJ
+slug: z80
+name: Zilog Z80
+kind: soc
+manufacturer: zilog
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/moog/memorymoog.cpp

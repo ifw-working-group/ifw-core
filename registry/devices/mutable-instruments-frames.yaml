@@ -6,7 +6,9 @@ manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
   - mixer
+platform: stm32f103
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/
 sources:
   - https://altstrument.org/devices/mutable-instruments-frames
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/

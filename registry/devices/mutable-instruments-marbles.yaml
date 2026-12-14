@@ -6,7 +6,9 @@ manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
   - sampler
+platform: stm32f405
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/
 sources:
   - https://altstrument.org/devices/mutable-instruments-marbles
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/

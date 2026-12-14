@@ -7,7 +7,9 @@ series: volca
 categories:
   - sampler
   - sequencer
+platform: mb9bf164
 links:
   homepage: https://www.korg.com/us/products/dj/volca_sample/
 sources:
   - https://altstrument.org/devices/korg-volca-sample
+  - https://www.ifixit.com/Teardown/KORG+Volca+Sample+Teardown/77494

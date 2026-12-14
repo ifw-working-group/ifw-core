@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARZEBEDRHA0VF5N2R5M
+slug: bp1048
+name: MVSilicon BP1048
+kind: soc
+manufacturer: mvsilicon
+sources:
+  - https://github.com/OpenGP5/OpenGP5

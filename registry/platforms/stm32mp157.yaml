@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQ6AKDJ9BH82JPW9PC4
+slug: stm32mp157
+name: STM32MP157
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-a7
+sources:
+  - https://github.com/4ms/metamodule/blob/main/firmware/cmake/arch_mp15xa7.cmake

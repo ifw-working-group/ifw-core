@@ -4,7 +4,9 @@ slug: mutable-instruments-rings
 name: Mutable Instruments Rings
 manufacturer: mutable-instruments
 form_factor: eurorack
+platform: stm32f405
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/
 sources:
   - https://altstrument.org/devices/mutable-instruments-rings
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/

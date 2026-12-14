@@ -5,7 +5,9 @@ name: Novation Launchpad Pro (MK1)
 manufacturer: novation
 categories:
   - controller
+platform: stm32f103
 links:
   homepage: https://novationmusic.com/products/launchpad-pro
 sources:
   - https://altstrument.org/devices/novation-launchpad-pro
+  - https://github.com/dvhdr/launchpad-pro

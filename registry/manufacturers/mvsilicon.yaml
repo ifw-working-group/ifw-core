@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RHR74VZBC6TPC6S5JT
+slug: mvsilicon
+name: MVSilicon
+sources:
+  - https://www.valeton.net/

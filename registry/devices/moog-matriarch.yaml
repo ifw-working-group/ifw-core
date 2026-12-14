@@ -6,7 +6,9 @@ manufacturer: moog-music
 form_factor: keyboard
 categories:
   - synth
+platform: tms320f2837x
 links:
   homepage: https://www.moogmusic.com/downloads/?product=Matriarch&type=Firmware+Update
 sources:
   - https://altstrument.org/devices/moog-matriarch
+  - https://github.com/benjamindehli/matriarch-firmware-fixes

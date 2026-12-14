@@ -6,8 +6,15 @@ manufacturer: elektron
 categories:
   - synth
   - sequencer
+platform: mcf5206e
+processors:
+  - platform: dsp56303
+    role: dsp
+  - platform: dsp56303
+    role: dsp
 variant_of: elektron-monomachine
 links:
   homepage: https://www.elektron.se/support-downloads/monomachine
 sources:
   - https://altstrument.org/devices/elektron-monomachine
+  - https://github.com/mamedev/mame/blob/master/src/mame/elektron/elektronmono.cpp

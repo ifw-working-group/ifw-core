@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQHKTFPTF38QTS7DXP0
+slug: allwinner-h700
+name: Allwinner H700
+kind: soc
+manufacturer: allwinner
+arch: cortex-a53
+sources:
+  - https://anbernic.com/products/rg28xx

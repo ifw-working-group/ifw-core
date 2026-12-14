@@ -5,7 +5,9 @@ name: LouD USBSID-Pico
 manufacturer: loud
 categories:
   - synth
+platform: raspberry-pi-pico
 links:
   homepage: https://usbsid.loudai.nl
 sources:
   - https://altstrument.org/devices/loud-usbsid-pico
+  - https://github.com/LouDnl/USBSID-Pico

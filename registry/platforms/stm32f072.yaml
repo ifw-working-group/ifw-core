@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQPKB4XY92SA15JHG5N
+slug: stm32f072
+name: STM32F072
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m0
+sources:
+  - https://github.com/mrf-r/Neutron

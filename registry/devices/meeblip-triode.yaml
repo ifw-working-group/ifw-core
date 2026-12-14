@@ -5,7 +5,9 @@ name: MeeBlip triode
 manufacturer: meeblip
 categories:
   - synth
+platform: atmega32
 links:
   homepage: https://meeblip.com/
 sources:
   - https://altstrument.org/devices/meeblip-triode
+  - https://github.com/MeeBlip/meeblip-triode/blob/master/Firmware/make-triode.bat

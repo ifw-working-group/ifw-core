@@ -6,7 +6,12 @@ manufacturer: roland
 form_factor: desktop
 categories:
   - effects
+platform: h8s-2655
+processors:
+  - name: Roland ESP2 DSP (TC170C140)
+    role: dsp
 links:
   homepage: https://www.roland.com/global/products/vs-840ex/
 sources:
   - https://altstrument.org/devices/roland-vs-840ex
+  - https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS

@@ -6,7 +6,12 @@ manufacturer: paintaudio
 form_factor: pedal
 categories:
   - controller
+platform: rp2040
+processors:
+  - name: Beken BK2461 2.4 GHz RF SoC (wireless versions)
+    role: wireless
 links:
   homepage: https://paintaudio.com/
 sources:
   - https://altstrument.org/devices/paintaudio-midi-captain
+  - https://github.com/paulhamsh/PaintaudioMidiCaptain

@@ -7,7 +7,9 @@ categories:
   - synth
   - sequencer
   - sampler
+platform: adsp-bf524
 links:
   homepage: https://teenage.engineering/products/op-1/original
 sources:
   - https://altstrument.org/devices/teenage-engineering-op-1
+  - https://github.com/Tolsi/op1dumps

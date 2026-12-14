@@ -6,7 +6,12 @@ manufacturer: sony
 form_factor: handheld
 categories:
   - game-console
+platform: allegrex
+processors:
+  - name: Media Engine (MIPS32 R4k-based core)
+    role: coprocessor
 links:
   homepage: https://en.wikipedia.org/wiki/PlayStation_Portable
 sources:
   - https://altstrument.org/devices/sony-psp
+  - https://en.wikipedia.org/wiki/PlayStation_Portable_hardware

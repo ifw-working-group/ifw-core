@@ -6,5 +6,7 @@ manufacturer: nintendo
 form_factor: handheld
 categories:
   - game-console
+platform: sharp-lr35902
 sources:
   - https://altstrument.org/devices/nintendo-game-boy
+  - https://en.wikipedia.org/wiki/Game_Boy

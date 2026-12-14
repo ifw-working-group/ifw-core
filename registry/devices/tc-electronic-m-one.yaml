@@ -6,6 +6,11 @@ manufacturer: tc-electronic
 form_factor: rack
 categories:
   - effects
+platform: dsp56362
+processors:
+  - name: AVR (front panel, part not stated)
+    role: panel
 sources:
   - https://altstrument.org/devices/tc-electronic-m-one
   - https://web.archive.org/web/20180103094705/http://www.tcelectronic.com/m-one/
+  - https://github.com/yuyoi/M-one-rack-screen-and-os-mod-

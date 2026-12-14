@@ -5,5 +5,7 @@ name: trash80 YM2149 Synth
 manufacturer: trash80
 categories:
   - synth
+platform: teensy-3-2
 sources:
   - https://altstrument.org/devices/trash80-ym2149-synth
+  - https://github.com/trash80/Ym2149Synth/blob/master/platformio.ini

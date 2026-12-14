@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQWMA4BPBH4BGA3EJ7Y
+slug: mc6809
+name: Motorola MC6809E
+kind: soc
+manufacturer: motorola
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/enmirage.cpp

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R3DPGN4HWQ7ZRR1F86
+slug: mos-technology
+name: MOS Technology
+country: US
+status: discontinued
+sources:
+  - https://en.wikipedia.org/wiki/MOS_Technology

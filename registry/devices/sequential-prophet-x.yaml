@@ -6,7 +6,12 @@ manufacturer: sequential-circuits
 form_factor: keyboard
 categories:
   - synth
+platform: asrock-j3455-itx
+processors:
+  - platform: pic32mz2048efg
+    role: panel
 links:
   homepage: https://sequential.com/product/prophet-x/
 sources:
   - https://altstrument.org/devices/sequential-prophet-x
+  - https://rven.se/prophet-x/

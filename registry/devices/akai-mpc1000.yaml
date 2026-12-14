@@ -7,5 +7,7 @@ series: MPC
 categories:
   - sampler
   - sequencer
+platform: sh7727
 sources:
   - https://altstrument.org/devices/akai-mpc1000
+  - https://medias.audiofanzine.com/files/mpc1000-servmanual-480534.pdf

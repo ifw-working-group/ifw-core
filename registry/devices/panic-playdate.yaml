@@ -6,7 +6,12 @@ manufacturer: panic
 form_factor: handheld
 categories:
   - game-console
+platform: stm32f746
+processors:
+  - platform: esp32
+    role: wireless
 links:
   homepage: https://play.date/
 sources:
   - https://altstrument.org/devices/panic-playdate
+  - https://www.ifixit.com/Teardown/Playdate+Teardown/143811

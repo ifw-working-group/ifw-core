@@ -7,7 +7,9 @@ categories:
   - controller
   - sequencer
   - synth
+platform: teensy-4-1
 links:
   homepage: https://github.com/AlexKokoschka/StepMother
 sources:
   - https://altstrument.org/devices/alex-kokoschka-step-mother
+  - https://github.com/AlexKokoschka/StepMother

@@ -5,5 +5,7 @@ name: Sequential Circuits Prophet-600
 manufacturer: sequential-circuits
 categories:
   - synth
+platform: z80
 sources:
   - https://altstrument.org/devices/sequential-prophet-600
+  - https://github.com/gligli/p600fw

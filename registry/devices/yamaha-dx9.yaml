@@ -5,5 +5,7 @@ name: Yamaha DX9
 manufacturer: yamaha
 categories:
   - synth
+platform: hd63b03
 sources:
   - https://altstrument.org/devices/yamaha-dx9
+  - https://github.com/ajxs/yamaha_dx9_rom_disassembly

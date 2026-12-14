@@ -5,7 +5,9 @@ name: Ableton Push 3 Standalone
 manufacturer: ableton
 categories:
   - groovebox
+platform: core-i3-1115g4
 links:
   homepage: https://www.ableton.com/en/push/
 sources:
   - https://altstrument.org/devices/ableton-push-3
+  - https://www.ableton.com/en/push/tech-specs/

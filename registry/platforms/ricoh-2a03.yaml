@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARA3J2W5BH5ZWZP6W99
+slug: ricoh-2a03
+name: Ricoh 2A03 (6502 core + APU)
+kind: soc
+manufacturer: ricoh
+sources:
+  - https://www.nesdev.org/wiki/CPU

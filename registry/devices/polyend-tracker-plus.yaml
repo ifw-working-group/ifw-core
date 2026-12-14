@@ -6,8 +6,10 @@ manufacturer: polyend
 series: Tracker
 categories:
   - groovebox
+platform: imxrt1051
 succeeds: polyend-tracker
 links:
   homepage: https://polyend.com/tracker-plus/
 sources:
   - https://altstrument.org/devices/polyend-tracker-plus
+  - https://github.com/polyend/tracker-ce

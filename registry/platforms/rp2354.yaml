@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQX8JKT89H5W5FK290N
+slug: rp2354
+name: Raspberry Pi RP2354
+kind: soc
+manufacturer: raspberry-pi
+arch: cortex-m33
+sources:
+  - https://www.fredslab.net/en/octane-hub.php

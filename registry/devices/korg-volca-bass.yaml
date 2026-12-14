@@ -7,7 +7,12 @@ series: volca
 categories:
   - synth
   - sequencer
+platform: tmpm330
+processors:
+  - name: Cypress PSoC CY8C20436A (touch sense)
+    role: panel
 links:
   homepage: https://www.korg.com/us/products/dj/volca_bass/
 sources:
   - https://altstrument.org/devices/korg-volca-bass
+  - https://cdn.hackaday.io/files/1698407266434560/korg_volca_bass_sm.pdf

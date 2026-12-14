@@ -4,7 +4,9 @@ slug: mutable-instruments-tides-2018
 name: Mutable Instruments Tides 2018
 manufacturer: mutable-instruments
 form_factor: eurorack
+platform: stm32f373
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_2018/
 sources:
   - https://altstrument.org/devices/mutable-instruments-tides-2018
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_2018/

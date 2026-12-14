@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARJG24FB2A15B98M2MT
+slug: hd63b03
+name: Hitachi HD63B03
+kind: soc
+manufacturer: hitachi
+sources:
+  - https://github.com/ajxs/yamaha_dx9_rom_disassembly

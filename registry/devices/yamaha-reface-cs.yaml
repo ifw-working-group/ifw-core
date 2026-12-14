@@ -5,5 +5,10 @@ name: Yamaha reface CS
 manufacturer: yamaha
 categories:
   - synth
+platform: yamaha-ssp2
+processors:
+  - platform: mb9af141
+    role: panel
 sources:
   - https://altstrument.org/devices/yamaha-reface-dx
+  - http://sandsoftwaresound.net/inside-reface-dx-and-cs/

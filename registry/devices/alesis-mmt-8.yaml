@@ -5,5 +5,7 @@ name: Alesis MMT-8
 manufacturer: alesis
 categories:
   - sequencer
+platform: intel-8031
 sources:
   - https://altstrument.org/devices/alesis-mmt-8
+  - https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=9

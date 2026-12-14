@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R11XX277NWM2Z5MXR1
+slug: nec
+name: NEC
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/NEC

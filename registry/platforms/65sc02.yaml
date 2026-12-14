@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQK18P8KV08WX2RYZER
+slug: 65sc02
+name: 65SC02
+kind: soc
+manufacturer: western-design-center
+sources:
+  - https://atarilynxdev.net/doku.php/lynx:start

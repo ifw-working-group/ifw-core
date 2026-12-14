@@ -5,7 +5,12 @@ name: Roland PRO-E
 manufacturer: roland
 categories:
   - synth
+platform: mc68hc11
+processors:
+  - name: Intel P8098 on CK-34 voice board
+    role: coprocessor
 links:
   homepage: https://www.roland.com/global/support/by_product/pro-e/
 sources:
   - https://altstrument.org/devices/roland-pro-e
+  - https://github.com/yuyoi/Rosetta-E-Style-studio-and-Pro-E-mods/blob/main/docs/HARDWARE_NOTES.md

@@ -4,7 +4,9 @@ slug: 4ms-metamodule
 name: 4ms Company MetaModule
 manufacturer: 4ms-company
 form_factor: eurorack
+platform: stm32mp157
 links:
   homepage: https://metamodule.info
 sources:
   - https://altstrument.org/devices/4ms-metamodule
+  - https://github.com/4ms/metamodule/blob/main/firmware/cmake/arch_mp15xa7.cmake

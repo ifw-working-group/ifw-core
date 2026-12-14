@@ -6,7 +6,9 @@ manufacturer: sega
 form_factor: console
 categories:
   - game-console
+platform: z80
 links:
   homepage: https://en.wikipedia.org/wiki/Master_System
 sources:
   - https://altstrument.org/devices/sega-master-system-game-gear
+  - https://en.wikipedia.org/wiki/Master_System

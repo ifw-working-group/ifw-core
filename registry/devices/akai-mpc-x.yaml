@@ -6,7 +6,9 @@ manufacturer: akai-professional
 series: MPC
 categories:
   - sampler
+platform: rk3288
 links:
   homepage: https://www.akaipro.com/products/collections/mpc/
 sources:
   - https://altstrument.org/devices/akai-mpc-live
+  - https://niklasnisbeth.gitlab.io/mpc-internals/

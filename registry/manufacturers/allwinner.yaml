@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R276CJN03885ZNFN8F
+slug: allwinner
+name: Allwinner Technology
+country: CN
+links:
+  homepage: https://www.allwinnertech.com/
+sources:
+  - https://www.allwinnertech.com/

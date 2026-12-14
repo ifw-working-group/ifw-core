@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R49GNKVZ4WCTMTJQQE
+slug: western-design-center
+name: Western Design Center
+aliases:
+  - wdc
+country: US
+links:
+  homepage: https://www.westerndesigncenter.com/
+sources:
+  - https://www.westerndesigncenter.com/

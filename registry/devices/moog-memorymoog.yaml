@@ -5,5 +5,7 @@ name: Moog Music Memorymoog
 manufacturer: moog-music
 categories:
   - synth
+platform: z80
 sources:
   - https://altstrument.org/devices/moog-memorymoog
+  - https://github.com/mamedev/mame/blob/master/src/mame/moog/memorymoog.cpp

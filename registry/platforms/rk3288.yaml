@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQ97F4DPQ0C3EZZ44Y0
+slug: rk3288
+name: Rockchip RK3288
+kind: soc
+manufacturer: rockchip
+arch: cortex-a17
+sources:
+  - https://niklasnisbeth.gitlab.io/mpc-internals/

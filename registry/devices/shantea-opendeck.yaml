@@ -5,7 +5,9 @@ name: Shantea Controls OpenDeck boards
 manufacturer: shantea-controls
 categories:
   - controller
+platform: rp2040
 links:
   homepage: https://shanteacontrols.com/
 sources:
   - https://altstrument.org/devices/shantea-opendeck
+  - https://github.com/shanteacontrols/OpenDeck/blob/master/README.md

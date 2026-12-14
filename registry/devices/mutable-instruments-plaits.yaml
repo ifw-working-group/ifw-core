@@ -6,7 +6,9 @@ manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
   - synth
+platform: stm32f373
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/
 sources:
   - https://altstrument.org/devices/mutable-instruments-plaits
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/

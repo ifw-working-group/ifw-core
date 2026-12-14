@@ -5,5 +5,7 @@ name: Behringer Neutron
 manufacturer: behringer
 categories:
   - synth
+platform: stm32f072
 sources:
   - https://altstrument.org/devices/behringer-neutron
+  - https://github.com/mrf-r/Neutron

@@ -5,8 +5,10 @@ name: Korg microKORG2
 manufacturer: korg
 categories:
   - synth
+platform: imx6ulz
 succeeds: korg-microkorg
 links:
   homepage: https://www.korg.com/us/products/synthesizers/microkorg2/
 sources:
   - https://altstrument.org/devices/korg-microkorg-2
+  - https://github.com/korginc/logue-sdk/blob/main/platform/microkorg2/README.md

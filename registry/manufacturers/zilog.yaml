@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RB2YEAA34ZZDSSH7RE
+slug: zilog
+name: Zilog
+country: US
+sources:
+  - https://en.wikipedia.org/wiki/Zilog

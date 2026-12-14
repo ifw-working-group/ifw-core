@@ -7,7 +7,9 @@ form_factor: pedal
 categories:
   - effects
   - amp-modeler
+platform: jieli-ac791n
 links:
   homepage: https://www.m-vave.com/product.html?id=annblack-box
 sources:
   - https://altstrument.org/devices/m-vave-blackbox
+  - https://github.com/JPMViana/juicebox-nam-player/blob/main/docs/01-hardware-and-firmware.md

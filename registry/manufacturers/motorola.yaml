@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R7XEADHT4R8MGCYWD4
+slug: motorola
+name: Motorola
+notes: Its semiconductor business became Freescale, now part of NXP.
+country: US
+sources:
+  - https://en.wikipedia.org/wiki/Motorola

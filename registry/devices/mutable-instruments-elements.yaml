@@ -6,7 +6,9 @@ manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
   - synth
+platform: stm32f405
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/
 sources:
   - https://altstrument.org/devices/mutable-instruments-elements
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/

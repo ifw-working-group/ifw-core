@@ -8,6 +8,8 @@ manufacturer: nintendo
 form_factor: handheld
 categories:
   - game-console
+platform: nintendo-cpu-agb
 variant_of: nintendo-game-boy-advance
 sources:
   - https://altstrument.org/devices/nintendo-game-boy-advance
+  - https://problemkaputt.de/gbatek.htm

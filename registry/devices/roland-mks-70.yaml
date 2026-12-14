@@ -6,5 +6,10 @@ manufacturer: roland
 form_factor: rack
 categories:
   - synth
+platform: hd63b03
+processors:
+  - name: MBL8031AH (x2, one per synth board)
+    role: coprocessor
 sources:
   - https://altstrument.org/devices/roland-mks-70
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp

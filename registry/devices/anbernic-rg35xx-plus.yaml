@@ -6,8 +6,10 @@ manufacturer: anbernic
 form_factor: handheld
 categories:
   - game-console
+platform: allwinner-h700
 variant_of: anbernic-rg35xx
 links:
   homepage: https://anbernic.com/products/rg35xx
 sources:
   - https://altstrument.org/devices/anbernic-rg35xx
+  - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts

@@ -5,7 +5,9 @@ name: Ableton Move
 manufacturer: ableton
 categories:
   - groovebox
+platform: raspberry-pi-compute-module-4
 links:
   homepage: https://www.ableton.com/en/move/
 sources:
   - https://altstrument.org/devices/ableton-move
+  - https://www.ifixit.com/Guide/Disassembling+Ableton+Move+Backplate/178652

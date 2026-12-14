@@ -5,7 +5,11 @@ name: Critter & Guitari 201 Pocket Piano
 manufacturer: critter-and-guitari
 categories:
   - synth
+processors:
+  - platform: atmega164a
+    role: panel
 links:
   homepage: https://www.critterandguitari.com/pages/museum
 sources:
   - https://altstrument.org/devices/critter-and-guitari-pocket-piano-201
+  - https://github.com/critterandguitari/201-PocketPiano

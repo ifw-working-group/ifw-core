@@ -6,5 +6,7 @@ manufacturer: miyoo
 form_factor: handheld
 categories:
   - game-console
+platform: rk3566
 sources:
   - https://altstrument.org/devices/miyoo-miyoo-flip
+  - https://github.com/knulli-cfw/knulli.org/blob/main/docs/devices/miyoo/flip.md

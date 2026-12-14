@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQDV1R7JWEE3KN76MYB
+slug: nec-v53
+name: NEC V53
+kind: soc
+manufacturer: nec
+sources:
+  - https://www.manualslib.com/manual/1234610/Akai-Mpc3000.html?page=3

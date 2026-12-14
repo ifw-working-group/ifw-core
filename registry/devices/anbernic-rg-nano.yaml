@@ -6,7 +6,9 @@ manufacturer: anbernic
 form_factor: handheld
 categories:
   - game-console
+platform: allwinner-v3s
 links:
   homepage: https://anbernic.com/
 sources:
   - https://altstrument.org/devices/anbernic-rg-nano
+  - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/allwinner/sun8i-v3s-anbernic-rg-nano.dts

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAS3YYV0K3BNPWW3N93W
+slug: imx8mm
+name: NXP i.MX 8M Mini
+kind: soc
+manufacturer: nxp
+arch: cortex-a53
+sources:
+  - https://github.com/MusicTribeOpenSource/0700-AAM/blob/main/Linux/buildroot/configs/KTKick_defconfig

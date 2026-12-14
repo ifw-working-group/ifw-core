@@ -6,9 +6,11 @@ aliases:
   - bpcmusic-txo
 manufacturer: brendon-cassidy-bpcmusic
 form_factor: eurorack
+platform: teensy-3-2
 expands:
   - monome-teletype
 links:
   homepage: https://github.com/bpcmusic/telex
 sources:
   - https://altstrument.org/devices/bpcmusic-telex
+  - https://github.com/bpcmusic/telex

@@ -5,7 +5,9 @@ name: Roland TR-606 Drumatix
 manufacturer: roland
 categories:
   - drum-machine
+platform: upd650
 links:
   homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
 sources:
   - https://altstrument.org/devices/roland-tr-606
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp

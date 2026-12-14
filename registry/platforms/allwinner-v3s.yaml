@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQGBHEY0YJTRXVZ3KC0
+slug: allwinner-v3s
+name: Allwinner V3s
+kind: soc
+manufacturer: allwinner
+arch: cortex-a7
+sources:
+  - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/allwinner/sun8i-v3s-anbernic-rg-nano.dts

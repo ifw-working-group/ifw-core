@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARPADQTQK2VBZZPGWQ9
+slug: mc68000
+name: Motorola 68000
+kind: soc
+manufacturer: motorola
+arch: m68k
+sources:
+  - https://en.wikipedia.org/wiki/Sega_Genesis

@@ -9,6 +9,8 @@ series: MPC
 categories:
   - sampler
   - sequencer
+platform: nec-v53
 sources:
   - https://altstrument.org/devices/akai-mpc3000
   - https://web.archive.org/web/20081229001201/http://www.akaipro.com/mpc3000
+  - https://www.manualslib.com/manual/1234610/Akai-Mpc3000.html?page=3

@@ -9,7 +9,9 @@ manufacturer: nintendo
 form_factor: console
 categories:
   - game-console
+platform: ricoh-2a03
 links:
   homepage: https://en.wikipedia.org/wiki/Nintendo_Entertainment_System
 sources:
   - https://altstrument.org/devices/nintendo-nes
+  - https://www.nesdev.org/wiki/CPU

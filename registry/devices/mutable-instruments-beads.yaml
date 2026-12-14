@@ -7,8 +7,10 @@ form_factor: eurorack
 categories:
   - effects
   - synth
+platform: stm32h743
 succeeds: mutable-instruments-clouds
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/
 sources:
   - https://altstrument.org/devices/mutable-instruments-beads
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/

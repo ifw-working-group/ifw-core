@@ -7,7 +7,9 @@ form_factor: eurorack
 categories:
   - sequencer
   - utility
+platform: weact-black-pill-f401
 links:
   homepage: https://southsignallab.com/hardware/clock/
 sources:
   - https://altstrument.org/devices/south-signal-lab-clock
+  - https://southsignallab.com/hardware/clock/

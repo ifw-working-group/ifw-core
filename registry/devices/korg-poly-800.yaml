@@ -5,5 +5,7 @@ name: Korg Poly-800
 manufacturer: korg
 categories:
   - synth
+platform: 80c85
 sources:
   - https://altstrument.org/devices/korg-poly-800
+  - https://github.com/mamedev/mame/blob/master/src/mame/korg/poly800.cpp

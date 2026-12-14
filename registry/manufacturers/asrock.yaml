@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RGTQPY2ZDD6PWXFZYB
+slug: asrock
+name: ASRock
+country: TW
+links:
+  homepage: https://www.asrock.com/
+sources:
+  - https://www.asrock.com/

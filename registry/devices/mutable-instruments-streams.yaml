@@ -4,7 +4,9 @@ slug: mutable-instruments-streams
 name: Mutable Instruments Streams
 manufacturer: mutable-instruments
 form_factor: eurorack
+platform: stm32f103
 links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/streams/
 sources:
   - https://altstrument.org/devices/mutable-instruments-streams
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/streams/

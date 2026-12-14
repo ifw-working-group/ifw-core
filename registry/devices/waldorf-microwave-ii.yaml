@@ -5,7 +5,12 @@ name: Waldorf Microwave II
 manufacturer: waldorf
 categories:
   - synth
+platform: mc68331
+processors:
+  - platform: dsp56303
+    role: dsp
 links:
   homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
 sources:
   - https://altstrument.org/devices/waldorf-microwave-xt
+  - https://theusualsuspects.io/technical/xenia

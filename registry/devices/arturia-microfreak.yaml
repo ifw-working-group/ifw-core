@@ -5,7 +5,16 @@ name: Arturia MicroFreak
 manufacturer: arturia
 categories:
   - synth
+platform: stm32f446
+processors:
+  - name: STM32F0 (OLED coprocessor)
+    role: panel
+  - name: STM32F0 (panel matrix/encoder coprocessor)
+    role: panel
+  - name: STM32F0 (capacitive keybed/touch strip coprocessor)
+    role: io
 links:
   homepage: https://www.arturia.com/products/hardware-synths/microfreak/overview
 sources:
   - https://altstrument.org/devices/arturia-microfreak
+  - https://github.com/mikkovihonen/vibefreak

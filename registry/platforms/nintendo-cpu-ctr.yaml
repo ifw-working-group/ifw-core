@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR76DJEYHBZCVXJQ67J
+slug: nintendo-cpu-ctr
+name: Nintendo CPU CTR (3DS SoC)
+kind: soc
+manufacturer: nintendo
+sources:
+  - https://www.3dbrew.org/wiki/Hardware

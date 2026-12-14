@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R8QWF3VFTD2EYQRWD3
+slug: toshiba
+name: Toshiba
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/Toshiba

@@ -7,7 +7,9 @@ series: HX
 form_factor: pedal
 categories:
   - effects
+platform: adsp-21469
 links:
   homepage: https://line6.com/hx-stomp-xl/
 sources:
   - https://altstrument.org/devices/line-6-hx-stomp-xl
+  - https://line6.com/hx-stomp-xl/

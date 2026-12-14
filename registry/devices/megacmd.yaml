@@ -6,8 +6,10 @@ manufacturer: megacommand-project
 categories:
   - controller
   - sequencer
+platform: atmega2560
 variant_of: megacommand
 links:
   homepage: https://jmamma.github.io/MCL/
 sources:
   - https://altstrument.org/devices/megacommand
+  - https://github.com/jmamma/MCL/blob/master/platformio.ini

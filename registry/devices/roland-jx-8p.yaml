@@ -6,5 +6,12 @@ manufacturer: roland
 form_factor: keyboard
 categories:
   - synth
+platform: hd63b03
+processors:
+  - name: 8051-319 (mask 8051 run as 8031) on synth board
+    role: coprocessor
+  - name: NEC uPD7537 display MCU
+    role: panel
 sources:
   - https://altstrument.org/devices/roland-jx-8p
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp

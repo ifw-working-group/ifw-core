@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQNG535HPB9PH7TPF4B
+slug: var-som-mx8m-mini
+name: Variscite VAR-SOM-MX8M-MINI
+kind: module
+based_on: imx8mm
+manufacturer: variscite
+arch: cortex-a53
+sources:
+  - https://github.com/MusicTribeOpenSource/0700-AAM/blob/main/Linux/buildroot/configs/KTKick_defconfig

@@ -5,7 +5,9 @@ name: Rossum Electro-Music SP-1200
 manufacturer: rossum-electro-music
 categories:
   - drum-machine
+platform: z80
 links:
   homepage: https://www.rossum-electro.com/products/sp-1200
 sources:
   - https://altstrument.org/devices/rossum-electro-music-sp-1200
+  - https://www.rossum-electro.com/pages/documentation

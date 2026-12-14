@@ -5,8 +5,13 @@ name: Waldorf Microwave XTk
 manufacturer: waldorf
 categories:
   - synth
+platform: mc68331
+processors:
+  - platform: dsp56303
+    role: dsp
 variant_of: waldorf-microwave-xt
 links:
   homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
 sources:
   - https://altstrument.org/devices/waldorf-microwave-xt
+  - https://theusualsuspects.io/technical/xenia

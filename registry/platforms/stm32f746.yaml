@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARDNBST96A0C5G2BWKM
+slug: stm32f746
+name: STM32F746
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://www.ifixit.com/Teardown/Playdate+Teardown/143811

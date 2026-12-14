@@ -6,7 +6,9 @@ manufacturer: nintendo
 form_factor: handheld
 categories:
   - game-console
+platform: tegra-x1
 links:
   homepage: https://www.nintendo.com/us/switch/
 sources:
   - https://altstrument.org/devices/nintendo-switch
+  - https://en.wikipedia.org/wiki/Nintendo_Switch

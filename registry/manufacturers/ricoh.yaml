@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RDTEP5HW3PK3NX8TT1
+slug: ricoh
+name: Ricoh
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/Ricoh

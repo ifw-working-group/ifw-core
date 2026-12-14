@@ -5,7 +5,9 @@ name: Behringer PRO-VS MINI
 manufacturer: behringer
 categories:
   - synth
+platform: stm32h750
 links:
   homepage: https://www.behringer.com/en/products/0722-ABF
 sources:
   - https://altstrument.org/devices/behringer-pro-vs-mini
+  - https://github.com/latepilot/ProVS-Groove

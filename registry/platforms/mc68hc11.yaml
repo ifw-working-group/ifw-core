@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARKNK6SQ35FYZCD7PKE
+slug: mc68hc11
+name: Motorola MC68HC11
+kind: soc
+manufacturer: motorola
+sources:
+  - https://github.com/yuyoi/Rosetta-E-Style-studio-and-Pro-E-mods/blob/main/docs/HARDWARE_NOTES.md

@@ -6,5 +6,10 @@ manufacturer: nintendo
 form_factor: handheld
 categories:
   - game-console
+platform: nintendo-cpu-ctr
+processors:
+  - name: ARM946 core in CPU CTR (134 MHz)
+    role: coprocessor
 sources:
   - https://altstrument.org/devices/nintendo-3ds
+  - https://www.3dbrew.org/wiki/Hardware
