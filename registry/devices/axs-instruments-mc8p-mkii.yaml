@@ -3,8 +3,8 @@ id: dev_01M9TNAAHRAE5YKP17YA9WRJ1E
 slug: axs-instruments-mc8p-mkii
 name: .axs instruments MC8P MkII
 manufacturer: axs-instruments
+platform: weact-black-pill-f411
 form_factor: controller
-platform: stm32f411
 links:
   homepage: https://www.tindie.com/products/axsinstruments/diy-mc8p-standalone-midi-controller-pcbs-only/
 sources:

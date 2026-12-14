@@ -16,7 +16,7 @@
       "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
     },
     "kind": {
-      "description": "soc: a chip. module: a small board that carries an SoC and is built into other hardware. board: a development or single-board computer used on its own or inside other hardware. design: complete hardware, published so that several makers build it; every device built to it runs the same firmware.",
+      "description": "soc: one chip that runs the code: a microcontroller, SoC, system-in-package, DSP or FPGA. module: a board made to be built into other hardware (Daisy Seed, Raspberry Pi Compute Module). board: a development board or single-board computer, used on its own or inside other hardware (Raspberry Pi Pico, Raspberry Pi 4, BeagleBone Black, Arduino Nano). design: complete hardware, published so that several makers build it; every device built to it runs the same firmware. Software is never a platform: products that share an operating system or runtime are a family.",
       "enum": ["soc", "module", "board", "design"]
     },
     "based_on": {
@@ -25,7 +25,7 @@
     },
     "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
     "arch": {
-      "description": "CPU architecture or core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, xtensa-lx6, xtensa-lx7, riscv…",
+      "description": "CPU or DSP core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, cortex-a53, cortex-a72, xtensa-lx7, riscv, avr, sharc…",
       "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/slug"
     },
     "refs": {

@@ -3,6 +3,7 @@ id: dev_01M9TNAB0MVR7AVF0ZCTWZ82XY
 slug: zynthian-v5
 name: Zynthian V5
 manufacturer: zynthian
+platform: raspberry-pi-4-model-b
 links:
   homepage: https://zynthian.org/
 sources:

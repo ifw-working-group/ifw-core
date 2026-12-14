@@ -3,6 +3,7 @@ id: dev_01M9TNAAJDBMPHVPZTQEWJZ167
 slug: bela-gem
 name: Bela Gem
 manufacturer: bela
+platform: pocketbeagle-2
 links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/
 sources:

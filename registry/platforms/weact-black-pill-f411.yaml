@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTS39GC45T7Z0WJG26Z
+slug: weact-black-pill-f411
+name: WeAct Black Pill (STM32F411)
+aliases:
+  - black-pill-f411
+  - blackpill-f411
+kind: board
+based_on: stm32f411
+manufacturer: weact-studio
+sources:
+  - https://altstrument.org/devices/axs-instruments-dclk

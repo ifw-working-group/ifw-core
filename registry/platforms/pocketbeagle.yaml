@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTMPVHVSXVY66FA1DTA
+slug: pocketbeagle
+name: PocketBeagle
+kind: board
+based_on: am3358
+manufacturer: beagleboard
+sources:
+  - https://altstrument.org/devices/bela
+notes: Its OSD3358 system-in-package carries an AM3358.

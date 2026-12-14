@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTNTTHC0SBQ586M50EX
+slug: pocketbeagle-2
+name: PocketBeagle 2
+kind: board
+manufacturer: beagleboard
+arch: cortex-a53
+sources:
+  - https://altstrument.org/devices/bela
+notes: TI AM62-series SoC.

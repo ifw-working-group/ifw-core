@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTTAF3BVEKD3M9J7J51
+slug: axoloti-core
+name: Axoloti Core
+kind: board
+based_on: stm32f427
+manufacturer: axoloti
+sources:
+  - https://altstrument.org/devices/roffa-logics-algoradix

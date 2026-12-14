@@ -3,6 +3,7 @@ id: dev_01M9TNAAJBHTF1PJ514MAVH84Y
 slug: bela
 name: Bela
 manufacturer: bela
+platform: beaglebone-black
 links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/
 sources:

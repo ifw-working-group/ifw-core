@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTGA9MZM2SRRWY0DGGM
+slug: raspberry-pi-compute-module-3
+name: Raspberry Pi Compute Module 3
+aliases:
+  - raspberry-pi-cm3
+  - rpi-cm3
+kind: module
+based_on: bcm2837
+manufacturer: raspberry-pi
+sources:
+  - https://altstrument.org/devices/monome-norns
+  - https://altstrument.org/devices/critter-and-guitari-organelle

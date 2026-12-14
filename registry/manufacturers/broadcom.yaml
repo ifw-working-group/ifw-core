@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT0PNYX4H3BTD6V1BCB
+slug: broadcom
+name: Broadcom
+country: US
+links:
+  homepage: https://www.broadcom.com/

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTCYN9KYTPQV1C10K6Q
+slug: am3358
+name: TI Sitara AM3358
+aliases:
+  - am335x
+kind: soc
+manufacturer: texas-instruments
+arch: cortex-a8
+sources:
+  - https://www.beagleboard.org/boards/beaglebone-black
+  - https://altstrument.org/devices/bela

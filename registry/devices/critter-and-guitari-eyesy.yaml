@@ -3,6 +3,7 @@ id: dev_01M9TNAAK5BMJHR0JCGEMJFTEQ
 slug: critter-and-guitari-eyesy
 name: Critter & Guitari EYESY
 manufacturer: critter-and-guitari
+platform: raspberry-pi-compute-module-3
 links:
   homepage: https://critterandguitari.github.io/cg-docs/EYESY/ey_os_3/
 sources:

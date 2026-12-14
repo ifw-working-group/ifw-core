@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTFXVZKG0Q8VBDR92AK
+slug: raspberry-pi-5
+name: Raspberry Pi 5
+aliases:
+  - rpi-5
+kind: board
+based_on: bcm2712
+manufacturer: raspberry-pi
+links:
+  homepage: https://www.raspberrypi.com/products/raspberry-pi-5/
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-5/

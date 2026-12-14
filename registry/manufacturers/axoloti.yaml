@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT6Q9PJNCH0JE9WCNNC
+slug: axoloti
+name: Axoloti
+links:
+  homepage: http://www.axoloti.com/
+notes: Johannes Taelman's open hardware patcher project.

@@ -3,6 +3,7 @@ id: dev_01M9TNAAS3P01J31XNYSXZDTXC
 slug: monome-norns
 name: monome norns
 manufacturer: monome
+platform: raspberry-pi-compute-module-3
 links:
   homepage: https://monome.org/docs/norns/
 sources:

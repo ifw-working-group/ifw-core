@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT43RVKNNRNM0MNHZPF
+slug: arduino
+name: Arduino
+links:
+  homepage: https://www.arduino.cc/

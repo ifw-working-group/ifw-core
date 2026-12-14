@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT1ACETXEZH624NMZ3J
+slug: texas-instruments
+name: Texas Instruments
+aliases:
+  - ti
+country: US
+links:
+  homepage: https://www.ti.com/
+refs:
+  devicetree_prefix: ti

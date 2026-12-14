@@ -3,6 +3,7 @@ id: dev_01M9TNAAK97ZDM7MW6S3XAVM63
 slug: critter-and-guitari-organelle-s2
 name: Critter & Guitari Organelle S2
 manufacturer: critter-and-guitari
+platform: raspberry-pi-compute-module-4
 links:
   homepage: https://www.critterandguitari.com/products/organelle-m
 sources:

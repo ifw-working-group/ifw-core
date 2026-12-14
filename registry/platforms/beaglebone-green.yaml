@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTKP1Z2RAB7HHM7223K
+slug: beaglebone-green
+name: BeagleBone Green
+kind: board
+based_on: am3358
+manufacturer: seeed-studio
+links:
+  homepage: https://www.beagleboard.org/boards/beaglebone-green
+sources:
+  - https://www.beagleboard.org/boards/beaglebone-green
+  - https://altstrument.org/devices/bela-salt
+notes: Made by Seeed Studio with BeagleBoard.org.

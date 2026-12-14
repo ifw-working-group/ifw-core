@@ -3,6 +3,6 @@ id: dev_01M9TNAAHPX1SFCEEGB6XSPP9W
 slug: axs-instruments-dclk
 name: .axs instruments DCLK
 manufacturer: axs-instruments
-platform: stm32f411
+platform: weact-black-pill-f411
 sources:
   - https://altstrument.org/devices/axs-instruments-dclk

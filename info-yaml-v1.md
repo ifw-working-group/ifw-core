@@ -499,7 +499,16 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 
 A `full-replacement` or `framework` that names a `plugin` or `rom` family in `hosts` is a warning: it only runs where its firmware does.
 
-**Platform or family?** Use a platform for the target a build is made for: a chip, a module, a board, or an open design. Use a family when finished products share builds across their own firmware, whatever is inside them. A product built around a platform names it in `platform`; that says what is inside, not that the platform's firmware runs on it, except for a `design`.
+**Platform kinds.**
+
+| `kind` | What | Examples |
+|---|---|---|
+| `soc` | one chip that runs the code: a microcontroller, SoC, system-in-package, DSP or FPGA | `rp2040`, `stm32h750`, `bcm2711`, `spin-fv-1` |
+| `module` | a board made to be built into other hardware | `daisy-seed`, `daisy-patch-sm`, `raspberry-pi-compute-module-4` |
+| `board` | a development board or single-board computer, used on its own or inside other hardware | `raspberry-pi-pico`, `raspberry-pi-4-model-b`, `beaglebone-black`, `arduino-nano` |
+| `design` | complete open hardware that several makers build | `ornament-and-crime` |
+
+**Platform or family?** Use a platform for the hardware a build is made for: a chip, a module, a board, or an open design. Use a family when finished products share builds across their own firmware, whatever is inside them. Software is never a platform: products that run the same operating system or runtime are a family, with scope `firmware` when they share its image and `plugin` when they share add-ons for it (`akai-mpc-os-gen1`, `norns`). Open system software that is itself catalogued, such as an open OS, is an entry, which other entries name in `works_with`. A product built around a platform names it in `platform`; that says what is inside, not that the platform's firmware runs on it, except for a `design`.
 
 | Reference | `ifw check` | `ifw fix` |
 |---|---|---|

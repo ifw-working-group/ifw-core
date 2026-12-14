@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRT7YV766KZNS5GRKTBE
+slug: bcm2837
+name: Broadcom BCM2837
+kind: soc
+manufacturer: broadcom
+arch: cortex-a53
+sources:
+  - https://altstrument.org/devices/monome-norns

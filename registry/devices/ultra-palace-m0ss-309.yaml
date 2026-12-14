@@ -3,6 +3,7 @@ id: dev_01M9TNAAZ4JDCEJYS5SS0SJ9GT
 slug: ultra-palace-m0ss-309
 name: Ultra Palace M0SS-309
 manufacturer: ultra-palace
+platform: rp3a0
 links:
   homepage: https://www.ultrapalace.com/product-page/m0ss-309
 sources:

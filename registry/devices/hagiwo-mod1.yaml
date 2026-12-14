@@ -3,7 +3,7 @@ id: dev_01M9TNAAMT3AR0563R38133RF5
 slug: hagiwo-mod1
 name: HAGIWO MOD1
 manufacturer: hagiwo
-platform: atmega328p
+platform: arduino-nano
 links:
   homepage: https://note.com/solder_state/n/nc05d8e8fd311
 sources:
