@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAGW0W1MAMS5KM03YWEK
 slug: alesis-andromeda-a6
 name: Alesis A6 Andromeda
+status: discontinued
 manufacturer: alesis
 form_factor: keyboard
 categories:

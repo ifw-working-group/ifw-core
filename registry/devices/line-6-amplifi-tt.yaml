@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAANZ3MRPNS3TC34F2WZ5
 slug: line-6-amplifi-tt
 name: Line 6 AMPLIFi TT
+status: discontinued
 manufacturer: line-6
 form_factor: desktop
 platform: lpc1820
@@ -12,3 +13,4 @@ links:
   homepage: https://line6.com/
 sources:
   - https://altstrument.org/devices/line-6-amplifi-tt
+  - https://line6.com/

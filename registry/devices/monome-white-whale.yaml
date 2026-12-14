@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAS7YTJTHWS2P84VBA4C
 slug: monome-white-whale
 name: monome white whale
+status: discontinued
 manufacturer: monome
 form_factor: eurorack
 categories:
@@ -11,3 +12,4 @@ links:
   homepage: https://monome.org/docs/whitewhale/
 sources:
   - https://altstrument.org/devices/monome-white-whale
+  - https://monome.org/docs/whitewhale/

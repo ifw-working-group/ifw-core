@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAWBGRCGWHSB1W80KGNC
 slug: roland-sp-808
 name: Roland SP-808 Groove Sampler
+status: discontinued
 manufacturer: roland
 categories:
   - sampler
@@ -14,3 +15,4 @@ links:
   homepage: https://www.roland.com/global/products/sp-808/
 sources:
   - https://altstrument.org/devices/roland-sp-808
+  - https://www.roland.com/global/products/sp-808/

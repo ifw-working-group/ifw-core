@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAASJPWTCM0G0WDWPR34W
 slug: mutable-instruments-edges
 name: Mutable Instruments Edges
+status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
@@ -11,3 +12,4 @@ links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/
 sources:
   - https://altstrument.org/devices/mutable-instruments-edges
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/

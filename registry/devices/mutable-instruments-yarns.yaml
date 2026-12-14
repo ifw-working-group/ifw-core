@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAASZM111GK3CD34JFF2M
 slug: mutable-instruments-yarns
 name: Mutable Instruments Yarns
+status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
 categories:

@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAANGZ3JPJBCHH988XET8
 slug: korg-prophecy
 name: Korg Prophecy
+status: discontinued
 manufacturer: korg
 categories:
   - synth
@@ -9,3 +10,4 @@ links:
   homepage: https://www.korg.com/us/products/software/kc_prophecy/
 sources:
   - https://altstrument.org/devices/korg-prophecy
+  - https://www.korg.com/us/products/software/kc_prophecy/

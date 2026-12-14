@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAPYS0XE8X2YHDZTEWZZ
 slug: line-6-podxt-live
 name: Line 6 PODxt Live
+status: discontinued
 manufacturer: line-6
 series: PODxt
 form_factor: pedal
@@ -11,3 +12,4 @@ links:
   homepage: https://line6.com/legacy/
 sources:
   - https://altstrument.org/devices/line-6-pod-xt
+  - https://line6.com/legacy/

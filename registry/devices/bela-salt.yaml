@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAJG38SWEC183TGR033N
 slug: bela-salt
 name: Bela Salt
+status: discontinued
 manufacturer: bela
 form_factor: eurorack
 platform: beaglebone-green
@@ -9,3 +10,4 @@ links:
   homepage: https://learn.bela.io/products/modular/salt/
 sources:
   - https://altstrument.org/devices/bela-salt
+  - https://learn.bela.io/products/modular/salt/

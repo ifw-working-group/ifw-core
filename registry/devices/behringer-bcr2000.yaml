@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAJ0W785ADXT4H9H857T
 slug: behringer-bcr2000
 name: Behringer BCR2000
+status: discontinued
 manufacturer: behringer
 categories:
   - controller

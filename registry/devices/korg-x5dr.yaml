@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAANVJPABX04GMAQM8ECE
 slug: korg-x5dr
 name: Korg X5DR
+status: discontinued
 manufacturer: korg
 categories:
   - synth
@@ -9,3 +10,4 @@ links:
   homepage: https://www.korg.com/us/support/download/product/1/234/
 sources:
   - https://altstrument.org/devices/korg-x5dr
+  - https://www.korg.com/us/support/download/product/1/234/

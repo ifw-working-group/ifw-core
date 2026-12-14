@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAJCXHV6JNCJKRN4ZYSG
 slug: bela-mini
 name: Bela Mini
+status: discontinued
 manufacturer: bela
 form_factor: board
 categories:
@@ -11,3 +12,4 @@ links:
   homepage: https://bela.io/products/bela-gem-stereo-and-multi/
 sources:
   - https://altstrument.org/devices/bela
+  - https://bela.io/products/bela-gem-stereo-and-multi/

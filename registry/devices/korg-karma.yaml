@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAN69R842C37CCAYXBX4
 slug: korg-karma
 name: Korg KARMA
+status: discontinued
 manufacturer: korg
 categories:
   - synth
@@ -9,3 +10,4 @@ links:
   homepage: https://www.korg.com/de/products/synthesizers/karma/
 sources:
   - https://altstrument.org/devices/korg-karma
+  - https://www.korg.com/de/products/synthesizers/karma/

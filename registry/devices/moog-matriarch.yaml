@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAS9H1FDW7RE8MWBW38Z
 slug: moog-matriarch
 name: Moog Music Matriarch
+status: discontinued
 manufacturer: moog-music
 form_factor: keyboard
 categories:

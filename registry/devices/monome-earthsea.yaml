@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAAS0B19ZF6D3KZ1HANYS
 slug: monome-earthsea
 name: monome earthsea
+status: discontinued
 manufacturer: monome
 form_factor: eurorack
 platform: at32uc3b
@@ -9,3 +10,4 @@ links:
   homepage: https://monome.org/docs/earthsea/
 sources:
   - https://altstrument.org/devices/monome-earthsea
+  - https://monome.org/docs/earthsea/

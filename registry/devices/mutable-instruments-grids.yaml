@@ -2,6 +2,7 @@ schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAASNGETHBXT9M28FDGZ6
 slug: mutable-instruments-grids
 name: Mutable Instruments Grids
+status: discontinued
 manufacturer: mutable-instruments
 form_factor: eurorack
 categories:
@@ -11,3 +12,4 @@ links:
   homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/
 sources:
   - https://altstrument.org/devices/mutable-instruments-grids
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/
