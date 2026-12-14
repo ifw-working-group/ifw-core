@@ -9,6 +9,14 @@ categories:
 platform: rp2350
 links:
   homepage: https://atov.de/products/faderpunk
+refs:
+  usb:
+    - vid_pid: f569:0001
+      mode: app
+    - vid_pid: 2e8a:000f
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/atov-faderpunk
   - https://atov.de/products/faderpunk
+  - https://github.com/ATOVproject/faderpunk/blob/main/configurator/src/landing/App.tsx
+  - https://github.com/ATOVproject/faderpunk/blob/main/docs/fpapp.md

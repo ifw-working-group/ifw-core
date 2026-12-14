@@ -6,6 +6,13 @@ manufacturer: etextile
 platform: teensy-4-0
 links:
   homepage: https://synth.etextile.org/
+refs:
+  usb:
+    - vid_pid: 16c0:0485
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/etextile-synthesizer
   - https://synth.etextile.org/
+  - https://github.com/eTextile/synth/blob/master/Firmware/platformio.ini

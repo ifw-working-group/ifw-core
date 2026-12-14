@@ -10,6 +10,14 @@ categories:
 platform: adsp-21469
 links:
   homepage: https://line6.com/hx-stomp-xl/
+refs:
+  usb:
+    - vid_pid: 0e41:4253
+      mode: app
+    - vid_pid: 1fc9:000c
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/line-6-hx-stomp-xl
   - https://line6.com/hx-stomp-xl/
+  - https://github.com/torvalds/linux/blob/master/sound/usb/format.c
+  - https://nocaseguy.github.io/hx-stomp-nam-lite/web/ramrun.js

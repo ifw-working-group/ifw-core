@@ -8,6 +8,11 @@ categories:
 platform: weact-black-pill-f411
 links:
   homepage: https://www.tindie.com/products/axsinstruments/diy-mc8p-standalone-midi-controller-pcbs-only/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/axs-instruments-mc8p-mkii
   - https://www.tindie.com/products/axsinstruments/diy-mc8p-standalone-midi-controller-pcbs-only/
+  - https://github.com/joebmz98/MC8P-MkII-Flasher/blob/main/index.html

@@ -9,6 +9,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://www.pedalpcb.com/product/pcb351/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/pedalpcb-terrarium
   - https://www.pedalpcb.com/product/pcb351/
+  - https://github.com/jimbattin/bluebox/blob/main/daisy/README.md

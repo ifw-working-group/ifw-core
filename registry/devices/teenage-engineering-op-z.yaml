@@ -8,6 +8,11 @@ categories:
   - video
 links:
   homepage: https://teenage.engineering/products/op-z
+refs:
+  usb:
+    - vid_pid: 2367:000c
+      mode: app
 sources:
   - https://altstrument.org/devices/teenage-engineering-op-z
   - https://teenage.engineering/products/op-z
+  - http://www.linux-usb.org/usb.ids

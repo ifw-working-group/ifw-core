@@ -10,6 +10,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/spotykach
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/synthux-spotykach
   - https://synthux.academy/store/spotykach
+  - https://www.synthux.academy/firmware

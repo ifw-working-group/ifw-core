@@ -8,6 +8,11 @@ form_factor: eurorack
 platform: at32uc3b
 links:
   homepage: https://monome.org/docs/ansible/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/monome-ansible
   - https://monome.org/docs/ansible/
+  - https://monome.org/docs/modular/update/

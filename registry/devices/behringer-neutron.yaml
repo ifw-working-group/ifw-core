@@ -6,6 +6,11 @@ manufacturer: behringer
 categories:
   - synth
 platform: stm32f072
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/behringer-neutron
   - https://github.com/mrf-r/Neutron
+  - https://github.com/mrf-r/Neutron/blob/master/neutr_cube/neutr_src/manual.txt

@@ -8,6 +8,13 @@ categories:
 platform: jieli-ac791n
 links:
   homepage: https://www.cuvave.com/product?id=fm-1
+refs:
+  usb:
+    - vid_pid: 4c4a:c755
+      mode: app
+    - vid_pid: 4d4a:4155
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/m-vave-fm-1
   - https://www.cuvave.com/product?id=fm-1
+  - https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/FM-1_Flasher/DEVNOTES.md

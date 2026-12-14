@@ -8,6 +8,11 @@ categories:
 platform: atmega32u4
 links:
   homepage: https://warbl.xyz/
+refs:
+  usb:
+    - vid_pid: 04d8:ee87
+      mode: app
 sources:
   - https://altstrument.org/devices/mowry-stringed-instruments-warbl
   - https://warbl.xyz/
+  - https://github.com/amowry/WARBL/blob/master/README.md

@@ -9,6 +9,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/cleveland-hothouse
   - https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/
+  - https://github.com/andyhunti/hothouse/blob/main/README.md

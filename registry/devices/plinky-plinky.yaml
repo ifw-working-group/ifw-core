@@ -8,6 +8,14 @@ categories:
 platform: stm32l476
 links:
   homepage: https://plinkysynth.com/
+refs:
+  usb:
+    - vid_pid: cafe:4018
+      mode: app
+    - vid_pid: 0483:572a
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/plinky-plinky
   - https://plinkysynth.com/
+  - https://github.com/plinkysynth/plinky_public/blob/main/sw/Core/Src/tinyusb/src/usb_descriptors.c
+  - https://github.com/plinkysynth/plinky_public/blob/main/bootloader/USB_DEVICE/App/usbd_desc.c

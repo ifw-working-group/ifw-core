@@ -13,6 +13,13 @@ processors:
     role: dsp
 links:
   homepage: https://line6.com/hx-effects/
+refs:
+  usb:
+    - vid_pid: 0e41:4245
+      mode: app
+    - vid_pid: 1fc9:000c
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/line-6-hx-effects
   - https://line6.com/hx-effects/
+  - https://scottlynn73.github.io/hx-effects-nam-lite/flasher.js

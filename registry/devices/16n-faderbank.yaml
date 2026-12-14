@@ -8,6 +8,13 @@ categories:
 platform: teensy-3-2
 links:
   homepage: https://16n-faderbank.github.io/
+refs:
+  usb:
+    - vid_pid: 16c0:0485
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/16n-faderbank
   - https://16n-faderbank.github.io/
+  - https://github.com/16n-faderbank/16n/blob/main/firmware/16n_faderbank_firmware/README.md

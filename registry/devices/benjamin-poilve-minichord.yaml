@@ -8,6 +8,14 @@ categories:
 platform: teensy-4-0
 links:
   homepage: https://minichord.com/
+refs:
+  usb:
+    - vid_pid: 16c0:048a
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/benjamin-poilve-minichord
   - https://minichord.com/
+  - https://github.com/BenjaminPoilve/minichord/blob/main/firmware/README.md
+  - https://github.com/BenjaminPoilve/minichord/blob/main/documentation/docs/assembly.md

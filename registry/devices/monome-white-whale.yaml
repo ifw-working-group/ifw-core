@@ -10,6 +10,11 @@ categories:
 platform: at32uc3b
 links:
   homepage: https://monome.org/docs/whitewhale/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/monome-white-whale
   - https://monome.org/docs/whitewhale/
+  - https://monome.org/docs/modular/update/

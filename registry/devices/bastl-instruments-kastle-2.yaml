@@ -9,6 +9,14 @@ categories:
 platform: rp2040
 links:
   homepage: https://bastl-instruments.com/instruments/kastle-2-alchemist
+refs:
+  usb:
+    - vid_pid: 2e8a:10d5
+      mode: app
+    - vid_pid: 2e8a:0003
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/bastl-instruments-kastle-2
   - https://bastl-instruments.com/instruments/kastle-2-alchemist
+  - https://github.com/bastl-instruments/kastle2/blob/main/code/src/usb_descriptors.c
+  - https://github.com/ddf/kastle2/blob/main/TOOLCHAIN_INSTALL.md

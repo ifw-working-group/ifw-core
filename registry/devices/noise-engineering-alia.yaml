@@ -9,6 +9,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://noiseengineering.us/pages/world-of-alia
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/noise-engineering-alia
   - https://noiseengineering.us/pages/world-of-alia
+  - https://noiseengineering.us/04dc02c87f74bfe3fcd8bce331dc837078b8184e-18258dce0bb585165323.js

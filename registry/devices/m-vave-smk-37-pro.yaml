@@ -8,6 +8,11 @@ categories:
 platform: jieli-ac791n
 links:
   homepage: https://www.cuvave.com/product?id=smk-37-elite
+refs:
+  usb:
+    - vid_pid: 4c4a:8057
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/m-vave-smk-37
   - https://www.cuvave.com/product?id=smk-37-elite
+  - https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/01-hardware.md

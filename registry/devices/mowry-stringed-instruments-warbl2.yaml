@@ -9,6 +9,14 @@ platform: nrf52840
 variant_of: mowry-stringed-instruments-warbl
 links:
   homepage: https://warbl.xyz/
+refs:
+  usb:
+    - vid_pid: 239a:8053
+      mode: app
+    - vid_pid: 239a:0051
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/mowry-stringed-instruments-warbl
   - https://warbl.xyz/
+  - https://github.com/amowry/WARBL2/blob/main/warbl2_firmware/boards.local.txt
+  - https://github.com/amowry/WARBL2/blob/main/bootloader/WARBL_bootloader-0.8.0_nosd.hex

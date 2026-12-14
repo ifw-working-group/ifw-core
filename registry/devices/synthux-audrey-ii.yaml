@@ -8,6 +8,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/audrey-ii
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/synthux-audrey-ii
   - https://synthux.academy/store/audrey-ii
+  - https://www.synthux.academy/firmware

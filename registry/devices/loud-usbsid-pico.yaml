@@ -8,6 +8,16 @@ categories:
 platform: raspberry-pi-pico
 links:
   homepage: https://usbsid.loudai.nl
+refs:
+  usb:
+    - vid_pid: cafe:4011
+      mode: app
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+    - vid_pid: 2e8a:000f
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/loud-usbsid-pico
   - https://github.com/LouDnl/USBSID-Pico
+  - https://github.com/LouDnl/USBSID-Pico/blob/master/src/usb_descriptors.c
+  - https://github.com/LouDnl/USBSID-Pico/blob/master/doc/USBSID-Pico-firmware-manual.adoc

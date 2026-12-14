@@ -8,6 +8,13 @@ categories:
 platform: gd32f350
 links:
   homepage: https://www.behringer.com/en/products/0715-AAX
+refs:
+  usb:
+    - vid_pid: 1397:12e0
+      mode: app
+    - vid_pid: 1397:12e1
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/behringer-aq64l
   - https://www.behringer.com/en/products/0715-AAX
+  - https://github.com/MusicTribeOpenSource/0715-AAX/blob/main/docs/usb-upgrade.md

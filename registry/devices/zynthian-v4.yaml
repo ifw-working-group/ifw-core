@@ -10,6 +10,11 @@ categories:
 platform: raspberry-pi-4-model-b
 links:
   homepage: https://zynthian.org/
+refs:
+  usb:
+    - vid_pid: 1209:5242
+      mode: app
 sources:
   - https://altstrument.org/devices/zynthian
   - https://zynthian.org/
+  - https://github.com/zynthian/zynthian-sys/blob/vangelis/sbin/setup_usb_gadget.sh

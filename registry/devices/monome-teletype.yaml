@@ -9,6 +9,11 @@ categories:
 platform: at32uc3b
 links:
   homepage: https://monome.org/docs/teletype/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/monome-teletype
   - https://monome.org/docs/teletype/
+  - https://monome.org/docs/modular/update/

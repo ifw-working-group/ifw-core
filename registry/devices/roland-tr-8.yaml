@@ -7,6 +7,11 @@ categories:
   - drum-machine
 links:
   homepage: https://www.roland.com/global/products/tr-8/
+refs:
+  usb:
+    - vid_pid: 0582:017c
+      mode: app
 sources:
   - https://altstrument.org/devices/roland-tr-8
   - https://www.roland.com/global/products/tr-8/
+  - https://sourceforge.net/p/alsa/mailman/message/32565417/

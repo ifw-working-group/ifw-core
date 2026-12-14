@@ -10,6 +10,11 @@ categories:
 platform: weact-black-pill-f401
 links:
   homepage: https://southsignallab.com/hardware/clock/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/south-signal-lab-clock
   - https://southsignallab.com/hardware/clock/
+  - https://github.com/napolitano/eurorack-clock-firmware/blob/main/docs/FIRMWARE_UPDATE.md

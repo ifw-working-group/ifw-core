@@ -14,6 +14,10 @@ platform_options:
   - ornament-and-crime-t4
 links:
   source: https://github.com/jakplugg/uO_c
+refs:
+  usb:
+    - vid_pid: 16c0:0478
+      mode: bootloader
 sources:
   - https://github.com/jakplugg/uO_c
   - https://altstrument.org/devices/ornament-and-crime

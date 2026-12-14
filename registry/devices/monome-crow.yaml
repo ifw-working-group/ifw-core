@@ -10,6 +10,14 @@ form_factor: eurorack
 platform: stm32f722
 links:
   homepage: https://monome.org/docs/crow/
+refs:
+  usb:
+    - vid_pid: 0483:5740
+      mode: app
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/monome-crow
   - https://monome.org/docs/crow/
+  - https://github.com/monome/crow/blob/main/usbd/usbd_desc.c
+  - https://github.com/monome/crow/blob/main/Makefile

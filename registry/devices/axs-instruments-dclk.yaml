@@ -6,5 +6,10 @@ manufacturer: axs-instruments
 categories:
   - utility
 platform: weact-black-pill-f411
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/axs-instruments-dclk
+  - https://github.com/joebmz98/DCLK-Flasher/blob/main/index.html

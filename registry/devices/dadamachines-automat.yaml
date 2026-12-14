@@ -8,6 +8,11 @@ categories:
 platform: samd21g18a
 links:
   homepage: https://dadamachines.com/products/automat-controller/
+refs:
+  usb:
+    - vid_pid: 16d0:0cda
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/dadamachines-automat
   - https://dadamachines.com/products/automat-controller/
+  - https://github.com/dadamachines/uf2-samdx1/blob/master/boards/dadamachines-automat/board_config.h

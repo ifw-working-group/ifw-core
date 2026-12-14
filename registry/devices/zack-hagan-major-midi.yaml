@@ -9,6 +9,11 @@ categories:
 platform: daisy-patch-sm
 links:
   homepage: https://zackhagan.com/major-midi/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/zack-hagan-major-midi
   - https://zackhagan.com/major-midi/
+  - https://github.com/zhagan/major-midi/blob/main/README.md

@@ -8,6 +8,13 @@ categories:
 platform: esp32-s3
 links:
   homepage: https://tulip.computer/
+refs:
+  usb:
+    - vid_pid: 1a86:7522
+      mode: app
+    - vid_pid: 1a86:7522
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/shore-pine-sound-systems-tulip-cc
   - https://tulip.computer/
+  - https://github.com/shorepine/tulipcc/blob/main/tulip/amyboard/hwci/99-amyboard.rules

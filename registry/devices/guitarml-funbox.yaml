@@ -9,6 +9,11 @@ categories:
 platform: daisy-seed
 links:
   homepage: https://github.com/GuitarML/FunBox
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/guitarml-funbox
   - https://github.com/GuitarML/FunBox
+  - https://github.com/GuitarML/FunBox/blob/main/README.md

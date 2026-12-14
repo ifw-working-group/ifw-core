@@ -7,6 +7,13 @@ form_factor: eurorack
 platform: stm32h750
 links:
   homepage: https://hermeticmodular.com/modules/alchemy-lab
+refs:
+  usb:
+    - vid_pid: 0483:5740
+      mode: app
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/hermetic-modular-alchemy-lab
   - https://hermeticmodular.com/modules/alchemy-lab
+  - https://hermeticmodular.com/program

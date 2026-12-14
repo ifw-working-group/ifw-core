@@ -9,6 +9,11 @@ categories:
 platform: ml671000
 links:
   homepage: https://www.behringer.com/en/products/0808-AAA
+refs:
+  usb:
+    - vid_pid: 1397:00bc
+      mode: app
 sources:
   - https://altstrument.org/devices/behringer-bcr2000
   - http://willem.engen.nl/projects/bc2000-dev/
+  - https://github.com/Teufeuleu/bcontrol-apple-silicon-fix/blob/main/README.md

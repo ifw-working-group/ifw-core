@@ -6,6 +6,11 @@ manufacturer: synthux-academy
 platform: daisy-seed
 links:
   homepage: https://synthux.academy/store/simple-touch-2
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
 sources:
   - https://altstrument.org/devices/synthux-touch-2
   - https://synthux.academy/store/simple-touch-2
+  - https://www.synthux.academy/firmware
