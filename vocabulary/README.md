@@ -4,6 +4,8 @@ The governed terms an entry may list under `features` in `info.yaml` (spec §2.3
 
 Governance is in the [README](../README.md#features-vocabulary): proposals and decisions are public issues, a new term is a minor release and a rename or removal a major one, recorded in [CHANGELOG.md](CHANGELOG.md).
 
+This vocabulary is the reference for the sites and tools that read it. Where a catalog's own tags or categories differ, the catalog maps them to these terms, not the other way round. The catalogs counted for the seed (below) were evidence of how projects are described, not authorities: their counts are a snapshot from 2026-12-15 and carry no weight in later decisions.
+
 ## What makes a term
 
 A term passes the core test (spec §1.1): **it is true or false of an entry, and anyone reading the repo would agree which**. On top of that:
@@ -11,7 +13,7 @@ A term passes the core test (spec §1.1): **it is true or false of an entry, and
 - **It is a capability, not a description of the whole entry.** `arpeggiator`, `reverb`, `midi-clock`. Bundles that name what a whole product is (`groovebox`, `drum-machine`, `synth`) stay tags; for hardware, the shared hardware lists (proposed in pull request #18) give devices `categories` for that.
 - **It isn't already a field.** What kind of entry it is (`kind`, `firmware_type`, `tool_role`: `emulator`, `editor`, `flasher`, `sdk`…), where it runs (`runtime`: `browser`, `cli`, `daw-plugin`…), what it is written in (`built_with.languages`), what it runs on (`hosts`, resolved against the hardware lists), how it installs (`install.mechanism`), and its licence and openness (`license`, `source_status`, `based_on`) are all fields of their own. A test fails if a term or alias repeats a value of a spec-defined list.
 - **It isn't a judgment, a genre or a style.** `experimental`, `official`, `ambient`, `chiptune`, `lo-fi` and `glitch` are tags at most.
-- **It is used.** Every term in the seed is used by at least three entries across the sources below, with two exceptions: `self-update`, which the spec names (§2, `install`) as the term for firmware that rewrites itself at runtime, and `usb-device`, the counterpart of `usb-host`. Sources tag the USB class instead (`usb-midi`, `usb-audio`, `usb-serial`), which say what goes over USB but not which end the entry is.
+- **It is used.** A new term is proposed in a public issue, with evidence that projects use it: `tags` in `info.yaml` files across projects (the planned crawler gathers these), not one catalog's tagging. For the seed, the bar was at least three entries across the sources below, with two exceptions: `self-update`, which the spec names (§2, `install`) as the term for firmware that rewrites itself at runtime, and `usb-device`, the counterpart of `usb-host`. Sources tag the USB class instead (`usb-midi`, `usb-audio`, `usb-serial`), which say what goes over USB but not which end the entry is.
 - **One spelling per term.** `features` takes only the terms, like an enum.
 
 Terms use the same spelling as the hardware lists' device `categories` where they mean the same thing (`sequencer`, `sampler`, `looper`, `mixer`). A term may not repeat a spec-defined value even in another field, so calibrating hardware is `calibrator`, not `calibration`, which is an `install.writes` region.
@@ -64,7 +66,7 @@ altstrument's counts lean towards the M-VAVE FM-1 (1,415 of 4,053 entries), so t
 
 ## Evidence for each term
 
-Entries whose tags include the term or a tag the migration table maps to it.
+Entries whose tags include the term or a tag the migration table maps to it, as of the seed. A snapshot of how the sources tagged things then, not a measure of a term's standing.
 
 | Group | Term | altstrument entries (devices) | Workshop Computer cards |
 |---|---|---|---|
