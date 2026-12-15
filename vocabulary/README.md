@@ -20,7 +20,9 @@ Terms use the same spelling as the hardware lists' device `categories` where the
 
 ## Former names
 
-`aliases` are former names only. When a term is renamed or merged into another, its old name moves into the new term's `aliases` and stays there, like a renamed slug in the hardware lists. Files in authors' repos change only when their authors change them, so this keeps them resolving: `ifw check` reports a former name as an error that names the term, and `ifw fix` rewrites it. The seed renames nothing, so every `aliases` list is empty.
+`aliases` are former names only. When a term is renamed or merged into another, its old name moves into the new term's `aliases` and stays there, like a renamed slug in the hardware lists. Files in authors' repos change only when their authors change them, so this keeps them resolving: in `features`, `ifw check` reports a former name as an error that names the term, and in `tags` as a warning to move it into `features`; `ifw fix` rewrites it to the term in both. The seed renames nothing, so every `aliases` list is empty.
+
+The field has the same name as in the hardware lists, but holds less: there, `aliases` are earlier slugs and common respellings; here, only former names. A respelling is never added to `aliases`.
 
 There are no synonyms. `features` takes the terms spelled exactly (after lowercasing and turning spaces and underscores into hyphens). For anything else, `ifw check` suggests the nearest term by spelling when one is close (`wavetables`, `quantiser`, `physical-modelling`), but nothing rewrites to it: `ifw fix` moves it to `tags`, and the author decides. Synonyms such as `arp` for `arpeggiator` get no suggestion; the migration table below covers the ones in use.
 
