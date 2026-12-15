@@ -77,7 +77,7 @@
     "distributions": "merged into `artifacts`: each way to get the firmware is one artifact with a `method`",
     "version": "the current version is the newest release; set `recommended_version` when it isn't",
     "projects": "a monorepo lists its entries in `entries` in a root `.ifw.yaml`, not in `info.yaml`",
-    "concerns": "concerns are recorded by curators, not by the project",
+    "concerns": "concerns are consumer data: each site keeps its own, and `info.yaml` doesn't hold them",
     "updated_at": "dates are read from the repository, not written by hand"
   },
   "unevaluatedProperties": false,

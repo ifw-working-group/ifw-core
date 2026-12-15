@@ -2,7 +2,7 @@
 
 The shared home of `info.yaml`, a metadata file that instrument firmware and tool projects keep in their own repos, so catalog sites, installers and other tools can read facts about a project instead of scraping its README.
 
-This repo is neutral: it belongs to the [Schema Working Group](#governance), not to any one site. It grew out of RFC 0001 §5.7 (repo-native metadata).
+This repo is neutral: it belongs to the [Schema Working Group](#governance), not to any one site. It grew out of [RFC 0001](rfcs/0001-shared-schema.md) §5.7 (repo-native metadata).
 
 > **Status: draft for discussion.** Nothing here is implemented yet.
 
@@ -10,10 +10,10 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 
 | Path | What it is | Status |
 |---|---|---|
+| [rfcs/0001-shared-schema.md](rfcs/0001-shared-schema.md) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open. Discussed in [#15](https://github.com/ifw-working-group/ifw-core/discussions/15) | Draft |
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
 | [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
-| [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
 | [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
 
 ### Planned

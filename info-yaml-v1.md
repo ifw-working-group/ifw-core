@@ -363,7 +363,8 @@ Labels a site derives from core and derived facts by its own thresholds or rules
 | activity status (active, dormant, …) | derived dates + `archived` + `deprecated` + `nothing_installable` (§2.4) |
 | risk level | `install.writes` / `preserves` / `mechanism` / `requires_hardware`, plus the device's recovery paths (hardware graph) |
 | audience ("newcomer-friendly") | derived `needs_build` (§2.4), `runtime`, `artifacts[].method` |
-| quality, concerns, exclusions, pinning | the site's own metrics and curators (RFC §5.9) |
+| quality, exclusions, pinning | the site's own metrics and curators (RFC §5.9) |
+| concerns (legal, trademark, redistribution) | the consumer's own judgment. Consumer data: ifw-core doesn't define, host or exchange them (RFC §5.9) |
 | primary host | the first listed host by convention; the site may override it |
 | overrides of author fields | a curator overlay, which should be shown as edited by the site |
 
