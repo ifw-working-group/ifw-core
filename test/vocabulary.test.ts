@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 import { parse } from 'yaml';
+import { readVocabulary, renderTerms, TERMS_MD } from '../scripts/vocabulary-md.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -84,6 +85,16 @@ describe('features vocabulary', () => {
       const features = (parse(readFileSync(join(root, file), 'utf8')) as { features?: string[] }).features ?? [];
       for (const feature of features) assert.ok(known.has(feature), `${file}: \`${feature}\` is not a term`);
     }
+  });
+});
+
+describe('vocabulary/TERMS.md', () => {
+  test('is up to date with features.json (run `pnpm vocabulary:md`)', () => {
+    assert.equal(readFileSync(TERMS_MD, 'utf8'), renderTerms(readVocabulary()));
+  });
+  test('lists every term once', () => {
+    const md = readFileSync(TERMS_MD, 'utf8');
+    for (const { term } of vocabulary.terms) assert.equal(md.split(`| \`${term}\` |`).length - 1, 1, term);
   });
 });
 

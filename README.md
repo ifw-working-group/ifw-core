@@ -12,7 +12,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 |---|---|---|
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
 | [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
-| [vocabulary/](vocabulary/) | The governed `features` vocabulary: 84 terms, each with a definition and former names, with where the seed came from | Draft |
+| [vocabulary/](vocabulary/) | The governed `features` vocabulary: 84 terms, each with a definition and former names ([readable list](vocabulary/TERMS.md)), with where the seed came from | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
 | [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
