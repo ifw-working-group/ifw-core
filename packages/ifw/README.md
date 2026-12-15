@@ -69,7 +69,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | `ifw publish` | Adds the `instrument-firmware` topic to the GitHub repo, so crawlers find it (spec §4.5). Every entry has to pass `check` first. |
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
 | `ifw schema [info, ifw or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
-| `ifw vocabulary` | Lists the `features` terms, once the vocabulary is seeded. |
+| `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. |
 | `ifw plugins` | Lists site plugins. `ifw plugins check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
 | `ifw skills install` | Installs the agent skill as `.claude/skills/ifw/SKILL.md`, a marked block in `AGENTS.md`, or both. |

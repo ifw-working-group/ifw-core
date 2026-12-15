@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/vocabulary/v1.json",
+  "title": "features vocabulary v1",
+  "description": "The governed `features` vocabulary (vocabulary/features.json): each term with a one-sentence definition and its former names (`aliases`). `ifw` reads it to check `features` and to move terms between `features` and `tags`. See vocabulary/README.md.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string", "format": "uri" },
+    "version": {
+      "description": "The vocabulary's own version: a new term is a minor release, a rename or removal a major one.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/term" }
+    }
+  },
+  "required": ["version", "terms"],
+  "additionalProperties": false,
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "errorMessage": "must be lowercase kebab-case, such as `midi-clock`"
+    },
+    "term": {
+      "type": "object",
+      "properties": {
+        "term": { "description": "What authors write in `features`.", "$ref": "#/$defs/slug" },
+        "group": {
+          "description": "For browsing and documentation only; it says nothing about the entry.",
+          "enum": ["synthesis", "voices", "sampling", "sequencing", "effects", "modulation", "control-voltage", "midi", "connectivity", "data", "system"]
+        },
+        "definition": {
+          "description": "One sentence, true of every entry that lists the term.",
+          "type": "string",
+          "pattern": "^[A-Z][^\\n]*\\.$",
+          "errorMessage": "must be one sentence: a capital letter first, a full stop last"
+        },
+        "aliases": {
+          "description": "Former names of the term, after a rename or merge. Kept permanently so files that use them still resolve; `ifw fix` rewrites them to the term. There are no synonyms.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "requires_one_of": {
+          "description": "Terms of which an entry with this one lists at least one (`usb-midi` with `usb-device` or `usb-host`). `ifw check` warns when it lists none; only the author knows which applies, so `ifw fix` leaves it.",
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        }
+      },
+      "required": ["term", "group", "definition", "aliases"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -12,6 +12,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 |---|---|---|
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
 | [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
+| [vocabulary/](vocabulary/) | The governed `features` vocabulary: 84 terms, each with a definition and former names, with where the seed came from | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
 | [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
 | [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
@@ -20,7 +21,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 
 These will be added here as the work moves forward:
 
-- **`features` vocabulary and alias table**, governed as described [below](#governance). Once seeded, it becomes an enum in the JSON Schema, so editors autocomplete it offline.
+- **`features` as an enum in the JSON Schema**, built from [vocabulary/features.json](vocabulary/features.json), so editors autocomplete it offline. Until then `ifw` checks it.
 - **Shared device list**: the hardware graph (devices, variants, platforms) that `hosts` and `works_with` resolve against.
 - **GitHub Action** around `ifw`. See [Tooling](#tooling).
 - **`llms.txt`** pointing to the author guide. See [Author and AI-assistant support](#author-and-ai-assistant-support).
@@ -35,6 +36,7 @@ Draft 2020-12 schemas, hand-written and the source of truth: `ifw` loads them wi
 | [schemas/info/v1.json](schemas/info/v1.json) | one `info.yaml` as written |
 | `schemas/info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open |
 | [schemas/ifw/v1.json](schemas/ifw/v1.json) | `.ifw.yaml` |
+| [schemas/vocabulary/v1.json](schemas/vocabulary/v1.json) | the `features` vocabulary, [vocabulary/features.json](vocabulary/features.json) |
 
 Required fields are checked on the resolved entry, not the file, because they may be inherited from `.ifw.yaml` defaults (spec §4.2).
 
@@ -102,7 +104,8 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - `firmware_type` on a tool, or `tool_role` on firmware
 - `superseded_by` without `deprecated: true`
 - evaluative words in `summary` or `tags`
-- a tag that is an alias of a `features` term (`ifw fix` moves it), or looks like a respelling of a common tag
+- a tag that is a `features` term or a former name of one (`ifw fix` moves it), or looks like a respelling of a common tag
+- a `features` term listed without any of the terms it requires, such as `usb-midi` without `usb-device` or `usb-host`
 - an `x-<site>` block that repeats a core field
 
 **Versions and releases**
@@ -171,4 +174,4 @@ Proposals and decisions are public issues on this repo, and the vocabulary is ve
 
 ### `features` vocabulary
 
-Each term has a one-sentence definition and a list of aliases. The vocabulary is built into the published JSON Schema, and each new term is a minor release.
+Each term has a one-sentence definition and a list of aliases: its former names, kept permanently after a rename or merge so existing files still resolve. There are no synonyms: `ifw check` suggests the nearest term by spelling, and nothing rewrites to it. The vocabulary is built into the published JSON Schema, and each new term is a minor release. The terms, the rules a new term must meet, and where the seed came from are in [vocabulary/](vocabulary/README.md); changes are recorded in its [changelog](vocabulary/CHANGELOG.md).

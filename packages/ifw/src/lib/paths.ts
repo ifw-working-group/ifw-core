@@ -16,7 +16,7 @@ export const SCHEMAS_DIR = existsSync(`${PKG_ROOT}schemas/info/v1.json`)
   ? `${PKG_ROOT}schemas/`
   : fileURLToPath(new URL('../../../../schemas/', import.meta.url));
 
-/** Where the governed vocabulary will live once it is seeded (README, Planned). */
+/** The governed `features` vocabulary; `IFW_VOCABULARY` names another file (an empty value: none). */
 export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${SCHEMAS_DIR}../vocabulary/features.json`;
 
 export const DATA_DIR = `${PKG_ROOT}data/`;

@@ -43,7 +43,7 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 - `kind`: `firmware` runs on the device. `tool` supports a device from somewhere else (a computer, a phone, a web page).
 - `hosts`: what the entry runs on, by shared device slug. Firmware needs it. A tool lists here only boards it runs on as firmware itself. Do not invent a slug. List the device you first wrote for first.
 - `works_with`: devices or entries it works with but doesn't run on: the device an editor is for, a controller a firmware supports, a firmware's companion editor. Each item is `{ device: … }` or `{ entry: ent_… }`.
-- `features` and `tags`: once the `features` vocabulary is published, `features` takes only its terms, and everything else is a tag. Until then, keep both to plain kebab-case descriptions.
+- `features` and `tags`: `features` takes only the terms `ifw vocabulary` lists spelled exactly (`ifw check` suggests the nearest term for a misspelling), and everything else is a tag. Don't repeat in either what another field says: where it runs (`runtime`), what it is (`tool_role`, `firmware_type`), what it runs on (`hosts`) or what it is written in (`built_with`).
 - Versions are strings, in quotes: `"1.3"`, not `1.3`. That includes `versions` keys, `requires_stock` and `tested` versions. `ifw fix` quotes them.
 - `recommended_version`: leave it out to recommend the newest release.
 - `versions`: per-version overrides, keyed by an exact version or a range (`"<1.2"`). Lists replace, so to change one version's files, give that version its own `artifacts`.

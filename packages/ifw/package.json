@@ -11,6 +11,7 @@
     "bin",
     "dist",
     "schemas",
+    "vocabulary",
     "plugins",
     "guide",
     "skills",
@@ -20,9 +21,9 @@
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test": "tsx --test test/*.test.ts",
-    "prepack": "rm -rf schemas && cp -R ../../schemas schemas",
-    "postpack": "rm -rf schemas"
+    "test": "IFW_VOCABULARY= tsx --test test/*.test.ts",
+    "prepack": "rm -rf schemas vocabulary && cp -R ../../schemas schemas && cp -R ../../vocabulary vocabulary",
+    "postpack": "rm -rf schemas vocabulary"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
