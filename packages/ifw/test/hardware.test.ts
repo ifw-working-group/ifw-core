@@ -417,6 +417,12 @@ describe('ifw check: hardware references', () => {
     assert.doesNotMatch(messages(r), /hosts\[2\]: .*already covered/);
   });
 
+  test('a family flagged for the firmware type covers nothing', async () => {
+    const r = await check({ ...minimal(), firmware_type: 'full-replacement', hosts: ['korg-logue-sdk-1', 'korg-nts-1'] });
+    assert.match(messages(r), /warning: hosts\[0\]: `korg-logue-sdk-1` is a family whose members share plugins/);
+    assert.doesNotMatch(messages(r), /already covered/);
+  });
+
   test('`.ifw.yaml` defaults are checked too', async () => {
     const r = await check({ schema: 'https://instrument-firmware.example/ifw/v1.json', defaults: { hosts: ['not-a-device'] } }, {}, 'defaults');
     assert.match(messages(r), /error: defaults\.hosts\[0\]: `not-a-device` is not in the shared hardware lists/);

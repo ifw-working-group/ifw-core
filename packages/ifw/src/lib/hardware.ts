@@ -527,13 +527,16 @@ export function devicesCovered(record: HardwareRecord, reg = registry()): Hardwa
  * For each short-form host (a bare reference, no `tested` rows) that another
  * listed host already covers, the reference that covers it. A device listed
  * alongside its family, or a build listed alongside its design, adds nothing.
+ * A family that `hostScopeProblem` flags for this `firmwareType` covers
+ * nothing here: the device is the host to keep.
  */
-export function redundantHosts(hosts: unknown[], reg = registry()): Map<number, string> {
+export function redundantHosts(hosts: unknown[], firmwareType?: unknown, reg = registry()): Map<number, string> {
   const out = new Map<number, string>();
   const refs = hosts.map((h) => (typeof h === 'string' ? h : isMap(h) && typeof h.device === 'string' ? h.device : undefined));
   const covers = refs.map((ref) => {
-    const r = ref ? resolveHardware(ref, HOST_TYPES, reg) : undefined;
-    return r?.ok && r.record.type !== 'dev' ? new Set(devicesCovered(r.record, reg).map((d) => d.id)) : undefined;
+    if (!ref || hostScopeProblem(ref, firmwareType, reg)) return undefined;
+    const r = resolveHardware(ref, HOST_TYPES, reg);
+    return r.ok && r.record.type !== 'dev' ? new Set(devicesCovered(r.record, reg).map((d) => d.id)) : undefined;
   });
   hosts.forEach((host, i) => {
     if (typeof host !== 'string') return;

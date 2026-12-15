@@ -137,7 +137,7 @@ function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string, firmwa
     out.push(at(doc, finding.severity, site.pointer, message, 'core', { key: site.key, fixable: finding.replacement !== undefined }));
   }
   if (Array.isArray(layer.hosts)) {
-    for (const [i, by] of redundantHosts(layer.hosts)) {
+    for (const [i, by] of redundantHosts(layer.hosts, layer.firmware_type ?? firmwareType)) {
       out.push(at(doc, 'info', `${base}/hosts/${i}`, `\`${String(layer.hosts[i])}\` is already covered by \`${by}\`; list it on its own only to add \`tested\` rows`, 'core'));
     }
   }

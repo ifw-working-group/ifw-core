@@ -557,7 +557,7 @@ A platform's `arch` is a list when the chip has cores of different kinds that fi
 - no two records of a type, or devices of one maker, share a name (one product added twice);
 - a `series` is spelled one way per maker, and `processors` names a `main` processor only when `platform` can't.
 
-In an entry, `ifw check` also notes a short-form host that another listed host already covers (a device next to its family), since it adds nothing unless it carries `tested` rows.
+In an entry, `ifw check` also notes a short-form host that another listed host already covers (a device next to its family), since it adds nothing unless it carries `tested` rows. A family the entry's `firmware_type` can't use (a `plugin` or `rom` family for a full replacement) covers nothing here, so its devices stay.
 
 **Cross-references.** Records may carry identifiers from other registries under `refs`, checked for format only: MIDI SysEx manufacturer ids, USB vendor and product ids, MIDI identity codes, ModularGrid numbers, VCV Rack slugs, fwupd GUIDs, Wikidata items, and SDK target names (ESP-IDF, pico-sdk, libDaisy, PlatformIO, Arduino, Zephyr, CMSIS). None of them identifies a record: USB vendor ids are shared, MIDI ids cost money, and a MIDI "device family" is a product line, not a family here.
 
