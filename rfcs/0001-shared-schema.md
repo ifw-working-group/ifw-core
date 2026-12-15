@@ -26,7 +26,7 @@ This RFC is the umbrella for a shared schema and feed contract covering:
 
 The goal is that any site can adopt the core, add its own fields, and sync from others incrementally.
 
-The first part is settled as a draft spec: **`info.yaml`**, a file authors keep in their own repos so nobody has to scrape them ([info-yaml-v1.md](../info-yaml-v1.md)). Writing it answered several of this RFC's wider questions (entry ids, classification, install facts, core vs extension). The rest (the hardware graph, feeds between sites, curation records) is still open and is tracked here.
+The first part is settled as a draft spec: **`info.yaml`**, a file authors keep in their own repos so nobody has to scrape them ([info-yaml-v1.md](../info-yaml-v1.md)). Writing it answered several of this RFC's wider questions (entry ids, classification, install facts, core vs extension), and the shared hardware lists answered most of the hardware graph ([spec §5](../info-yaml-v1.md#5-hardware-lists)). The rest (device facts on hardware records, feeds between sites, curation records) is still open and is tracked here.
 
 ## 2. Motivation
 
@@ -47,7 +47,7 @@ The first part is settled as a draft spec: **`info.yaml`**, a file authors keep 
 1. Stable, permanent identifiers for every record, plus a way to say "this is the same thing as X on site Y".
 2. A minimal **core** field set that every participating site can emit and consume, with room for site-specific **extensions**.
 3. A shared, curated **classification vocabulary** for entry kinds, tool roles, runtimes and firmware types.
-4. A **hardware graph** model: devices, variants, platforms/modules, chipsets and dev hardware.
+4. A **hardware graph** model: manufacturers, devices, families of compatible devices, and platforms (chips, modules, boards and open designs).
 5. Structured **install facts** to replace a single brick-risk boolean.
 6. A **compatibility** model that records where each claim came from.
 7. A **versioned feed with change information**, for incremental sync.
@@ -80,8 +80,8 @@ A second rule follows: **if it lives in git or on a forge, it isn't core.** Rele
 
 | § | Area | Status | Normative text |
 |---|---|---|---|
-| 5.1 | Stable identifiers | **Settled for entries**; open for hardware | [spec §4.4](../info-yaml-v1.md#44-identity) |
-| 5.2 | Hardware graph | **Open**; the parts entries refer to are fixed | [spec §2.2](../info-yaml-v1.md#22-all-core-fields) (`hosts`, `works_with`) |
+| 5.1 | Stable identifiers | **Settled** for entries and hardware; open for curator-written entries | [spec §4.4, §5](../info-yaml-v1.md#44-identity) |
+| 5.2 | Hardware graph | **Settled** (draft v1); device facts and publishing open | [spec §5](../info-yaml-v1.md#5-hardware-lists) |
 | 5.3 | Entry classification | **Settled** | [spec §2.2, §2.3, Appendix A](../info-yaml-v1.md#23-value-lists) |
 | 5.4 | Install facts and risk | **Settled** (author side) | [spec §2.2](../info-yaml-v1.md#22-all-core-fields) (`install`) |
 | 5.5 | Compatibility | **Settled** (author side); aggregator side open | [spec §2.2](../info-yaml-v1.md#22-all-core-fields) (`hosts[].tested`) |
@@ -108,47 +108,67 @@ Each section below says what is decided and what is still open. Where a section 
 - References between entries always use `ent_` ids (`based_on`, `installed_by`, `works_with[].entry`, `superseded_by`). `ifw fix` replaces a repo URL with the entry's id.
 - `same_as[]` lists the project's pages on other sites, for matching across sites.
 
+**Decided for hardware** ([spec §5](../info-yaml-v1.md#5-hardware-lists))
+
+- Hardware ids carry a **prefix per type**: `mfr_`, `dev_`, `fam_` or `plt_`, then 26 Crockford base32 characters. An id is minted once, ULID-style like an `ent_` id with no forge, when the record is added (`pnpm registry:new`). It is never changed, reused or deleted.
+- Authors write **slugs**. A rename moves the old slug into `aliases`, so files that use it keep resolving. A duplicate is merged into the record it repeats with `replaced_by`; a record added by mistake gets `status: withdrawn`.
+- A per-type prefix once looked like it would turn "is a platform also a device?" into an id migration. Pairing records answers that instead (§5.2), so no id ever changes type.
+
 **Open**
 
-- Ids for hardware nodes and for curator-written entries with no `info.yaml`: format, and who mints them.
-- Whether hardware ids carry a type prefix. A prefix per node type (`dev_`, `var_`, `plt_`) fixes the type into the id, so "is a platform also a device?" becomes an id migration. A broader hardware prefix avoids that.
+- Ids for curator-written entries with no `info.yaml`: format, and who mints them.
 
 ### 5.2 Hardware as a graph
 
 **Problem.** A strict manufacturer → device → firmware tree can't express shared modules (Daisy Seed, Raspberry Pi Pico, Teensy), chip variants (ESP32, -S2, -S3; memory sizes), reference hardware, or the dev hardware a project requires.
 
-**Fixed by `info.yaml`: how entries point at hardware**
+**Decided: four shared lists** (normative text in [spec §5](../info-yaml-v1.md#5-hardware-lists))
 
-- `hosts`: the devices, variants or platforms an entry runs on, by shared slug, alias or id. Required for firmware. For a tool, only boards it runs on itself as firmware.
+The graph is published by this repo in [registry/](../registry/): one YAML file per record, each checked by its own JSON Schema.
+
+| Type | Prefix | What it is | Examples |
+|---|---|---|---|
+| Manufacturer | `mfr_` | A company, person or project that makes hardware. Never a host | `korg`, `electrosmith`, `espressif` |
+| Device | `dev_` | Hardware someone buys or builds and puts firmware on, or a tool such as a programmer | `korg-nts-1`, `korg-nts-1-mk2`, `st-link` |
+| Family | `fam_` | Devices and platforms that run the same build. `scope` says what they share: `firmware`, `plugin` or `rom` | `plinky`, `korg-logue-sdk-1`, `nintendo-ds-software` |
+| Platform | `plt_` | A target firmware is built for. `kind` says which: `soc`, `module`, `board`, or `design` (open hardware that several makers build) | `rp2040`, `daisy-seed`, `raspberry-pi-pico`, `ornament-and-crime` |
+
+For now the lists change by pull request to this repo, and every record cites the pages that back it in `sources`. Later they may be sourced from manufacturers or another shared mechanism, without changing ids.
+
+**How entries point at hardware**
+
+- `hosts`: the devices, families or platforms an entry runs on, by slug, alias or id. Required for firmware. For a tool, only boards it runs on itself as firmware.
 - `works_with`: devices or entries an entry works with but doesn't run on, such as the device an editor is for, a supported controller, or a firmware's companion editor. Each item has an optional `role`: `controller`, `flasher` or `companion`.
-- `install.requires_hardware`: dev-hardware slugs needed beyond the device's own port.
+- `install.requires_hardware`: devices (programmers, debug probes) needed beyond the device's own port.
 - `artifacts[].host`: an artifact for only some hosts.
-- A hardware revision (an MK II) is a variant with its own id, named directly in `hosts`.
-- **Device facts live on the graph, not in entries**: which install mechanisms a device offers, how to reach its bootloader, and its recovery paths. Sites combine them with what an entry's install writes (§5.4).
+- `ifw check` resolves every reference against the lists. An unknown name, a manufacturer or the wrong type is an error, with suggestions. An alias is an info and a merged record a warning; `ifw fix` rewrites both.
 
-`ifw check` resolves every hardware reference against a **shared device list** published by this repo. The list is planned, not yet written.
+**What a host covers**
 
-**Proposal for the graph itself** (still to be argued)
+- A **device** covers itself and its rebadges. A revision or successor is not covered by its original, or the other way round.
+- A **family** covers every device its members cover.
+- A **`design` platform** covers every device built to it, whoever made it.
+- An **SoC, module or board** covers only itself: the bare module you can buy, or anything built for the chip in general. It doesn't cover the products built around it. Firmware for a bare Daisy Seed doesn't run on a Versio or a Pod, whose controls are wired differently: list those devices, or a family.
 
-Node types:
+This replaces altstrument's `also_devices` lists and its pseudo-devices: `korg-logue-tools` becomes the `korg-logue-sdk-1` family, `spin-fv-1` an SoC platform, and the other shared lists become families or plain lists of hosts.
 
-- `manufacturer`
-- `device`: a sellable or buildable product.
-- `variant`: a hardware revision or SKU of a device.
-- `platform`: a module or reference board firmware targets (Daisy Seed, Pico, Workshop Computer).
-- `chipset`: an MCU, SoC or DSP family, with specs such as flash and RAM.
-- `dev_hardware`: programmers, debug probes and breakout boards.
+**How this departs from the first proposal** (details in [differences item 11](../docs/rfc-0001-differences.md))
 
-Edges between hardware nodes: `made_by` (device → manufacturer), `variant_of` (variant → device), `built_on` (device → platform), `uses_chip` (platform/device → chipset). Entry → hardware edges are the `info.yaml` fields above.
-
-Entries that host on a platform reach every device built on it, which replaces altstrument's `also_devices` lists and its pseudo-devices (`korg-logue-tools`, `multi-brand-tools`, `diy-platform`, `spin-fv-1`).
+- **No `variant` type.** A hardware revision (an MK II) is a device of its own with `variant_of`, so authors name it like any device. A new model that followed another uses `succeeds`; the same hardware sold under another brand uses `rebadge_of`.
+- **No `chipset` type.** A chip is a platform of kind `soc`. Modules and boards point down the stack with `based_on` (`daisy-seed` → `stm32h750`), after Zephyr's board → SoC structure. A platform's `arch` comes from a governed list of cores; memory and other chip specs aren't recorded.
+- **No `dev_hardware` type.** Programmers and debug probes are devices with the category `programmer`.
+- **Families added.** "Runs the same build" is a relation of its own. A shared platform doesn't imply it, and neither does `variant_of`: the NTS-1 and NTS-1 mkII are variants that run different builds.
+- **A platform that is sold on its own is also a device.** The Daisy Seed has a device record and a platform record with the same slug, linked by the device's `platform`. The bare slug names the device.
+- **Edges renamed and added.** `made_by` is the device's `manufacturer`; `built_on` is `platform` (or `platform_options` when a unit has one of several); `uses_chip` is a platform's `based_on`. A device may also give `processors` besides its main platform, `expands`, `made_with` and a `series` label. A manufacturer may give its `kind` and `parent`.
+- **No external registry is canonical.** USB ids are shared between makers, MIDI SysEx ids cost money, ModularGrid can't be mirrored, and PlatformIO, Arduino and Zephyr name build targets, not instruments. Their identifiers are optional `refs`, checked for format only.
 
 **Open**
 
-- How much chipset detail is core, and how much is an extension?
-- Is a platform also a device when it is sold on its own, as with the Daisy Seed? (See the id question in §5.1.)
-- The device-node fields for install mechanisms, bootloader access and recovery paths.
-- Where the device list lives, how it is published and who may add to it.
+- **Device facts:** which install mechanisms a device offers, how to reach its bootloader, and its recovery paths. They belong on device records, not in entries, and sites combine them with what an entry's install writes (§5.4). They aren't in v1 records yet.
+- **Publishing:** a stable URL and versioning for the lists' index (`ifw hardware --json`), and the schema site's domain (§6).
+- **Ownership:** who owns a record, and who may change it beyond a pull request to this repo.
+- **Licence:** the lists' own licence (§6).
+- **Defaults to confirm:** a device may be in several families; a family's members are devices or platforms; membership is listed on the family only.
 
 ### 5.3 Entry classification
 
@@ -185,7 +205,7 @@ install:
 ```
 
 - Install facts can be set **per entry, per version, per artifact and per part**, most specific wins. `ifw` resolves them, and the feed carries a resolved `install` on each artifact.
-- **Recovery is a device fact** on the hardware graph (§5.2), not something each entry restates.
+- **Recovery is a device fact** for device records in the hardware lists (§5.2), not something each entry restates. Those fields aren't in v1 records yet.
 - **The risk level is computed by each site**, from `writes`, `preserves`, `mechanism` and `requires_hardware` plus the device's recovery paths. It is not shared, or appears only in `x-<site>`.
 - In the shared feed, install facts carry `assessed_from` (`author`, `platform-architecture`, `user-report`…). In `info.yaml` it is always `author`, so it isn't written.
 
@@ -209,7 +229,7 @@ Community confirmation, flash metrics, `confirmations` and `last_checked` are **
 | `result: broken` | `known-broken`, with `on` kept as a qualifier |
 | no row | `untested` |
 
-**Proposal for the aggregator side:** a claim keyed by entry (or version) × device or variant, with `status` (adding `community-confirmed` and `flashes-only`), `confirmations`, `sources` and `last_checked`. Flash metrics alone can at most raise a claim to `flashes-only`.
+**Proposal for the aggregator side:** a claim keyed by entry (or version) × device (a revision is a device of its own), with `status` (adding `community-confirmed` and `flashes-only`), `confirmations`, `sources` and `last_checked`. Flash metrics alone can at most raise a claim to `flashes-only`.
 
 **Open**
 
@@ -304,7 +324,7 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 
 - **Schemas** are JSON Schema at stable, versioned URLs. Spec-defined lists and fields follow semver: additions are minor, renames and removals are major. The schema site's domain is not chosen yet (`<tbd>` in the spec).
 - **Governance:** the core schema and the `features` vocabulary are governed by the [Schema Working Group](../README.md#governance). Proposals and decisions are public issues on this repo. Once this RFC settles the core, each later change is its own proposal, not a reopening of the whole RFC.
-- **Data licence:** keep CC BY 4.0 for feeds. Extend it explicitly to manufacturer records, and say how attribution should look when data is re-syndicated.
+- **Data licence:** keep CC BY 4.0 for feeds, and say how attribution should look when data is re-syndicated. The hardware lists in [registry/](../registry/), manufacturers included, need a licence of their own; it isn't chosen yet. They were seeded from altstrument's catalog (CC BY 4.0), credited in [registry/README.md](../registry/README.md).
 - Sites that consume another site's data or editorial content link back to the source.
 
 ## 7. Next steps
@@ -317,15 +337,17 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 | 4 | Look into installer flashing metrics as a compatibility signal (§5.5) | Phil | |
 | 5 | Draft the `info.yaml` spec and choose a discovery tag (§5.7) | Phil and Dune | Draft done: [info-yaml-v1.md](../info-yaml-v1.md), topic `instrument-firmware` |
 | 6 | Replace boolean `brick_risk` with `install` facts and a derived risk label (§5.4) | Phil | |
-| 7 | Agree on graph node and edge types for hardware (§5.2) | All | |
-| 8 | Publish the shared device list that `hosts` and `works_with` resolve against (§5.2) | | |
+| 7 | Agree on graph node and edge types for hardware (§5.2) | All | Draft done: [spec §5](../info-yaml-v1.md#5-hardware-lists) |
+| 8 | Publish the shared hardware lists that `hosts` and `works_with` resolve against (§5.2) | Phil | Done: [registry/](../registry/) |
 | 9 | Choose the schema site's domain (§6) | | |
 | 10 | Ship the `ifw` GitHub Action (§5.7) | | |
+| 11 | Add device facts (mechanisms, bootloader access, recovery) to device records (§5.2, §5.4) | | |
+| 12 | Publish the hardware lists' index at a stable, versioned URL, and choose their licence (§5.2, §6) | | |
 
 ## 8. Open questions (rollup)
 
-1. Hardware ids: format, type prefixes, and who mints them (§5.1). *Entry ids are settled.*
-2. Hardware graph: chipset detail, platform vs device, device-node install and recovery fields, and who maintains the device list (§5.2).
+1. Ids for curator-written entries with no `info.yaml` (§5.1). *Entry and hardware ids are settled.*
+2. Hardware lists: device facts (install mechanisms, bootloader access, recovery), a stable URL and versioning for the index, record ownership, the lists' licence, and the family defaults still to confirm (§5.2).
 3. Community compatibility: threshold for `community-confirmed`, where reports live, and pooling between sites (§5.5).
 4. Feed between sites: cursor vs timestamp, tombstone retention, and whether a git dataset is an acceptable channel (§5.6).
 5. A shared exclusion/removal record (§5.9).
@@ -335,6 +357,8 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 **Decided in v1**
 
 - Who governs the vocabulary and schema: the Schema Working Group (§6).
+- Hardware ids and node types: `mfr_`, `dev_`, `fam_` and `plt_` records with permanent ids and renamable slugs, published in this repo; no variant, chipset or dev-hardware types (§5.1, §5.2).
+- Platform vs device: a platform sold on its own also has a device record, sharing its slug; only a `design` platform covers the products built on it (§5.2).
 - Whether risk and compatibility are per entry, per version or per target: install facts resolve entry < version < artifact < part; author compatibility is per host and version (§5.4, §5.5).
 - Whether `level` is stored or computed: computed by each site (§5.4).
 - Single or multi-valued `firmware_type`: single (§5.3).
@@ -365,7 +389,8 @@ Where those fields went:
 |---|---|
 | `status` | derived dates and `archived`, authored `deprecated`, `project_status`; label derived per site |
 | `distribution` | `artifacts[].method`, plus derived `needs_build` / `nothing_installable` |
-| `also_devices` | `hosts` (a platform host covers every device built on it) |
+| `also_devices` | `hosts` naming a family or a `design` platform, which covers its devices, or listing the devices |
+| manufacturer and device files, free-text `platform` | records in the hardware lists (`mfr_`, `dev_`, `plt_`), seeded from altstrument's catalog |
 | `brick_risk` | `install` facts; risk label derived per site |
 | `versions[]` | the forge's release list |
 | `requires_stock`, `install_notes` | `artifacts[].requires_stock`, `artifacts[].notes`, `links.manual` |
@@ -377,11 +402,11 @@ Where those fields went:
 
 | Term | Meaning |
 | :---- | :---- |
-| **Device** | A sellable or buildable product (an NTS-1 or an FM-1) |
-| **Variant** | A hardware revision or SKU of a device (MK II, memory size) |
-| **Platform** | A module or reference board that firmware targets and products are built on (Daisy Seed, Pico, Workshop Computer) |
-| **Chipset** | An MCU, SoC or DSP family (STM32H7, ESP32-S3, RP2040) |
-| **Host** | A device, variant or platform an entry runs on |
+| **Manufacturer** | A company, person or project that makes hardware (`mfr_`). Never a host |
+| **Device** | Hardware someone buys or builds and puts firmware on, or a tool such as a programmer (`dev_`): an NTS-1, an FM-1, an ST-Link. A revision (MK II) is a device of its own, with `variant_of` |
+| **Family** | Devices and platforms that run the same build of firmware, plugins or ROMs (`fam_`) |
+| **Platform** | A target firmware is built for (`plt_`): an SoC (RP2040, ESP32-S3), a module (Daisy Seed), a board (Raspberry Pi Pico) or an open design that several makers build (Ornament & Crime) |
+| **Host** | A device, family or platform an entry runs on |
 | **Firmware** | Code that runs on the device |
 | **Tool** | Software that supports a device without being its firmware: it edits, installs, builds or emulates |
 | **Artifact** | One way to get the firmware: a download, an installer, a purchase page or a patch to apply |
