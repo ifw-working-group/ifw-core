@@ -2,7 +2,7 @@
 
 The shared home of `info.yaml`, a metadata file that instrument firmware and tool projects keep in their own repos, so catalog sites, installers and other tools can read facts about a project instead of scraping its README.
 
-This repo is neutral: it belongs to the [Schema Working Group](#governance), not to any one site. It grew out of RFC 0001 §5.7 (repo-native metadata).
+This repo is neutral: it belongs to the [Schema Working Group](#governance), not to any one site. It grew out of [RFC 0001](rfcs/0001-shared-schema.md) §5.7 (repo-native metadata).
 
 > **Status: draft for discussion.** Nothing here is implemented yet.
 
@@ -10,6 +10,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 
 | Path | What it is | Status |
 |---|---|---|
+| [rfcs/0001-shared-schema.md](rfcs/0001-shared-schema.md) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open. Discussed in [#15](https://github.com/ifw-working-group/ifw-core/discussions/15) | Draft |
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
 | [schemas/](schemas/) | JSON Schemas for `info.yaml`, `.ifw.yaml` and the hardware list records, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
 | [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) that `hosts` and `works_with` resolve against (spec §5). See [Hardware lists](#hardware-lists) | Draft, seeded |
