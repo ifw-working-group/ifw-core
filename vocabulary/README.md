@@ -2,7 +2,7 @@
 
 The governed terms an entry may list under `features` in `info.yaml` (spec §2.3), in [features.json](features.json), checked by [schemas/vocabulary/v1.json](../schemas/vocabulary/v1.json). Each term has a one-sentence definition and its `aliases`: its former names. Anything that is not a term goes in `tags`; `ifw fix` moves it there, rewrites a former name to its term, and moves a tag that is a term into `features`. `ifw vocabulary` lists the terms, and so does [TERMS.md](TERMS.md), generated from `features.json` by `pnpm vocabulary:md` (a test fails when it is out of date).
 
-Governance is in the [README](../README.md#features-vocabulary): proposals and decisions are public issues, a new term is a minor release and a rename or removal a major one, recorded in [CHANGELOG.md](CHANGELOG.md).
+Governance is in [GOVERNANCE.md](../GOVERNANCE.md#features-vocabulary): proposals and decisions are public issues, a new term is a minor release and a rename or removal a major one, recorded in [CHANGELOG.md](CHANGELOG.md).
 
 This vocabulary is the reference for the sites and tools that read it. Where a catalog's own tags or categories differ, the catalog maps them to these terms, not the other way round. The catalogs counted for the seed (below) were evidence of how projects are described, not authorities: their counts are a snapshot from 2026-12-15 and carry no weight in later decisions.
 
@@ -10,7 +10,7 @@ This vocabulary is the reference for the sites and tools that read it. Where a c
 
 A term passes the core test (spec §1.1): **it is true or false of an entry, and anyone reading the repo would agree which**. On top of that:
 
-- **It is a capability, not a description of the whole entry.** `arpeggiator`, `reverb`, `midi-clock`. Bundles that name what a whole product is (`groovebox`, `drum-machine`, `synth`) stay tags; for hardware, the shared hardware lists (proposed in pull request #18) give devices `categories` for that.
+- **It is a capability, not a description of the whole entry.** `arpeggiator`, `reverb`, `midi-clock`. Bundles that name what a whole product is (`groovebox`, `drum-machine`, `synth`) stay tags; for hardware, the shared [hardware lists](../registry/) give devices `categories` for that.
 - **It isn't already a field.** What kind of entry it is (`kind`, `firmware_type`, `tool_role`: `emulator`, `editor`, `flasher`, `sdk`…), where it runs (`runtime`: `browser`, `cli`, `daw-plugin`…), what it is written in (`built_with.languages`), what it runs on (`hosts`, resolved against the hardware lists), how it installs (`install.mechanism`), and its licence and openness (`license`, `source_status`, `based_on`) are all fields of their own. A test fails if a term or alias repeats a value of a spec-defined list.
 - **It isn't a judgment, a genre or a style.** `experimental`, `official`, `ambient`, `chiptune`, `lo-fi` and `glitch` are tags at most.
 - **It is used.** A new term is proposed in a public issue, with evidence that projects use it: `tags` in `info.yaml` files across projects (the planned crawler gathers these), not one catalog's tagging. For the seed, the bar was at least three entries across the sources below, with two exceptions: `self-update`, which the spec names (§2, `install`) as the term for firmware that rewrites itself at runtime, and `usb-device`, the counterpart of `usb-host`. Sources tag the USB class instead (`usb-midi`, `usb-audio`, `usb-serial`), which say what goes over USB but not which end the entry is.

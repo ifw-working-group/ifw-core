@@ -14,7 +14,7 @@ export type JsonSchema = Record<string, unknown>;
 const addFormats = ((addFormatsModule as unknown as { default?: unknown }).default ??
   addFormatsModule) as (ajv: Ajv2020) => void;
 
-/** Keywords `ifw` reads from a schema; other validators ignore them (README, JSON Schemas). */
+/** Keywords `ifw` reads from a schema; other validators ignore them (schemas/README.md). */
 export const IFW_KEYWORDS = ['errorMessage', 'severity', 'vocabulary', 'formerFields'];
 
 /** The schemas of files an author writes, which `ifw check` reads. */

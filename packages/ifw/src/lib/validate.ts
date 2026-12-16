@@ -7,7 +7,7 @@
  * against the schema it names; then the rules a schema cannot express
  * (checks.ts and the site plugins).
  *
- * Three levels, as in the README's validation section. An `error` makes the
+ * Three levels, as in docs/validation.md. An `error` makes the
  * file invalid (consumers reject it or drop the affected part). A `warning` is
  * kept but probably not what the author meant. An `info` is a suggestion.
  */

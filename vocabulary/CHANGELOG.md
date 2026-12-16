@@ -1,6 +1,6 @@
 # `features` vocabulary changelog
 
-A new term is a minor release; a rename or removal is a major one (README, Governance).
+A new term is a minor release; a rename or removal is a major one ([GOVERNANCE.md](../GOVERNANCE.md#features-vocabulary)).
 
 ## 0.1.0 (draft)
 
