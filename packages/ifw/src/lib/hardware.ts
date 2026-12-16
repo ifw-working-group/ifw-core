@@ -12,7 +12,7 @@
  * ids. Slugs and aliases are one namespace across devices, families and
  * platforms, except that a device and the platform it is built on may share a
  * slug, and aliases with it (a Daisy Seed is both): the name then names the
- * device.
+ * device. A design never shares its slug with a device.
  * Manufacturers have a namespace of their own, since they are never hosts.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -284,20 +284,26 @@ function checkNames(registry: Registry, problem: (file: string, message: string)
       if (records.length < 2) continue;
       if (isPairedSlug(registry, name, records)) continue;
       const files = records.map((r) => r.file).join(', ');
-      problem(records[1]!.file, `\`${name}\` names more than one record (${files}); slugs and aliases are unique across ${scope}`);
+      const design = records.find((r) => r.type === 'plt' && r.data.kind === 'design');
+      if (design && records.some((r) => r.type === 'dev')) {
+        problem(records[1]!.file, `\`${name}\` names a device and a design (${files}); the design keeps the name, since it covers every device built to it, so give the device its own slug`);
+      } else {
+        problem(records[1]!.file, `\`${name}\` names more than one record (${files}); slugs and aliases are unique across ${scope}`);
+      }
     }
   }
 }
 
 /**
  * True when `records` are one device and the platform it is built on, both
- * named `name` (by slug or alias) and sharing their slug.
+ * named `name` (by slug or alias) and sharing their slug. A design never
+ * pairs: its name must reach the design, which covers every build of it.
  */
 function isPairedSlug(registry: Registry, name: string, records: HardwareRecord[]): boolean {
   if (records.length !== 2) return false;
   const dev = records.find((r) => r.type === 'dev');
   const plt = records.find((r) => r.type === 'plt');
-  if (!dev || !plt || dev.slug !== plt.slug) return false;
+  if (!dev || !plt || dev.slug !== plt.slug || plt.data.kind === 'design') return false;
   const platform = dev.data.platform;
   return platform === plt.id || platform === plt.slug || (typeof platform === 'string' && plt.aliases.includes(platform));
 }

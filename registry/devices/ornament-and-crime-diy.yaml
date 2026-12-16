@@ -1,9 +1,7 @@
 schema: https://instrument-firmware.example/dev/v1.json
 id: dev_01M9TNAATR8S231N9J4YQRDRF5
-slug: ornament-and-crime
-name: Ornament & Crime (o_C, mxmxmx)
-aliases:
-  - o-c
+slug: ornament-and-crime-diy
+name: Ornament & Crime DIY build (o_C, mxmxmx)
 manufacturer: ornament-and-crime-open-hardware
 form_factor: eurorack
 categories:

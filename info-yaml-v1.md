@@ -476,7 +476,7 @@ What `hosts` and `works_with` name lives in four lists published by the schema r
 
 A rename changes the slug and moves the old one into `aliases`, so files that use it keep resolving. Two records that turn out to be the same are merged: the one that goes gets `replaced_by`, and references to it resolve to the other. A record added by mistake gets `status: withdrawn`. Ids are never deleted.
 
-**One name, one record.** Slugs and aliases are unique across devices, families and platforms, with one exception. A product that is also a platform (a Daisy Seed, a Raspberry Pi Pico) has a device record and a platform record with the same slug (and may give both the same aliases), and the device's `platform` names that platform. The bare slug names the device; the id names either one. Manufacturers have their own namespace.
+**One name, one record.** Slugs and aliases are unique across devices, families and platforms, with one exception. A product that is also a module or board (a Daisy Seed, a Raspberry Pi Pico) has a device record and a platform record with the same slug (and may give both the same aliases), and the device's `platform` names that platform. The bare slug names the device; the id names either one. A `design` never shares its slug with a device: its name reaches the design, which covers every build of it, so a reference build gets a slug of its own (`ornament-and-crime-diy`). Manufacturers have their own namespace.
 
 **Resolution.** A reference in an entry is an id (`dev_`, `fam_` or `plt_`), a slug or an alias. It resolves to the record with that id, slug or alias, then follows `replaced_by`. In `install.requires_hardware`, only devices resolve.
 

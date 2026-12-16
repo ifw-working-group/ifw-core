@@ -74,6 +74,15 @@ describe('loadRegistry', () => {
     await withRegistry(unpaired, (reg) => assert.match(problems(reg), /`acme-board` names more than one record/));
   });
 
+  test('a device may not share a slug with a design, which must keep it', async () => {
+    const design: Rec[] = [
+      ...BASE,
+      { type: 'plt', n: 2, slug: 'acme-design', kind: 'design', based_on: 'acme-board' },
+      { type: 'dev', n: 4, slug: 'acme-design', manufacturer: 'acme', platform: 'acme-design' },
+    ];
+    await withRegistry(design, (reg) => assert.match(problems(reg), /`acme-design` names a device and a design .*give the device its own slug/));
+  });
+
   test('duplicate ids, wrong file names and schema problems', () =>
     withRegistry(
       [
@@ -415,6 +424,11 @@ describe('ifw check: hardware references', () => {
     const r = await check({ ...minimal(), hosts: ['korg-logue-sdk-1', 'korg-nts-1', { device: 'korg-prologue', tested: [{ version: '1.0', result: 'works' }] }] });
     assert.match(messages(r), /info: hosts\[1\]: `korg-nts-1` is already covered by `korg-logue-sdk-1`/);
     assert.doesNotMatch(messages(r), /hosts\[2\]: .*already covered/);
+  });
+
+  test('a design\'s slug names the design, which covers builds by other makers', async () => {
+    const r = await check({ ...minimal(), hosts: ['ornament-and-crime', 'plum-audio-ocp-x'] });
+    assert.match(messages(r), /info: hosts\[1\]: `plum-audio-ocp-x` is already covered by `ornament-and-crime`/);
   });
 
   test('a family flagged for the firmware type covers nothing', async () => {
