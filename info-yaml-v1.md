@@ -533,7 +533,7 @@ A manufacturer may give its `kind` (`company`, the default; `person`, someone wh
 - `platform_options` replaces `platform` when the device is built with one of several platforms, and each unit has one of them (the uO_C takes a Teensy 3.2 or 4.0; a norns shield sits on a Raspberry Pi 3 or 4). A `design` among the options covers the device.
 - `processors` lists the other processors that run code of their own, each by `platform` record or by `name`, with a `role`: `dsp`, `panel` (front panel and UI), `io`, `wireless` or `coprocessor`, and `count` for more than one. When the main processor has no record, it is named here with role `main` and the device has no `platform` (an Octatrack: an unnamed ColdFire and a DSP56300).
 
-A platform's `arch` is a list when the chip has cores of different kinds that firmware can target (the RP2350's Cortex-M33 and Hazard3 RISC-V cores).
+A platform's `arch` names its CPU or DSP core from a governed list, and is optional. It is given on an SoC whose core is on the list; a module, board or design takes its core from what it is `based_on`. It is a list when the chip has cores of different kinds that firmware can target (the RP2350's Cortex-M33 and Hazard3 RISC-V cores).
 
 **Platform or family?** Use a platform for the hardware a build is made for: a chip, a module, a board, or an open design. Use a family when finished products share builds across their own firmware, whatever is inside them. Software is never a platform: products that run the same operating system or runtime are a family, with scope `firmware` when they share its image and `plugin` when they share add-ons for it (`akai-mpc-os-gen1`, `norns`). Open system software that is itself catalogued, such as an open OS, is an entry, which other entries name in `works_with`. A product built around a platform names it in `platform`; that says what is inside, not that the platform's firmware runs on it, except for a `design`.
 
@@ -546,7 +546,7 @@ A platform's `arch` is a list when the chip has cores of different kinds that fi
 | a `plugin` or `rom` family in `hosts` of a `full-replacement` or `framework` | warning | — |
 | nothing, a manufacturer, or the wrong type | error | — |
 
-**Checks on the lists.** Every record passes its schema, which requires `sources` (at least one page backing it) and, on a platform, an `arch` from the governed list of cores. Across records, `pnpm test` checks that:
+**Checks on the lists.** Every record passes its schema, which requires `sources` (at least one page backing it) and checks a platform's `arch`, when given, against the governed list of cores. Across records, `pnpm test` checks that:
 
 - a file is named after its slug, and ids, slugs and aliases are unique (the one exception above);
 - every reference resolves to a record of the right type, and nothing points at a withdrawn record;
