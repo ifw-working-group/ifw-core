@@ -158,7 +158,7 @@ This replaces altstrument's `also_devices` lists and its pseudo-devices: `korg-l
 - **No `chipset` type.** A chip is a platform of kind `soc`. Modules and boards point down the stack with `based_on` (`daisy-seed` → `stm32h750`), after Zephyr's board → SoC structure. A platform's `arch` comes from a governed list of cores; memory and other chip specs aren't recorded.
 - **No `dev_hardware` type.** Programmers and debug probes are devices with the category `programmer`.
 - **Families added.** "Runs the same build" is a relation of its own. A shared platform doesn't imply it, and neither does `variant_of`: the NTS-1 and NTS-1 mkII are variants that run different builds.
-- **A platform that is sold on its own is also a device.** The Daisy Seed has a device record and a platform record with the same slug, linked by the device's `platform`. The bare slug names the device.
+- **A module or board that people buy and flash as it is can also be a device.** The Daisy Seed has a device record and a platform record with the same slug, linked by the device's `platform`. The bare slug names the device. Pairing is optional: a board with no device record is still a valid host. A `design` never shares its slug with a device, so its name always reaches the design (the original O&C build is `ornament-and-crime-diy`).
 - **Edges renamed and added.** `made_by` is the device's `manufacturer`; `built_on` is `platform` (or `platform_options` when a unit has one of several); `uses_chip` is a platform's `based_on`. A device may also give `processors` besides its main platform, `expands`, `made_with` and a `series` label. A manufacturer may give its `kind` and `parent`.
 - **No external registry is canonical.** USB ids are shared between makers, MIDI SysEx ids cost money, ModularGrid can't be mirrored, and PlatformIO, Arduino and Zephyr name build targets, not instruments. Their identifiers are optional `refs`, checked for format only.
 
@@ -358,7 +358,7 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 
 - Who governs the vocabulary and schema: the Schema Working Group (§6).
 - Hardware ids and node types: `mfr_`, `dev_`, `fam_` and `plt_` records with permanent ids and renamable slugs, published in this repo; no variant, chipset or dev-hardware types (§5.1, §5.2).
-- Platform vs device: a platform sold on its own also has a device record, sharing its slug; only a `design` platform covers the products built on it (§5.2).
+- Platform vs device: a module or board that people buy and flash as it is may also have a device record, sharing its slug; a design never does, and only a design covers the products built on it (§5.2).
 - Whether risk and compatibility are per entry, per version or per target: install facts resolve entry < version < artifact < part; author compatibility is per host and version (§5.4, §5.5).
 - Whether `level` is stored or computed: computed by each site (§5.4).
 - Single or multi-valued `firmware_type`: single (§5.3).
