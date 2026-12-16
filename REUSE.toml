@@ -1,0 +1,21 @@
+# Which licence covers which part of the repo, in the REUSE format
+# (https://reuse.software). The README's Licence section says the same.
+version = 1
+
+[[annotations]]
+path = ["packages/**", "scripts/**", "test/**", ".github/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", ".gitignore", ".node-version", "LICENSE"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["*.md", "rfcs/**", "docs/**", "REUSE.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["schemas/**", "registry/**", "vocabulary/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
+SPDX-License-Identifier = "CC0-1.0"

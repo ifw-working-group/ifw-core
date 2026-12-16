@@ -4,6 +4,25 @@
   "private": true,
   "type": "module",
   "description": "The ifw CLI for the info.yaml spec: init, check, fix and publish metadata for instrument firmware and tools. Draft.",
+  "license": "MIT AND CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ifw-working-group/ifw-core.git",
+    "directory": "packages/ifw"
+  },
+  "homepage": "https://github.com/ifw-working-group/ifw-core/tree/main/packages/ifw#readme",
+  "bugs": {
+    "url": "https://github.com/ifw-working-group/ifw-core/issues"
+  },
+  "keywords": [
+    "info.yaml",
+    "firmware",
+    "music",
+    "synthesizer",
+    "metadata",
+    "schema",
+    "cli"
+  ],
   "bin": {
     "ifw": "./bin/ifw.js"
   },
