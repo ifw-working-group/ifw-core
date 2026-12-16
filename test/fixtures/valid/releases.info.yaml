@@ -1,0 +1,11 @@
+# Hand-written versions, as in a monorepo with no forge releases.
+schema: https://instrument-firmware.example/info/v1.json
+name: Example Card
+kind: firmware
+summary: Turns the card into a looper.
+authors: [{ name: A }]
+license: MIT
+hosts: [korg-nts-1]
+releases:
+  - { version: "1.2", date: "2025-03-01" }
+  - version: "1.1"

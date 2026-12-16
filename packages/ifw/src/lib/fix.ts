@@ -10,8 +10,8 @@
  *   -> `hosts` for firmware or `works_with` for a tool
  * - unquoted numeric versions quoted, keeping how they were written (`1.50`
  *   stays `1.50`): `recommended_version`, `superseded_by`, `versions` keys,
- *   `hosts[].tested.version`, `requires_stock`, `media[].version` and
- *   `built_with` versions
+ *   `releases[].version`, `hosts[].tested.version`, `requires_stock`,
+ *   `media[].version` and `built_with` versions
  * - `tags` and `features` normalised to kebab-case; once the vocabulary is
  *   seeded, terms moved between `features` and `tags`
  * - hardware references (`hosts`, `works_with` devices, `artifacts[].host`,
@@ -160,6 +160,8 @@ function quoteVersions(map: YAMLMap, changes: string[], where: string): void {
       if (isMap(stock)) for (const pair of stock.items) note('`requires_stock`', quoteNumber(pair.value));
     }
   }
+  const releases = findPair(map, 'releases')?.value;
+  if (isSeq(releases)) for (const item of releases.items) if (isMap(item)) note('a `releases` version', quoteNumber(findPair(item, 'version')?.value));
   const media = findPair(map, 'media')?.value;
   if (isSeq(media)) for (const item of media.items) if (isMap(item)) note('a media `version`', quoteNumber(findPair(item, 'version')?.value));
 

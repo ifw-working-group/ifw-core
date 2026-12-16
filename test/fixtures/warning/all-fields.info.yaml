@@ -93,6 +93,9 @@ links:
   editor: https://janedoe.github.io/editor/
 recommended_version: "1.3.0"
 release_tags: "turing-machine-v*"
+releases:
+  - version: "1.0.0"
+    date: "2023-05-01"
 deprecated: false
 superseded_by: ent_01J0000000000000000000000A
 versions:
@@ -100,6 +103,9 @@ versions:
     deprecated: true
     superseded_by: "1.3.0"
     version_status: "Maintenance mode"
+    artifacts:
+      - url: https://example.com/example-1.0.0.bin
+        sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
   "1.3.0":
     media: [{ type: video, url: "https://www.youtube.com/watch?v=abc" }]
     artifacts:

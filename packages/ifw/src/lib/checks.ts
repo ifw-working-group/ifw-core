@@ -23,6 +23,7 @@ import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } fro
 import { matchVersionKey, resolveInstall } from './resolve.js';
 import { findEvaluative, matchFeature, orList, suggestFeature, unmetRequirements, vocabularySeeded } from './vocabulary.js';
 import {
+  compareVersions,
   globMatch,
   isRangeKey,
   parseRange,
@@ -123,6 +124,34 @@ function unquotedVersionKeys(doc: InfoDocument, data: FieldMap): Diagnostic[] {
   return numericKeys(doc, '/versions').map((key) =>
     at(doc, 'warning', '/versions', `the key \`${key}\` is a number: quote it, as in "${key}", because YAML reads an unquoted ${key} as a number and may change it`, 'core', { key, fixable: true }),
   );
+}
+
+/**
+ * `releases` lists newest first: a date or a version (when both parse) newer
+ * than one above it is a warning.
+ */
+function authoredReleaseChecks(doc: InfoDocument, data: FieldMap): Diagnostic[] {
+  const out: Diagnostic[] = [];
+  let lastDate: string | undefined;
+  let lastVersion: string | undefined;
+  list(data.releases).forEach((item, i) => {
+    if (!isMap(item)) return;
+    const version = typeof item.version === 'string' || typeof item.version === 'number' ? String(item.version) : undefined;
+    const date = typeof item.date === 'string' ? item.date : undefined;
+    if (date !== undefined) {
+      if (lastDate !== undefined && date > lastDate) {
+        out.push(at(doc, 'warning', `/releases/${i}/date`, `\`${date}\` is newer than \`${lastDate}\` above it; \`releases\` lists the newest first`, 'core'));
+      }
+      lastDate = date;
+    }
+    if (version !== undefined && parseVersion(version)) {
+      if (lastVersion !== undefined && (compareVersions(version, lastVersion) ?? 0) > 0) {
+        out.push(at(doc, 'warning', `/releases/${i}/version`, `\`${version}\` is newer than \`${lastVersion}\` above it; \`releases\` lists the newest first`, 'core'));
+      }
+      lastVersion = version;
+    }
+  });
+  return out;
 }
 
 /** Hardware references in one layer, resolved against the shared hardware lists. */
@@ -316,7 +345,14 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   out.push(...unquotedVersionKeys(doc, data));
   const versions = isMap(data.versions) ? data.versions : undefined;
   const known = loaded.known?.releases ?? [];
-  const knownFrom = loaded.known?.from === 'forge' ? "among the forge's releases" : 'among the repo\'s tags';
+  const pending = loaded.known?.pending ?? [];
+  const derivedFrom = loaded.known?.from === 'forge' ? "the forge's releases" : "the repo's tags";
+  const knownFrom =
+    loaded.known?.from === 'authored'
+      ? 'in `releases`'
+      : `among ${derivedFrom}${known.some((release) => release.authored) ? ' and the older versions in `releases`' : ''}`;
+  // `versions` keys match the combined list: a pending version is reported once, in `releases`.
+  const matchable = [...known, ...pending];
   if (versions) {
     const ranges: { key: string; range: ReturnType<typeof parseRange> }[] = [];
     for (const key of Object.keys(versions)) {
@@ -329,8 +365,8 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
         }
         ranges.push({ key, range });
       }
-      if (known.length) {
-        const matches = known.some(({ version }) => {
+      if (matchable.length) {
+        const matches = matchable.some(({ version }) => {
           if (!isRangeKey(key)) return sameVersion(key, version);
           const range = parseRange(key);
           return range ? satisfies(version, range) : false;
@@ -370,8 +406,23 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
       }
     }
   }
-  if (typeof entry.recommended_version === 'string' && loaded.known && known.length && !known.some(({ version }) => sameVersion(version, entry.recommended_version as string))) {
-    out.push(at(doc, 'warning', '/recommended_version', `\`${entry.recommended_version}\` is not a known release (the releases ${knownFrom})`, 'core'));
+  if (typeof entry.recommended_version === 'string' && loaded.known && matchable.length && !known.some(({ version }) => sameVersion(version, entry.recommended_version as string))) {
+    const recommended = entry.recommended_version;
+    const message = pending.some(({ version }) => sameVersion(version, recommended))
+      ? `\`${recommended}\` is not released yet: it is in \`releases\`, but not among ${derivedFrom}`
+      : `\`${recommended}\` is not a known release (the releases ${knownFrom})`;
+    out.push(at(doc, 'warning', '/recommended_version', message, 'core'));
+  }
+
+  // ---- hand-written releases (spec §4.3) ----
+  out.push(...authoredReleaseChecks(doc, data));
+  const authoredIndex = (version: string): number =>
+    list(data.releases).findIndex((item) => isMap(item) && (typeof item.version === 'string' || typeof item.version === 'number') && sameVersion(String(item.version), version));
+  for (const release of pending) {
+    const i = authoredIndex(release.version);
+    out.push(
+      at(doc, 'warning', i >= 0 ? `/releases/${i}` : '/releases', `\`${release.version}\` is not released yet: ${derivedFrom} don't have it, and it is newer than the oldest of them, so consumers leave it out until they do`, 'core'),
+    );
   }
 
   // ---- a release_asset pattern that matches several assets in a release drops that artifact there ----
@@ -394,6 +445,21 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   }
   for (const pattern of inheritedPatterns) {
     multiMatches(pattern, undefined, (message) => out.push(at(doc, 'error', '', `${inherited(pattern)} ${message}`, 'core')));
+  }
+
+  // ---- a release_asset can't resolve for a hand-written version: it has no forge release ----
+  const authoredOnly = known.filter((release) => release.authored);
+  const withoutRelease = (versionKey: string | undefined, report: (message: string) => void) => {
+    const hit = authoredOnly.filter((release) => artifactsKeyFor(release.version) === versionKey).map(({ version }) => `\`${version}\``);
+    if (!hit.length) return;
+    const which = hit.length === 1 ? `${hit[0]} is` : `${hit.join(', ')} are`;
+    report(`has no release to match: ${which} hand-written in \`releases\`, not on the forge, so consumers drop this artifact for ${hit.length === 1 ? 'it' : 'them'}. Use \`file\`, or \`url\` with \`sha256\`${loaded.known?.from === 'authored' ? '' : ', in a `versions` key for the hand-written versions'}`);
+  };
+  for (const { pointer, versionKey } of patterns) {
+    withoutRelease(versionKey, (message) => out.push(at(doc, 'error', pointer, `\`release_asset\` ${message}`, 'core')));
+  }
+  for (const pattern of inheritedPatterns) {
+    withoutRelease(undefined, (message) => out.push(at(doc, 'error', '', `${inherited(pattern)} ${message}`, 'core')));
   }
   if (loaded.known?.problem) {
     out.push(at(doc, 'warning', '', `could not read the forge's releases (${loaded.known.problem}), so the repo's tags stand in for them`, 'core'));
@@ -455,9 +521,11 @@ export async function repoChecks(repo: Repo): Promise<{ path: string; diagnostic
       const pattern = typeof item.resolution.entry.release_tags === 'string' ? item.resolution.entry.release_tags : undefined;
       if (!pattern) {
         if (tags.length) {
+          const own = Array.isArray(item.resolution.entry.releases) && item.resolution.entry.releases.length > 0;
+          const gets = own ? 'so it gets none of them, only the versions in its `releases`' : 'so it gets no releases';
           out.push({
             path: item.entry.path,
-            diagnostic: at(item.doc, 'warning', '', 'this repo has releases and more than one entry, but this entry has no `release_tags`, so it gets no releases', 'core'),
+            diagnostic: at(item.doc, 'warning', '', `this repo has releases and more than one entry, but this entry has no \`release_tags\`, ${gets}`, 'core'),
           });
         }
         continue;

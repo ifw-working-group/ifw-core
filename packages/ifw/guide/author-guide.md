@@ -32,7 +32,7 @@ Top-level fields hold facts: things anyone reading the repo would write the same
 Consumers read these from the repo and its forge, so writing them by hand only lets them go stale:
 
 - the repo URL (`source` is only for code that lives in another repo)
-- release dates, release history and "last updated"
+- release dates, release history and "last updated", when the forge has releases or tags for the project (see `releases` below for when it doesn't)
 - whether the project is active, dormant or archived
 - a risk level: write the `install` facts, and each site works out its own level
 - who the project is for
@@ -45,7 +45,8 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 - `works_with`: devices or entries it works with but doesn't run on: the device an editor is for, a controller a firmware supports, a firmware's companion editor. Each item is `{ device: … }` or `{ entry: ent_… }`.
 - `features` and `tags`: `features` takes only the terms `ifw vocabulary` lists spelled exactly (`ifw check` suggests the nearest term for a misspelling), and everything else is a tag. Don't repeat in either what another field says: where it runs (`runtime`), what it is (`tool_role`, `firmware_type`), what it runs on (`hosts`) or what it is written in (`built_with`).
 - Versions are strings, in quotes: `"1.3"`, not `1.3`. That includes `versions` keys, `requires_stock` and `tested` versions. `ifw fix` quotes them.
-- `recommended_version`: leave it out to recommend the newest release.
+- `recommended_version`: leave it out to recommend the newest release that isn't a pre-release (one the forge flags, or a version like `2.0.0-beta.1`).
+- `releases`: only when the forge has no releases or tags for the project, such as a folder in a monorepo or a project with no forge. List each version, newest first, with an optional `date` (`YYYY-MM-DD`). Files stay in `artifacts`: a `release_asset` can't match a version that is only written here, so use `file`, or `url` with `sha256`. Once the forge has releases, it wins; a newer version written here shows as not released yet until the forge has it.
 - `versions`: per-version overrides, keyed by an exact version or a range (`"<1.2"`). Lists replace, so to change one version's files, give that version its own `artifacts`.
 - `id`: written by `ifw init` or `ifw fix`. Never edit it, and do not copy it into a fork.
 - `install`: only what the project's own documentation supports. `writes` lists every region an install overwrites, and `preserves` what is documented to stay. If you don't know, use `writes: [unknown]` or leave it out.

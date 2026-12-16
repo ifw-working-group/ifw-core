@@ -27,7 +27,7 @@
   "additionalProperties": false,
   "$defs": {
     "defaults": {
-      "description": "Values every entry below inherits. May not set schema, id, name, versions or release_tags.",
+      "description": "Values every entry below inherits. May not set schema, id, name, versions, release_tags or releases.",
       "allOf": [{ "$ref": "https://instrument-firmware.example/info/v1.json#/$defs/overridable" }],
       "properties": {
         "kind": { "$ref": "https://instrument-firmware.example/info/v1.json#/$defs/nullableKind" },
@@ -53,6 +53,10 @@
         "release_tags": {
           "not": {},
           "errorMessage": "every entry would claim the same tags: set `release_tags` in each entry"
+        },
+        "releases": {
+          "not": {},
+          "errorMessage": "belongs to one entry: set `releases` in its `info.yaml`, not in defaults"
         }
       },
       "unevaluatedProperties": false
