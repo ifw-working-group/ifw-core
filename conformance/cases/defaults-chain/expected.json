@@ -1,0 +1,43 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "file": "synths/.ifw.yaml",
+      "pointer": "/defaults/name",
+      "reason": "`name` can't be a default; each entry sets its own"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "license": "MIT",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "hosts": [
+      "korg-nts-1-mk2"
+    ],
+    "install": {
+      "mechanism": [
+        "usb-dfu"
+      ],
+      "writes": [
+        "full-flash"
+      ]
+    },
+    "built_with": {
+      "languages": [
+        "cpp"
+      ],
+      "toolchain": [
+        "arm-none-eabi-gcc"
+      ]
+    },
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Wave",
+    "kind": "firmware",
+    "summary": "A wavetable oscillator for the NTS-1 mkII."
+  },
+  "warnings": []
+}

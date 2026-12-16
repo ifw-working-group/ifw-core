@@ -1,0 +1,3 @@
+{
+  "description": "`recommended_version` chooses the version resolved for, ahead of the newest release; an exact `versions` key wins over a range."
+}

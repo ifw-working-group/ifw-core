@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: Wave
+kind: firmware
+summary: A wavetable oscillator for the NTS-1 mkII.
+install:
+  writes: [full-flash]
+built_with:
+  build: null
+  toolchain: [arm-none-eabi-gcc]

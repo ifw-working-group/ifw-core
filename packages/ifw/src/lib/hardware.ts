@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import type { ErrorObject } from 'ajv';
 import { parse } from 'yaml';
 import { isMap, type FieldMap } from './diagnostics.js';
-import { idPattern } from './identity.js';
+import { idPattern } from './id.js';
 import { REGISTRY_DIR } from './paths.js';
 import { HARDWARE_TYPES, schemaUrl, specValidator, type HardwareType } from './schema.js';
 

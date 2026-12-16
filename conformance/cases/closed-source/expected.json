@@ -1,0 +1,17 @@
+{
+  "rejected": [
+    {
+      "pointer": "",
+      "reason": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+    }
+  ],
+  "dropped": [
+    {
+      "pointer": "/artifacts/0",
+      "reason": "must be a valid URL",
+      "at": "/artifacts/0/url"
+    }
+  ],
+  "releases": [],
+  "warnings": []
+}

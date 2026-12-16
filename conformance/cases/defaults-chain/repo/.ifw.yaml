@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/ifw/v1.json
+defaults:
+  license: MIT
+  authors:
+    - name: Jane Doe
+  hosts: [korg-nts-1]
+  install:
+    mechanism: [usb-dfu]
+    writes: [app-region]
+  built_with:
+    languages: [cpp]
+    build: make
+  homepage: https://example.com/

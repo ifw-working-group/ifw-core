@@ -64,7 +64,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | Command | What it does |
 | --- | --- |
 | `ifw init [dir]` | Writes `info.yaml`, prefilled from the README, LICENSE, package.json and git, with a pinned `id`. Fields a `.ifw.yaml` above already sets are left out. `--yes` skips prompts and leaves `# TODO` lines. `--for <site>` adds a commented stub of that site's block. `--skills` installs the agent skill. `--offline` mints the id without asking the forge. |
-| `ifw check [paths...]` | Checks entries and `.ifw.yaml` files. A directory means every entry under it, with the `.ifw.yaml` files above each. `--resolved` prints the resolved entries, `--at <version>` resolves for a version, `--schema <file>` uses a local extension schema, `--online` downloads extension schemas, asks unknown hosts whether they are forges, and reads the forge's releases, `--strict` fails on warnings, `--format pretty, json or github`. `ifw validate` is the same command. |
+| `ifw check [paths...]` | Checks entries and `.ifw.yaml` files. A directory means every entry under it, with the `.ifw.yaml` files above each. `--resolved` prints the resolved entries and what consumers drop from each (or why they reject it), `--at <version>` resolves for a version, `--schema <file>` uses a local extension schema, `--online` downloads extension schemas, asks unknown hosts whether they are forges, and reads the forge's releases, `--strict` fails on warnings, `--format pretty, json or github`. `ifw validate` is the same command. |
 | `ifw fix [paths...]` | Pins an `id`, adds `schema`, quotes numeric versions (including `versions` keys), renames `targets` and `runs_on`, normalises tags, writes hardware slugs for aliases and merged records. Works inside `.ifw.yaml` defaults too. `--dry-run` lists the changes. |
 | `ifw publish` | Adds the `instrument-firmware` topic to the GitHub repo, so crawlers find it (spec §4.5). Every entry has to pass `check` first. |
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
@@ -94,6 +94,36 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 - whether a host device offers a mechanism (device records have no mechanisms yet);
 - forks that copied an `id`.
 
+## The library: `instrument-firmware/core`
+
+The rules that decide what an author's file means, as functions, so every consumer applies them the same way and `ifw check --resolved` shows what consumers see:
+
+```ts
+import { ingest, parseInfo } from 'instrument-firmware/core';
+
+const result = ingest({
+  entry: parseInfo('info.yaml', text),
+  defaults: [parseInfo('.ifw.yaml', rootDefaults)], // root first, down to the entry's directory
+  releases, // the forge's releases (or the repo's tags), as you fetched them
+});
+// result.entry: what to list, or undefined when result.rejected says why not
+// result.dropped / result.warnings: what to report to the author, each with a JSON pointer and a reason
+```
+
+| Export | What it does |
+| --- | --- |
+| `parseInfo(file, text)` | Parses an `info.yaml` or `.ifw.yaml` as the spec says (YAML 1.2, unique keys, capped aliases) |
+| `resolveEntry`, `overlay`, `resolveInstall`, `matchVersionKey` | Resolution (spec §2.5) over already-parsed layers |
+| `claimReleases`, `defaultRelease`, `matchReleaseAsset` | An entry's releases from a release list (`release_tags`, drafts), the default `recommended_version`, and the asset a `release_asset` picks |
+| `computeId`, `idKey`, `parseForge` | The fallback id for a file with none (spec §4.4) |
+| `prune(entry)` | Tolerant ingestion (README, Consumer behaviour on errors): `{ entry, rejected, dropped, warnings }` |
+| `resolveFiles`, `ingest` | The whole path from parsed files and a release list to what a consumer keeps |
+| versions, ranges and globs | `parseVersion`, `compareVersions`, `satisfies`, `globMatch`… (spec §2.6) |
+
+The library never fetches, caches or stores: tokens, rate limits, ETags, robots.txt, crawl schedules, storage and the asset-hash ledger (spec §2.4) stay with the consumer. It reads only this package's own files: the JSON Schemas, the `features` vocabulary and the hardware lists. Hooks cover what needs the repo: `prune(entry, { files })` checks repo paths with the caller's function.
+
+The [conformance fixtures](../../conformance/) pin what `ingest` returns, so consumers in other languages can prove they match.
+
 ## Extensions and site plugins
 
 A block is public when it carries a `schema` URL, and is then checked against that schema alone (spec §3.1). A block without one is unsupported and isn't checked, even when `ifw` knows a schema for its namespace; `ifw fix` adds the URL then. A block that restates a core field gets a warning.
@@ -118,14 +148,15 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.
 - **`node_modules`** is skipped in the walk as well as dot-directories and submodules.
 - **Site requests:** `ifw publish <site>` and the plugin manifest are not in the spec, which expects sites to offer a request form that takes a repo URL.
-- **Not built:** `llms.txt`, the GitHub Action, the tolerant ingestion mode consumers use, and the crawler.
+- **Not built:** `llms.txt`, the GitHub Action and the crawler.
 
 ## Layout
 
 - `bin/ifw.js`: entry point. It loads `dist/cli.js`, so run `pnpm build` first.
+- `src/core.ts`: the library entry point, `instrument-firmware/core`. It loads only the pure modules below.
 - `src/commands/`: one file per command.
 - `src/lib/`: one module per job:
-  - `document.ts`: reading files
+  - `parse.ts`: parsing files (pure); `document.ts`: reading them from disk
   - `repo.ts`: finding entries
   - `resolve.ts`: resolution
   - `versions.ts`: versions, ranges and globs
@@ -133,7 +164,10 @@ Both real paths act under the author's GitHub account through `gh`, so they show
   - `checks.ts`: rules a schema can't express
   - `fix.ts`: fixes
   - `forge.ts`: reading a forge's releases
-  - `identity.ts`: ids and forges
+  - `releases.ts`: an entry's releases from a release list (pure)
+  - `prune.ts`, `consume.ts`: tolerant ingestion, and the consumer's path from files to an entry (pure)
+  - `schema-errors.ts`: what a schema failure says, shared by `check` and `prune`
+  - `id.ts`: ids and forge URLs (pure); `identity.ts`: asking git and the forge
   - `plugins.ts`, `git.ts`, `report.ts` and the rest
 - `src/publishers/`: the topic, the site issue and the mock.
 - `plugins/examplesite/`: the bundled example site.

@@ -1,0 +1,3 @@
+{
+  "description": "Other invalid values drop one field: an `install` key, a `built_with` key, `runtime`, `homepage`, `features` with a term outside the vocabulary. Their siblings are kept."
+}

@@ -1,0 +1,43 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/artifacts/0",
+      "reason": "a `url` download needs a `sha256`; without one consumers drop the artifact"
+    },
+    {
+      "pointer": "/artifacts/1",
+      "reason": "must be 64 lowercase hex characters",
+      "at": "/artifacts/1/sha256"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "artifacts": [
+      {
+        "name": "Good",
+        "url": "https://example.com/c.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Store",
+        "method": "purchase",
+        "url": "https://example.com/store"
+      }
+    ]
+  },
+  "warnings": []
+}

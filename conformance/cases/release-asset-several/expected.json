@@ -1,0 +1,56 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/artifacts/0",
+      "reason": "matches 2 assets in v1.0 (example-1.0.bin, example-1.0-mk2.bin)",
+      "at": "/artifacts/0/release_asset"
+    }
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "tag": "v1.0",
+      "date": "2025-01-01",
+      "assets": [
+        "example-1.0.bin",
+        "example-1.0-mk2.bin",
+        "example-1.0-full.uf2"
+      ]
+    }
+  ],
+  "version": "1.0",
+  "release": {
+    "version": "1.0",
+    "tag": "v1.0",
+    "date": "2025-01-01",
+    "assets": [
+      "example-1.0.bin",
+      "example-1.0-mk2.bin",
+      "example-1.0-full.uf2"
+    ]
+  },
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "artifacts": [
+      {
+        "name": "Exact",
+        "release_asset": "example-*-full.uf2",
+        "format": "uf2"
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,36 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/works_with/1",
+      "reason": "`not-a-real-device` is not in the shared hardware lists. `ifw hardware <name>` searches them; to add hardware, open an issue on the spec repo",
+      "at": "/works_with/1/device"
+    },
+    {
+      "pointer": "/works_with/2",
+      "reason": "set exactly one of `device` or `entry`"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Editor",
+    "kind": "tool",
+    "summary": "A web editor for NTS-1 user oscillators.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "MIT",
+    "tool_role": [
+      "editor"
+    ],
+    "works_with": [
+      {
+        "device": "korg-nts-1"
+      }
+    ]
+  },
+  "warnings": []
+}

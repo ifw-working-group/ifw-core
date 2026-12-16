@@ -1,0 +1,12 @@
+{
+  "rejected": [
+    {
+      "file": ".ifw.yaml",
+      "pointer": "",
+      "reason": "line 4: Flow sequence in block collection must be sufficiently indented and end with a ]"
+    }
+  ],
+  "dropped": [],
+  "releases": [],
+  "warnings": []
+}

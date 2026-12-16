@@ -1,0 +1,47 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/media/1",
+      "reason": "set exactly one of `url` or `file`"
+    },
+    {
+      "pointer": "/media/2",
+      "reason": "no file at `docs/missing.png`",
+      "at": "/media/2/file"
+    },
+    {
+      "pointer": "/media/3",
+      "reason": "must be one of: video, audio, image",
+      "at": "/media/3/type"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "media": [
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=abc"
+      },
+      {
+        "type": "image",
+        "file": "docs/a.png",
+        "alt": "Main page"
+      }
+    ]
+  },
+  "warnings": []
+}

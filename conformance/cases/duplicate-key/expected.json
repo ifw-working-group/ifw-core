@@ -1,0 +1,12 @@
+{
+  "rejected": [
+    {
+      "file": "info.yaml",
+      "pointer": "",
+      "reason": "line 9: Map keys must be unique"
+    }
+  ],
+  "dropped": [],
+  "releases": [],
+  "warnings": []
+}

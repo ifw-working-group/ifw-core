@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: Example Editor
+kind: tool
+summary: A web editor for NTS-1 user oscillators.
+authors:
+  - name: Jane Doe
+license: MIT
+tool_role: [editor]
+works_with:
+  - device: korg-nts-1
+  - device: not-a-real-device
+  - device: korg-nts-1-mk2
+    entry: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C

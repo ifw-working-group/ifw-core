@@ -13,17 +13,17 @@
  */
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import parseSpdx from 'spdx-expression-parse';
+import { spdxProblem } from './spdx.js';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
 import { listTags } from './git.js';
 import { checkHardwareRef, hardwareSites, hostScopeProblem, redundantHosts, registrySeeded } from './hardware.js';
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
+import { matchReleaseAssets } from './releases.js';
 import { matchVersionKey, resolveInstall } from './resolve.js';
 import { findEvaluative, matchFeature, orList, suggestFeature, unmetRequirements, vocabularySeeded } from './vocabulary.js';
 import {
-  globMatch,
   isRangeKey,
   parseRange,
   parseVersion,
@@ -38,16 +38,7 @@ const maps = (value: unknown): FieldMap[] => list(value).filter(isMap);
 const escapeKey = (key: string): string => key.replace(/~/g, '~0').replace(/\//g, '~1');
 
 
-/** `proprietary`, `unspecified`, or an SPDX expression the parser accepts. */
-export function spdxProblem(value: string): string | undefined {
-  if (value === 'proprietary' || value === 'unspecified') return undefined;
-  try {
-    parseSpdx(value);
-    return undefined;
-  } catch {
-    return 'is not a valid SPDX expression (for example `MIT`, `GPL-3.0-only` or `MIT OR Apache-2.0`), `proprietary` or `unspecified`';
-  }
-}
+export { spdxProblem } from './spdx.js';
 
 /** Mechanisms that can install a file of each format. A format missing here (zip, other) fits any mechanism. */
 const MECHANISMS_FOR_FORMAT: Record<string, string[]> = {
@@ -385,7 +376,7 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   const multiMatches = (pattern: string, versionKey: string | undefined, report: (message: string) => void) => {
     for (const release of known) {
       if (!release.assets || artifactsKeyFor(release.version) !== versionKey) continue;
-      const hits = release.assets.filter((name) => globMatch(pattern, name));
+      const hits = matchReleaseAssets(pattern, release.assets);
       if (hits.length > 1) report(`matches ${hits.length} assets in ${release.tag} (${hits.join(', ')}), so consumers drop this artifact for that release`);
     }
   };
