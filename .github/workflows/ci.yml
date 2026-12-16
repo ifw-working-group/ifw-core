@@ -41,3 +41,31 @@ jobs:
           pnpm typecheck
           pnpm test
           pnpm build
+
+  # Checks that a pull request which changes the ifw package (or the schemas,
+  # hardware lists or vocabulary it ships) carries a bump file in .bumpy/, and
+  # comments the release plan on the pull request. A separate job, so a missing
+  # bump file doesn't hide the test results. See .bumpy/README.md.
+  bumpy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec bumpy ci check
+        env:
+          GH_TOKEN: ${{ github.token }}

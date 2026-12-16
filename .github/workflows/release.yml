@@ -1,0 +1,108 @@
+# Releases the ifw CLI (npm package `instrument-firmware`) with bumpy:
+# https://github.com/dmno-dev/bumpy/blob/main/docs/github-actions.md
+#
+# On each push to main, `plan` works out what to do:
+# - bump files are pending: `version-pr` opens or updates the "Versioned
+#   release" pull request, which bumps the version and writes the changelog;
+# - that pull request was just merged: `publish` builds the package, stages it
+#   on npm and creates the git tag and GitHub release. The release goes live on
+#   npm when a maintainer approves it there with 2FA.
+#
+# Only `publish` can publish. It authenticates with OIDC (npm trusted
+# publishing, no token), and npm trusts only this workflow in the `publish`
+# environment: see `fledgling` in the root package.json, and run
+# `npx fledgling sync` after changing either name.
+#
+# Secret: BUMPY_GH_TOKEN (recommended), a fine-grained token with contents and
+# pull-requests write on this repo, so CI runs on the version pull request.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: plan
+        run: pnpm exec bumpy ci plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  version-pr:
+    needs: plan
+    if: needs.plan.outputs.mode == 'version-pr'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec bumpy ci release --expect-mode version-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUMPY_GH_TOKEN: ${{ secrets.BUMPY_GH_TOKEN }}
+
+  publish:
+    needs: plan
+    if: needs.plan.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: write
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: npm install -g npm@11 # npm >= 11.15.0 for trusted and staged publishing
+      - run: pnpm install --frozen-lockfile
+      - name: Test before publishing
+        working-directory: packages/ifw
+        run: |
+          pnpm typecheck
+          pnpm test
+      - run: echo "Publishing $PACKAGES"
+        env:
+          PACKAGES: ${{ needs.plan.outputs.packages }}
+      # bumpy runs `pnpm build` (the package's buildCommand) and `pnpm pack`,
+      # whose prepack copies in the schemas, hardware lists and vocabulary.
+      - run: pnpm exec bumpy ci release --expect-mode publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUMPY_GH_TOKEN: ${{ secrets.BUMPY_GH_TOKEN }}

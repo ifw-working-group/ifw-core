@@ -34,7 +34,13 @@ A [fuller example](packages/ifw/examples/firmware/info.yaml) shows every core fi
 
 You write one `info.yaml` in your repo, and every site that reads the format picks it up. You describe the project once instead of once per site, and the facts stay next to the code, where you can keep them current.
 
-**Get `ifw`.** It isn't on npm yet. Build it from a checkout of this repo (Node 22 and pnpm 10):
+**Get `ifw`.** It is the npm package `instrument-firmware`:
+
+```sh
+npm install -g instrument-firmware    # or run any command with `npx instrument-firmware`
+```
+
+Until the first release is on npm, build it from a checkout of this repo instead (Node 22 and pnpm 10):
 
 ```sh
 git clone https://github.com/ifw-working-group/ifw-core.git
@@ -42,8 +48,6 @@ cd ifw-core/packages/ifw
 corepack enable && pnpm install && pnpm build
 alias ifw="node $PWD/bin/ifw.js"
 ```
-
-Each pull request that changes the CLI also gets a preview build you can run with `npx`, without cloning (see [packages/ifw](packages/ifw/README.md#from-a-pull-request)).
 
 **Then, in your project's repo:**
 
@@ -92,7 +96,7 @@ If you run a site, an installer or a tool that reads this format, the Working Gr
 | [docs/validation.md](docs/validation.md) | Errors, warnings and how consumers handle them |
 | [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) |
 | [vocabulary/](vocabulary/) | The governed `features` vocabulary: each term with a definition and former names |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill |
 | [rfcs/](rfcs/) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why |
 | [docs/roadmap.md](docs/roadmap.md) | What is planned but not built yet |

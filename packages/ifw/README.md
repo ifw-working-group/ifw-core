@@ -2,9 +2,24 @@
 
 `ifw` (package `instrument-firmware`) is the draft CLI for the `info.yaml` spec in this repo. It writes, checks, fixes and publishes the metadata files the spec defines: `info.yaml` and `.ifw.yaml`.
 
-It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the [validation rules](../../docs/validation.md). It reads the JSON Schemas in [schemas/](../../schemas/) directly, so there is one copy of each. The spec is a draft, so field names and shapes will change. `ifw` is not on npm.
+It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the [validation rules](../../docs/validation.md). It reads the JSON Schemas in [schemas/](../../schemas/) directly, so there is one copy of each. The spec is a draft, so field names and shapes will change.
 
 ## Try it
+
+### From npm
+
+```sh
+npx instrument-firmware check
+```
+
+or install it, which gives you `ifw`:
+
+```sh
+npm install -g instrument-firmware
+ifw check
+```
+
+The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md) once there is one. How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
 
 ### From a pull request
 
@@ -14,7 +29,7 @@ Each pull request that changes the CLI or the schemas gets a preview build on [p
 npx https://pkg.pr.new/ifw-working-group/ifw-core/instrument-firmware@<pr-number> check
 ```
 
-Nothing goes to npm. The workflow is [.github/workflows/ifw-preview.yml](../../.github/workflows/ifw-preview.yml).
+Preview builds don't go to npm. The workflow is [.github/workflows/ifw-preview.yml](../../.github/workflows/ifw-preview.yml).
 
 ### From a checkout
 

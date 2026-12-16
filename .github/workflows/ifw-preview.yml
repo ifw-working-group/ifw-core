@@ -1,6 +1,7 @@
 # Publishes a preview build of the ifw CLI to pkg.pr.new for each pull request
-# that touches it. Nothing goes to npm. The pkg.pr.new comment on the PR gives
-# a one-line `npx` command to try that PR's CLI.
+# that touches it. Nothing goes to npm (releases are release.yml's job). The
+# pkg.pr.new comment on the PR gives a one-line `npx` command to try that PR's
+# CLI.
 #
 # Needs the pkg.pr.new GitHub App installed on this repo:
 # https://github.com/apps/pkg-pr-new
@@ -41,11 +42,5 @@ jobs:
           pnpm typecheck
           pnpm test
           pnpm build
-
-      # The package is private so nobody publishes it to npm by accident.
-      # pkg.pr.new skips private packages, so drop the flag on the CI copy only.
-      - name: Allow the preview publish
-        working-directory: packages/ifw
-        run: npm pkg delete private
 
       - run: pnpm exec pkg-pr-new publish --bin './packages/ifw'
