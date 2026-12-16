@@ -1,5 +1,13 @@
 # instrument-firmware
 
+[![npm](https://img.shields.io/npm/v/instrument-firmware?logo=npm&color=cb3837)](https://www.npmjs.com/package/instrument-firmware)
+[![CI](https://github.com/ifw-working-group/ifw-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ifw-working-group/ifw-core/actions/workflows/ci.yml)
+[![Release](https://github.com/ifw-working-group/ifw-core/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/ifw-working-group/ifw-core/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/v/release/ifw-working-group/ifw-core?logo=github)](https://github.com/ifw-working-group/ifw-core/releases)
+[![Spec: draft](https://img.shields.io/badge/spec-v1%20draft-orange)](info-yaml-v1.md)
+[![Licence: MIT, CC BY 4.0, CC0](https://img.shields.io/badge/licence-MIT%20%7C%20CC%20BY%204.0%20%7C%20CC0-blue)](#licence)
+[![Discussions](https://img.shields.io/github/discussions/ifw-working-group/ifw-core?logo=github)](https://github.com/ifw-working-group/ifw-core/discussions)
+
 **`info.yaml` is a small metadata file that custom firmware and tool projects for music hardware keep in their own repos.** It states facts about the project (what it runs on, how it installs, what it writes to the device, where the files are), so catalog sites, installers and other tools can read them instead of scraping the README.
 
 This repo is the shared home of that format: the spec, its JSON Schemas, the shared hardware lists and `features` vocabulary that files refer to, and `ifw`, the CLI that writes and checks them. It belongs to the [Schema Working Group](GOVERNANCE.md), not to any one site.
