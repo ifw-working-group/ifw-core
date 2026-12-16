@@ -1,8 +1,8 @@
 # `info.yaml` v1: draft spec
 
-Status: **draft for discussion**. Nothing here is implemented.
+Status: **draft for discussion**. `ifw` (in [packages/ifw](packages/ifw/)) implements it, but field names and shapes may still change.
 Context: RFC 0001 §5.7 (repo-native metadata), next step #5 (Phil and Dune).
-Scope: this file defines the schema. Validation rules, consumer behaviour, tooling (`ifw`, the GitHub Action) and governance are in [README.md](README.md).
+Scope: this file defines the schema. Validation rules and consumer behaviour are in [docs/validation.md](docs/validation.md), tooling in [packages/ifw](packages/ifw/), and governance in [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 1. Terms and the core test
 
@@ -249,7 +249,7 @@ Fields that take values from a list fall into three kinds:
 | Governed vocabulary (descriptive) | `features`, each term with a written definition and aliases | an error; `ifw fix` moves it to `tags` |
 | Open | `tags`, `built_with.toolchain`, `built_with.dependencies`, `links` keys beyond the known ones | allowed. Lowercase kebab-case; validators suggest canonical spellings. `tags` are descriptive only, and the source for new `features`. |
 
-Spec-defined lists change only with spec versions, and `features` through the Schema Working Group (governance, in the README).
+Spec-defined lists change only with spec versions, and `features` through the Schema Working Group ([GOVERNANCE.md](GOVERNANCE.md)).
 
 Each consumer decides whether `tags` and `features` flow through to what it shows or indexes; nothing in core obliges a site to display them. Core sets no limit on how many `tags` an entry has. A site protects itself from tag floods by narrowing that in its own extension schema (for example, at most 20 tags), which applies only to that site's ingestion.
 
@@ -272,7 +272,7 @@ Some facts come from the repo and its forge rather than from the author: `repo` 
 | `archived` | the forge's archived flag |
 | availability (`needs_build`, `nothing_installable`, below) | the resolved entry and its derived release assets |
 
-**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering (README, Consumer behaviour). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
+**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering ([Consumer behaviour](docs/validation.md#consumer-behaviour-on-errors)). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
 
 **No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1: no release list, so artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
 
@@ -372,7 +372,7 @@ Labels a site derives from core and derived facts by its own thresholds or rules
 
 ### 3.4 Ingestion and review
 
-How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules (validation, in the README), which every site applies the same way.
+How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules ([docs/validation.md](docs/validation.md)), which every site applies the same way.
 
 ## 4. Files and identity
 

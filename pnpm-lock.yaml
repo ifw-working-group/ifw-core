@@ -11,6 +11,9 @@ importers:
       '@types/node':
         specifier: ^22
         version: 22.20.7
+      '@varlock/bumpy':
+        specifier: 1.19.0
+        version: 1.19.0
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -236,6 +239,10 @@ packages:
   '@types/spdx-expression-parse@4.0.0':
     resolution: {integrity: sha512-odQzy87phelGS4inXOzjmusx4hoCVD0IbxUANxHzVkmTzMRTNnUPoq1urIl7S1qf09KcDWKLFIftPmLtgbsAHA==}
 
+  '@varlock/bumpy@1.19.0':
+    resolution: {integrity: sha512-/hkveH/A2pR4EpKPYmHhXjCAKgZad6DlMJR32DWWwazJv17QI+Nzx0iarqmdpWuGnEotTIrmeoHFR7zffCwpTw==}
+    hasBin: true
+
   ajv-formats@3.0.1:
     resolution: {integrity: sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==}
     peerDependencies:
@@ -415,6 +422,8 @@ snapshots:
       undici-types: 6.21.0
 
   '@types/spdx-expression-parse@4.0.0': {}
+
+  '@varlock/bumpy@1.19.0': {}
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:

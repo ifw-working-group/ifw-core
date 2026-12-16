@@ -1,0 +1,57 @@
+name: Hardware record
+description: Ask for a manufacturer, device, family or platform to be added to the hardware lists, or report a mistake in one.
+title: "Hardware: "
+labels: [hardware]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The hardware lists are what `hosts` and `works_with` in `info.yaml` resolve against. Search first with `ifw hardware <name>`, or browse [registry/](https://github.com/ifw-working-group/ifw-core/tree/main/registry). You are welcome to open a pull request instead: [CONTRIBUTING.md](https://github.com/ifw-working-group/ifw-core/blob/main/CONTRIBUTING.md#adding-or-fixing-hardware) says how.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Add a record
+        - Fix a record
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Record type
+      options:
+        - Device (a product, or a hardware revision such as an MK II)
+        - Manufacturer
+        - Family (devices that run the same build)
+        - Platform (a chip, module or board, or an open hardware design)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name the maker uses, and the existing slug if you are fixing a record.
+      placeholder: Korg NTS-1 digital kit mkII
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should the record say, or what is wrong with it? For example its manufacturer, the platform it is built on, or the members of a family.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Pages that back the facts. The maker's own pages where they exist, otherwise neutral references (datasheets, official repositories, Wikidata, Wikipedia). Not catalog sites that read these lists.
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Your project
+      description: Optional. The firmware or tool that needs this record.

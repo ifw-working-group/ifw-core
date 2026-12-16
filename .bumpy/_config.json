@@ -1,0 +1,38 @@
+{
+  "$schema": "../node_modules/@varlock/bumpy/config-schema.json",
+  "baseBranch": "main",
+  "changelog": ["github", { "internalAuthors": ["philmillman", "dessertplanet"] }],
+  "publish": {
+    "provenance": true,
+    // Releases are staged on npmjs.com and go live only when a maintainer
+    // approves them with 2FA. The npm trusted publisher (set up with
+    // fledgling, see `fledgling` in package.json) may only stage.
+    "npmStaged": true
+  },
+  "packages": {
+    "instrument-firmware": {
+      "buildCommand": "pnpm build",
+      // Tests, examples and the README don't change what users install.
+      "changedFilePatterns": [
+        "bin/**",
+        "src/**",
+        "data/**",
+        "guide/**",
+        "skills/**",
+        "plugins/**",
+        "package.json",
+        "tsconfig.json"
+      ],
+      // `prepack` copies these into the package, so a change to them reaches
+      // users only through a release.
+      "sourcePaths": [
+        "../../schemas/**",
+        "../../registry/**",
+        "../../vocabulary/**",
+        "!../../schemas/**/*.md",
+        "!../../registry/**/*.md",
+        "!../../vocabulary/**/*.md"
+      ]
+    }
+  }
+}
