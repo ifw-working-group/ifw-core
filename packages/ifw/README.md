@@ -70,7 +70,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
 | `ifw schema [info, ifw, mfr, dev, fam, plt or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
 | `ifw hardware [name]` | Searches the shared hardware lists (manufacturers, devices, families, platforms) by slug, alias, name, id or manufacturer. `--type mfr|dev|fam|plt` limits it to one type. `--json` prints the records with references normalised to ids; with no name, the whole index. |
-| `ifw vocabulary` | Lists the `features` terms, once the vocabulary is seeded. |
+| `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. |
 | `ifw plugins` | Lists site plugins. `ifw plugins check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
 | `ifw skills install` | Installs the agent skill as `.claude/skills/ifw/SKILL.md`, a marked block in `AGENTS.md`, or both. |

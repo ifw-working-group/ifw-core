@@ -3,7 +3,8 @@ import { describe, test } from 'node:test';
 import { kebab, featureTerms, findEvaluative, vocabularySeeded, canonicalFeature } from '../src/lib/vocabulary.js';
 import { cli } from './helpers.js';
 
-// This file runs with no vocabulary: IFW_VOCABULARY is cleared, and none is seeded at the repo root.
+// This file runs with no vocabulary: the test script sets IFW_VOCABULARY to an empty path, so the
+// repo's vocabulary/features.json is not read (the root test/vocabulary.test.ts covers that file).
 describe('unseeded vocabulary', () => {
   test('is empty and says so', () => {
     assert.equal(vocabularySeeded(), false);
@@ -32,10 +33,10 @@ describe('findEvaluative', () => {
 });
 
 describe('ifw vocabulary, unseeded', () => {
-  test('says it is not seeded and where it will look', () => {
+  test('says no vocabulary was found and where it looks', () => {
     const r = cli(['vocabulary']);
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /The `features` vocabulary is not seeded yet/);
+    assert.match(r.stdout, /No `features` vocabulary was found/);
     assert.match(r.stdout, /IFW_VOCABULARY/);
   });
   test('--json gives seeded: false and no terms', () => {

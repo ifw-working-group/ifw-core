@@ -21,7 +21,7 @@ import { checkHardwareRef, hardwareSites, hostScopeProblem, redundantHosts, regi
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
 import { matchVersionKey, resolveInstall } from './resolve.js';
-import { canonicalFeature, findEvaluative, vocabularySeeded } from './vocabulary.js';
+import { findEvaluative, matchFeature, orList, suggestFeature, unmetRequirements, vocabularySeeded } from './vocabulary.js';
 import {
   globMatch,
   isRangeKey,
@@ -36,6 +36,7 @@ import {
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const maps = (value: unknown): FieldMap[] => list(value).filter(isMap);
 const escapeKey = (key: string): string => key.replace(/~/g, '~0').replace(/\//g, '~1');
+
 
 /** `proprietary`, `unspecified`, or an SPDX expression the parser accepts. */
 export function spdxProblem(value: string): string | undefined {
@@ -204,19 +205,33 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   if (vocabularySeeded()) {
     list(data.features).forEach((feature, i) => {
       if (typeof feature !== 'string') return;
-      const term = canonicalFeature(feature);
-      if (term === feature) return;
-      const message = term
-        ? `\`${feature}\` is another spelling of the \`features\` term \`${term}\`; use \`${term}\``
-        : `\`${feature}\` is not in the \`features\` vocabulary (see \`ifw vocabulary\`); put it in \`tags\``;
+      const match = matchFeature(feature);
+      if (match?.term === feature) return;
+      const suggestion = match ? undefined : suggestFeature(feature);
+      const message = match
+        ? match.via === 'former'
+          ? `\`${feature}\` is a former name of the \`features\` term \`${match.term}\`; use \`${match.term}\``
+          : `\`${feature}\` should be written \`${match.term}\``
+        : suggestion
+          ? `\`${feature}\` is not in the \`features\` vocabulary; did you mean \`${suggestion}\`? Otherwise put it in \`tags\``
+          : `\`${feature}\` is not in the \`features\` vocabulary (see \`ifw vocabulary\`); put it in \`tags\``;
       out.push(at(doc, 'error', `/features/${i}`, message, 'core', { fixable: true }));
     });
+    const listed = list(data.features).filter((f): f is string => typeof f === 'string');
+    for (const { term, oneOf } of unmetRequirements(listed)) {
+      out.push(at(doc, 'warning', '/features', `\`${term}\` needs ${orList(oneOf)} as well; list whichever applies`, 'core'));
+    }
   }
   list(data.tags).forEach((tag, i) => {
     if (typeof tag !== 'string') return;
-    const term = vocabularySeeded() ? canonicalFeature(tag) : undefined;
-    if (term) {
-      const which = term === tag ? 'is a `features` term' : `is another spelling of the \`features\` term \`${term}\``;
+    const match = vocabularySeeded() ? matchFeature(tag) : undefined;
+    if (match) {
+      const which =
+        match.term === tag
+          ? 'is a `features` term'
+          : match.via === 'former'
+            ? `is a former name of the \`features\` term \`${match.term}\``
+            : `is the \`features\` term \`${match.term}\``;
       out.push(at(doc, 'warning', `/tags/${i}`, `\`${tag}\` ${which}; list it under \`features\``, 'core', { fixable: true }));
     } else if (findEvaluative(tag).length) {
       out.push(at(doc, 'warning', `/tags/${i}`, `\`${tag}\` is a judgment, not a description; tags say what it has or does`, 'core'));
