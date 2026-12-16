@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASMP7S0TMDNJ26YA52Y
+slug: mutable-instruments-frames
+name: Mutable Instruments Frames
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - mixer
+platform: stm32f103
+released: 2014
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/

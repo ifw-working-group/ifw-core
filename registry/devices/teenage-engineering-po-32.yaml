@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYT7PENHF0J63FXJTK6
+slug: teenage-engineering-po-32
+name: Teenage Engineering PO-32 tonic
+manufacturer: teenage-engineering
+made_with:
+  - sonic-charge
+series: Pocket Operator
+form_factor: handheld
+categories:
+  - drum-machine
+  - synth
+released: 2017
+links:
+  homepage: https://teenage.engineering/products/po-32
+sources:
+  - https://teenage.engineering/products/po-32
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

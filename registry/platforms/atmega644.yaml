@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM479CAZWN4P2E0AAQT
+slug: atmega644
+name: ATmega644
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://www.microchip.com/en-us/product/ATmega644
+  - https://ww1.microchip.com/downloads/en/DeviceDoc/doc2593.pdf

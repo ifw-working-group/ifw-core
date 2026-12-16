@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMEZ1G1ECMC7FRHY7YR
+slug: etextile-synthesizer
+name: eTextile Synthesizer
+manufacturer: etextile
+categories:
+  - controller
+platform: teensy-4-0
+links:
+  homepage: https://synth.etextile.org/
+refs:
+  usb:
+    - vid_pid: 16c0:0485
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://synth.etextile.org/
+  - https://github.com/eTextile/synth/blob/master/Firmware/platformio.ini

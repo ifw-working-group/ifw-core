@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22AC5HEABP3CXYC17R0
+slug: anbernic-rg40xx-v
+name: Anbernic RG40XX V
+manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
+platform: allwinner-h700
+released: 2024
+links:
+  homepage: https://win.anbernic.com/product/451.html
+sources:
+  - https://win.anbernic.com/product/451.html
+  - https://en.wikipedia.org/wiki/Anbernic
+notes: Allwinner H700.

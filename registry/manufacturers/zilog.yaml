@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RB2YEAA34ZZDSSH7RE
+slug: zilog
+name: Zilog
+country: US
+refs:
+  wikidata: Q203262
+sources:
+  - https://en.wikipedia.org/wiki/Zilog
+  - https://www.wikidata.org/wiki/Q203262

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACQWWZN7YA6DCT24ZCP
+slug: poly-effects
+name: Poly Effects
+country: AU
+links:
+  homepage: https://www.polyeffects.com/
+sources:
+  - https://www.polyeffects.com/
+  - https://www.polyeffects.com/contact

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR3F31VET7EQWKAB5R7
+slug: m-vave-tank-mini
+name: M-VAVE Tank Mini
+manufacturer: m-vave
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://www.cuvave.com/product?id=tank-mini
+sources:
+  - https://www.cuvave.com/product?id=tank-mini

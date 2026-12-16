@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT58TPMX3CPMREFD5YN
+slug: nintendo-game-boy
+name: Nintendo Game Boy
+manufacturer: nintendo
+series: Game Boy
+form_factor: handheld
+categories:
+  - game-console
+platform: sharp-lr35902
+released: 1989
+refs:
+  wikidata: Q186437
+sources:
+  - https://en.wikipedia.org/wiki/Game_Boy
+  - https://www.wikidata.org/wiki/Q186437

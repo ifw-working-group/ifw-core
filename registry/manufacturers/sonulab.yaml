@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD5D83FG1TB6TYCTVXB
+slug: sonulab
+name: Sonulab
+country: IT
+links:
+  homepage: https://sonulab.com/
+sources:
+  - https://sonulab.com/

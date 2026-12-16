@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQRQF4PNMC8B2GYDR0G
+slug: m-vave-galaxia
+name: M-VAVE Galaxia
+manufacturer: m-vave
+form_factor: pedal
+categories:
+  - effects
+platform: jieli-ac791n
+links:
+  homepage: https://www.m-vave.com/product.html?id=galaxia
+sources:
+  - https://www.m-vave.com/product.html?id=galaxia

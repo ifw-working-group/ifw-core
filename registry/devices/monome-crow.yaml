@@ -1,0 +1,26 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARZGWKW2QECAED6X92Z
+slug: monome-crow
+name: monome / Whimsical Raps crow
+status: discontinued
+manufacturer: monome
+made_with:
+  - whimsical-raps
+form_factor: eurorack
+categories:
+  - utility
+platform: stm32f722
+released: 2019
+links:
+  homepage: https://monome.org/docs/crow/
+refs:
+  usb:
+    - vid_pid: 0483:5740
+      mode: app
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://monome.org/docs/crow/
+  - https://github.com/monome/crow/blob/main/usbd/usbd_desc.c
+  - https://github.com/monome/crow/blob/main/Makefile
+  - https://monome.org/past/crow.html

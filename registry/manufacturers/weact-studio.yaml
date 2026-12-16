@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT528Z5R3NNW6V3V96Y
+slug: weact-studio
+name: WeAct Studio
+aliases:
+  - weact
+links:
+  source: https://github.com/WeActStudio
+sources:
+  - https://github.com/WeActStudio

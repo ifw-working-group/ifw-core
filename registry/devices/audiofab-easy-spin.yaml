@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHM3C7QD89QMA2YAPG1
+slug: audiofab-easy-spin
+name: Audiofab Easy Spin
+manufacturer: audiofab
+form_factor: pedal
+categories:
+  - effects
+platform: spin-fv-1
+links:
+  homepage: https://audiofab.com/products/easy-spin
+sources:
+  - https://audiofab.com/products/easy-spin

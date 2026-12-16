@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR3VA088NFV4PXEWPHY
+slug: ssd202d
+name: SigmaStar SSD202D
+kind: soc
+manufacturer: sigmastar
+arch: cortex-a7
+sources:
+  - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sigmastar/mstar-infinity2m-ssd202d-miyoo-mini.dts

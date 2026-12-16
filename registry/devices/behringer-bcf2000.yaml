@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHZYXJ9D998WT5T541N
+slug: behringer-bcf2000
+name: Behringer BCF2000
+status: discontinued
+manufacturer: behringer
+categories:
+  - controller
+links:
+  homepage: https://www.behringer.com/en/products/0808-AAB
+refs:
+  usb:
+    - vid_pid: 1397:00bc
+      mode: app
+sources:
+  - https://www.behringer.com/en/products/0808-AAB
+  - http://www.linux-usb.org/usb.ids

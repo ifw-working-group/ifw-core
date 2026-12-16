@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV7QVZA884P7HXS6YVF
+slug: polyend-preset
+name: Polyend Preset
+manufacturer: polyend
+form_factor: eurorack
+categories:
+  - utility
+platform: mk20dx256
+links:
+  homepage: https://polyend.com/
+sources:
+  - https://polyend.com/

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADNCT4PQBQ7WQT47802
+slug: waldorf
+name: Waldorf
+country: DE
+links:
+  homepage: https://waldorfmusic.com/
+refs:
+  midi_sysex_id: 3E
+sources:
+  - https://waldorfmusic.com/
+  - https://waldorfmusic.com/en/imprint
+  - https://midi.org/sysexidtable

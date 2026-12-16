@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGHB20BB4GSWBKCEZBE
+slug: akai-mpc500
+name: Akai Professional MPC500
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+  - sequencer
+released: 2006
+sources:
+  - https://woodbrass.com/en/blogs/legend/the-history-of-mpc

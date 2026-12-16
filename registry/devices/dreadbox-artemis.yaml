@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKJ9Q3TQJSDF6R1A3HN
+slug: dreadbox-artemis
+name: Dreadbox Artemis
+manufacturer: dreadbox
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+links:
+  homepage: https://dreadbox-fx.com/artemis/
+sources:
+  - https://dreadbox-fx.com/artemis/

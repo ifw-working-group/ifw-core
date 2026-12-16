@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHDWN3GXXHYV5J9VC3R
+slug: arturia-microfreak
+name: Arturia MicroFreak
+manufacturer: arturia
+categories:
+  - synth
+platform: stm32f446
+processors:
+  - name: STM32F0 (OLED coprocessor)
+    role: panel
+  - name: STM32F0 (panel matrix/encoder coprocessor)
+    role: panel
+  - name: STM32F0 (capacitive keybed/touch strip coprocessor)
+    role: io
+released: 2019
+links:
+  homepage: https://www.arturia.com/products/hardware-synths/microfreak/overview
+sources:
+  - https://github.com/mikkovihonen/vibefreak
+  - https://arturia.com/images/newsletters/2019-01-microfreak-launch/2019-01-24-pr-microfreak.html

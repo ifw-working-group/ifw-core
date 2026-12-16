@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPGS8T1MHRSN1ZQN6MF
+slug: line-6-pod
+name: Line 6 POD
+aliases:
+  - line-6-pod-1
+manufacturer: line-6
+series: POD
+form_factor: pedal
+categories:
+  - effects
+released: 1998
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

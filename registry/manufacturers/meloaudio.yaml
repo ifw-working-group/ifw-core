@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC2CVV24C7M9BZEYNM9
+slug: meloaudio
+name: MeloAudio
+sources:
+  - https://web.archive.org/web/20180819171740/https://meloaudio.com/

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65HXJTPX40B54GJT3A1B
+slug: music-thing-modular
+name: Music Thing Modular
+aliases:
+  - music-thing
+country: GB
+links:
+  homepage: https://www.musicthing.co.uk/
+sources:
+  - https://www.musicthing.co.uk/workshopsystem/

@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASCY9YEBV0PX7T7T911
+slug: mowry-stringed-instruments-warbl
+name: Mowry Stringed Instruments WARBL
+manufacturer: mowry-stringed-instruments
+form_factor: handheld
+categories:
+  - controller
+platform: atmega32u4
+links:
+  homepage: https://warbl.xyz/
+refs:
+  usb:
+    - vid_pid: 04d8:ee87
+      mode: app
+sources:
+  - https://warbl.xyz/
+  - https://github.com/amowry/WARBL/blob/master/README.md

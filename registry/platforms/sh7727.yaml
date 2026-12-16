@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQC8RJC4MB2APSQ9GJ7
+slug: sh7727
+name: Renesas (Hitachi) SH7727 (HD6417727)
+kind: soc
+manufacturer: renesas
+sources:
+  - https://medias.audiofanzine.com/files/mpc1000-servmanual-480534.pdf

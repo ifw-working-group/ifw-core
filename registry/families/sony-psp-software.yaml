@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3S4SKY3KKWW5NXTA4V
+slug: sony-psp-software
+name: PSP software
+manufacturer: sony
+scope: rom
+description: PSP software runs on the PSP and, through its PSP emulation, on the PS Vita.
+members:
+  - sony-psp
+  - sony-ps-vita
+sources:
+  - https://www.playstation.com/ja-jp/support/hardware/psvita-games/
+  - https://blog.playstation.com/2012/05/15/more-psp-titles-and-minis-coming-to-ps-vita-starting-today/
+notes: The Vita runs PSP software with some limits.

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWS2DX41D8S8250JATP
+slug: sequential-prophet-6
+name: Sequential Circuits Prophet-6
+manufacturer: sequential-circuits
+categories:
+  - synth
+released: 2015
+links:
+  homepage: https://sequential.com/modern-analog/prophet-6/
+sources:
+  - https://sequential.com/modern-analog/prophet-6/
+  - https://en.wikipedia.org/wiki/Sequential_(company)

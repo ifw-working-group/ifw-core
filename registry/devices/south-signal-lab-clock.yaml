@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXYFNY391050DKTZ5M4
+slug: south-signal-lab-clock
+name: South Signal Lab CLOCK
+manufacturer: south-signal-lab
+form_factor: eurorack
+categories:
+  - sequencer
+  - utility
+platform: weact-black-pill-f401
+links:
+  homepage: https://southsignallab.com/hardware/clock/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://southsignallab.com/hardware/clock/
+  - https://github.com/napolitano/eurorack-clock-firmware/blob/main/docs/FIRMWARE_UPDATE.md

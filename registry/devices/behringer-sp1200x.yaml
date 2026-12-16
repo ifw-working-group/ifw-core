@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ9MPQQZ2515QSTP82H
+slug: behringer-sp1200x
+name: Behringer SP1200X
+manufacturer: behringer
+categories:
+  - drum-machine
+sources:
+  - https://synthanatomy.com/2026/10/behringer-sp1200x-a-200-open-source-clone-of-the-e-mu-sp-1200-drum-machine.html
+  - https://www.synthtopia.com/content/2026/10/30/behringer-teases-knockoff-of-classic-e-mu-sp-1200-sampling-drum-machine/
+  - https://www.gearnews.com/behringer-sp1200x-sampler/

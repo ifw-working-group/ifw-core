@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT0PNYX4H3BTD6V1BCB
+slug: broadcom
+name: Broadcom
+country: US
+links:
+  homepage: https://www.broadcom.com/
+refs:
+  wikidata: Q790060
+sources:
+  - https://www.broadcom.com/
+  - https://www.wikidata.org/wiki/Q790060

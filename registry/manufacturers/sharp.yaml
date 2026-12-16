@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RCC81YSNHY4V2CSCA3
+slug: sharp
+name: Sharp
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/Sharp_Corporation

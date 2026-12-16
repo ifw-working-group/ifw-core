@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKDTVJ5Q5DGNR1STFB6
+slug: dadamachines-tbd-16
+name: dadamachines tbd-16
+manufacturer: dadamachines
+form_factor: desktop
+categories:
+  - groovebox
+platform: esp32-p4
+processors:
+  - platform: rp2350
+    role: panel
+  - platform: esp32-c6
+    role: wireless
+links:
+  homepage: https://dadamachines.com/products/tbd-16/
+sources:
+  - https://dadamachines.com/products/tbd-16/

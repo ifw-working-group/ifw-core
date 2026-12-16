@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEGT2Z4XCQNFCJ13274
+slug: stm32f103
+name: STM32F103
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m3
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html

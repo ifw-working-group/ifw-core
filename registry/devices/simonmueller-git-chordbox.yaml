@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX47RTG40PWDAV5741V
+slug: simonmueller-git-chordbox
+name: simonmueller-git ChordBox
+manufacturer: simonmueller-git
+categories:
+  - controller
+platform: esp32-s3
+links:
+  homepage: https://github.com/simonmueller-git/ChordBox
+sources:
+  - https://github.com/simonmueller-git/ChordBox

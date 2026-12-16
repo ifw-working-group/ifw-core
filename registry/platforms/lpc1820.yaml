@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM2G58073B4VA3PC7WC
+slug: lpc1820
+name: NXP LPC1820
+kind: soc
+manufacturer: nxp
+arch: cortex-m3
+sources:
+  - https://www.nxp.com/products/LPC1820FBD144

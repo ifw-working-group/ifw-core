@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATFC8PJSZJ2RNYTGAMJ
+slug: novation-circuit-tracks
+name: Novation Circuit Tracks
+manufacturer: novation
+series: Circuit
+form_factor: desktop
+categories:
+  - groovebox
+platform: stm32f745
+processors:
+  - name: Freescale DSP56724
+    role: dsp
+released: 2021
+links:
+  homepage: https://novationmusic.com/products/circuit-tracks
+sources:
+  - https://novationmusic.com/products/circuit-tracks
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

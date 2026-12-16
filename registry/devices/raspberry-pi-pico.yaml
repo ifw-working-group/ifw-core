@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KJXCFDVW9VKYFW7FAJ
+slug: raspberry-pi-pico
+name: Raspberry Pi Pico
+aliases:
+  - pico
+  - raspberry-pi-pico-h
+manufacturer: raspberry-pi
+series: Pico
+form_factor: board
+categories:
+  - dev-board
+platform: raspberry-pi-pico
+released: 2021
+links:
+  docs: https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+sources:
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html

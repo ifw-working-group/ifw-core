@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARXZK8M5VQZTRH8GNK8
+slug: monome-ansible
+name: monome ansible
+status: discontinued
+manufacturer: monome
+form_factor: eurorack
+categories:
+  - sequencer
+platform: at32uc3b
+released: 2016
+links:
+  homepage: https://monome.org/docs/ansible/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
+sources:
+  - https://monome.org/docs/ansible/
+  - https://monome.org/docs/modular/update/
+  - https://monome.org/past/ansible.html

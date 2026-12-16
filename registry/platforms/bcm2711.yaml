@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRT9BYPRF0C3H3DZ8423
+slug: bcm2711
+name: Broadcom BCM2711
+kind: soc
+manufacturer: broadcom
+arch: cortex-a72
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-4-model-b/

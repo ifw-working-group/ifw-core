@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3EX2SCX7RV3T5JA8ST
+slug: yamaha-reface-cs
+name: Yamaha reface CS
+manufacturer: yamaha
+series: reface
+form_factor: keyboard
+categories:
+  - synth
+platform: yamaha-ssp2
+processors:
+  - platform: mb9af141
+    role: panel
+released: 2015
+refs:
+  wikidata: Q65119162
+sources:
+  - http://sandsoftwaresound.net/inside-reface-dx-and-cs/
+  - https://en.wikipedia.org/wiki/Yamaha_Reface
+  - https://www.wikidata.org/wiki/Q65119162

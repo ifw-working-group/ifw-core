@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3DRE4M5N74KQ1DKFEE
+slug: poly-effects-digit
+name: Poly Effects Digit
+manufacturer: poly-effects
+form_factor: pedal
+categories:
+  - effects
+  - synth
+sources:
+  - https://web.archive.org/web/20200726100756/https://www.polyeffects.com/pages/poly_digit
+  - https://www.polyeffects.com/firmware/21012021
+  - https://www.engadget.com/poly-effects-merges-digit-and-beebo-into-one-super-guitar-pedal-namm-044854562.html
+notes: An earlier Poly Effects pedal on the same hardware as the Beebo; its firmware was merged into the Beebo's.

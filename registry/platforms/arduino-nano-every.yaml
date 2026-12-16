@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTR42Y4Z39DJ7X31X6R
+slug: arduino-nano-every
+name: Arduino Nano Every
+kind: board
+based_on: atmega4809
+manufacturer: arduino
+links:
+  docs: https://docs.arduino.cc/hardware/nano-every/
+refs:
+  arduino_fqbn: arduino:megaavr:nona4809
+  platformio:
+    platform: atmelmegaavr
+    board: nano_every
+sources:
+  - https://docs.arduino.cc/hardware/nano-every/
+  - https://github.com/platformio/platform-atmelmegaavr/blob/develop/boards/nano_every.json

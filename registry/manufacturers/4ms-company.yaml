@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAA50ESSCJPM09HBJM0W
+slug: 4ms-company
+name: 4ms Company
+country: US
+links:
+  homepage: https://4mscompany.com/
+sources:
+  - https://4mscompany.com/
+  - https://4mscompany.com/contact.php

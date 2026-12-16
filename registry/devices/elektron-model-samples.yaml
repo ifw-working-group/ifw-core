@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM0RQFPBAGXZRYDNEP6
+slug: elektron-model-samples
+name: Elektron Model:Samples
+manufacturer: elektron
+series: Model
+form_factor: desktop
+categories:
+  - sampler
+platform: mcf5441x
+links:
+  homepage: https://www.elektron.se/support-downloads/modelsamples
+sources:
+  - https://www.elektron.se/support-downloads/modelsamples

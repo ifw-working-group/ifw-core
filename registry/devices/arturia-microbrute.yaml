@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHCSKM2SP8Y5FXXX3ZH
+slug: arturia-microbrute
+name: Arturia MicroBrute
+manufacturer: arturia
+form_factor: keyboard
+categories:
+  - synth
+  - sequencer
+released: 2013
+links:
+  homepage: https://www.arturia.com/products/hardware-synths/microbrute/overview
+sources:
+  - https://www.arturia.com/products/hardware-synths/microbrute/overview
+  - https://cdm.link/2013/10/arturia-microbrute-349-semi-modular-analog-keyboard-synth-details-full-gallery/
+  - https://www.arturia.com/de/company/press/press-releases/press-release-microbrute-25102013

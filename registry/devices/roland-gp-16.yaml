@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVQ58AR464R4QMYQM9V
+slug: roland-gp-16
+name: Roland GP-16
+manufacturer: roland
+form_factor: rack
+categories:
+  - effects
+platform: nec-v25
+sources:
+  - https://github.com/yuyoi/super-Gp-16-Rosetta-OS

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ7CZG1KDBHRF7QDGPE
+slug: valeton-gp-200lt
+name: Valeton GP-200LT
+manufacturer: valeton
+series: GP
+form_factor: pedal
+categories:
+  - effects
+released: 2022
+links:
+  homepage: https://www.valeton.net/product/gp-200lt/
+sources:
+  - https://www.valeton.net/product/gp-200lt/
+  - https://musicradar.com/news/valeton-gp200lt-multi-effects-guitar

@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK26BW3EPP3NQ9MA5PM
+slug: cleveland-hothouse
+name: Cleveland Music Co. Hothouse DSP Pedal Kit
+manufacturer: cleveland-music-co
+form_factor: pedal
+categories:
+  - effects
+platform: daisy-seed
+links:
+  homepage: https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/
+  - https://github.com/andyhunti/hothouse/blob/main/README.md

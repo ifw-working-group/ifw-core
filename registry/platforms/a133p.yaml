@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARYT5APN6Q4GF96VPHN
+slug: a133p
+name: Allwinner A133P
+kind: soc
+manufacturer: allwinner
+arch: cortex-a53
+sources:
+  - https://www.notebookcheck.net/TrimUI-teases-new-vertical-retro-gaming-handheld-following-TrimUI-Smart-Pro-success.888682.0.html

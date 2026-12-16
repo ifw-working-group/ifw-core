@@ -21,7 +21,7 @@ This skill is a pointer. The author guide is the source of truth, and it wins ov
 - Never write facts the repo or its forge already holds (the repo URL, releases, dates, asset hashes). Consumers read them from there.
 - Never guess field names, allowed values or shapes. Read them from `ifw schema`. Do not copy them into notes, comments or other files; they change.
 - Facts only. Top-level fields hold what anyone reading the repo would write the same way. No "best", "stable", "easy" in `summary`, `description` or `tags`.
-- Do not invent versions, URLs, licences, authors, device slugs or test results. If the repo does not say, ask the user or leave a `TODO`.
+- Do not invent versions, URLs, licences, authors, device slugs or test results. If the repo does not say, ask the user or leave a `TODO`. Look up device slugs with `ifw hardware <name>`; if the device is not there, tell the user rather than making one up.
 - Never edit an existing `id`.
 
 ## The loop

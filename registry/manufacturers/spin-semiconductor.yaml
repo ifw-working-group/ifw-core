@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEFA7C3X7SWT750VJXJ
+slug: spin-semiconductor
+name: Spin Semiconductor
+links:
+  homepage: http://www.spinsemi.com/
+sources:
+  - http://www.spinsemi.com/

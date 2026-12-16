@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGV642CRSGCR8Q2D1A6
+slug: reinhold-bogner
+name: Reinhold Bogner
+kind: person
+sources:
+  - https://en.wikipedia.org/wiki/Bogner_Amplification
+  - https://www.premierguitar.com/articles/Line_6_Announces_New_DT50_Family_of_Guitar_Amps

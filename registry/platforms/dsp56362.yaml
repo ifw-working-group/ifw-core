@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARWZ9M7X5QZ5M4SPQCF
+slug: dsp56362
+name: Motorola DSP56362
+kind: soc
+manufacturer: motorola
+arch: dsp56k
+sources:
+  - https://github.com/yuyoi/M-one-rack-screen-and-os-mod-

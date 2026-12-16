@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC75XNYGHFKGSN7DQ13
+slug: modal-electronics
+name: Modal Electronics
+links:
+  homepage: https://modalelectronics.com/
+refs:
+  midi_sysex_id: 00 21 07
+sources:
+  - https://modalelectronics.com/
+  - https://midi.org/sysexidtable

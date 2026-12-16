@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNT21YC25WN98D218SX9PA
+slug: ornament-and-crime-orn8
+name: O.R.N.8 (Ornament & Crime, Teensy 4.1)
+aliases:
+  - orn8
+  - o-c-t41
+kind: design
+based_on: teensy-4-1
+manufacturer: ornament-and-crime-open-hardware
+links:
+  source: https://github.com/PaulStoffregen/O_C_T41
+sources:
+  - https://github.com/PaulStoffregen/O_C_T41
+  - https://firmware.phazerville.com/
+notes: Paul Stoffregen's Teensy 4.1 redesign of Ornament & Crime, with more channels.

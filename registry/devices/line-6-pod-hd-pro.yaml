@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPVNK0DNRRG7ZJZW2VX
+slug: line-6-pod-hd-pro
+name: Line 6 POD HD Pro
+status: discontinued
+manufacturer: line-6
+series: POD HD
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
+released: 2011
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

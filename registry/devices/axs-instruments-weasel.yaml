@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHSJSMERTT8PQ1MVCRT
+slug: axs-instruments-weasel
+name: .axs instruments WEASEL
+manufacturer: axs-instruments
+categories:
+  - synth
+platform: daisy-seed
+sources:
+  - https://github.com/joebmz98/WEASEL-West-Coast-Synthesiser

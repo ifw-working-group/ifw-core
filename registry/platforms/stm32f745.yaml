@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM3515M1X4WBYA5RZ3J
+slug: stm32f745
+name: STM32F745
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f745zg.html

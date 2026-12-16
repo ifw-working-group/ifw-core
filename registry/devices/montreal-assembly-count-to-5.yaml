@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS8PJW0JZWNEX9H61TP
+slug: montreal-assembly-count-to-5
+name: Montreal Assembly Count to 5
+manufacturer: montreal-assembly
+form_factor: pedal
+categories:
+  - effects
+  - sampler
+links:
+  homepage: https://mtlasm.com/product/count-to-5/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://mtlasm.com/product/count-to-5/
+  - https://mtlasm.blogspot.com/p/count.html

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB09KA95NTZ7EPCEA2JK
+slug: zoom-ms-50g
+name: Zoom MS-50G
+manufacturer: zoom
+series: MultiStomp
+form_factor: pedal
+categories:
+  - effects
+released: 2012
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/
+  - https://www.guitarworld.com/news/zoom-ms-70cdr-plus

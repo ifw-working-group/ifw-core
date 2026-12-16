@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3RBEWGAQ441ZPD9FTR
+slug: nintendo-ds-software
+name: Nintendo DS software
+manufacturer: nintendo
+scope: rom
+description: DS ROMs run on the DS and on the 3DS.
+members:
+  - nintendo-ds
+  - nintendo-3ds
+sources:
+  - https://en-americas-support.nintendo.com/app/answers/detail/a_id/324/p/605/c/950

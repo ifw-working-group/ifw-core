@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJYA5JAJM5EK3RYN6W7
+slug: chase-bliss-chompi
+name: Chase Bliss CHOMPI
+status: discontinued
+manufacturer: chase-bliss
+categories:
+  - sampler
+platform: daisy-seed
+links:
+  homepage: https://www.chompiclub.com
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://www.chompiclub.com
+  - https://github.com/myth-world/Forge/blob/main/firmware/chompi-tape/bin/install_bootloader.sh

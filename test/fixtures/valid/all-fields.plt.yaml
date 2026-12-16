@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: raspberry-pi-pico
+name: Raspberry Pi Pico
+kind: board
+based_on: rp2040
+manufacturer: raspberry-pi
+arch: cortex-m0plus
+refs:
+  pico_board: pico
+  zephyr_board: rpi_pico
+  arduino_fqbn: rp2040:rp2040:rpipico
+  platformio: { platform: raspberrypi, board: pico }
+sources: ["https://example.com/"]

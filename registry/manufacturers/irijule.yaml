@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABNCDTH2ZTNZGT418ED
+slug: irijule
+name: Irijule
+links:
+  homepage: https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy
+sources:
+  - https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy

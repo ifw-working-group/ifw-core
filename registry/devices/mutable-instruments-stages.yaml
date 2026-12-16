@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAST7DKNXXV95YK00N3Q
+slug: mutable-instruments-stages
+name: Mutable Instruments Stages
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - utility
+platform: stm32f373
+released: 2018
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/

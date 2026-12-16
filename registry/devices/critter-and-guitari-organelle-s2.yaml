@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK97ZDM7MW6S3XAVM63
+slug: critter-and-guitari-organelle-s2
+name: Critter & Guitari Organelle S2
+manufacturer: critter-and-guitari
+platform: raspberry-pi-compute-module-4
+released: 2025
+links:
+  homepage: https://www.critterandguitari.com/products/organelle-m
+sources:
+  - https://www.critterandguitari.com/products/organelle-m
+  - https://synthanatomy.com/2025/08/critter-guitari-organelle-s2-a-more-powerful-version-of-the-music-computer.html

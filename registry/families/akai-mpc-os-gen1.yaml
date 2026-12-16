@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3TAQ1GBXFGZ0HVW7KK
+slug: akai-mpc-os-gen1
+name: Akai MPC OS Gen1 (armv7)
+manufacturer: akai-professional
+scope: plugin
+description: MPC OS plugins built for 32-bit armv7 run on all of these first-generation MPC OS devices.
+members:
+  - akai-force
+  - akai-mpc-live
+  - akai-mpc-live-ii
+  - akai-mpc-one
+  - akai-mpc-x
+  - akai-mpc-key-61
+  - akai-mpc-one-plus
+  - akai-mpc-key-37
+  - akai-mpc-x-se
+sources:
+  - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
+  - https://github.com/sd88me/mpc-vst-plugins
+notes: Gen2 devices take aarch64 builds and are the akai-mpc-os-gen2 family. The MPC Sample runs its own OS, not MPC OS, and is in neither family.

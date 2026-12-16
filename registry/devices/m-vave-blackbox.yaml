@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQK9XRVNDH0X34C5SET
+slug: m-vave-blackbox
+name: M-VAVE Blackbox
+manufacturer: m-vave
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+platform: jieli-ac791n
+links:
+  homepage: https://www.m-vave.com/product.html?id=annblack-box
+refs:
+  usb:
+    - vid_pid: 4c4a:8057
+      mode: bootloader
+sources:
+  - https://github.com/JPMViana/juicebox-nam-player/blob/main/docs/01-hardware-and-firmware.md
+  - https://github.com/isod89/openpocket/blob/main/docs/RESCUE.md

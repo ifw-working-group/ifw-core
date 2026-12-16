@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGW0W1MAMS5KM03YWEK
+slug: alesis-andromeda-a6
+name: Alesis A6 Andromeda
+status: discontinued
+manufacturer: alesis
+form_factor: keyboard
+categories:
+  - synth
+platform: mcf5307
+processors:
+  - name: Philips P87C52UBBB (87C52, 8052-family) running EPROM code for LCD/LED muxing
+    role: panel
+links:
+  homepage: https://www.alesis.com/products/view/a6-andromeda
+sources:
+  - https://ucc.gu.uwa.edu.au/~zarquin/files/a6man/a6%20service%20manual/Andromeda-A6%20BOM.pdf

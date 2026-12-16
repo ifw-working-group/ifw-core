@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWZ86ZRA329ZKT72MF8
+slug: serious-shit-samplooler
+name: Serious S.H.I.T. Samplooler Stack
+manufacturer: serious-s-h-i-t
+form_factor: board
+categories:
+  - looper
+platform: esp32-s3
+links:
+  homepage: https://willbearfruits.github.io/samplooler/
+sources:
+  - https://willbearfruits.github.io/samplooler/

@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACY8431QDZ56CZK08S9
+slug: sequential-circuits
+name: Sequential Circuits
+parent: focusrite
+country: US
+links:
+  homepage: https://sequential.com/
+refs:
+  midi_sysex_id: "01"
+  wikidata: Q1435418
+sources:
+  - https://sequential.com/
+  - https://en.wikipedia.org/wiki/Sequential_(company)
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1435418

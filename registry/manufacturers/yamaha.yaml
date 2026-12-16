@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADQF10X83CZQZ6R4CBD
+slug: yamaha
+name: Yamaha
+country: JP
+links:
+  homepage: https://www.yamaha.com/
+refs:
+  midi_sysex_id: "43"
+  wikidata: Q188454
+sources:
+  - https://www.yamaha.com/
+  - https://en.wikipedia.org/wiki/Yamaha_Corporation
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q188454

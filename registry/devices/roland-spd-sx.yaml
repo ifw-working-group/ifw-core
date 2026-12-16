@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWCD60F7QEB1KSNQ9TN
+slug: roland-spd-sx
+name: Roland SPD-SX
+manufacturer: roland
+categories:
+  - sampler
+  - utility
+released: 2011
+links:
+  homepage: https://www.roland.com/global/products/spd-sx/
+sources:
+  - https://www.roland.com/global/products/spd-sx/

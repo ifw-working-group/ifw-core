@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKNX33MSXZ8VKTVE1BW
+slug: e103-designs-sincria
+name: E103-designs SINCRIA
+manufacturer: e103-designs
+form_factor: eurorack
+categories:
+  - sequencer
+  - controller
+platform: arduino-nano
+links:
+  homepage: https://github.com/E103-designs/SINCRIA
+sources:
+  - https://github.com/E103-designs/SINCRIA

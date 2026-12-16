@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQYM5D5F9B2ESPBX8CC
+slug: imx6ulz
+name: NXP i.MX 6ULZ
+kind: soc
+manufacturer: nxp
+arch: cortex-a7
+sources:
+  - https://github.com/korginc/logue-sdk/blob/main/platform/microkorg2/README.md

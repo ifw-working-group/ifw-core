@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3MW9TQ5NKGC2C1VEDD
+slug: plinky
+name: Plinky firmware
+manufacturer: plinky
+scope: firmware
+description: Plinky+ runs the same firmware as Plinky from version 0.B2.
+members:
+  - plinky-plinky
+  - plinky-plinky-plus
+sources:
+  - https://github.com/plinkysynth/plinky_public/blob/main/release_notes.md

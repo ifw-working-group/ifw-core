@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JXWD79VTD9FGNXX1Q8
+slug: m5stack-stamp-s3
+name: M5Stack Stamp-S3
+aliases:
+  - m5stack-stamps3
+  - stamp-s3
+kind: module
+based_on: esp32-s3
+manufacturer: m5stack
+links:
+  docs: https://docs.m5stack.com/en/core/StampS3
+refs:
+  zephyr_board: m5stack_stamps3
+  platformio:
+    platform: espressif32
+    board: m5stack-stamps3
+  arduino_fqbn: esp32:esp32:m5stack_stamp_s3
+sources:
+  - https://docs.m5stack.com/en/core/StampS3
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/m5stack/m5stack_stamps3/board.yml
+  - https://github.com/platformio/platform-espressif32/blob/develop/boards/m5stack-stamps3.json
+  - https://github.com/espressif/arduino-esp32/blob/master/boards.txt

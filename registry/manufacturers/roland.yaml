@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACT5QWRPP1P68GEE9VE
+slug: roland
+name: Roland
+country: JP
+links:
+  homepage: https://www.roland.com/
+refs:
+  midi_sysex_id: "41"
+sources:
+  - https://www.roland.com/
+  - https://en.wikipedia.org/wiki/Roland_Corporation
+  - https://midi.org/sysexidtable

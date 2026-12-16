@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGNA770DG7F0XFF6WR5
+slug: soundhack
+name: Soundhack
+sources:
+  - https://www.soundhack.com/

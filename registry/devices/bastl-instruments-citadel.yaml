@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHTXMANAX7SKX07N6CZ
+slug: bastl-instruments-citadel
+name: Bastl Instruments Citadel
+manufacturer: bastl-instruments
+form_factor: eurorack
+categories:
+  - effects
+platform: rp2040
+links:
+  homepage: https://bastl-instruments.com/eurorack/modules/citadel-alchemist
+refs:
+  usb:
+    - vid_pid: 2e8a:10d5
+      mode: app
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+sources:
+  - https://bastl-instruments.com/eurorack/modules/citadel-alchemist
+  - https://github.com/bastl-instruments/kastle2/blob/main/README.md
+  - https://github.com/ddf/kastle2/blob/main/TOOLCHAIN_INSTALL.md

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK34VK1DY7RWVZTAME2
+slug: critter-and-guitari-5-moons
+name: Critter & Guitari 5 Moons
+manufacturer: critter-and-guitari
+form_factor: handheld
+categories:
+  - sampler
+released: 2023
+links:
+  homepage: https://www.critterandguitari.com/pages/museum
+sources:
+  - https://www.critterandguitari.com/pages/museum
+  - https://www.synthtopia.com/content/2023/04/26/critter-guitari-intros-5-moons-mobile-multi-track-recorder-looper/

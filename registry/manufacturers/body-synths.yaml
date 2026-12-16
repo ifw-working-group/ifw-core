@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAQPME87R27RM93JE2H
+slug: body-synths
+name: Body Synths
+country: DE
+links:
+  homepage: https://bodysynths.com/
+sources:
+  - https://bodysynths.com/
+  - https://bodysynths.com/policies/legal-notice

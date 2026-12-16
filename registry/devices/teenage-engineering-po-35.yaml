@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYW62SY6RQQG57F8BGC
+slug: teenage-engineering-po-35
+name: Teenage Engineering PO-35 speak
+manufacturer: teenage-engineering
+series: Pocket Operator
+form_factor: handheld
+categories:
+  - synth
+  - sequencer
+released: 2018
+links:
+  homepage: https://teenage.engineering/store/po-35
+sources:
+  - https://teenage.engineering/store/po-35
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

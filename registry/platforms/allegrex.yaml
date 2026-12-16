@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXART58DVQZ7RW2039SJR
+slug: allegrex
+name: Sony Allegrex
+kind: soc
+manufacturer: sony
+arch: mips
+sources:
+  - https://en.wikipedia.org/wiki/PlayStation_Portable_hardware

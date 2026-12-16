@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARSF4HSDAJF1VSN19P3
+slug: cxd5315
+name: Sony CXD5315GG
+kind: soc
+manufacturer: sony
+arch: cortex-a9
+sources:
+  - https://www.ifixit.com/Teardown/PlayStation+Vita+Teardown/7872

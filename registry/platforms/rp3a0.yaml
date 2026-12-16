@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTBYF2T2E1BHYHF8CWN
+slug: rp3a0
+name: Raspberry Pi RP3A0
+kind: soc
+manufacturer: raspberry-pi
+arch: cortex-a53
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/
+notes: A system-in-package with a BCM2710A1 and 512 MB of RAM, used in the Raspberry Pi Zero 2 W.

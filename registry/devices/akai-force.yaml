@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG4MFNFR0NJS48QZCBR
+slug: akai-force
+name: Akai Professional Force
+manufacturer: akai-professional
+categories:
+  - groovebox
+platform: rk3288
+links:
+  homepage: https://www.akaipro.com/force/
+sources:
+  - https://github.com/tertiumndatur/linux-kernel-rk3288/blob/6.18.44-rt6/arch/arm/boot/dts/rockchip/rk3288-az01-ada2.dts

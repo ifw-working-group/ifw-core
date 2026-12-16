@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGMQ1SVD0R4AE12QE8Q
+slug: akai-mpk49
+name: Akai Professional MPK49
+status: discontinued
+manufacturer: akai-professional
+form_factor: keyboard
+categories:
+  - controller
+released: 2007
+sources:
+  - https://web.archive.org/web/20170704190456/http://www.akaipro.com:80/product/mpk49
+  - https://www.sonicstate.com/news/2007/11/21/keyboard-controller-with-mpc-features-available/

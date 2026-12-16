@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TR5RKWDK0DJHHDW4JDJFAF
+slug: analog-devices
+name: Analog Devices
+aliases:
+  - adi
+country: US
+links:
+  homepage: https://www.analog.com/
+refs:
+  midi_sysex_id: 00 01 22
+  wikidata: Q484930
+sources:
+  - https://www.analog.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q484930

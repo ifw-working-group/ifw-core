@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATC3XBP0ERJKGP7CXTE
+slug: novation-circuit
+name: Novation Circuit
+manufacturer: novation
+series: Circuit
+form_factor: desktop
+categories:
+  - groovebox
+processors:
+  - name: Motorola DSP56300-family DSP
+    role: dsp
+released: 2015
+links:
+  homepage: https://novationmusic.com/circuit/circuit
+sources:
+  - https://novationmusic.com/circuit/circuit
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

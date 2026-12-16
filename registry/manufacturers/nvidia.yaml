@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9REVV5325SMVHKS1FKV
+slug: nvidia
+name: NVIDIA
+country: US
+links:
+  homepage: https://www.nvidia.com/
+refs:
+  midi_sysex_id: 00 00 7A
+  wikidata: Q182477
+sources:
+  - https://www.nvidia.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q182477

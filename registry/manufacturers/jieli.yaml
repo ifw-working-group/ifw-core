@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TPCM3H2YHTG4CCZP8QSH69
+slug: jieli
+name: Zhuhai JieLi Technology
+aliases:
+  - jl
+country: CN
+sources:
+  - https://www.zh-jieli.com/

@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3FC76ZZBE0328GQQ9J
+slug: nintendo-game-boy-advance-sp
+name: Nintendo Game Boy Advance SP
+aliases:
+  - gba-sp
+manufacturer: nintendo
+series: Game Boy
+form_factor: handheld
+categories:
+  - game-console
+platform: nintendo-cpu-agb
+variant_of: nintendo-game-boy-advance
+released: 2003
+refs:
+  wikidata: Q842836
+sources:
+  - https://problemkaputt.de/gbatek.htm
+  - https://en.wikipedia.org/wiki/Game_Boy_Advance_SP
+  - https://www.wikidata.org/wiki/Q842836

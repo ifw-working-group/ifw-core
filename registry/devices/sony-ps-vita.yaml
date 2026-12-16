@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXWM7VNP0YM2ZV56BZ6
+slug: sony-ps-vita
+name: Sony PlayStation Vita
+manufacturer: sony
+form_factor: handheld
+categories:
+  - game-console
+platform: cxd5315
+processors:
+  - name: Marvell Avastar 88W878x WLAN/Bluetooth SoC
+    role: wireless
+released: 2011
+links:
+  homepage: https://en.wikipedia.org/wiki/PlayStation_Vita
+sources:
+  - https://www.ifixit.com/Teardown/PlayStation+Vita+Teardown/7872
+  - https://en.wikipedia.org/wiki/PlayStation_Vita

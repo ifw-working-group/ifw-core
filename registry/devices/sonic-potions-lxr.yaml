@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX5V37S392EY33SBHQH
+slug: sonic-potions-lxr
+name: Sonic Potions LXR
+manufacturer: sonic-potions
+categories:
+  - drum-machine
+  - synth
+platform: stm32f407
+processors:
+  - platform: atmega644
+    role: panel
+links:
+  homepage: http://www.sonic-potions.com/lxr
+sources:
+  - http://www.sonic-potions.com/lxr

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANDPTD1AE8ZF6V3Y490
+slug: korg-nts-3
+name: Korg Nu:Tekt NTS-3 kaoss pad kit
+manufacturer: korg
+series: Nu:Tekt
+form_factor: pedal
+categories:
+  - effects
+platform: stm32h725
+released: 2024
+links:
+  homepage: https://www.korg.com/us/products/dj/nts_3/
+sources:
+  - https://www.korg.com/us/products/dj/nts_3/

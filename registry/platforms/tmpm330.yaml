@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR0TNY6VJJ33MJ9291T
+slug: tmpm330
+name: Toshiba TMPM330
+kind: soc
+manufacturer: toshiba
+arch: cortex-m3
+sources:
+  - https://cdn.hackaday.io/files/1698407266434560/korg_volca_bass_sm.pdf

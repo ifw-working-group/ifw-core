@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZKB82MDNVD4RYBEW91
+slug: wgd-modular-loewenzahnhonig
+name: wgd modular löwenzahnhonig
+manufacturer: wgd-modular
+form_factor: eurorack
+categories:
+  - effects
+platform: daisy-seed
+links:
+  homepage: https://wgdmodular.de/module/loewenzahnhonig/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://wgdmodular.de/module/loewenzahnhonig/
+  - https://wgd-modular.github.io/loewenzahnhonig-firmware/app.js

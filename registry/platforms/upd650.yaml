@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARMYBXBYZYHRV12QWSV
+slug: upd650
+name: NEC uPD650 (uCOM-43)
+kind: soc
+manufacturer: nec
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp

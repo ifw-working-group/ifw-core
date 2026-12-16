@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZMDQTCB6JH152WCCX8
+slug: wmd-clutch
+name: WMD Clutch
+manufacturer: wmd
+form_factor: eurorack
+categories:
+  - sampler
+released: 2025
+links:
+  homepage: https://www.wmdevices.com/products/clutch
+sources:
+  - https://www.wmdevices.com/products/clutch
+  - https://patchpierre.blogspot.com/2025/11

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22JGRBZFXYHXB6W8DHD
+slug: zoom-g6
+name: Zoom G6
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+sources:
+  - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+notes: Effect file format not confirmed, so not in a Zoom effects family yet.

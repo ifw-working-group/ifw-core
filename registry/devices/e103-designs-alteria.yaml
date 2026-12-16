@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKK38C114S15CX14B64
+slug: e103-designs-alteria
+name: E103-designs ALTERIA
+manufacturer: e103-designs
+form_factor: eurorack
+categories:
+  - utility
+platform: arduino-nano
+links:
+  homepage: https://github.com/E103-designs/ALTERIA
+sources:
+  - https://github.com/E103-designs/ALTERIA

@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: novation
+name: Novation
+kind: company
+parent: focusrite
+sources: ["https://example.com/"]

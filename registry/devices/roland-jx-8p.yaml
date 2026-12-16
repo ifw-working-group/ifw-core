@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVYBWYNB9NH1XM3Z8YX
+slug: roland-jx-8p
+name: Roland JX-8P
+manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
+platform: hd63b03
+processors:
+  - name: 8051-319 (mask 8051 run as 8031) on synth board
+    role: coprocessor
+  - name: NEC uPD7537 display MCU
+    role: panel
+released: 1985
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp
+  - https://en.wikipedia.org/wiki/Roland_JX-8P

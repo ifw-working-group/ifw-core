@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS2Y57BDPKRAT23WTYK
+slug: monome-meadowphysics
+name: monome meadowphysics
+status: discontinued
+manufacturer: monome
+series: trilogy
+form_factor: eurorack
+categories:
+  - sequencer
+platform: at32uc3b
+released: 2014
+links:
+  homepage: https://monome.org/docs/meadowphysics/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
+sources:
+  - https://monome.org/docs/meadowphysics/
+  - https://monome.org/docs/modular/update/
+  - https://patchpierre.blogspot.com/2014/10/monome-meadowphysics.html
+  - https://monome.org/past.html

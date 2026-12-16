@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASZM111GK3CD34JFF2M
+slug: mutable-instruments-yarns
+name: Mutable Instruments Yarns
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - midi-interface
+platform: stm32f103
+released: 2014
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/

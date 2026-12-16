@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF0P7YRT0SAK2667552
+slug: atmega32
+name: ATmega32
+kind: soc
+manufacturer: microchip
+arch: avr
+aliases:
+  - atmega32a
+sources:
+  - https://www.microchip.com/en-us/product/ATmega32

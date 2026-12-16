@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF6FSTC1P1B6P04WEJW
+slug: atxmega32a4u
+name: ATxmega32A4U
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://www.microchip.com/en-us/product/ATxmega32A4U
+  - https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8387-8-and16-bit-AVR-Microcontroller-XMEGA-A4U_Datasheet.pdf

@@ -19,6 +19,15 @@ export const SCHEMAS_DIR = existsSync(`${PKG_ROOT}schemas/info/v1.json`)
 /** The governed `features` vocabulary; `IFW_VOCABULARY` names another file (an empty value: none). */
 export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${SCHEMAS_DIR}../vocabulary/features.json`;
 
+/**
+ * The shared hardware lists (manufacturers, devices, families, platforms), one
+ * YAML file per record. They live at the root of this repo; a packed copy of
+ * the package carries its own `registry/` (copied in by `prepack`).
+ */
+export const REGISTRY_DIR =
+  process.env.IFW_REGISTRY ??
+  (existsSync(`${PKG_ROOT}registry/`) ? `${PKG_ROOT}registry/` : fileURLToPath(new URL('../../../../registry/', import.meta.url)));
+
 export const DATA_DIR = `${PKG_ROOT}data/`;
 export const PLUGINS_DIR = `${PKG_ROOT}plugins/`;
 export const SKILLS_DIR = `${PKG_ROOT}skills/`;

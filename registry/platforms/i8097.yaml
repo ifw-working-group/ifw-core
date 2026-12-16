@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARGQJZTXV5MAHA71PHG
+slug: i8097
+name: Intel 8097 (MCS-96)
+kind: soc
+manufacturer: intel
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp

@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABWE3Z6WZSTSBES3KTP
+slug: loud
+name: LouD
+kind: person
+links:
+  homepage: https://usbsid.loudai.nl
+sources:
+  - https://usbsid.loudai.nl
+  - https://usbsid.nl/

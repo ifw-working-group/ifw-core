@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQTEQ08HXHK6CEDD9KG
+slug: mcf5206e
+name: Motorola ColdFire MCF5206e
+kind: soc
+manufacturer: nxp
+arch: coldfire
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/elektron/elektronmono.cpp

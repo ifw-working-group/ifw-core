@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANSN907C4DJ2JW6TC09
+slug: korg-volca-sample
+name: Korg volca sample
+manufacturer: korg
+series: volca
+categories:
+  - sampler
+  - sequencer
+platform: mb9bf164
+released: 2014
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_sample/
+sources:
+  - https://www.ifixit.com/Teardown/KORG+Volca+Sample+Teardown/77494
+  - https://www.gizmodo.jp/article/korg-volca-sample-2/

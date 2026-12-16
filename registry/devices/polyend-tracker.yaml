@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV87CB7CZ3XZP0B19XT
+slug: polyend-tracker
+name: Polyend Tracker
+manufacturer: polyend
+series: Tracker
+categories:
+  - groovebox
+platform: mk66fx1m0
+links:
+  homepage: https://polyend.com/tracker/
+sources:
+  - https://github.com/polyend/tracker-ce

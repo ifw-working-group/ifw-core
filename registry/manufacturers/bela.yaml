@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAANWDDQPK6Y1G0MYPXG
+slug: bela
+name: Bela
+links:
+  homepage: https://bela.io/
+refs:
+  midi_sysex_id: 00 21 3E
+sources:
+  - https://bela.io/
+  - https://midi.org/sysexidtable

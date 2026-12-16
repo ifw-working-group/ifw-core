@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJKVGY37CBAAGFRGPSH
+slug: benjamin-poilve-minichord
+name: Benjamin Poilvé minichord
+manufacturer: benjamin-poilve
+form_factor: handheld
+categories:
+  - synth
+platform: teensy-4-0
+links:
+  homepage: https://minichord.com/
+refs:
+  usb:
+    - vid_pid: 16c0:048a
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://minichord.com/
+  - https://github.com/BenjaminPoilve/minichord/blob/main/firmware/README.md
+  - https://github.com/BenjaminPoilve/minichord/blob/main/documentation/docs/assembly.md

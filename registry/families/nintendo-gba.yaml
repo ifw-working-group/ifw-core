@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3Q17594N83ERPV3VKZ
+slug: nintendo-gba
+name: Game Boy Advance software
+manufacturer: nintendo
+scope: rom
+description: The Game Boy Advance SP and Micro are later versions of the same hardware and run the same ROMs.
+members:
+  - nintendo-game-boy-advance
+  - nintendo-game-boy-advance-sp
+  - nintendo-game-boy-micro
+sources:
+  - https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy-Micro/Game-Boy-Micro-627145.html
+  - https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy-Advance-SP/Game-Boy-Advance-SP-627141.html

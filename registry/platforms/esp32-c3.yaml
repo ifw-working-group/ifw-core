@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JHEMQT5M2DB5VXGD02
+slug: esp32-c3
+name: ESP32-C3
+aliases:
+  - esp32c3
+kind: soc
+manufacturer: espressif
+arch: riscv
+refs:
+  idf_target: esp32c3
+  wikidata: Q109641075
+sources:
+  - https://github.com/espressif/esp-idf
+  - https://www.wikidata.org/wiki/Q109641075

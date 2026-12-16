@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJJNZS2AH8PTZD79Z2A
+slug: bela-trails
+name: Bela Trails
+manufacturer: bela
+form_factor: eurorack
+categories:
+  - controller
+links:
+  homepage: https://bela.io/products/trails
+sources:
+  - https://bela.io/products/trails
+  - https://bela.io/products/trails/

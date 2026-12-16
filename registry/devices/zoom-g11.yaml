@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22MV2GW2A5WB0ZNP158
+slug: zoom-g11
+name: Zoom G11
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+released: 2020
+sources:
+  - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+  - https://www.premierguitar.com/zoom-releases-the-g11-multi-effects-unit
+notes: Effect file format not confirmed, so not in a Zoom effects family yet.

@@ -210,7 +210,7 @@ describe('ifw schema', () => {
   test('an unknown name lists what there is', () => {
     const r = cli(['schema', 'nope']);
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw\. Bundled extensions: x-examplesite\./);
+    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw, hardware, mfr, dev, fam, plt\. Bundled extensions: x-examplesite\./);
     assert.equal(r.stdout, '');
   });
 });

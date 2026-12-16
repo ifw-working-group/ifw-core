@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX019CAP26721NCA7W8
+slug: shantea-opendeck
+name: Shantea Controls OpenDeck boards
+manufacturer: shantea-controls
+form_factor: board
+categories:
+  - controller
+platform: rp2040
+links:
+  homepage: https://shanteacontrols.com/
+refs:
+  usb:
+    - vid_pid: 1209:8472
+      mode: app
+    - vid_pid: 1209:8474
+      mode: bootloader
+sources:
+  - https://github.com/shanteacontrols/OpenDeck/blob/master/README.md
+  - https://github.com/shanteacontrols/OpenDeck/blob/master/app/firmware/usb.conf
+  - https://github.com/shanteacontrols/OpenDeck/blob/master/app/bootloader/usb.conf

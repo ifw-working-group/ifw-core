@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABEJ8JPYNA8NQ26N6R0
+slug: free-modular
+name: Free Modular
+kind: project
+links:
+  homepage: https://freemodular.org/
+sources:
+  - https://freemodular.org/

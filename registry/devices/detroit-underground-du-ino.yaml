@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKFQF06K9BMDV6TNF6R
+slug: detroit-underground-du-ino
+name: Detroit Underground DU-INO
+manufacturer: detroit-underground
+form_factor: eurorack
+categories:
+  - utility
+platform: arduino-uno
+links:
+  homepage: https://github.com/logickworkshop/du-ino
+sources:
+  - https://github.com/logickworkshop/du-ino

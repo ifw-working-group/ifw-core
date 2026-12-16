@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABRR497MHHXJ1J5M4JY
+slug: lpzw-modules
+name: LPZW.modules
+links:
+  homepage: https://github.com/kay-lpzw
+sources:
+  - https://github.com/kay-lpzw

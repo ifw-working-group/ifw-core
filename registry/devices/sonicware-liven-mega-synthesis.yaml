@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXMYJYWFEFTG0X4V7EB
+slug: sonicware-liven-mega-synthesis
+name: Sonicware LIVEN MEGA SYNTHESIS
+manufacturer: sonicware
+series: LIVEN
+categories:
+  - synth
+links:
+  homepage: https://sonicware.jp/pages/liven-mega-synthesis
+sources:
+  - https://sonicware.jp/pages/liven-mega-synthesis

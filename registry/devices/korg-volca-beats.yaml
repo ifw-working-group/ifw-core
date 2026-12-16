@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANMMGVAAEHACRNNN7BB
+slug: korg-volca-beats
+name: Korg volca beats
+manufacturer: korg
+series: volca
+categories:
+  - drum-machine
+  - sequencer
+released: 2013
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_beats/
+sources:
+  - https://www.korg.com/us/products/dj/volca_beats/
+  - https://en.wikipedia.org/wiki/Korg_Volca

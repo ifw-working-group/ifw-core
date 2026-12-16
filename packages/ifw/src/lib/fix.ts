@@ -14,12 +14,17 @@
  *   `built_with` versions
  * - `tags` and `features` normalised to kebab-case; once the vocabulary is
  *   seeded, terms moved between `features` and `tags`
+ * - hardware references (`hosts`, `works_with` devices, `artifacts[].host`,
+ *   `requires_stock` keys, `install.requires_hardware`) given by an alias, or
+ *   naming a record merged into another, rewritten to the current slug (or id,
+ *   when an id was written)
  * - `schema` added to a block whose public schema `ifw` knows
  *
  * In a `.ifw.yaml`, the same inside `defaults`.
  */
 import { Scalar, isMap, isScalar, isSeq, parseDocument, type Document, type Pair, type YAMLMap, type YAMLSeq } from 'yaml';
 import { kindFromName, type FileKind } from './document.js';
+import { checkHardwareRef, HOST_TYPES, registrySeeded, type HardwareType } from './hardware.js';
 import { pinId } from './identity.js';
 import { currentSchemaUrl, pluginForNamespace } from './plugins.js';
 import { coreSchemaUrl, entryFields, schemaUrl } from './schema.js';
@@ -200,9 +205,44 @@ function renameFormer(doc: Document, map: YAMLMap, changes: string[]): void {
   }
 }
 
+/** Rewrite hardware references that have one right replacement: an alias, or a merged record. */
+function fixHardwareRefs(map: YAMLMap, changes: string[], where: string): void {
+  if (!registrySeeded()) return;
+  const fixScalar = (node: unknown, field: string, types: HardwareType[] = HOST_TYPES) => {
+    if (!isScalar(node) || typeof node.value !== 'string') return;
+    const finding = checkHardwareRef(node.value, types);
+    if (finding?.replacement === undefined) return;
+    changes.push(`${where}${field}: \`${node.value}\` -> \`${finding.replacement}\``);
+    node.value = finding.replacement;
+  };
+  const items = (node: unknown): unknown[] => (isSeq(node) ? node.items : []);
+  const requiresHardware = (install: unknown) => {
+    if (isMap(install)) for (const item of items(findPair(install, 'requires_hardware')?.value)) fixScalar(item, 'install.requires_hardware', ['dev']);
+  };
+
+  for (const host of items(findPair(map, 'hosts')?.value)) {
+    fixScalar(isMap(host) ? findPair(host, 'device')?.value : host, 'hosts');
+  }
+  for (const item of items(findPair(map, 'works_with')?.value)) {
+    if (isMap(item)) fixScalar(findPair(item, 'device')?.value, 'works_with');
+  }
+  requiresHardware(findPair(map, 'install')?.value);
+  for (const artifact of items(findPair(map, 'artifacts')?.value)) {
+    if (!isMap(artifact)) continue;
+    const host = findPair(artifact, 'host')?.value;
+    if (isSeq(host)) for (const item of host.items) fixScalar(item, 'artifacts[].host');
+    else fixScalar(host, 'artifacts[].host');
+    const stock = findPair(artifact, 'requires_stock')?.value;
+    if (isMap(stock)) for (const pair of stock.items) fixScalar(pair.key, 'artifacts[].requires_stock');
+    requiresHardware(findPair(artifact, 'install')?.value);
+    for (const part of items(findPair(artifact, 'parts')?.value)) if (isMap(part)) requiresHardware(findPair(part, 'install')?.value);
+  }
+}
+
 function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string): void {
   quoteVersions(map, changes, where);
   fixVocabulary(doc, map, changes, where);
+  fixHardwareRefs(map, changes, where);
 
   // Public extensions say so.
   for (const pair of map.items) {

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADFQMYKVWPJSCNJC1RD
+slug: torso-electronics
+name: Torso Electronics
+country: DK
+links:
+  homepage: https://torsoelectronics.com/
+sources:
+  - https://torsoelectronics.com/

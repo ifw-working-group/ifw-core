@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ0W785ADXT4H9H857T
+slug: behringer-bcr2000
+name: Behringer BCR2000
+status: discontinued
+manufacturer: behringer
+categories:
+  - controller
+platform: ml671000
+released: 2004
+links:
+  homepage: https://www.behringer.com/en/products/0808-AAA
+refs:
+  usb:
+    - vid_pid: 1397:00bc
+      mode: app
+sources:
+  - http://willem.engen.nl/projects/bc2000-dev/
+  - https://github.com/Teufeuleu/bcontrol-apple-silicon-fix/blob/main/README.md
+  - https://www.musicradar.com/music-tech/behringers-daft-punk-approved-cult-classic-midi-controller-has-been-reborn-as-the-bcr32-and-now-its-a-hardware-sequencer-too

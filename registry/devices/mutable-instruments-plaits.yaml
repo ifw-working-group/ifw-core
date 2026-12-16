@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASRGFMKJHH4ZNSTEQKC
+slug: mutable-instruments-plaits
+name: Mutable Instruments Plaits
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - synth
+platform: stm32f373
+released: 2018
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/

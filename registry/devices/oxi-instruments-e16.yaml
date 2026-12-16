@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATSHYC6NJRT33PKZZ0Y
+slug: oxi-instruments-e16
+name: OXI E16
+manufacturer: oxi-instruments
+form_factor: desktop
+categories:
+  - controller
+platform: gd32f405
+links:
+  homepage: https://oxiinstruments.com/oxi-e16
+sources:
+  - https://oxiinstruments.com/oxi-e16

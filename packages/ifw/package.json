@@ -15,15 +15,16 @@
     "plugins",
     "guide",
     "skills",
-    "data"
+    "data",
+    "registry"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "IFW_VOCABULARY= tsx --test test/*.test.ts",
-    "prepack": "rm -rf schemas vocabulary && cp -R ../../schemas schemas && cp -R ../../vocabulary vocabulary",
-    "postpack": "rm -rf schemas vocabulary"
+    "prepack": "rm -rf schemas registry vocabulary && cp -R ../../schemas schemas && cp -R ../../registry registry && cp -R ../../vocabulary vocabulary",
+    "postpack": "rm -rf schemas registry vocabulary"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",

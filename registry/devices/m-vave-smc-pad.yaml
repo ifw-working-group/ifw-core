@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQXY15A3PZ2XAH8GEZG
+slug: m-vave-smc-pad
+name: M-VAVE SMC-PAD
+manufacturer: m-vave
+categories:
+  - controller
+links:
+  homepage: https://www.m-vave.com/product.html?id=smc-pad
+refs:
+  usb:
+    - vid_pid: 1209:0002
+      mode: bootloader
+sources:
+  - https://www.m-vave.com/product.html?id=smc-pad
+  - https://github.com/fedepaj/open-smc-pad/blob/main/fw/boot/usb_desc.c

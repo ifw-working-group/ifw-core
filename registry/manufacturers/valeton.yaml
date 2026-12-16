@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADJ5GGCS1CARC1RFK55
+slug: valeton
+name: Valeton
+links:
+  homepage: https://www.valeton.net/
+sources:
+  - https://www.valeton.net/

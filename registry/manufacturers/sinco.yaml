@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGWEN0AMHAVP6JSMKN4
+slug: sinco
+name: SINCO Intelligent Technology
+aliases:
+  - sinco-intelligent-technology
+sources:
+  - https://www.m-vave.com/about.html
+notes: The Zhuhai company behind the M-VAVE brand.

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22S0M2ECAD88CC244YX
+slug: roland-tr-08
+name: Roland TR-08
+manufacturer: roland
+series: Boutique
+form_factor: desktop
+categories:
+  - drum-machine
+released: 2017
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/
+  - https://www.roland.com/global/products/tr-08/
+  - https://en.wikipedia.org/wiki/Roland_TR-808

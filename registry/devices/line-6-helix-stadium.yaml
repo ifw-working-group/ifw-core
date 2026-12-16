@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP79WG86M6A1X104N48
+slug: line-6-helix-stadium
+name: Line 6 Helix Stadium
+manufacturer: line-6
+series: HX
+form_factor: pedal
+categories:
+  - effects
+succeeds: line-6-helix
+released: 2026
+links:
+  homepage: https://line6.com/helix-stadium/
+sources:
+  - https://line6.com/helix-stadium/
+  - https://line6.com/timeline/

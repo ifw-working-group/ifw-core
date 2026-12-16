@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH3JERYQ7K82A9EBS2V
+slug: anbernic-rg35xx-plus
+name: Anbernic RG35XX Plus
+manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
+platform: allwinner-h700
+variant_of: anbernic-rg35xx
+released: 2023
+links:
+  homepage: https://anbernic.com/products/rg35xx
+refs:
+  wikidata: Q123824979
+sources:
+  - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-plus.dts
+  - https://en.wikipedia.org/wiki/Anbernic
+  - https://www.wikidata.org/wiki/Q123824979

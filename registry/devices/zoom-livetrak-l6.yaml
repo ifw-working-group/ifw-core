@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB03KWPTWXVRQWYWXE1P
+slug: zoom-livetrak-l6
+name: Zoom LiveTrak L6
+manufacturer: zoom
+series: LiveTrak
+form_factor: desktop
+categories:
+  - mixer
+released: 2024
+links:
+  homepage: https://zoomcorp.com/en/us/digital-mixer-multi-track-recorders/digital-mixer-recorder/livetrak-l6-final/
+sources:
+  - https://zoomcorp.com/en/us/digital-mixer-multi-track-recorders/digital-mixer-recorder/livetrak-l6-final/
+  - https://en.pronews.com/news/2024091721448721.html

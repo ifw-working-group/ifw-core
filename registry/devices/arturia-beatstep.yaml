@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH7NQW3WH2T94X49RVD
+slug: arturia-beatstep
+name: Arturia BeatStep
+manufacturer: arturia
+form_factor: desktop
+categories:
+  - controller
+  - sequencer
+platform: stm32f103
+released: 2014
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/beatstep/overview
+sources:
+  - https://www.arturia.com/products/hybrid-synths/beatstep/overview
+  - https://www.kvraudio.com/news/24734
+  - https://www.synthtopia.com/content/2014/04/28/arturia-beatstep-now-available/

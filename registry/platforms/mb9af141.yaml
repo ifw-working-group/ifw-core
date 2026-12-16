@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAS2XKV7PQRAX2S5HX2M
+slug: mb9af141
+name: Fujitsu MB9AF141
+kind: soc
+manufacturer: fujitsu
+arch: cortex-m3
+sources:
+  - http://sandsoftwaresound.net/inside-reface-dx-and-cs/

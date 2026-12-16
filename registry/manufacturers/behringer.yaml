@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAM5Y5EGHWJZT1KFBWS
+slug: behringer
+name: Behringer
+parent: music-tribe
+country: DE
+links:
+  homepage: https://www.behringer.com/
+refs:
+  midi_sysex_id: 00 20 32
+  wikidata: Q2073765
+sources:
+  - https://www.behringer.com/
+  - https://en.wikipedia.org/wiki/Behringer
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q2073765

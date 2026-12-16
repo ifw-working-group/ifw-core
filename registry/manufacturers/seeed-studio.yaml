@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT3NJ215PMX6SQ713RQ
+slug: seeed-studio
+name: Seeed Studio
+aliases:
+  - seeed
+country: CN
+links:
+  homepage: https://www.seeedstudio.com/
+refs:
+  wikidata: Q95689327
+sources:
+  - https://www.seeedstudio.com/
+  - https://www.wikidata.org/wiki/Q95689327

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATHMM1A9MGYJ9PRRVVQ
+slug: novation-launchpad-mini-mk3
+name: Novation Launchpad Mini MK3
+manufacturer: novation
+series: Launchpad
+form_factor: desktop
+categories:
+  - controller
+released: 2020
+links:
+  homepage: https://novationmusic.com/products/launchpad-x
+sources:
+  - https://novationmusic.com/products/launchpad-x
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

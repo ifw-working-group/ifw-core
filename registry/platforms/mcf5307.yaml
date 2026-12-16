@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQE4P45AHGTD3B52GD8
+slug: mcf5307
+name: Motorola ColdFire MCF5307
+kind: soc
+manufacturer: nxp
+arch: coldfire
+sources:
+  - https://ucc.gu.uwa.edu.au/~zarquin/files/a6man/a6%20service%20manual/Andromeda-A6%20BOM.pdf

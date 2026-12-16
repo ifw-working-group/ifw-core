@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD365A0GK7F6PDRSHQH
+slug: sonicake
+name: Sonicake
+country: CN
+links:
+  homepage: https://www.sonicake.com/
+sources:
+  - https://www.sonicake.com/
+  - https://www.sonicake.com/pages/contact

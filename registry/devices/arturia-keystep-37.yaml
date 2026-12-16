@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH9NVNQ201ZMK07EPGN
+slug: arturia-keystep-37
+name: Arturia KeyStep 37
+manufacturer: arturia
+form_factor: keyboard
+categories:
+  - controller
+  - sequencer
+released: 2020
+links:
+  homepage: https://www.arturia.com/support/downloads-manuals/product/keystep-37
+sources:
+  - https://www.arturia.com/support/downloads-manuals/product/keystep-37
+  - https://www.arturia.com/company/press/press-releases/arturia-releases-keystep-37

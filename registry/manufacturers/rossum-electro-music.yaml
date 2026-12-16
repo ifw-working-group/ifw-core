@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACV8E53P1SPF26VE2SX
+slug: rossum-electro-music
+name: Rossum Electro-Music
+links:
+  homepage: https://www.rossum-electro.com/
+sources:
+  - https://www.rossum-electro.com/

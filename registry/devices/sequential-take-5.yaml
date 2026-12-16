@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWYQYMMKHQFHKJV441G
+slug: sequential-take-5
+name: Sequential Circuits Take 5
+manufacturer: sequential-circuits
+categories:
+  - synth
+links:
+  homepage: https://sequential.com/hybrid-analog/take-5-compact-polysynth/
+sources:
+  - https://sequential.com/hybrid-analog/take-5-compact-polysynth/

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVMEM0703S8SR7QT23T
+slug: roland-d-50
+name: Roland D-50
+manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
+released: 1987
+links:
+  homepage: https://www.roland.com/global/roland-50th-anniversary/1980s/
+sources:
+  - https://www.roland.com/global/roland-50th-anniversary/1980s/
+  - https://en.wikipedia.org/wiki/Roland_D-50

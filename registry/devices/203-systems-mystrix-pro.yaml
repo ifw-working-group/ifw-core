@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFS9CKVJ2BCYPC36H51
+slug: 203-systems-mystrix-pro
+name: 203 Systems Mystrix Pro
+manufacturer: 203-systems
+categories:
+  - controller
+platform: esp32-s3
+released: 2024
+links:
+  homepage: https://203.io/products/mystrix-pro
+refs:
+  usb:
+    - vid_pid: 0203:1040
+      mode: app
+    - vid_pid: 0203:00a1
+      mode: bootloader
+sources:
+  - https://203.io/products/mystrix-pro
+  - https://github.com/203-Systems/MatrixOS/blob/main/Devices/Mystrix1/MatrixOSConfig.h
+  - https://github.com/203-Systems/Matrix-Bootloader/blob/master/ports/espressif/boards/mystrix/board.h
+  - https://synthtopia.com/content/2024/12/19/introducing-mystrix-an-open-source-smart-grid-controller

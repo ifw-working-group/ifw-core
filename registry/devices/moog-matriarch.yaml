@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS9H1FDW7RE8MWBW38Z
+slug: moog-matriarch
+name: Moog Music Matriarch
+status: discontinued
+manufacturer: moog-music
+form_factor: keyboard
+categories:
+  - synth
+platform: tms320f2837x
+released: 2019
+links:
+  homepage: https://www.moogmusic.com/downloads/?product=Matriarch&type=Firmware+Update
+refs:
+  wikidata: Q65038826
+sources:
+  - https://github.com/benjamindehli/matriarch-firmware-fixes
+  - https://www.engadget.com/2019/09/10/moog-matriarch-semi-modular-synth/
+  - https://www.wikidata.org/wiki/Q65038826

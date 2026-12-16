@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW32QBPQMWTS02CNXXN
+slug: roland-octa-capture
+name: Roland OCTA-CAPTURE
+manufacturer: roland
+form_factor: rack
+categories:
+  - audio-interface
+links:
+  homepage: https://www.roland.com/global/products/octa-capture/
+sources:
+  - https://www.roland.com/global/products/octa-capture/

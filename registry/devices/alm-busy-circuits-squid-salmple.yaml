@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGZVQ6AY6N9J04CX5CG
+slug: alm-busy-circuits-squid-salmple
+name: ALM Busy Circuits Squid Salmple
+manufacturer: alm-busy-circuits
+form_factor: eurorack
+categories:
+  - sampler
+links:
+  homepage: https://busycircuits.com/pages/alm022
+sources:
+  - https://busycircuits.com/pages/alm022

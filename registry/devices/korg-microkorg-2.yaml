@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN9H6ZVDHRF5YG454VC
+slug: korg-microkorg-2
+name: Korg microKORG2
+manufacturer: korg
+form_factor: keyboard
+categories:
+  - synth
+platform: imx6ulz
+succeeds: korg-microkorg
+links:
+  homepage: https://www.korg.com/us/products/synthesizers/microkorg2/
+sources:
+  - https://github.com/korginc/logue-sdk/blob/main/platform/microkorg2/README.md

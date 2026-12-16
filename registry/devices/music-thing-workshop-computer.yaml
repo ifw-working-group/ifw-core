@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K4CM30NHAMHZN35QP4
+slug: music-thing-workshop-computer
+name: Music Thing Modular Workshop Computer
+aliases:
+  - workshop-computer
+  - music-thing-computer
+manufacturer: music-thing-modular
+form_factor: eurorack
+platform: rp2040
+released: 2024
+links:
+  homepage: https://computer.musicthing.co.uk/
+refs:
+  usb:
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+sources:
+  - https://www.thonk.co.uk/computer/
+  - https://computer.musicthing.co.uk/
+  - https://computer.musicthing.co.uk/assets/js/constants.js
+notes: The Workshop System module and the separately sold Eurorack Computer are electronically identical.

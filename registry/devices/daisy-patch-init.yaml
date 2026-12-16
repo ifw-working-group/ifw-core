@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KC5K7W447M9T9ZS766
+slug: daisy-patch-init
+name: Daisy Patch.Init()
+aliases:
+  - patch-init
+manufacturer: electrosmith
+form_factor: eurorack
+categories:
+  - dev-board
+platform: daisy-patch-sm
+released: 2022
+links:
+  docs: https://docs.daisy.audio/product/Daisy-Patch-Init/
+sources:
+  - https://docs.daisy.audio/product/Daisy-Patch-Init/
+  - https://www.synthtopia.com/content/2022/01/25/electrosmith-intros-40-platform-for-creating-dsp-based-eurorack-modules/

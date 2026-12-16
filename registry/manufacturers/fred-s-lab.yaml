@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABDJ8ZQHBEFDAFQMK5C
+slug: fred-s-lab
+name: Fred's Lab
+country: DE
+links:
+  homepage: https://www.fredslab.net/
+sources:
+  - https://www.fredslab.net/
+  - https://www.fredslab.net/en/imprint.php

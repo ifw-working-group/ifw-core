@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAREBEKD0Y4WYV5J9MNR
+slug: imxrt1051
+name: NXP i.MX RT1051
+kind: soc
+manufacturer: nxp
+arch: cortex-m7
+sources:
+  - https://github.com/polyend/tracker-ce

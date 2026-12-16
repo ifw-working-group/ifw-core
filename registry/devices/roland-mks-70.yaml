@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW1FTDH0PHAYFSZCRTB
+slug: roland-mks-70
+name: Roland MKS-70 Super JX
+manufacturer: roland
+form_factor: rack
+categories:
+  - synth
+platform: hd63b03
+processors:
+  - name: MBL8031AH (x2, one per synth board)
+    role: coprocessor
+released: 1986
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jx8p.cpp
+  - https://en.wikipedia.org/wiki/Roland_JX-10

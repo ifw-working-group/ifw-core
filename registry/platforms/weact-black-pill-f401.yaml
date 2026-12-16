@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARVB5HP2FYW970PFBPB
+slug: weact-black-pill-f401
+name: WeAct Black Pill (STM32F401)
+kind: board
+based_on: stm32f401
+manufacturer: weact-studio
+sources:
+  - https://southsignallab.com/hardware/clock/

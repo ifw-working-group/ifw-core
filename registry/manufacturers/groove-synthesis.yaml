@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABG571MMHS6R2X76CHQ
+slug: groove-synthesis
+name: Groove Synthesis
+country: US
+links:
+  homepage: https://groovesynthesis.com/
+sources:
+  - https://groovesynthesis.com/
+  - https://groovesynthesis.com/about/

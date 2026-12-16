@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQZ98RTHJHDSE6S1RVP
+slug: m-vave-smk-37-pro
+name: M-VAVE SMK-37 Pro
+manufacturer: m-vave
+form_factor: keyboard
+categories:
+  - synth
+platform: jieli-ac791n
+links:
+  homepage: https://www.cuvave.com/product?id=smk-37-elite
+refs:
+  usb:
+    - vid_pid: 4c4a:8057
+      mode: bootloader
+sources:
+  - https://www.cuvave.com/product?id=smk-37-elite
+  - https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/01-hardware.md

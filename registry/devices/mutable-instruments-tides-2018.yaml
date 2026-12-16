@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASW4GHRVVF2YS0SPFJW
+slug: mutable-instruments-tides-2018
+name: Mutable Instruments Tides 2018
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - utility
+platform: stm32f373
+released: 2018
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_2018/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_2018/

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65J6XN4NDYDQXR8N5SZN
+slug: m5stack
+name: M5Stack
+country: CN
+links:
+  homepage: https://m5stack.com/
+refs:
+  devicetree_prefix: m5stack
+  wikidata: Q98115297
+sources:
+  - https://m5stack.com/about-us
+  - https://www.wikidata.org/wiki/Q98115297

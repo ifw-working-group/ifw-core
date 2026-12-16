@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVZ8H38A285694GQGHJ
+slug: roland-mc-101
+name: Roland MC-101
+manufacturer: roland
+categories:
+  - groovebox
+links:
+  homepage: https://www.roland.com/global/products/mc-101/
+sources:
+  - https://www.roland.com/global/products/mc-101/

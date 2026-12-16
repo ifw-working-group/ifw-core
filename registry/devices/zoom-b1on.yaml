@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB07AR8592SSTYSRD15B
+slug: zoom-b1on
+name: Zoom B1on
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/

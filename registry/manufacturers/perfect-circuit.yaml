@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGRK93F96N5ANEGRT2D
+slug: perfect-circuit
+name: Perfect Circuit
+country: US
+sources:
+  - https://web.archive.org/web/20250121002246/https://www.perfectcircuit.com/contact-us
+  - https://sonicware.jp/pages/liven-lofi6

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASJPWTCM0G0WDWPR34W
+slug: mutable-instruments-edges
+name: Mutable Instruments Edges
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - synth
+platform: atxmega32a4u
+released: 2013
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/edges/

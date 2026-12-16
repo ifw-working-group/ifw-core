@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHW16WANTER7YHG65N0
+slug: befaco-lich
+name: Befaco Lich
+manufacturer: befaco
+made_with:
+  - rebel-technology
+form_factor: eurorack
+platform: stm32f427
+released: 2020
+links:
+  homepage: https://www.befaco.org/lich/
+sources:
+  - https://github.com/RebelTechnology/OpenWare/blob/master/Lich/Lich.ioc
+  - https://www.synthtopia.com/content/2020/11/26/befaco-intros-lich-a-programmable-multi-function-module-based-on-the-owl-platform/

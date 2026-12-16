@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: novation
+name: Novation
+aliases: [focusrite-novation]
+status: active
+country: GB
+links: { homepage: "https://novationmusic.com/" }
+sources: ["https://novationmusic.com/"]
+notes: Part of Focusrite.
+refs:
+  midi_sysex_id: "00 20 29"
+  usb_vids: ["1235"]
+  wikidata: Q1048372
+  modulargrid_vendor: 42
+x-examplesite: { featured: true }

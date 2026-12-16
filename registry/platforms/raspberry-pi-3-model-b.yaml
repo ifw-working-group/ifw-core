@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM8XW89KSV16DDT196D
+slug: raspberry-pi-3-model-b
+name: Raspberry Pi 3 Model B
+aliases:
+  - raspberry-pi-3b
+  - rpi-3b
+kind: board
+based_on: bcm2837
+manufacturer: raspberry-pi
+links:
+  homepage: https://www.raspberrypi.com/products/raspberry-pi-3-model-b/
+refs:
+  platformio:
+    platform: linux_arm
+    board: raspberrypi_3b
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-3-model-b/
+  - https://github.com/platformio/platform-linux_arm/blob/develop/boards/raspberrypi_3b.json

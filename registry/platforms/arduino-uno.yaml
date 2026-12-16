@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTQ1EF98HP5H1EXWFCF
+slug: arduino-uno
+name: Arduino Uno
+aliases:
+  - arduino-uno-rev3
+kind: board
+based_on: atmega328p
+manufacturer: arduino
+links:
+  docs: https://docs.arduino.cc/hardware/uno-rev3/
+sources:
+  - https://docs.arduino.cc/hardware/uno-rev3/
+refs:
+  arduino_fqbn: arduino:avr:uno
+  platformio:
+    platform: atmelavr
+    board: uno

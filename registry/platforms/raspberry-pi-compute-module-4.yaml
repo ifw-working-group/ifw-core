@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTHCHX5ZFQ00WQY8KCE
+slug: raspberry-pi-compute-module-4
+name: Raspberry Pi Compute Module 4
+aliases:
+  - raspberry-pi-cm4
+  - rpi-cm4
+kind: module
+based_on: bcm2711
+manufacturer: raspberry-pi
+links:
+  homepage: https://www.raspberrypi.com/products/compute-module-4/
+sources:
+  - https://www.raspberrypi.com/products/compute-module-4/

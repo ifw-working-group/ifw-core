@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R61NEQH8VWN6WDSDK6
+slug: variscite
+name: Variscite
+country: IL
+links:
+  homepage: https://www.variscite.com/
+refs:
+  wikidata: Q27926008
+sources:
+  - https://www.variscite.com/
+  - https://www.wikidata.org/wiki/Q27926008

@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX2Y9152JBS1GZA02WY
+slug: shore-pine-sound-systems-tulip-cc
+name: Shore Pine Sound Systems Tulip CC
+manufacturer: shore-pine-sound-systems
+categories:
+  - synth
+platform: esp32-s3
+links:
+  homepage: https://tulip.computer/
+refs:
+  usb:
+    - vid_pid: 1a86:7522
+      mode: app
+    - vid_pid: 1a86:7522
+      mode: bootloader
+sources:
+  - https://tulip.computer/
+  - https://github.com/shorepine/tulipcc/blob/main/tulip/amyboard/hwci/99-amyboard.rules

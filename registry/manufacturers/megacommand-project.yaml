@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC13DQ6J1CGBRETX2HM
+slug: megacommand-project
+name: MegaCommand project
+kind: project
+links:
+  homepage: https://jmamma.github.io/MCL/
+sources:
+  - https://jmamma.github.io/MCL/

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAW0RQTBDKK9RYHK57SN
+slug: roland-mks-20
+name: Roland MKS-20
+status: discontinued
+manufacturer: roland
+form_factor: rack
+categories:
+  - synth
+released: 1986
+sources:
+  - https://en.wikipedia.org/wiki/Roland_MKS-20

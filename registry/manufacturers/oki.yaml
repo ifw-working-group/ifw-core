@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R5GNFBNJ11TJ0Q6M1Y
+slug: oki
+name: OKI
+aliases:
+  - oki-electric
+country: JP
+sources:
+  - https://en.wikipedia.org/wiki/Oki_Electric_Industry

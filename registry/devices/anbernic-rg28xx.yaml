@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT228G6GPRQBZZMP870J3
+slug: anbernic-rg28xx
+name: Anbernic RG28XX
+manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
+platform: allwinner-h700
+released: 2024
+links:
+  homepage: https://anbernic.com/products/rg28xx
+sources:
+  - https://anbernic.com/products/rg28xx
+  - https://en.wikipedia.org/wiki/Anbernic
+notes: Allwinner H700, like the later RG35XX models.

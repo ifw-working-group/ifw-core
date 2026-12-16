@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARDJ2KPS6W77WPW14NV
+slug: megacommand
+name: MegaCommand
+manufacturer: megacommand-project
+form_factor: board
+categories:
+  - controller
+  - sequencer
+platform: atmega2560
+links:
+  homepage: https://jmamma.github.io/MCL/
+sources:
+  - https://jmamma.github.io/MCL/

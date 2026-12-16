@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABXSMZJ0JS054FCP9J7
+slug: m-vave
+name: M-VAVE
+parent: sinco
+country: CN
+links:
+  homepage: https://www.cuvave.com/
+sources:
+  - https://www.cuvave.com/
+  - https://www.cuvave.com/about.html
+  - https://www.m-vave.com/about.html

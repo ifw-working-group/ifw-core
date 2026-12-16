@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK5BMJHR0JCGEMJFTEQ
+slug: critter-and-guitari-eyesy
+name: Critter & Guitari EYESY
+manufacturer: critter-and-guitari
+form_factor: desktop
+categories:
+  - synth
+  - video
+platform: raspberry-pi-compute-module-3
+succeeds: critter-and-guitari-etc
+links:
+  homepage: https://critterandguitari.github.io/cg-docs/EYESY/ey_os_3/
+sources:
+  - https://critterandguitari.github.io/cg-docs/EYESY/ey_os_3/

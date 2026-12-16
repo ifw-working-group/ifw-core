@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPN34M3C951H6NS9NQH
+slug: line-6-pod-go-wireless
+name: Line 6 POD Go Wireless
+manufacturer: line-6
+form_factor: pedal
+categories:
+  - effects
+variant_of: line-6-pod-go
+released: 2021
+links:
+  homepage: https://line6.com/podgo/
+sources:
+  - https://line6.com/podgo/
+  - https://line6.com/timeline/

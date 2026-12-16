@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKZJ6H992XAXXJPEEZT
+slug: elektron-model-cycles
+name: Elektron Model:Cycles
+manufacturer: elektron
+series: Model
+form_factor: desktop
+categories:
+  - groovebox
+platform: mcf5441x
+links:
+  homepage: https://www.elektron.se/support-downloads/modelcycles
+sources:
+  - https://www.elektron.se/support-downloads/modelcycles

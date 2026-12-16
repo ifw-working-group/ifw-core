@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB4J1VBTPF01SHGC0R7
+slug: donner
+name: Donner
+links:
+  homepage: https://www.donnermusic.com/
+sources:
+  - https://www.donnermusic.com/

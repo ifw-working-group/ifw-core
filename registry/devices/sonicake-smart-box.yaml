@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX8T3774202XXF26004
+slug: sonicake-smart-box
+name: Sonicake Smart Box
+manufacturer: sonicake
+form_factor: pedal
+categories:
+  - effects
+  - looper
+links:
+  homepage: https://www.sonicake.com/products/smart-box
+sources:
+  - https://www.sonicake.com/products/smart-box

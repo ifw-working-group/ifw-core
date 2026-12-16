@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://instrument-firmware.example/plt/v1.json",
+  "title": "Platform record v1",
+  "description": "One platform in the shared hardware lists (registry/platforms/<slug>.yaml): a target firmware is built for. `kind` says what it is: an SoC (rp2040, esp32-s3), a module that carries one (daisy-seed, daisy-patch-sm), a board (raspberry-pi-pico), or a design: complete open hardware that several makers build (ornament-and-crime). A platform points at what it is built on with `based_on`. In `hosts`, a design covers every device built to it; an SoC, module or board covers only itself, not the products built around it. See info-yaml-v1.md §5.",
+  "type": "object",
+  "allOf": [{ "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/record" }],
+  "properties": {
+    "schema": {
+      "const": "https://instrument-firmware.example/plt/v1.json",
+      "errorMessage": "must be `https://instrument-firmware.example/plt/v1.json`"
+    },
+    "id": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltId" },
+    "replaced_by": {
+      "description": "The record this one duplicates or was merged into.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
+    },
+    "kind": {
+      "description": "soc: one chip that runs the code: a microcontroller, SoC, system-in-package, DSP or FPGA. module: a board made to be built into other hardware (Daisy Seed, Raspberry Pi Compute Module). board: a development board or single-board computer, used on its own or inside other hardware (Raspberry Pi Pico, Raspberry Pi 4, BeagleBone Black, Arduino Nano). design: complete hardware, published so that several makers build it; every device built to it runs the same firmware. Software is never a platform: products that share an operating system or runtime are a family.",
+      "enum": ["soc", "module", "board", "design"]
+    },
+    "based_on": {
+      "description": "The platform this one is built on: a module's or board's SoC, or a board's module.",
+      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
+    },
+    "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
+    "arch": {
+      "description": "CPU or DSP core, kebab-case: cortex-m0plus, cortex-m33, cortex-m7, cortex-a53, cortex-a72, xtensa-lx7, riscv, avr, sharc… A list when the chip has cores of different kinds that firmware can target (the RP2350's Arm and RISC-V cores).",
+      "anyOf": [
+        { "$ref": "#/$defs/arch" },
+        { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/arch" } }
+      ],
+      "errorMessage": "must be a known core (see $defs/arch), or a list of two or more; propose a new one in a pull request"
+    },
+    "refs": {
+      "description": "The platform's names in SDKs and build tools, and its Wikidata item. Checked for format only.",
+      "type": "object",
+      "properties": {
+        "wikidata": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/wikidata" },
+        "idf_target": { "description": "ESP-IDF IDF_TARGET.", "type": "string", "pattern": "^esp32[a-z0-9]*$" },
+        "pico_board": { "description": "pico-sdk PICO_BOARD.", "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "libdaisy_board": { "description": "libDaisy board name.", "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "zephyr_board": { "description": "Zephyr board target.", "type": "string", "pattern": "^[a-z0-9_]+(?:/[a-z0-9_]+)*$" },
+        "cmsis_dname": { "description": "CMSIS-Pack Dname.", "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "arduino_fqbn": {
+          "description": "Arduino fully qualified board name, vendor:arch:board.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$",
+          "errorMessage": "must be `vendor:arch:board`, such as `rp2040:rp2040:rpipico`"
+        },
+        "platformio": {
+          "type": "object",
+          "properties": {
+            "platform": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+            "board": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$" }
+          },
+          "required": ["platform"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["kind"],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "arch": {
+      "description": "Governed list of CPU and DSP cores. Add one by pull request when a new platform needs it.",
+      "enum": ["cortex-m0", "cortex-m0plus", "cortex-m3", "cortex-m4", "cortex-m7", "cortex-m23", "cortex-m33", "cortex-m55", "cortex-m85", "cortex-a7", "cortex-a8", "cortex-a9", "cortex-a17", "cortex-a53", "cortex-a55", "cortex-a57", "cortex-a72", "cortex-a76", "arm7tdmi", "arm9", "hazard3", "riscv", "xtensa-lx6", "xtensa-lx7", "pi32v2", "avr", "avr32", "pic16", "pic32", "coldfire", "m68k", "sharc", "sharc-plus", "blackfin", "dsp56k", "x86-64", "mips"]
+    }
+  }
+}

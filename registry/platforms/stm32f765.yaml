@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEQ0NGGQ3PYPZ3ZSAKS
+slug: stm32f765
+name: STM32F765
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f765zi.html

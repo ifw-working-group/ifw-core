@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAW0RCBKB6458N0JPSR
+slug: casio
+name: Casio
+country: JP
+links:
+  homepage: https://www.casio.com/intl/
+refs:
+  midi_sysex_id: "44"
+sources:
+  - https://www.casio.com/intl/
+  - https://en.wikipedia.org/wiki/Casio
+  - https://midi.org/sysexidtable

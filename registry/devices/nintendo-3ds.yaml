@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT3PPVQA2GCEV4BCTAM
+slug: nintendo-3ds
+name: Nintendo 3DS
+manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
+platform: nintendo-cpu-ctr
+processors:
+  - name: ARM946 core in CPU CTR (134 MHz)
+    role: coprocessor
+released: 2011
+refs:
+  wikidata: Q203597
+sources:
+  - https://www.3dbrew.org/wiki/Hardware
+  - https://en.wikipedia.org/wiki/Nintendo_3DS
+  - https://www.wikidata.org/wiki/Q203597

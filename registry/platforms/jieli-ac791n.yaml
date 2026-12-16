@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TPCM3JDF4KC4MY8NKHN9T4
+slug: jieli-ac791n
+name: JieLi AC791N (WL82)
+aliases:
+  - ac791n
+  - wl82
+kind: soc
+manufacturer: jieli
+arch: pi32v2
+sources:
+  - https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK
+  - https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK/blob/release/AC79NN_SDK_V1.2.0/apps/demo/demo_hello/board/wl82/Makefile
+notes: Part of JieLi's AC79 series. Devices built on it don't run each other's firmware as-is, so sharing the chip doesn't make them a family.

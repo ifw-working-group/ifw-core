@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TRFTGZNXWAKCXM75K0H548
+slug: cuvave-cube-baby
+name: Cuvave Cube Baby
+manufacturer: cuvave
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+rebadge_of: m-vave-cube-baby
+sources:
+  - https://web.archive.org/web/20220119081945/http://www.cuvave.com/
+  - https://www.cuvave.com/product?id=cube-baby
+  - https://manualf.oss-cn-hongkong.aliyuncs.com/manual/Combined-Effect-Pedals/CUBE-BABY.pdf

@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASBZPP61FRFWAJRJKCM
+slug: moog-subharmonicon
+name: Moog Music Subharmonicon
+manufacturer: moog-music
+form_factor: desktop
+categories:
+  - synth
+released: 2020
+links:
+  homepage: https://www.moogmusic.com/synthesizers/subharmonicon/
+refs:
+  wikidata: Q65038716
+sources:
+  - https://www.moogmusic.com/synthesizers/subharmonicon/
+  - https://sonicstate.com/amped/2020/05/12/subharmonicon-a-new-moog-synthesizer/
+  - https://www.wikidata.org/wiki/Q65038716

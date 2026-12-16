@@ -1,0 +1,26 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K0NQAVPPW360XKC6GY
+slug: korg-nts-1-mk2
+name: Korg NTS-1 digital kit mkII
+aliases:
+  - nts-1-mk2
+  - korg-nts-1-mkii
+manufacturer: korg
+series: Nu:Tekt
+form_factor: desktop
+categories:
+  - synth
+platform: stm32h725
+variant_of: korg-nts-1
+released: 2024
+links:
+  homepage: https://www.korg.com/us/products/synthesizers/nts_1_mk2/
+refs:
+  usb:
+    - vid_pid: 0944:0154
+      mode: app
+sources:
+  - https://www.korg.com/us/products/synthesizers/nts_1_mk2/index.php
+  - https://github.com/korginc/logue-sdk
+  - http://www.linux-usb.org/usb.ids
+notes: "Not firmware-compatible with the NTS-1: logue SDK units for it are built with SDK 2 for a different platform."

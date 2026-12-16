@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK0ZM0VG51MT1MK3HBT
+slug: chase-bliss-mood-mkii
+name: Chase Bliss MOOD MKII
+manufacturer: chase-bliss
+form_factor: pedal
+categories:
+  - effects
+  - looper
+released: 2023
+links:
+  homepage: https://www.chasebliss.com/mood-mkii
+sources:
+  - https://www.chasebliss.com/mood-mkii
+  - https://synthanatomy.com/?p=71718

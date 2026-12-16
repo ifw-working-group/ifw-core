@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPZVPNX59FXDR71XZ55
+slug: line-6-podxt-pro
+name: Line 6 PODxt Pro
+status: discontinued
+manufacturer: line-6
+series: PODxt
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
+released: 2003
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

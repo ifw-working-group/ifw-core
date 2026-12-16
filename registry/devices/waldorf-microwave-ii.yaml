@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZEH9D595VJP3FB6DK3
+slug: waldorf-microwave-ii
+name: Waldorf Microwave II
+manufacturer: waldorf
+form_factor: rack
+categories:
+  - synth
+platform: mc68331
+processors:
+  - platform: dsp56303
+    role: dsp
+released: 1997
+links:
+  homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
+sources:
+  - https://theusualsuspects.io/technical/xenia
+  - https://en.wikipedia.org/wiki/Waldorf_Microwave

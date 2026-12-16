@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJE5ERXEC3VZVD9F30Q
+slug: bela-gliss
+name: Bela Gliss
+manufacturer: bela
+form_factor: eurorack
+categories:
+  - controller
+platform: stm32g491
+released: 2023
+links:
+  homepage: https://bela.io/products/gliss
+sources:
+  - https://bela.io/products/gliss
+  - https://synthtopia.com/?p=138931

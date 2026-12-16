@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEWWGFX7PGMPEBTEA9A
+slug: stm32h743
+name: STM32H743
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32h743-753.html

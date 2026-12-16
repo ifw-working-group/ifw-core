@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22HKW4CEJ653Q098ZQ4
+slug: zoom-b2-four
+name: Zoom B2 FOUR
+manufacturer: zoom
+series: FOUR
+form_factor: pedal
+categories:
+  - effects
+sources:
+  - https://zoomcorp.com/en/us/news/zoom-guitar-effects-update/
+  - https://zoomcorp.com/ja/jp/multi-effects/bass-effects/b2-four/
+notes: Effect file format not confirmed, so not in a Zoom effects family yet.

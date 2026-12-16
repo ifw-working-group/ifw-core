@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJS8EJFHWMF0T4S32CN
+slug: buchla-200e
+name: Buchla 200e Series
+manufacturer: buchla
+form_factor: buchla
+categories:
+  - synth
+released: 2004
+links:
+  homepage: https://buchla.com/modules/
+sources:
+  - https://buchla.com/modules/
+  - https://en.wikipedia.org/wiki/Buchla_Electronic_Musical_Instruments

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGPKCMMH0R261S9XBK3
+slug: akai-s2000
+name: Akai Professional S2000
+manufacturer: akai-professional
+form_factor: rack
+categories:
+  - sampler
+released: 1995
+sources:
+  - https://web.archive.org/web/20010202214000/http://akaipro.com:80/products/S2000.html
+  - https://www.soundonsound.com/reviews/akai-s2000

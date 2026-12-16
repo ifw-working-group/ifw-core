@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JMGPH0XX3K00BRE4HW
+slug: esp32-p4
+name: ESP32-P4
+aliases:
+  - esp32p4
+kind: soc
+manufacturer: espressif
+arch: riscv
+refs:
+  idf_target: esp32p4
+  wikidata: Q131531052
+sources:
+  - https://github.com/espressif/esp-idf
+  - https://www.wikidata.org/wiki/Q131531052

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGDAS3EZ45PN1MM2KZR
+slug: akai-mpc2500
+name: Akai MPC2500
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+  - sequencer
+platform: sh7727
+sources:
+  - https://www.manualslib.com/manual/2856272/Akai-Mpc2500.html

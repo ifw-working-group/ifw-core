@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS7YTJTHWS2P84VBA4C
+slug: monome-white-whale
+name: monome white whale
+status: discontinued
+manufacturer: monome
+series: trilogy
+form_factor: eurorack
+categories:
+  - sequencer
+platform: at32uc3b
+released: 2014
+links:
+  homepage: https://monome.org/docs/whitewhale/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
+sources:
+  - https://monome.org/docs/whitewhale/
+  - https://monome.org/docs/modular/update/
+  - https://cdm.link/white-whale-makes-monome-amazing-modular-step-sequencer/
+  - https://monome.org/past.html

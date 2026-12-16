@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHPX1SFCEEGB6XSPP9W
+slug: axs-instruments-dclk
+name: .axs instruments DCLK
+manufacturer: axs-instruments
+categories:
+  - utility
+platform: weact-black-pill-f411
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://github.com/joebmz98/DCLK-Flasher/blob/main/index.html

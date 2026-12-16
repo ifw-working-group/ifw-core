@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAAN669J2Q5VB3GGGYK
+slug: akai-professional
+name: Akai Professional
+parent: inmusic
+links:
+  homepage: https://www.akaipro.com/
+refs:
+  midi_sysex_id: "47"
+sources:
+  - https://www.akaipro.com/
+  - https://midi.org/sysexidtable

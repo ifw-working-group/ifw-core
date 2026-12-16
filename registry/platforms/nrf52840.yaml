@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF9H4G19AR946AGD3T7
+slug: nrf52840
+name: nRF52840
+kind: soc
+manufacturer: nordic-semiconductor
+arch: cortex-m4
+sources:
+  - https://www.nordicsemi.com/Products/nRF52840

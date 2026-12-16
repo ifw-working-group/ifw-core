@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TM65KQB550MJSATN69YY7T
+slug: korg-logue-sdk-1
+name: Korg logue SDK 1 units
+aliases:
+  - logue-sdk-1
+manufacturer: korg
+scope: plugin
+description: User units (oscillators and effects) built with logue SDK 1.x for one of these run on all of them, when the SDK versions match.
+members:
+  - korg-prologue
+  - korg-minilogue-xd
+  - korg-nts-1
+sources:
+  - https://github.com/korginc/logue-sdk
+notes: The NTS-1 mkII uses logue SDK 2 and is not a member.

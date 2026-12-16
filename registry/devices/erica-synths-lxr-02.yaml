@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMAR66938RD43JVSVBV
+slug: erica-synths-lxr-02
+name: Erica Synths LXR-02
+manufacturer: erica-synths
+categories:
+  - drum-machine
+  - synth
+platform: stm32f765
+links:
+  homepage: https://www.ericasynths.lv/drum-synthesizer-lxr-02-1132/
+sources:
+  - https://www.ericasynths.lv/drum-synthesizer-lxr-02-1132/

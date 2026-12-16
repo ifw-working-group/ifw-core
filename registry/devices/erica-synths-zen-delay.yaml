@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMDH7MNYQF5BB01WDW5
+slug: erica-synths-zen-delay
+name: Erica Synths Zen Delay
+manufacturer: erica-synths
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://www.ericasynths.lv/zen-delay-554/
+sources:
+  - https://www.ericasynths.lv/zen-delay-554/

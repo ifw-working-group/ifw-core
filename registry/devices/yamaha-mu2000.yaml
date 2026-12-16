@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZSXQ44M2EHJS3TP9BX
+slug: yamaha-mu2000
+name: Yamaha MU2000
+manufacturer: yamaha
+categories:
+  - synth
+  - sampler
+processors:
+  - name: Hitachi SH7043
+    role: main
+  - name: Yamaha SWP30
+    role: dsp
+    count: 2
+released: 1999
+links:
+  homepage: https://www.yamaha.com/en/about/innovation/collection/detail/2087
+sources:
+  - https://www.yamaha.com/en/about/innovation/collection/detail/2087
+  - https://soundprogramming.net/synthesizers/yamaha/yamaha-mu2000/

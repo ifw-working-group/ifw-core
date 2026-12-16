@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJVBPDY6ZA0NY7Y2G2A
+slug: casio-sk-1
+name: Casio SK-1
+manufacturer: casio
+form_factor: keyboard
+categories:
+  - sampler
+platform: msm6283
+released: 1985
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/casio/sk1.cpp
+  - https://en.wikipedia.org/wiki/Casio_SK-1

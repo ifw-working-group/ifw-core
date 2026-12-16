@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB01C2Z19KWWNM47MSJ1
+slug: zlosynth-arplus
+name: Zlosynth Arplus
+manufacturer: zlosynth
+form_factor: eurorack
+categories:
+  - synth
+  - utility
+platform: daisy-patch-sm
+links:
+  homepage: https://zlosynth.com/arplus
+sources:
+  - https://zlosynth.com/arplus

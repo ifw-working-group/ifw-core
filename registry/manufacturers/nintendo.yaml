@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACFFGRM7A2SK71FBWG7
+slug: nintendo
+name: Nintendo
+country: JP
+links:
+  homepage: https://www.nintendo.com/
+refs:
+  wikidata: Q8093
+sources:
+  - https://www.nintendo.com/
+  - https://en.wikipedia.org/wiki/Nintendo
+  - https://www.wikidata.org/wiki/Q8093

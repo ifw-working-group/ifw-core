@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZG8Y7Y67ZDK1K029V8
+slug: waldorf-microwave-xtk
+name: Waldorf Microwave XTk
+manufacturer: waldorf
+form_factor: keyboard
+categories:
+  - synth
+platform: mc68331
+processors:
+  - platform: dsp56303
+    role: dsp
+variant_of: waldorf-microwave-xt
+released: 1999
+links:
+  homepage: https://waldorfmusic.com/legacy-microwave-ii-xt-xtk-series/
+sources:
+  - https://theusualsuspects.io/technical/xenia
+  - https://en.wikipedia.org/wiki/Waldorf_Microwave

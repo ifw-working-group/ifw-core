@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR6G194E50YBQE7XX71
+slug: stm32f373
+name: STM32F373
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR793PNEN69RCHYCP5G
+slug: make-noise-morphagene
+name: Make Noise Morphagene
+manufacturer: make-noise
+made_with:
+  - soundhack
+form_factor: eurorack
+categories:
+  - sampler
+links:
+  homepage: https://www.makenoisemusic.com/modules/morphagene/
+sources:
+  - https://www.makenoisemusic.com/modules/morphagene/

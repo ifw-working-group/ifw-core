@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD9Q3YZEQP0E5M6P0WZ
+slug: suzuki
+name: Suzuki
+country: JP
+links:
+  homepage: https://www.suzuki-music.co.jp/
+refs:
+  midi_sysex_id: "55"
+sources:
+  - https://www.suzuki-music.co.jp/
+  - https://en.wikipedia.org/wiki/Suzuki_Musical_Instrument_Corporation
+  - https://midi.org/sysexidtable

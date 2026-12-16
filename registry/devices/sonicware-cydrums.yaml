@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX9WVDT2W2GXKJ8XHJR
+slug: sonicware-cydrums
+name: Sonicware CyDrums
+manufacturer: sonicware
+categories:
+  - drum-machine
+  - synth
+links:
+  homepage: https://sonicware.jp/pages/cydrums
+sources:
+  - https://sonicware.jp/pages/cydrums

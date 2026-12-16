@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANH9CZK9J6NQRW8K03F
+slug: korg-radias
+name: Korg RADIAS
+manufacturer: korg
+categories:
+  - synth
+released: 2006
+links:
+  homepage: https://www.korg.com/us/support/download/software/1/197/3291/
+refs:
+  wikidata: Q4352312
+sources:
+  - https://www.korg.com/us/support/download/software/1/197/3291/
+  - https://en.wikipedia.org/wiki/Korg_RADIAS
+  - https://www.wikidata.org/wiki/Q4352312

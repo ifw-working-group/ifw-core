@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE40N43CTDJ16A3S0H1
+slug: simonmueller-git
+name: simonmueller-git
+kind: person
+links:
+  homepage: https://github.com/simonmueller-git
+sources:
+  - https://github.com/simonmueller-git

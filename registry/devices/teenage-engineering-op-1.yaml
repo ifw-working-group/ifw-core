@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYMJ9ZSS0C9Y46PJ3KF
+slug: teenage-engineering-op-1
+name: Teenage Engineering OP-1 (original)
+manufacturer: teenage-engineering
+categories:
+  - synth
+  - sequencer
+  - sampler
+platform: adsp-bf524
+released: 2011
+links:
+  homepage: https://teenage.engineering/products/op-1/original
+refs:
+  usb:
+    - vid_pid: 2367:0002
+      mode: app
+sources:
+  - https://github.com/Tolsi/op1dumps
+  - http://www.linux-usb.org/usb.ids
+  - https://en.wikipedia.org/wiki/Teenage_Engineering_OP-1

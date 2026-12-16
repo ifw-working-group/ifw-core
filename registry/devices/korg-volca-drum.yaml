@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANNQQ0G1G9ASE25ECS8
+slug: korg-volca-drum
+name: Korg volca drum
+manufacturer: korg
+series: volca
+form_factor: desktop
+categories:
+  - drum-machine
+  - synth
+released: 2019
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_drum/
+sources:
+  - https://www.korg.com/us/products/dj/volca_drum/
+  - https://www.soundonsound.com/node/4920577

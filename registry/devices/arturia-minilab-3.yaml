@@ -1,0 +1,26 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHF3JQVTXWAPD6B0593
+slug: arturia-minilab-3
+name: Arturia MiniLab 3
+manufacturer: arturia
+form_factor: keyboard
+categories:
+  - controller
+platform: stm32g0b1
+released: 2022
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/minilab-3/overview
+refs:
+  usb:
+    - vid_pid: 1c75:020b
+      mode: app
+    - vid_pid: 1c75:220b
+      mode: app
+    - vid_pid: 1c75:020b
+      mode: bootloader
+sources:
+  - https://www.arturia.com/products/hybrid-synths/minilab-3/overview
+  - https://github.com/akumanara/openlab-minilab3/blob/main/README.md
+  - https://github.com/akumanara/openlab-minilab3/blob/main/docs/hardware-rev-b.md
+  - https://github.com/akumanara/openlab-minilab3/blob/main/docs/update-protocol.md
+  - https://www.soundonsound.com/news/arturia-new-products-just-announced

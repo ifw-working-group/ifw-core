@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARRKFRK4WB0RXBGA8VF
+slug: miyoo-miyoo-mini
+name: Miyoo Mini
+manufacturer: miyoo
+form_factor: handheld
+categories:
+  - game-console
+platform: ssd202d
+released: 2021
+sources:
+  - https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/sigmastar/mstar-infinity2m-ssd202d-miyoo-mini.dts
+  - https://retrogamecorps.com/2021/12/21/review-miyoo-mini/

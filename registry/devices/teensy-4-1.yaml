@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65KND02BYXKVMG5WGXSE
+slug: teensy-4-1
+name: Teensy 4.1
+aliases:
+  - teensy41
+manufacturer: pjrc
+form_factor: board
+categories:
+  - dev-board
+platform: teensy-4-1
+released: 2020
+links:
+  homepage: https://www.pjrc.com/store/teensy41.html
+refs:
+  wikidata: Q139735732
+sources:
+  - https://docs.piolabs.com/hardware/boards/teensy/teensy41
+  - https://hackaday.com/2020/05/11/new-teensy-4-1-arrives-with-100-mbps-ethernet-high-speed-usb-8-mb-flash
+  - https://www.wikidata.org/wiki/Q139735732

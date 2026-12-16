@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATK0BP8NRGD6VGK9QWF
+slug: novation-launchpad-pro
+name: Novation Launchpad Pro (MK1)
+manufacturer: novation
+series: Launchpad
+form_factor: desktop
+categories:
+  - controller
+platform: stm32f103
+released: 2015
+links:
+  homepage: https://novationmusic.com/products/launchpad-pro
+sources:
+  - https://github.com/dvhdr/launchpad-pro
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

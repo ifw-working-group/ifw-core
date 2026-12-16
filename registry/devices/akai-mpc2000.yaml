@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGE7A1EAWS5QF7NVD5B
+slug: akai-mpc2000
+name: Akai MPC2000
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+  - sequencer
+released: 1997
+sources:
+  - https://www.guitarcenter.com/riffs/gear-tips/keyboards--midi/history-of-the-akai-professional-mpc

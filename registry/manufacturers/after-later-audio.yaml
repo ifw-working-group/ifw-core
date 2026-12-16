@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAA998P3CXNC5038FKRP
+slug: after-later-audio
+name: After Later Audio
+links:
+  homepage: https://afterlateraudio.com/
+sources:
+  - https://afterlateraudio.com/

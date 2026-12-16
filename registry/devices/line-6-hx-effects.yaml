@@ -1,0 +1,26 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP9WF63BZ3Z8DP46VBA
+slug: line-6-hx-effects
+name: Line 6 HX Effects
+manufacturer: line-6
+series: HX
+form_factor: pedal
+categories:
+  - effects
+platform: lpc4350
+processors:
+  - name: Analog Devices SHARC
+    role: dsp
+released: 2018
+links:
+  homepage: https://line6.com/hx-effects/
+refs:
+  usb:
+    - vid_pid: 0e41:4245
+      mode: app
+    - vid_pid: 1fc9:000c
+      mode: bootloader
+sources:
+  - https://line6.com/hx-effects/
+  - https://scottlynn73.github.io/hx-effects-nam-lite/flasher.js
+  - https://line6.com/timeline/

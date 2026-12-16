@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKPT1686881NJVPQTG5
+slug: elektron-analog-keys
+name: Elektron Analog Keys
+manufacturer: elektron
+form_factor: keyboard
+categories:
+  - synth
+platform: mcf5441x
+released: 2013
+sources:
+  - https://en.wikipedia.org/wiki/Elektron_(company)

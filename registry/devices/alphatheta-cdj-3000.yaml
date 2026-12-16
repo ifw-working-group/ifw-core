@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH0PJCK8TF63BH3ED5N
+slug: alphatheta-cdj-3000
+name: AlphaTheta CDJ-3000
+manufacturer: alphatheta
+released: 2020
+links:
+  homepage: https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-3000/
+sources:
+  - https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-3000/
+  - https://www.pioneerdj.com/en/news/2020/cdj-3000-professional-dj-multi-player/

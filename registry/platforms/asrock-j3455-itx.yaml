@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARQGBF52F0C1G3NC73J
+slug: asrock-j3455-itx
+name: ASRock J3455-ITX
+kind: board
+based_on: intel-celeron-j3455
+manufacturer: asrock
+sources:
+  - https://rven.se/prophet-x/

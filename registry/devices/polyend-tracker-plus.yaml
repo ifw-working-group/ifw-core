@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVA0V00MARNXQZGQ3SF
+slug: polyend-tracker-plus
+name: Polyend Tracker+
+manufacturer: polyend
+series: Tracker
+categories:
+  - groovebox
+platform: imxrt1051
+succeeds: polyend-tracker
+links:
+  homepage: https://polyend.com/tracker-plus/
+sources:
+  - https://github.com/polyend/tracker-ce

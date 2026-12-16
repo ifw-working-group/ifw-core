@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM81D6QSKFFHQX9AMW4
+slug: ensoniq-mirage
+name: Ensoniq Mirage
+manufacturer: ensoniq
+form_factor: keyboard
+categories:
+  - sampler
+platform: mc6809
+processors:
+  - name: Rockwell R6500/11 (keyboard controller, keyboard models)
+    role: io
+released: 1984
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/ensoniq/enmirage.cpp
+  - https://en.wikipedia.org/wiki/Ensoniq_Mirage

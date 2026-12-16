@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB3RJH92WCZ2RVSWD3G
+slug: dirtywave
+name: Dirtywave
+links:
+  homepage: https://dirtywave.com/
+refs:
+  midi_sysex_id: 00 02 61
+sources:
+  - https://dirtywave.com/
+  - https://midi.org/sysexidtable

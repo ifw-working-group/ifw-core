@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFQ6KYMX75GAPNYB7QM
+slug: 203-systems-cardenza
+name: 203 Systems Cardenza
+manufacturer: 203-systems
+categories:
+  - groovebox
+platform: esp32-s3
+links:
+  homepage: https://203.io/products/cardenza-mini-synthsiser
+sources:
+  - https://203.io/products/cardenza-mini-synthsiser

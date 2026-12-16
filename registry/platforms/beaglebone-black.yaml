@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTJZXEHK1A4YYP4VE9X
+slug: beaglebone-black
+name: BeagleBone Black
+kind: board
+based_on: am3358
+manufacturer: beagleboard
+links:
+  homepage: https://www.beagleboard.org/boards/beaglebone-black
+sources:
+  - https://www.beagleboard.org/boards/beaglebone-black

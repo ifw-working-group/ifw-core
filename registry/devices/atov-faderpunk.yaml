@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHJGM9XR1J0B31CGHX3
+slug: atov-faderpunk
+name: ATOV Faderpunk
+manufacturer: atov
+form_factor: eurorack
+categories:
+  - controller
+platform: rp2350
+released: 2025
+links:
+  homepage: https://atov.de/products/faderpunk
+refs:
+  usb:
+    - vid_pid: f569:0001
+      mode: app
+    - vid_pid: 2e8a:000f
+      mode: bootloader
+sources:
+  - https://atov.de/products/faderpunk
+  - https://github.com/ATOVproject/faderpunk/blob/main/configurator/src/landing/App.tsx
+  - https://github.com/ATOVproject/faderpunk/blob/main/docs/fpapp.md
+  - https://synthanatomy.com/2025/09/atov-faderpunk-a-hackable-midi-cv-and-modulation-hub.html

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTDFERN2EA77M28C3X3
+slug: raspberry-pi-3-model-b-plus
+name: Raspberry Pi 3 Model B+
+aliases:
+  - raspberry-pi-3b-plus
+  - rpi-3b-plus
+kind: board
+based_on: bcm2837b0
+manufacturer: raspberry-pi
+links:
+  homepage: https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/

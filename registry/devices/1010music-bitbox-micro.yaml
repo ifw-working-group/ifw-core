@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFHXB4VH8DDFHCXC8CC
+slug: 1010music-bitbox-micro
+name: 1010music Bitbox Micro
+manufacturer: 1010music
+form_factor: eurorack
+categories:
+  - sampler
+released: 2020
+links:
+  homepage: https://1010music.com/product/bitbox-micro
+sources:
+  - https://1010music.com/product/bitbox-micro
+  - https://www.synthtopia.com/content/2020/04/25/1010music-intros-bitbox-micro-eurorack-sampler-module/

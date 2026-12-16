@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWWXGHX4P4DJT322CMJ
+slug: sequential-prophet-10-rev4
+name: Sequential Prophet-10 Rev4
+manufacturer: sequential-circuits
+categories:
+  - synth
+released: 2020
+links:
+  homepage: https://sequential.com/prophet-5-10/
+sources:
+  - https://sequential.com/prophet-5-10/
+  - https://en.wikipedia.org/wiki/Prophet-5

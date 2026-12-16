@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB02NT244NCHR0MYBQYM
+slug: zlosynth-kaseta
+name: Zlosynth Kaseta
+manufacturer: zlosynth
+form_factor: eurorack
+categories:
+  - effects
+platform: daisy-patch-sm
+released: 2023
+links:
+  homepage: https://zlosynth.com/kaseta
+sources:
+  - https://zlosynth.com/kaseta
+  - https://modulargrid.net/u/vendors/view/1022

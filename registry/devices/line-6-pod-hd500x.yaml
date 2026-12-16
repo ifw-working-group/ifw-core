@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPS4446FAWX0QSR9QBF
+slug: line-6-pod-hd500x
+name: Line 6 POD HD500X
+status: discontinued
+manufacturer: line-6
+series: POD HD
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+variant_of: line-6-pod-hd500
+released: 2013
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

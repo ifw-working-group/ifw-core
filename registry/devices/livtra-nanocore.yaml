@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQGAK515WQTBA07SJHN
+slug: livtra-nanocore
+name: Livtra NanoCore
+manufacturer: livtra
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://livtramusic.com/products/nanocore
+sources:
+  - https://livtramusic.com/products/nanocore

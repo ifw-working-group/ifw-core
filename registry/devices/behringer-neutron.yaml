@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ5SMW4E1MGXS9CWNZK
+slug: behringer-neutron
+name: Behringer Neutron
+manufacturer: behringer
+categories:
+  - synth
+platform: stm32f072
+released: 2018
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+  wikidata: Q116233383
+sources:
+  - https://github.com/mrf-r/Neutron
+  - https://github.com/mrf-r/Neutron/blob/master/neutr_cube/neutr_src/manual.txt
+  - https://factmag.com/2018/02/07/behringer-neutron-synth-price-release-date
+  - https://www.wikidata.org/wiki/Q116233383

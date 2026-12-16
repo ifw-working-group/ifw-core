@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHVM53F0P2AKJJHGAXD
+slug: bastl-instruments-kastle-2
+name: Bastl Instruments Kastle 2
+manufacturer: bastl-instruments
+categories:
+  - synth
+  - effects
+platform: rp2040
+links:
+  homepage: https://bastl-instruments.com/instruments/kastle-2-alchemist
+refs:
+  usb:
+    - vid_pid: 2e8a:10d5
+      mode: app
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+sources:
+  - https://bastl-instruments.com/instruments/kastle-2-alchemist
+  - https://github.com/bastl-instruments/kastle2/blob/main/code/src/usb_descriptors.c
+  - https://github.com/ddf/kastle2/blob/main/TOOLCHAIN_INSTALL.md

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGXMEJRE5ZT998W9N0R
+slug: alesis-mmt-8
+name: Alesis MMT-8
+manufacturer: alesis
+categories:
+  - sequencer
+platform: intel-8031
+released: 1987
+sources:
+  - https://www.manualslib.com/manual/1846272/Alesis-Mmt-8.html?page=9
+  - https://reverb.com/news/5-classic-hardware-sequencers-still-worth-using

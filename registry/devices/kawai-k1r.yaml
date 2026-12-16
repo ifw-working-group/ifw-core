@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAN0HWRXN9QFYVSSPQ84
+slug: kawai-k1r
+name: Kawai K1r
+manufacturer: kawai
+form_factor: rack
+categories:
+  - synth
+variant_of: kawai-k1
+sources:
+  - https://en.wikipedia.org/wiki/Kawai_K1

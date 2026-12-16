@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNT21T6ZZWTY982RKMBMXN
+slug: plum-audio
+name: Plum Audio
+sources:
+  - https://www.tindie.com/products/plumaudio/1uo_c-1u-ornament-and-crime-eurorack
+  - https://firmware.phazerville.com/

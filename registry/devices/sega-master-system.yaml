@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWP3V8FR36ESPT56PDP
+slug: sega-master-system
+name: Sega Master System
+manufacturer: sega
+form_factor: console
+categories:
+  - game-console
+platform: z80
+released: 1986
+links:
+  homepage: https://en.wikipedia.org/wiki/Master_System
+sources:
+  - https://en.wikipedia.org/wiki/Master_System

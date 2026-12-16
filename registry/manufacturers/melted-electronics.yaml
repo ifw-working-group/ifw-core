@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC3ZXZXZC4KRZZDNZHK
+slug: melted-electronics
+name: Melted Electronics
+country: IT
+links:
+  homepage: https://meltedelectronics.com/
+sources:
+  - https://meltedelectronics.com/

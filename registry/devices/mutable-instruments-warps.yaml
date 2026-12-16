@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASYF1D94NMWB9KPBJM6
+slug: mutable-instruments-warps
+name: Mutable Instruments Warps
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - effects
+platform: stm32f405
+released: 2015
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/
