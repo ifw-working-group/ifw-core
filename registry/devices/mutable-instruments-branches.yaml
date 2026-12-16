@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASG1CDF2F3975F61JGC
+slug: mutable-instruments-branches
+name: Mutable Instruments Branches
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - utility
+platform: atmega88
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/

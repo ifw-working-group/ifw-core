@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANPXN5Y62C11V03PRA3
+slug: korg-volca-fm
+name: Korg volca fm
+manufacturer: korg
+series: volca
+categories:
+  - synth
+  - sequencer
+released: 2016
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_fm/
+sources:
+  - https://www.korg.com/us/products/dj/volca_fm/
+  - https://www.korg.com/jp/products/dj/volca_fm/index.php

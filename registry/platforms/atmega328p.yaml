@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEZHDAJYHV7WKP6FPMP
+slug: atmega328p
+name: ATmega328P
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://www.microchip.com/en-us/product/ATmega328P

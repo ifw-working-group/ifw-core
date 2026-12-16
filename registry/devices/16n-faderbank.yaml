@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFNBYZ6RSZ3T8GSY1HE
+slug: 16n-faderbank
+name: 16n faderbank
+manufacturer: 16n-faderbank-project
+categories:
+  - controller
+platform: teensy-3-2
+links:
+  homepage: https://16n-faderbank.github.io/
+refs:
+  usb:
+    - vid_pid: 16c0:0485
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://16n-faderbank.github.io/
+  - https://github.com/16n-faderbank/16n/blob/main/firmware/16n_faderbank_firmware/README.md

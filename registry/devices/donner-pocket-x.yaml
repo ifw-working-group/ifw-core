@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKH2NCKHCKTZPGXZ6TE
+slug: donner-pocket-x
+name: Donner Pocket X
+manufacturer: donner
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+platform: jieli-ac791n
+links:
+  homepage: https://us.donnermusic.com/products/donner-pocket-x-multi-effects-guitar-pedal
+sources:
+  - https://us.donnermusic.com/products/donner-pocket-x-multi-effects-guitar-pedal

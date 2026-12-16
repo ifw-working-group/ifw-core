@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM3CX0A0Z6NRRZDC7XB
+slug: elektron-octatrack
+name: Elektron Octatrack
+manufacturer: elektron
+form_factor: desktop
+categories:
+  - sampler
+processors:
+  - name: NXP ColdFire
+    role: main
+  - name: Motorola DSP56300-family DSP
+    role: dsp
+released: 2010
+links:
+  homepage: https://www.elektron.se/explore/octatrack-mkii
+sources:
+  - https://www.elektron.se/explore/octatrack-mkii
+  - https://en.wikipedia.org/wiki/Elektron_(company)

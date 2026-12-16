@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFMDWZZ2FEH06KTZTFS
+slug: 1010music-bluebox
+name: 1010music bluebox (Eurorack edition)
+manufacturer: 1010music
+form_factor: eurorack
+categories:
+  - mixer
+released: 2023
+links:
+  homepage: https://1010music.com/product/bluebox-eurorack
+sources:
+  - https://1010music.com/product/bluebox-eurorack
+  - https://www.synthtopia.com/content/2023/09/09/1010music-debuts-bluebox-eurorack-edition-mixer-at-knobcon-2023/

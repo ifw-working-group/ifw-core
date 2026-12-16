@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K2E4HPVG5H4M8FDJEH
+slug: korg-minilogue-xd
+name: Korg minilogue xd
+manufacturer: korg
+form_factor: keyboard
+categories:
+  - synth
+platform: stm32f401
+released: 2019
+sources:
+  - https://github.com/korginc/logue-sdk
+  - https://en.wikipedia.org/wiki/Korg_Minilogue

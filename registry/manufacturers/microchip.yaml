@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE9DHYGKYCKBQ1NSQ70
+slug: microchip
+name: Microchip Technology
+aliases:
+  - atmel
+country: US
+links:
+  homepage: https://www.microchip.com/
+notes: Includes the former Atmel AVR and SAM lines.
+refs:
+  wikidata: Q1545076
+sources:
+  - https://www.microchip.com/
+  - https://www.wikidata.org/wiki/Q1545076

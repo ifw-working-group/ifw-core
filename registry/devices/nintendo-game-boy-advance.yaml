@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT69B8MF2VHNGBVANS3
+slug: nintendo-game-boy-advance
+name: Nintendo Game Boy Advance
+manufacturer: nintendo
+series: Game Boy
+form_factor: handheld
+categories:
+  - game-console
+platform: nintendo-cpu-agb
+released: 2001
+refs:
+  wikidata: Q188642
+sources:
+  - https://problemkaputt.de/gbatek.htm
+  - https://en.wikipedia.org/wiki/Game_Boy_Advance
+  - https://www.wikidata.org/wiki/Q188642

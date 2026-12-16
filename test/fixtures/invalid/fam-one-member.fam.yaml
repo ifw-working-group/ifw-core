@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: lonely
+name: Lonely
+scope: firmware
+description: Only one.
+members: [a]
+sources: ["https://example.com/"]

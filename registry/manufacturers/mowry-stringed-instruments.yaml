@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACA7CQK0XHGWZC5BG9Y
+slug: mowry-stringed-instruments
+name: Mowry Stringed Instruments
+kind: person
+country: US
+links:
+  homepage: https://warbl.xyz/
+refs:
+  midi_sysex_id: 00 03 0F
+sources:
+  - https://warbl.xyz/
+  - https://midi.org/sysexidtable

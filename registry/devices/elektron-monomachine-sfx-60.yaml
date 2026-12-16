@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM201HVYFM2XT17DS0K
+slug: elektron-monomachine-sfx-60
+name: Elektron Monomachine SFX-60
+status: discontinued
+manufacturer: elektron
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+platform: mcf5206e
+processors:
+  - platform: dsp56303
+    role: dsp
+  - platform: dsp56303
+    role: dsp
+variant_of: elektron-monomachine
+links:
+  homepage: https://www.elektron.se/support-downloads/monomachine
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/elektron/elektronmono.cpp

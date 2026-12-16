@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65HYAQ165J3TT6GFCCQZ
+slug: electrosmith
+name: Electrosmith (Daisy)
+aliases:
+  - daisy-audio
+  - electro-smith
+links:
+  homepage: https://daisy.audio/
+  docs: https://docs.daisy.audio/
+  source: https://github.com/electro-smith
+sources:
+  - https://daisy.audio/
+  - https://daisy.audio/pages/legacy
+notes: Makers of the Daisy platform, now trading as Daisy (daisy.audio).

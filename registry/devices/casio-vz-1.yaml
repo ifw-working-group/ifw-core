@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJWRD35TYPFP9H8PFBK
+slug: casio-vz-1
+name: Casio VZ-1
+manufacturer: casio
+form_factor: keyboard
+categories:
+  - synth
+  - effects
+released: 1988
+sources:
+  - https://www.vintagesynth.com/casio/vz-1

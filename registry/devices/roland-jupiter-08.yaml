@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVVNPCNRC5ME2BGEM81
+slug: roland-jupiter-08
+name: Roland JUPITER-08
+aliases:
+  - roland-jupiter-08-boutique
+manufacturer: roland
+series: Boutique
+categories:
+  - synth
+released: 2026
+links:
+  homepage: https://www.roland.com/global/products/jupiter-08/
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/
+  - https://en.wikipedia.org/wiki/Roland_Jupiter-8

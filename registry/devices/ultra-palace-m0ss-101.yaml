@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ2Z6WCM91ES7950Q0D
+slug: ultra-palace-m0ss-101
+name: Ultra Palace M0SS-101
+manufacturer: ultra-palace
+series: M0SS
+categories:
+  - synth
+platform: bl616
+released: 2025
+links:
+  homepage: https://www.ultrapalace.com/product-page/m0ss-101
+sources:
+  - https://www.ultrapalace.com/product-page/m0ss-101
+  - https://synthanatomy.com/2026/02/m0ss-the-little-button-synth-gets-three-multi-synthesis-siblings.html

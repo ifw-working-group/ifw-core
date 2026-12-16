@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K1RXWJ52132V8SMPQN
+slug: korg-prologue
+name: Korg prologue
+manufacturer: korg
+form_factor: keyboard
+categories:
+  - synth
+platform: stm32f401
+released: 2018
+sources:
+  - https://github.com/korginc/logue-sdk
+  - https://www.korg.com/us/products/synthesizers/prologue/
+notes: Made in 8- and 16-voice versions.

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAEN0C366G2JPM909VX
+slug: anbernic
+name: Anbernic
+country: CN
+links:
+  homepage: https://anbernic.com/
+refs:
+  wikidata: Q97162281
+sources:
+  - https://anbernic.com/
+  - https://en.wikipedia.org/wiki/Anbernic
+  - https://www.wikidata.org/wiki/Q97162281

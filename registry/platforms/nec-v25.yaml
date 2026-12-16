@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARH8BAT2QTCZQZE4Y7C
+slug: nec-v25
+name: NEC V25
+kind: soc
+manufacturer: nec
+refs:
+  wikidata: Q6953433
+sources:
+  - https://github.com/yuyoi/super-Gp-16-Rosetta-OS
+  - https://www.wikidata.org/wiki/Q6953433

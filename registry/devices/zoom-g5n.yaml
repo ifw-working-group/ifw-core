@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0FF4DR2HX1Z7RZZPH7
+slug: zoom-g5n
+name: Zoom G5n
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+released: 2016
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/
+  - https://newatlas.com/zoom-g5n-multi-effects-processor-guitar/41716

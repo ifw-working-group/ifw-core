@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JSZJZKKS1P1PEGNN02
+slug: raspberry-pi-pico-2
+name: Raspberry Pi Pico 2
+aliases:
+  - pico2
+  - pico-2
+kind: board
+based_on: rp2350
+manufacturer: raspberry-pi
+sources:
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+  - https://docs.zephyrproject.org/latest/boards/raspberrypi/rpi_pico2/doc/index.html
+notes: The Pico 2 W is a different board.
+refs:
+  pico_board: pico2
+  zephyr_board: rpi_pico2
+  arduino_fqbn: rp2040:rp2040:rpipico2

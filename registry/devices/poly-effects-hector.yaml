@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV21DT1KTAAWX41PDNP
+slug: poly-effects-hector
+name: Poly Effects Hector
+manufacturer: poly-effects
+form_factor: eurorack
+links:
+  homepage: https://www.polyeffects.com/polyeffects/p/hector
+sources:
+  - https://www.polyeffects.com/polyeffects/p/hector

@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ1PFS27PZ95P7FS7MH
+slug: line-6-pod-x3-live
+name: Line 6 POD X3 Live
+status: discontinued
+manufacturer: line-6
+series: POD X3
+form_factor: pedal
+categories:
+  - effects
+released: 2007
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

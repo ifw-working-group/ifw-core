@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZQK8NCEFDVNCW1RDY8
+slug: yamaha-dx7
+name: Yamaha DX7
+manufacturer: yamaha
+form_factor: keyboard
+categories:
+  - synth
+released: 1983
+links:
+  homepage: https://usa.yamaha.com/products/contents/music_production/synth_50th/chronology/index01.html
+refs:
+  wikidata: Q139300
+sources:
+  - https://usa.yamaha.com/products/contents/music_production/synth_50th/chronology/index01.html
+  - https://en.wikipedia.org/wiki/Yamaha_DX7
+  - https://www.wikidata.org/wiki/Q139300

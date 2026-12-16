@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV9YE3M7087SG4GZW3G
+slug: polyend-tracker-mini
+name: Polyend Tracker Mini
+manufacturer: polyend
+series: Tracker
+form_factor: handheld
+categories:
+  - groovebox
+platform: imxrt1051
+links:
+  homepage: https://polyend.com/tracker-mini/
+sources:
+  - https://github.com/polyend/tracker-ce

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQRD7Q8FRCB0E4MM2T6
+slug: stm32f051
+name: STMicroelectronics STM32F051
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m0
+sources:
+  - https://github.com/critterandguitari/Organelle_Controller/blob/master/.cproject

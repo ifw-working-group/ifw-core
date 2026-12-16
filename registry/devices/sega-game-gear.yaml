@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWQP5DH2D8M5E37HT36
+slug: sega-game-gear
+name: Sega Game Gear
+manufacturer: sega
+form_factor: handheld
+categories:
+  - game-console
+platform: z80
+released: 1990
+links:
+  homepage: https://en.wikipedia.org/wiki/Master_System
+sources:
+  - https://en.wikipedia.org/wiki/Game_Gear

@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHYQ64V2A24PHPNSP60
+slug: behringer-aq64l
+name: Behringer AQ64L
+manufacturer: behringer
+categories:
+  - controller
+platform: gd32f350
+links:
+  homepage: https://www.behringer.com/en/products/0715-AAX
+refs:
+  usb:
+    - vid_pid: 1397:12e0
+      mode: app
+    - vid_pid: 1397:12e1
+      mode: bootloader
+sources:
+  - https://www.behringer.com/en/products/0715-AAX
+  - https://github.com/MusicTribeOpenSource/0715-AAX/blob/main/docs/usb-upgrade.md

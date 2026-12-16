@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT13PTCK86QHHT20D4A
+slug: nektar-pacer
+name: Nektar Pacer
+manufacturer: nektar
+form_factor: pedal
+categories:
+  - controller
+released: 2018
+sources:
+  - https://web.archive.org/web/20190723112243/https://nektartech.com/pacer-midi-daw-footswitch-controller/
+  - https://www.kvraudio.com/news/nektar-technology-announces-pacer---daw-and-midi-footswitch-controller-40700

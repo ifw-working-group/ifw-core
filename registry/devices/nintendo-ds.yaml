@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT48QE6FD4868BTP8F7
+slug: nintendo-ds
+name: Nintendo DS
+manufacturer: nintendo
+form_factor: handheld
+categories:
+  - game-console
+released: 2004
+refs:
+  wikidata: Q170323
+sources:
+  - https://en.wikipedia.org/wiki/Nintendo_DS
+  - https://www.wikidata.org/wiki/Q170323

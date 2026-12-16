@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABJM280NGHXMQ87YM9E
+slug: hagiwo
+name: HAGIWO
+kind: person
+links:
+  homepage: https://note.com/solder_state
+sources:
+  - https://note.com/solder_state

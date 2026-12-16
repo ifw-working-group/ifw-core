@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARJ0V9PEZJT0QDGWVBX
+slug: meris-hedra
+name: Meris Hedra
+manufacturer: meris
+form_factor: pedal
+categories:
+  - effects
+  - synth
+released: 2019
+links:
+  homepage: https://meris.us/product/hedra-pedal/
+sources:
+  - https://meris.us/product/hedra-pedal/
+  - https://www.premierguitar.com/articles/29235-meris-unveils-the-hedra

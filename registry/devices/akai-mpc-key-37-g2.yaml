@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPQ9AH3X8SNJB63YH8NW62
+slug: akai-mpc-key-37-g2
+name: Akai MPC Key 37 G2
+aliases:
+  - akai-mpc-key-37-gen-2
+manufacturer: akai-professional
+series: MPC
+form_factor: keyboard
+categories:
+  - sampler
+variant_of: akai-mpc-key-37
+released: 2026
+links:
+  homepage: https://www.akaipro.com/mpc-key-37-g2/
+sources:
+  - https://www.akaipro.com/mpc-key-37-g2/
+  - https://cdn.inmusicbrands.com/Software/MPC/MOPN4PCOPEN/MPC%203.10.1%20-%20Release%20Notes.pdf
+  - https://www.soundonsound.com/news/akai-pros-mpc-one-mpc-key-37-get-g2-upgrade
+  - https://github.com/sd88me/mpc-vst-plugins

@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHRAE5YKP17YA9WRJ1E
+slug: axs-instruments-mc8p-mkii
+name: .axs instruments MC8P MkII
+manufacturer: axs-instruments
+categories:
+  - controller
+platform: weact-black-pill-f411
+links:
+  homepage: https://www.tindie.com/products/axsinstruments/diy-mc8p-standalone-midi-controller-pcbs-only/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://www.tindie.com/products/axsinstruments/diy-mc8p-standalone-midi-controller-pcbs-only/
+  - https://github.com/joebmz98/MC8P-MkII-Flasher/blob/main/index.html

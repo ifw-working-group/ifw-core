@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JDC2SV4R8TBAYPR0SP
+slug: esp32
+name: ESP32
+kind: soc
+manufacturer: espressif
+arch: xtensa-lx6
+sources:
+  - https://github.com/espressif/esp-idf
+refs:
+  idf_target: esp32

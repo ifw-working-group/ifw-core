@@ -11,9 +11,9 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | Path | What it is | Status |
 |---|---|---|
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files and identity | Draft |
-| [schemas/](schemas/) | JSON Schemas for `info.yaml` and `.ifw.yaml`, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
+| [schemas/](schemas/) | JSON Schemas for `info.yaml`, `.ifw.yaml` and the hardware list records, tested against [test/fixtures/](test/fixtures/). See [JSON Schemas](#json-schemas) | Draft |
+| [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) that `hosts` and `works_with` resolve against (spec §5). See [Hardware lists](#hardware-lists) | Draft, seeded |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
-| [docs/migrating-from-workshop-computer.md](docs/migrating-from-workshop-computer.md) | Field mapping from Workshop Computer metadata to v1 | Draft |
 | [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
 
 ### Planned
@@ -21,7 +21,7 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 These will be added here as the work moves forward:
 
 - **`features` vocabulary and alias table**, governed as described [below](#governance). Once seeded, it becomes an enum in the JSON Schema, so editors autocomplete it offline.
-- **Shared device list**: the hardware graph (devices, variants, platforms) that `hosts` and `works_with` resolve against.
+- **Device facts on hardware records**: install mechanisms offered, bootloader access and recovery paths, so `ifw check` can warn about a mechanism the host doesn't offer.
 - **GitHub Action** around `ifw`. See [Tooling](#tooling).
 - **`llms.txt`** pointing to the author guide. See [Author and AI-assistant support](#author-and-ai-assistant-support).
 - **Crawler**: a scheduled job that crawls repos with the `instrument-firmware` topic, used for vocabulary nominations.
@@ -35,6 +35,8 @@ Draft 2020-12 schemas, hand-written and the source of truth: `ifw` loads them wi
 | [schemas/info/v1.json](schemas/info/v1.json) | one `info.yaml` as written |
 | `schemas/info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open |
 | [schemas/ifw/v1.json](schemas/ifw/v1.json) | `.ifw.yaml` |
+| [schemas/mfr/v1.json](schemas/mfr/v1.json), [dev](schemas/dev/v1.json), [fam](schemas/fam/v1.json), [plt](schemas/plt/v1.json) | one record of the [hardware lists](#hardware-lists): a manufacturer, device, family or platform |
+| [schemas/hardware/v1.json](schemas/hardware/v1.json) | definitions the four record schemas share: ids, slugs, references, links |
 
 Required fields are checked on the resolved entry, not the file, because they may be inherited from `.ifw.yaml` defaults (spec §4.2).
 
@@ -47,7 +49,7 @@ The schemas are strict, so editors flag mistakes. Four extra keywords carry what
 | `vocabulary` | the governed list a value is checked against (`features`) |
 | `formerFields` | what to say about a field an earlier draft had (`targets`, `status`…) |
 
-Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warnings. Rules that need other files, the forge or the device list (host resolution, SPDX parsing, overlapping ranges, duplicate keys, `<<` merge keys, release-asset matching) are in `ifw`, not the schemas.
+Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warnings. Rules that need other files, the forge or the hardware lists (host resolution, SPDX parsing, overlapping ranges, duplicate keys, `<<` merge keys, release-asset matching) are in `ifw`, not the schemas.
 
 The schema URLs use the placeholder host `instrument-firmware.example` until the schema site's domain is chosen.
 
@@ -71,7 +73,8 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `<<` merge key
 
 **References**
-- a host, or a `works_with` device or entry, that resolves to nothing
+- a host, a `works_with` device, an `artifacts[].host`, a `requires_stock` key or an `install.requires_hardware` item that is not in the [hardware lists](#hardware-lists), or names a record of the wrong type (a manufacturer as a host, a platform in `requires_hardware`)
+- a `works_with` entry that resolves to nothing
 - a `works_with` item naming both a device and an entry, or neither
 - an `installed_by` that resolves to nothing
 - an entry reference (`based_on`, `installed_by`, `works_with[].entry`, an entry in `superseded_by`) that isn't an `ent_` id
@@ -104,6 +107,8 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - evaluative words in `summary` or `tags`
 - a tag that is an alias of a `features` term (`ifw fix` moves it), or looks like a respelling of a common tag
 - an `x-<site>` block that repeats a core field
+- a hardware reference to a record that was merged into another (`ifw fix` writes the one it was merged into) or withdrawn
+- a `full-replacement` or `framework` whose `hosts` names a family that shares only plugins or ROMs (spec §5)
 
 **Versions and releases**
 - a `recommended_version` that is not a known release
@@ -124,6 +129,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 ### Info
 
 - no `id` on a recognised forge (`ifw fix` pins the computed one)
+- a hardware reference written as an alias (`ifw fix` writes the slug)
 - no artifacts
 - no `install` facts
 
@@ -143,9 +149,10 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 *Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
-- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the shared device list, files, `sha256`, release tags. `--online` reads the forge's releases, so a `release_asset` that matches several assets in a release is caught before a crawler sees it. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
+- **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the [hardware lists](#hardware-lists), files, `sha256`, release tags. `--online` reads the forge's releases, so a `release_asset` that matches several assets in a release is caught before a crawler sees it. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
 - **`ifw fix`**: applies the fixes `ifw check` suggests.
+- **`ifw hardware [name]`**: searches the hardware lists, so authors can find the slug to write in `hosts`. `--json` prints the lists with every reference normalised to an id, for consumers.
 - **GitHub Action** for authors' repos: checks on every push. It only reads the repo and never commits to it. *Planned.*
 
 Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo.
@@ -168,6 +175,16 @@ The core schema and the `features` vocabulary are governed by the **Schema Worki
 Proposals and decisions are public issues on this repo, and the vocabulary is versioned with a changelog. This answers RFC rollup question #2 (who governs changes). Once RFC 0001 settles the core, each later change is its own proposal, not a reopening of the whole RFC.
 
 **Spec-defined lists and fields** change through spec versions: additions are minor, renames and removals are major.
+
+### Hardware lists
+
+The manufacturer, device, family and platform records in [registry/](registry/) (spec §5) are governed by the same group, with lighter rules than the spec, because they grow all the time:
+
+- **Adding** a record is a pull request: run `pnpm registry:new <mfr|dev|fam|plt> <slug> "<Name>"` to mint its id, fill in the fields, and list the pages that back them in `sources`: the maker's own pages where they exist, otherwise neutral references (datasheets, official repositories, standards registries, Wikidata, Wikipedia), never a catalog or site that consumes these lists. `pnpm test` checks the record and how it links to the others. Anyone may propose one; a manufacturer's own pull request about its products is the strongest source.
+- **Ids are permanent.** They are never changed, reused or deleted. A rename moves the old slug into `aliases`; a duplicate gets `replaced_by`; a mistake gets `status: withdrawn`.
+- **Families** need a source showing that one build runs on every member, and a `scope` saying what that build is: system firmware, plugins, or ROMs.
+- **Designs** (`kind: design` platforms) are for open hardware that several makers build. A maker's build is a device whose `platform` is the design.
+- **Later,** records may come from manufacturers or another shared mechanism the group agrees on. Ids stay the same whatever the source, which is why they are minted rather than derived from names.
 
 ### `features` vocabulary
 

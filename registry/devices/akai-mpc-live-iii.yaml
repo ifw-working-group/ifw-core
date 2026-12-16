@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPQ9AEPG3TC3525EB9DJPM
+slug: akai-mpc-live-iii
+name: Akai MPC Live III
+aliases:
+  - akai-mpc-live-3
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+variant_of: akai-mpc-live
+released: 2025
+links:
+  homepage: https://www.akaipro.com/mpc-live-3/
+sources:
+  - https://www.akaipro.com/mpc-live-3/
+  - https://support.akaipro.com/en/support/solutions/articles/69000873513-akai-pro-mpc-series-mpc-pro-pack
+  - https://github.com/sd88me/mpc-vst-plugins

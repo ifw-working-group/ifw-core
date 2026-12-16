@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ89PKQTGP3P28EXAHA
+slug: behringer-pro-vs-mini
+name: Behringer PRO-VS MINI
+manufacturer: behringer
+categories:
+  - synth
+platform: stm32h750
+released: 2024
+links:
+  homepage: https://www.behringer.com/en/products/0722-ABF
+sources:
+  - https://github.com/latepilot/ProVS-Groove
+  - https://gearnews.com/behringer-pro-vs-mini-update

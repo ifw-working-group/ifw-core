@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF8N30NJ3K2HSDXCYK5
+slug: samd21g18a
+name: SAMD21G18A
+kind: soc
+manufacturer: microchip
+arch: cortex-m0plus
+sources:
+  - https://www.microchip.com/en-us/product/ATSAMD21G18
+  - https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf

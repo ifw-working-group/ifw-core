@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJFGN1P5MZANRD9S50C
+slug: bela-pepper
+name: Bela Pepper
+manufacturer: bela
+form_factor: eurorack
+categories:
+  - dev-board
+platform: beaglebone-black
+succeeds: bela-salt
+links:
+  homepage: https://bela.io/products/pepper
+sources:
+  - https://bela.io/products/pepper

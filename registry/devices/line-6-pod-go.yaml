@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPMTE7J8J1P3ASQ9GYM
+slug: line-6-pod-go
+name: Line 6 POD Go
+manufacturer: line-6
+form_factor: pedal
+categories:
+  - effects
+released: 2020
+links:
+  homepage: https://line6.com/podgo/
+sources:
+  - https://line6.com/podgo/
+  - https://line6.com/timeline/

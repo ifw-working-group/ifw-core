@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVDS0CWZBMSP9J2M8WT
+slug: roland-aira-modular
+name: Roland AIRA Modular
+manufacturer: roland
+series: AIRA
+form_factor: eurorack
+categories:
+  - effects
+links:
+  homepage: https://www.roland.com/global/products/scooper/
+sources:
+  - https://www.roland.com/global/products/scooper/
+  - https://www.roland.com/global/products/bitrazer/

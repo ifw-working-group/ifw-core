@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTE1RE068BYVP1SZTP2
+slug: raspberry-pi-4-model-b
+name: Raspberry Pi 4 Model B
+aliases:
+  - raspberry-pi-4
+  - rpi-4
+kind: board
+based_on: bcm2711
+manufacturer: raspberry-pi
+links:
+  homepage: https://www.raspberrypi.com/products/raspberry-pi-4-model-b/
+refs:
+  zephyr_board: rpi_4b
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-4-model-b/
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/raspberrypi/rpi_4b/board.yml

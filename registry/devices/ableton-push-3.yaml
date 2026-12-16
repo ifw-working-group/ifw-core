@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG0HNCCD7RB40TPFFZF
+slug: ableton-push-3
+name: Ableton Push 3 Standalone
+manufacturer: ableton
+categories:
+  - groovebox
+platform: core-i3-1115g4
+released: 2023
+links:
+  homepage: https://www.ableton.com/en/push/
+sources:
+  - https://www.ableton.com/en/push/tech-specs/
+  - https://en.wikipedia.org/wiki/Ableton

@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATW8AHKRZ4FC213V3E6
+slug: paintaudio-midi-captain
+name: PaintAudio MIDI Captain (10 switches)
+manufacturer: paintaudio
+series: MIDI Captain
+form_factor: pedal
+categories:
+  - controller
+platform: rp2040
+processors:
+  - name: Beken BK2461 2.4 GHz RF SoC (wireless versions)
+    role: wireless
+links:
+  homepage: https://paintaudio.com/
+refs:
+  usb:
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+sources:
+  - https://github.com/paulhamsh/PaintaudioMidiCaptain
+  - https://github.com/Maikuh/open-captain/blob/main/site/content/docs/docs/getting-started.md
+  - https://paintaudio.com/

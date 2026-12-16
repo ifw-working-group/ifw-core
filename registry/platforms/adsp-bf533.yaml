@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM0J8E947THXRCSHS1J
+slug: adsp-bf533
+name: Analog Devices ADSP-BF533 (Blackfin)
+aliases:
+  - bf533
+kind: soc
+manufacturer: analog-devices
+arch: blackfin
+sources:
+  - https://www.analog.com/en/products/adsp-bf533.html

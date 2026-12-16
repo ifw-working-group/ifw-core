@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWXWTETNFSJJ17RSNJD
+slug: sequential-prophet-x
+name: Sequential Circuits Prophet X
+manufacturer: sequential-circuits
+form_factor: keyboard
+categories:
+  - synth
+platform: asrock-j3455-itx
+processors:
+  - platform: pic32mz2048efg
+    role: panel
+released: 2018
+links:
+  homepage: https://sequential.com/product/prophet-x/
+sources:
+  - https://rven.se/prophet-x/
+  - https://en.wikipedia.org/wiki/Sequential_(company)

@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM16GAK895D216JZ9W3
+slug: elektron-monomachine
+name: Elektron Monomachine SFX-6
+aliases:
+  - elektron-monomachine-sfx-6
+status: discontinued
+manufacturer: elektron
+form_factor: keyboard
+categories:
+  - synth
+  - sequencer
+platform: mcf5206e
+processors:
+  - platform: dsp56303
+    role: dsp
+  - platform: dsp56303
+    role: dsp
+links:
+  homepage: https://www.elektron.se/support-downloads/monomachine
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/elektron/elektronmono.cpp

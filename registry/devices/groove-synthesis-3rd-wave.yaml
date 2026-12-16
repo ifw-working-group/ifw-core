@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMQD60JF9SJ344VQYHA
+slug: groove-synthesis-3rd-wave
+name: Groove Synthesis 3rd Wave
+manufacturer: groove-synthesis
+categories:
+  - synth
+links:
+  homepage: https://groovesynthesis.com/products/3rd-wave/24k-keyboard/
+sources:
+  - https://groovesynthesis.com/products/3rd-wave/24k-keyboard/

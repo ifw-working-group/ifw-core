@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATYPYPM7ZZHQV165KAM
+slug: pedalpcb-terrarium
+name: PedalPCB Terrarium
+manufacturer: pedalpcb
+form_factor: pedal
+categories:
+  - effects
+platform: daisy-seed
+links:
+  homepage: https://www.pedalpcb.com/product/pcb351/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://www.pedalpcb.com/product/pcb351/
+  - https://github.com/jimbattin/bluebox/blob/main/daisy/README.md

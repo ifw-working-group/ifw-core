@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQAYSC0W382WP457D4Q
+slug: line-6-variax-700
+name: Line 6 Variax 700
+status: discontinued
+manufacturer: line-6
+series: Variax
+form_factor: guitar
+released: 2003
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

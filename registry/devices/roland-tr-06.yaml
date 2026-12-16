@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT230ZQKRY7EWP0X3TAFX
+slug: roland-tr-06
+name: Roland TR-06
+manufacturer: roland
+series: Boutique
+form_factor: desktop
+categories:
+  - drum-machine
+sources:
+  - https://www.roland.com/us/promos/roland_boutique/
+  - https://www.roland.com/global/products/tr-06/

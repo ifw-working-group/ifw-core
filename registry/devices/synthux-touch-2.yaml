@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYE508A9XSCE9XHC0DP
+slug: synthux-touch-2
+name: Synthux Academy Touch 2 (Simple Touch)
+manufacturer: synthux-academy
+categories:
+  - synth
+platform: daisy-seed
+links:
+  homepage: https://synthux.academy/store/simple-touch-2
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://synthux.academy/store/simple-touch-2
+  - https://www.synthux.academy/firmware

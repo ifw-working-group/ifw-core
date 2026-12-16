@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADCJGVNA7FFEGVWY9G1
+slug: tc-electronic
+name: TC Electronic
+parent: music-tribe
+country: DK
+links:
+  homepage: https://www.tcelectronic.com/
+refs:
+  midi_sysex_id: 00 20 1F
+  wikidata: Q7669809
+sources:
+  - https://www.tcelectronic.com/
+  - https://en.wikipedia.org/wiki/TC_Electronic
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q7669809

@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASHYHCVG7XX1EKTP0NG
+slug: mutable-instruments-clouds
+name: Mutable Instruments Clouds
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - effects
+  - synth
+platform: stm32f405
+released: 2015
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/

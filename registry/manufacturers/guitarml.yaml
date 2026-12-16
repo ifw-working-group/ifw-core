@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABH88GRAMT2B6QDQ5X7
+slug: guitarml
+name: GuitarML
+kind: person
+country: US
+links:
+  homepage: https://guitarml.com/
+sources:
+  - https://guitarml.com/
+  - https://github.com/GuitarML

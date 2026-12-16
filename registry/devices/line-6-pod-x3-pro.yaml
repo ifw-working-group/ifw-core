@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ2PT70ZK347A0BZ3VP
+slug: line-6-pod-x3-pro
+name: Line 6 POD X3 Pro
+status: discontinued
+manufacturer: line-6
+series: POD X3
+form_factor: rack
+categories:
+  - effects
+  - amp-modeler
+released: 2008
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R9E6HX98F0G49BTYT5
+slug: infineon
+name: Infineon Technologies
+aliases:
+  - cypress
+country: DE
+links:
+  homepage: https://www.infineon.com/
+notes: Owns Cypress, whose FM4 MCUs came from Spansion and Fujitsu.
+refs:
+  wikidata: Q311394
+sources:
+  - https://www.infineon.com/
+  - https://www.wikidata.org/wiki/Q311394

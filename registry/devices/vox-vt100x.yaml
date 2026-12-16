@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZC6PMM3TPTGHF0XQJA
+slug: vox-vt100x
+name: Vox Valvetronix VT100X
+manufacturer: vox
+series: VTX
+form_factor: amplifier
+categories:
+  - amplifier
+  - amp-modeler
+released: 2015
+links:
+  homepage: https://voxamps.com/de/produkt/vt40x/
+sources:
+  - https://voxamps.com/de/produkt/vt40x/
+  - https://www.premierguitar.com/articles/23360-vox-announces-the-vt20x-vt40x-and-vt100x-amplifiers

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAARTRFBM69AXW3X1YQK7
+slug: modal-electronics-carbon8
+name: Modal Electronics Carbon8
+manufacturer: modal-electronics
+form_factor: keyboard
+categories:
+  - synth
+released: 2024
+links:
+  homepage: https://modalelectronics.com/carbon8/
+sources:
+  - https://modalelectronics.com/carbon8/
+  - https://synthanatomy.com/2026/04/superbooth-23-modal-electronics-carbon8-digital-polyphonic-synthesizer.html

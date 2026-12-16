@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM7CPYNK8XQEZK94V9D
+slug: pic16f18426
+name: PIC16F18426
+kind: soc
+manufacturer: microchip
+arch: pic16
+sources:
+  - https://www.microchip.com/en-us/product/PIC16F18426

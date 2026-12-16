@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAK62FSANEKW89KX0ZKA
+slug: critter-and-guitari-kaleidoloop
+name: Critter & Guitari Kaleidoloop
+manufacturer: critter-and-guitari
+form_factor: handheld
+categories:
+  - sampler
+links:
+  homepage: https://www.critterandguitari.com/pages/museum
+sources:
+  - https://www.critterandguitari.com/pages/museum

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAP0WPE3XQVJYQ345R6X
+slug: line-6-dl4-mkii
+name: Line 6 DL4 MkII
+manufacturer: line-6
+form_factor: pedal
+categories:
+  - effects
+released: 2022
+links:
+  homepage: https://line6.com/effects-pedals/dl4-mkii/
+sources:
+  - https://line6.com/effects-pedals/dl4-mkii/
+  - https://line6.com/timeline/

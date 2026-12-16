@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG39DNBHWP1AMC9M0CJ
+slug: akai-apc64
+name: Akai Professional APC64
+manufacturer: akai-professional
+categories:
+  - controller
+released: 2023
+links:
+  homepage: https://www.akaipro.com/apc64
+sources:
+  - https://www.akaipro.com/apc64
+  - https://www.kvraudio.com/news/akai-professional-releases-apc64-pad-controller-for-ableton-58957

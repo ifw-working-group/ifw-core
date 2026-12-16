@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAARB1ZAKYYDAMHQVJ9P
+slug: boss
+name: Boss
+parent: roland
+country: JP
+links:
+  homepage: https://www.boss.info/
+sources:
+  - https://www.boss.info/
+  - https://en.wikipedia.org/wiki/Boss_Corporation

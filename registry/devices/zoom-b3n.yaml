@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0GHPECK8PHS3KCXVHP
+slug: zoom-b3n
+name: Zoom B3n
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+released: 2017
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/
+  - https://www.notreble.com/buzz/2017/02/21/zoom-introduces-b3n-multi-effects-processor/

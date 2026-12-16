@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABT64GEWPKNCNVVAXHP
+slug: line-6
+name: Line 6
+parent: yamaha
+country: US
+links:
+  homepage: https://line6.com/
+refs:
+  midi_sysex_id: 00 01 0C
+sources:
+  - https://line6.com/
+  - https://en.wikipedia.org/wiki/Line_6_(company)
+  - https://midi.org/sysexidtable

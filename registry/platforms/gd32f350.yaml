@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFB8ND90K154RFVSP06
+slug: gd32f350
+name: GD32F350
+kind: soc
+manufacturer: gigadevice
+arch: cortex-m4
+sources:
+  - https://www.gigadevice.com/product/mcu/entry-level-mcus/gd32f3x0-series/gd32f350

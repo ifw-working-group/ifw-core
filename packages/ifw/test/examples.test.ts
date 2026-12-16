@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
+import { parse } from 'yaml';
+import { specValidator } from '../src/lib/schema.js';
 import { checkPaths } from '../src/lib/validate.js';
 import { EXAMPLES, FIXTURES, FIRMWARE_EXAMPLE, INVALID_EXAMPLE, MONOREPO_EXAMPLE, TOOL_EXAMPLE, cli, errors, messages, warnings } from './helpers.js';
 
@@ -130,9 +132,25 @@ describe('fixtures', () => {
     });
   }
 
+  // Hardware list records: the same verdict from ifw's own Ajv setup as from the spec's tests.
+  for (const expect of ['valid', 'warning', 'invalid'] as const) {
+    for (const file of readdirSync(join(FIXTURES, expect)).sort()) {
+      const type = /\.(mfr|dev|fam|plt)\.yaml$/.exec(file)?.[1] as 'mfr' | 'dev' | 'fam' | 'plt' | undefined;
+      if (!type) continue;
+      test(`${expect}/${file}`, () => {
+        const validate = specValidator(type);
+        const ok = validate(parse(readFileSync(join(FIXTURES, expect, file), 'utf8'), { version: '1.2' }));
+        const unknownKeysOnly = (validate.errors ?? []).every((e) => e.keyword === 'unevaluatedProperties' || e.keyword === 'additionalProperties');
+        if (expect === 'valid') assert.ok(ok, JSON.stringify(validate.errors));
+        else if (expect === 'warning') assert.ok(!ok && unknownKeysOnly, JSON.stringify(validate.errors));
+        else assert.ok(!ok && !unknownKeysOnly, 'expected an error');
+      });
+    }
+  }
+
   test('every fixture file is covered by one of the lists above', () => {
     for (const expect of ['valid', 'warning', 'invalid']) {
-      for (const file of readdirSync(join(FIXTURES, expect))) assert.match(file, /\.(info|ifw)\.yaml$/, file);
+      for (const file of readdirSync(join(FIXTURES, expect))) assert.match(file, /\.(info|ifw|mfr|dev|fam|plt)\.yaml$/, file);
     }
   });
 

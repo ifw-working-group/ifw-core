@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXB0FWH16G2ZSAMCTCN
+slug: sonicware-elz-1
+name: Sonicware ELZ_1
+manufacturer: sonicware
+categories:
+  - synth
+links:
+  homepage: https://sonicware.jp/pages/elz_1
+sources:
+  - https://sonicware.jp/pages/elz_1

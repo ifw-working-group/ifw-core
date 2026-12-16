@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFDJCT5VZ9QK8E9V45A
+slug: at32f405
+name: Artery AT32F405
+kind: soc
+manufacturer: artery
+arch: cortex-m4
+sources:
+  - https://www.arterychip.com/en/product/AT32F405.jsp

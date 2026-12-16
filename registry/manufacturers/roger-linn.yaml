@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGSB8TNGFC5R3H7RK4G
+slug: roger-linn
+name: Roger Linn
+kind: person
+sources:
+  - https://www.rogerlinndesign.com/about/about-roger-linn-design

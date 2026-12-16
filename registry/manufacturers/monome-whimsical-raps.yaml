@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE1TPG7DBYE8V32B2X5
+slug: monome-whimsical-raps
+name: monome / Whimsical Raps
+status: withdrawn
+links:
+  homepage: https://monome.org/
+sources:
+  - https://monome.org/
+notes: "A collaboration, not a maker: crow is monome's, made with Whimsical Raps."

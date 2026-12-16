@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JBYP00B3D9ZSV0AKKJ
+slug: stm32h750
+name: STM32H750
+aliases:
+  - stm32h750ib
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m7
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32h750ib.html
+  - https://github.com/electro-smith/libDaisy/blob/master/core/Makefile

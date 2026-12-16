@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAFC6W22SR9YW535HXP0
+slug: gd32f405
+name: GD32F405
+kind: soc
+manufacturer: gigadevice
+arch: cortex-m4
+sources:
+  - https://www.gigadevice.com/product/mcu/high-performance-mcus/gd32f4xx-series/gd32f405

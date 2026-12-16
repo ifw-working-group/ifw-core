@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGY16JP1N6F4JCS2FW6
+slug: alex-kokoschka-step-mother
+name: Alex Kokoschka Step Mother
+manufacturer: alex-kokoschka
+form_factor: desktop
+categories:
+  - controller
+  - sequencer
+  - synth
+platform: teensy-4-1
+links:
+  homepage: https://github.com/AlexKokoschka/StepMother
+refs:
+  usb:
+    - vid_pid: 16c0:048a
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://github.com/AlexKokoschka/StepMother
+  - https://github.com/AlexKokoschka/StepDaddy/blob/main/firmware/StepMother/tools/build_teensy.py
+  - https://github.com/AlexKokoschka/StepDaddy/blob/main/updater/README.md

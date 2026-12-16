@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVB6M0DHX26Y7QJH9W5
+slug: preenfm3
+name: preenFM3
+manufacturer: preenfm-project
+categories:
+  - synth
+platform: stm32h753
+links:
+  homepage: https://ixox.fr/preenfm2/
+refs:
+  usb:
+    - vid_pid: 0483:5740
+      mode: app
+    - vid_pid: 0483:df11
+      mode: bootloader
+    - vid_pid: 0483:572a
+      mode: bootloader
+sources:
+  - https://ixox.fr/preenfm2/
+  - https://github.com/Ixox/preenfm3/blob/master/firmware/Src/usbd_desc_midi.c
+  - https://github.com/Ixox/preenfm3/blob/master/scripts/create_object.sh
+  - https://github.com/Ixox/preenfm3/blob/master/bootloader/Drivers/USB_DEVICE/App/usbd_desc.c

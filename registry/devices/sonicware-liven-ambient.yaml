@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXFHP02J3CTVHADAQ10
+slug: sonicware-liven-ambient
+name: Sonicware LIVEN Ambient Ø
+manufacturer: sonicware
+series: LIVEN
+categories:
+  - synth
+links:
+  homepage: https://sonicware.jp/pages/liven-ambient
+sources:
+  - https://sonicware.jp/pages/liven-ambient

@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH2T9Z3EKPE2C1T0CJN
+slug: anbernic-rg35xx
+name: Anbernic RG35XX
+manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
+released: 2022
+links:
+  homepage: https://anbernic.com/products/rg35xx
+refs:
+  wikidata: Q115677203
+sources:
+  - https://anbernic.com/products/rg35xx
+  - https://www.notebookcheck.net/Anbernic-RG35XX-3-5-inch-retro-gaming-handheld-orderable-from-US-59-99-in-three-colours.679347.0.html
+  - https://www.wikidata.org/wiki/Q115677203

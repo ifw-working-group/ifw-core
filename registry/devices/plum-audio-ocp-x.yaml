@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT222F1C55J3FV1RQE5RX
+slug: plum-audio-ocp-x
+name: Plum Audio OCP X
+manufacturer: plum-audio
+form_factor: eurorack
+categories:
+  - utility
+platform: ornament-and-crime
+sources:
+  - https://firmware.phazerville.com/

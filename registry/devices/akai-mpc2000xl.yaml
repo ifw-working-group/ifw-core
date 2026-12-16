@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGFSA44YXAQ8201HWP3
+slug: akai-mpc2000xl
+name: Akai MPC2000XL
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+  - sequencer
+variant_of: akai-mpc2000
+released: 1999
+sources:
+  - https://www.guitarcenter.com/riffs/gear-tips/keyboards--midi/history-of-the-akai-professional-mpc

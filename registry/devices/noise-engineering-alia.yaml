@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT9RQPG24DRA06MKR42
+slug: noise-engineering-alia
+name: Noise Engineering Alia
+manufacturer: noise-engineering
+form_factor: eurorack
+categories:
+  - synth
+platform: daisy-seed
+links:
+  homepage: https://noiseengineering.us/pages/world-of-alia
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://noiseengineering.us/pages/world-of-alia
+  - https://noiseengineering.us/04dc02c87f74bfe3fcd8bce331dc837078b8184e-18258dce0bb585165323.js

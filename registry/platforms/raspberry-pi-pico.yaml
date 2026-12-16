@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JR1T1DC48YCG15DV1W
+slug: raspberry-pi-pico
+name: Raspberry Pi Pico
+aliases:
+  - pico
+  - raspberry-pi-pico-h
+kind: board
+based_on: rp2040
+manufacturer: raspberry-pi
+sources:
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+  - https://github.com/raspberrypi/pico-sdk/tree/master/src/boards/include/boards
+notes: The Pico H is the same board with headers fitted. The Pico W is a different board.
+refs:
+  pico_board: pico
+  zephyr_board: rpi_pico
+  arduino_fqbn: rp2040:rp2040:rpipico
+  platformio:
+    platform: raspberrypi
+    board: pico

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH875RNPGTYE8C0QC0K
+slug: arturia-beatstep-pro
+name: Arturia BeatStep Pro
+manufacturer: arturia
+categories:
+  - controller
+  - sequencer
+released: 2015
+links:
+  homepage: https://www.arturia.com/products/hybrid-synths/beatstep-pro/overview
+sources:
+  - https://www.arturia.com/products/hybrid-synths/beatstep-pro/overview
+  - https://www.synthtopia.com/content/2015/07/07/arturia-beatstep-pro-now-available/

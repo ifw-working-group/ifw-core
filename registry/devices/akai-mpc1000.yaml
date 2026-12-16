@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGCN3BS9PVX0WRGX1VH
+slug: akai-mpc1000
+name: Akai MPC1000
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+  - sequencer
+platform: sh7727
+sources:
+  - https://medias.audiofanzine.com/files/mpc1000-servmanual-480534.pdf

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADT74ZV1KMD8CRYYGXD
+slug: zoom
+name: Zoom
+country: JP
+links:
+  homepage: https://zoomcorp.com/
+refs:
+  midi_sysex_id: "52"
+sources:
+  - https://zoomcorp.com/
+  - https://en.wikipedia.org/wiki/Zoom_Corporation
+  - https://midi.org/sysexidtable

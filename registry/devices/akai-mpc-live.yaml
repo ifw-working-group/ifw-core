@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG628PJ12RFETYX4QE6
+slug: akai-mpc-live
+name: Akai MPC Live
+manufacturer: akai-professional
+series: MPC
+categories:
+  - sampler
+platform: radxa-rock2-som
+processors:
+  - platform: stm32f401
+    role: panel
+  - name: XMOS USB audio controller
+    role: io
+released: 2017
+links:
+  homepage: https://www.akaipro.com/products/collections/mpc/
+sources:
+  - https://niklasnisbeth.gitlab.io/mpc-internals/
+  - https://www.soundonsound.com/news/akai-launch-standalone-mpc-x-mpc-live

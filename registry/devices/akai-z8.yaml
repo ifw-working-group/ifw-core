@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGVD39RQMVP5Z9JGS0N
+slug: akai-z8
+name: Akai Z8
+manufacturer: akai-professional
+form_factor: rack
+categories:
+  - sampler
+released: 2002
+sources:
+  - https://web.archive.org/web/20170618073644/http://www.akaipro.com/product/z8
+  - https://www.zzounds.com/item--AKAZ8
+  - https://www.musicradar.com/news/tech/the-10-most-important-hardware-samplers-in-history-361471

@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: no-scope
+name: No scope
+description: Says what they share in prose only.
+members: [a, b]
+sources: ["https://example.com/"]

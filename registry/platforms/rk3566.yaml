@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQB5NPVY0BGW7M2WFVY
+slug: rk3566
+name: Rockchip RK3566
+kind: soc
+manufacturer: rockchip
+arch: cortex-a55
+sources:
+  - https://github.com/keremimo/sample-base/blob/main/docs/HARDWARE.md

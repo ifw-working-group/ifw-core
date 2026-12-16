@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVPXWY3Z9KY40NH4ZKF
+slug: roland-ef-303
+name: Roland EF-303
+manufacturer: roland
+form_factor: desktop
+categories:
+  - effects
+sources:
+  - https://web.archive.org/web/20250422133132/https://support.roland.com/hc/en-us/articles/201930059-EF-303-Technical-Specifications

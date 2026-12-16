@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFPC7NY00F1Z5PM21Z7
+slug: 16n-faderbank-16nx
+name: 16nx faderbank
+manufacturer: 16n-faderbank-project
+categories:
+  - controller
+platform: rp2040
+links:
+  homepage: https://16n-faderbank.github.io/
+refs:
+  usb:
+    - vid_pid: 1209:fad1
+      mode: app
+    - vid_pid: 2e8a:0003
+      mode: bootloader
+sources:
+  - https://16n-faderbank.github.io/
+  - https://github.com/16n-faderbank/16next_firmware/blob/main/usb_descriptors.c
+  - https://16n-faderbank.github.io/16nx

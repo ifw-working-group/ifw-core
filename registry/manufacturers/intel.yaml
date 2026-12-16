@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9QY4HTKAKG68C69Z9A1
+slug: intel
+name: Intel
+country: US
+links:
+  homepage: https://www.intel.com/
+refs:
+  wikidata: Q248
+sources:
+  - https://www.intel.com/
+  - https://www.wikidata.org/wiki/Q248

@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKAKYSDDA800TREAR68
+slug: critter-and-guitari-organelle-1
+name: Critter & Guitari Organelle (original)
+manufacturer: critter-and-guitari
+processors:
+  - platform: stm32f051
+    role: panel
+released: 2016
+links:
+  homepage: https://www.critterandguitari.com/pages/museum
+sources:
+  - https://forum.critterandguitari.com/t/organelle-software-open-source/1762?page=2
+  - https://www.critterandguitari.com/pages/museum

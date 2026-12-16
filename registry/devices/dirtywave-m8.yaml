@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKGC6PH6DY69WJKXMA7
+slug: dirtywave-m8
+name: Dirtywave M8 Headless
+manufacturer: dirtywave
+form_factor: board
+categories:
+  - groovebox
+platform: teensy-4-1
+links:
+  homepage: https://dirtywave.com/products/m8-tracker
+refs:
+  usb:
+    - vid_pid: 16c0:048a
+      mode: app
+    - vid_pid: 16c0:048b
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://dirtywave.com/products/m8-tracker
+  - https://github.com/laamaa/m8c/blob/main/src/backends/m8_libusb.c
+  - https://github.com/Dirtywave/M8Docs/blob/main/docs/M8HeadlessSetup.md

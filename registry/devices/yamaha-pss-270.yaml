@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZT05BT731H2K09GKJ1
+slug: yamaha-pss-270
+name: Yamaha PortaSound PSS-270
+manufacturer: yamaha
+series: PortaSound
+form_factor: keyboard
+categories:
+  - synth
+released: 1986
+sources:
+  - https://yamahablackboxes.com/collection/pss270/
+  - https://en.wikipedia.org/wiki/Yamaha_PortaSound

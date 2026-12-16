@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATXGSRWE2N02W5FENWQ
+slug: panic-playdate
+name: Panic Playdate
+manufacturer: panic
+form_factor: handheld
+categories:
+  - game-console
+platform: stm32f746
+processors:
+  - platform: esp32
+    role: wireless
+released: 2022
+links:
+  homepage: https://play.date/
+sources:
+  - https://www.ifixit.com/Teardown/Playdate+Teardown/143811
+  - https://en.wikipedia.org/wiki/Playdate_(console)

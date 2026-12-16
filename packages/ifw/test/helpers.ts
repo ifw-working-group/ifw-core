@@ -73,7 +73,7 @@ export interface CliResult {
  * Runs the CLI in a child process. `IFW_OFFLINE` keeps `init` and `fix` from
  * asking a forge for a repository id, and stdin is closed so nothing can
  * prompt or confirm. `env` sets variables a test needs (`IFW_PLUGIN_PATH`,
- * `IFW_VOCABULARY`, `IFW_GITHUB_REPO`); they are cleared otherwise.
+ * `IFW_VOCABULARY`, `IFW_REGISTRY`, `IFW_GITHUB_REPO`); they are cleared otherwise.
  */
 export function cli(args: string[], cwd = PKG, env: Record<string, string> = {}): CliResult {
   const base: NodeJS.ProcessEnv = { ...process.env };
@@ -81,6 +81,7 @@ export function cli(args: string[], cwd = PKG, env: Record<string, string> = {})
   delete base.IFW_GITHUB_REPO;
   delete base.IFW_PLUGIN_PATH;
   delete base.IFW_VOCABULARY;
+  delete base.IFW_REGISTRY;
   const r = spawnSync(process.execPath, [`${PKG}node_modules/tsx/dist/cli.mjs`, `${PKG}src/cli.ts`, ...args], {
     cwd,
     // Ignore the machine's git config, so `init` sees no user.name unless a

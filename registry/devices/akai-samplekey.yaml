@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGSF6T5SETYQPQJEZET
+slug: akai-samplekey
+name: Akai Professional SampleKey
+manufacturer: akai-professional
+form_factor: keyboard
+categories:
+  - sampler
+sources:
+  - https://synthanatomy.com/2026/10/akai-samplekey-the-keyboard-sampler-sibling-of-the-mpc-sample-with-open-firmware.html

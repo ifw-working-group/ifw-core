@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAADXYY68KAC1X472BVZ
+slug: alphatheta
+name: AlphaTheta
+country: JP
+links:
+  homepage: https://alphatheta.com
+refs:
+  midi_sysex_id: 00 40 05
+  wikidata: Q17053233
+sources:
+  - https://alphatheta.com
+  - https://en.wikipedia.org/wiki/AlphaTheta
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q17053233

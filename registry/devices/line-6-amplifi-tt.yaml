@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANZ3MRPNS3TC34F2WZ5
+slug: line-6-amplifi-tt
+name: Line 6 AMPLIFi TT
+status: discontinued
+manufacturer: line-6
+series: AMPLIFi
+form_factor: desktop
+categories:
+  - amp-modeler
+  - effects
+platform: lpc1820
+processors:
+  - platform: adsp-21489
+    role: dsp
+released: 2014
+links:
+  homepage: https://line6.com/
+sources:
+  - https://line6.com/
+  - https://musicradar.com/news/guitars/line-6-unveils-amplifi-tt-bluetooth-guitar-amp-and-streaming-system-611870
+  - https://line6.com/timeline/
+  - https://line6.com/legacy/

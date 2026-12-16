@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNT21SP1SK6HAQDW5K9YCG
+slug: teensy-3-2
+name: Teensy 3.2
+aliases:
+  - teensy32
+  - teensy-3-1
+kind: board
+based_on: mk20dx256
+manufacturer: pjrc
+links:
+  homepage: https://www.pjrc.com/store/teensy32.html
+sources:
+  - https://www.pjrc.com/store/teensy32.html
+notes: The Teensy 3.1 is the same board with an older voltage regulator, and takes the same builds.
+refs:
+  arduino_fqbn: teensy:avr:teensy31
+  platformio:
+    platform: teensy
+    board: teensy31

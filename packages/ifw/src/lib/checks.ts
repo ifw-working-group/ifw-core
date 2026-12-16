@@ -3,10 +3,13 @@
  * fields, against the vocabulary, about versions, and about the repo around a
  * file (paths, tags, the remote) and, with `--online`, the forge's releases.
  *
+ * Hardware references (`hosts`, `works_with` devices, `artifacts[].host`,
+ * `requires_stock` keys, `install.requires_hardware`) are resolved against the
+ * shared hardware lists in `registry/` (hardware.ts).
+ *
  * Not checked, because the data does not exist yet or it needs a forge API:
- * resolving `hosts` and `works_with` against the shared device list, whether
- * an `installed_by` or `works_with` entry exists, a mechanism the host device
- * doesn't offer, forks carrying a copied `id`.
+ * whether an `installed_by` or `works_with` entry exists, a mechanism the host
+ * device doesn't offer, forks carrying a copied `id`.
  */
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,6 +17,7 @@ import parseSpdx from 'spdx-expression-parse';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
 import { listTags } from './git.js';
+import { checkHardwareRef, hardwareSites, hostScopeProblem, redundantHosts, registrySeeded } from './hardware.js';
 import { locateRepo, recogniseForge } from './identity.js';
 import { defaultsChain, defaultsOf, loadEntry, type LoadedEntry, type Repo } from './repo.js';
 import { matchVersionKey, resolveInstall } from './resolve.js';
@@ -118,6 +122,26 @@ function unquotedVersionKeys(doc: InfoDocument, data: FieldMap): Diagnostic[] {
   return numericKeys(doc, '/versions').map((key) =>
     at(doc, 'warning', '/versions', `the key \`${key}\` is a number: quote it, as in "${key}", because YAML reads an unquoted ${key} as a number and may change it`, 'core', { key, fixable: true }),
   );
+}
+
+/** Hardware references in one layer, resolved against the shared hardware lists. */
+function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string, firmwareType?: unknown): Diagnostic[] {
+  if (!registrySeeded()) return [];
+  const out: Diagnostic[] = [];
+  for (const site of hardwareSites(layer, base)) {
+    const scope = site.field === 'hosts' ? hostScopeProblem(site.ref, layer.firmware_type ?? firmwareType) : undefined;
+    if (scope) out.push(at(doc, 'warning', site.pointer, scope, 'core'));
+    const finding = checkHardwareRef(site.ref, site.types);
+    if (!finding) continue;
+    const message = site.key !== undefined ? `key \`${site.key}\`: ${finding.message}` : finding.message;
+    out.push(at(doc, finding.severity, site.pointer, message, 'core', { key: site.key, fixable: finding.replacement !== undefined }));
+  }
+  if (Array.isArray(layer.hosts)) {
+    for (const [i, by] of redundantHosts(layer.hosts, layer.firmware_type ?? firmwareType)) {
+      out.push(at(doc, 'info', `${base}/hosts/${i}`, `\`${String(layer.hosts[i])}\` is already covered by \`${by}\`; list it on its own only to add \`tested\` rows`, 'core'));
+    }
+  }
+  return out;
 }
 
 export interface CheckContext {
@@ -231,6 +255,14 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
     const offForge = 'is off a recognised forge, where no tool can read releases; use `url` with `sha256`, or a `file`';
     for (const { pointer } of patterns) out.push(at(doc, 'warning', pointer, offForge, 'core'));
     for (const pattern of inheritedPatterns) out.push(at(doc, 'warning', '', `${inherited(pattern)} ${offForge}`, 'core'));
+  }
+
+  // ---- hardware, against the shared lists ----
+  out.push(...hardwareChecks(doc, data, '', entry.firmware_type));
+  if (isMap(data.versions)) {
+    for (const [key, layer] of Object.entries(data.versions)) {
+      if (isMap(layer)) out.push(...hardwareChecks(doc, layer, `/versions/${escapeKey(key)}`, entry.firmware_type));
+    }
   }
 
   // ---- install facts, resolved per artifact and part ----
@@ -381,6 +413,7 @@ export function defaultsChecks(doc: InfoDocument, repo: Repo | undefined): Diagn
     const problem = spdxProblem(defaults.license);
     if (problem) out.push(at(doc, 'error', '/defaults/license', problem, 'core'));
   }
+  out.push(...hardwareChecks(doc, defaults, '/defaults'));
   return out;
 }
 

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMZ4M92SVRTBHZS3XXM
+slug: kawai-k1m
+name: Kawai K1m
+manufacturer: kawai
+form_factor: desktop
+categories:
+  - synth
+variant_of: kawai-k1
+sources:
+  - https://en.wikipedia.org/wiki/Kawai_K1
+  - https://www.muzines.co.uk/articles/kawai-k1-k1m/1051

@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMS4YYXK68JHCVEH2T6
+slug: guitarml-funbox
+name: GuitarML Funbox
+manufacturer: guitarml
+form_factor: pedal
+categories:
+  - effects
+platform: daisy-seed
+links:
+  homepage: https://github.com/GuitarML/FunBox
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://github.com/GuitarML/FunBox
+  - https://github.com/GuitarML/FunBox/blob/main/README.md

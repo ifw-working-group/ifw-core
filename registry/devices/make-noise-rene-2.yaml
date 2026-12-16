@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAR86ERJNF3287A3BRJ8
+slug: make-noise-rene-2
+name: Make Noise René 2
+manufacturer: make-noise
+form_factor: eurorack
+categories:
+  - sequencer
+links:
+  homepage: https://www.makenoisemusic.com/modules/rene/
+sources:
+  - https://www.makenoisemusic.com/modules/rene/

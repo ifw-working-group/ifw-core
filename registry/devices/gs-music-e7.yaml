@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMRC20DMCJQ2ADENVXD
+slug: gs-music-e7
+name: GS Music e7
+manufacturer: gs-music
+categories:
+  - synth
+links:
+  homepage: https://www.gsmusic.com/
+sources:
+  - https://www.gsmusic.com/

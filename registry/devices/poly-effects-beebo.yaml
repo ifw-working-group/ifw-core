@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV1HE3PQX6NP3WDD8T6
+slug: poly-effects-beebo
+name: Poly Effects Beebo
+manufacturer: poly-effects
+form_factor: pedal
+categories:
+  - effects
+  - synth
+links:
+  homepage: https://www.polyeffects.com/polyeffects/p/beebo
+sources:
+  - https://www.polyeffects.com/polyeffects/p/beebo

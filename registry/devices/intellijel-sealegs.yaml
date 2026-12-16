@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMWM4MA1AVSHMAR7R2F
+slug: intellijel-sealegs
+name: Intellijel Sealegs
+manufacturer: intellijel
+form_factor: eurorack
+categories:
+  - effects
+links:
+  homepage: https://intellijel.com/shop/eurorack/sealegs/
+sources:
+  - https://intellijel.com/shop/eurorack/sealegs/

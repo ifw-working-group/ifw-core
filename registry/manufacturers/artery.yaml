@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAEC3MET9KFEJCVBDAN7
+slug: artery
+name: Artery Technology
+links:
+  homepage: https://www.arterytek.com/
+sources:
+  - https://www.arterytek.com/

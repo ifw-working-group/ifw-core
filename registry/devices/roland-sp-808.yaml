@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWBGRCGWHSB1W80KGNC
+slug: roland-sp-808
+name: Roland SP-808 Groove Sampler
+status: discontinued
+manufacturer: roland
+categories:
+  - sampler
+processors:
+  - name: Renesas H8S
+    role: main
+  - name: Roland ESP2
+    role: dsp
+released: 1998
+links:
+  homepage: https://www.roland.com/global/products/sp-808/
+sources:
+  - https://www.roland.com/global/products/sp-808/
+  - https://en.wikipedia.org/wiki/Roland_SP-808

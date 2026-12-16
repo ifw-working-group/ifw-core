@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATMAPX55EFBX21694BV
+slug: novation-summit
+name: Novation Summit
+manufacturer: novation
+form_factor: keyboard
+categories:
+  - synth
+released: 2019
+links:
+  homepage: https://novationmusic.com/products/summit
+sources:
+  - https://novationmusic.com/products/summit
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

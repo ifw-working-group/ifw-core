@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG5FBPFDGAPS0PJSXV7
+slug: akai-lpd8
+name: Akai Professional LPD8
+manufacturer: akai-professional
+categories:
+  - controller
+released: 2009
+sources:
+  - https://web.archive.org/web/20170707200403/http://akaipro.com:80/product/lpd8
+  - https://www.matrixsynth.com/2009/10/akai-pro-laptop-controllers-now.html

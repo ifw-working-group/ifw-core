@@ -1,5 +1,5 @@
 /**
- * The spec's JSON Schemas (info and .ifw.yaml), and the Ajv setup
+ * The spec's JSON Schemas (info, .ifw.yaml and the hardware list records), and the Ajv setup
  * shared with extension schemas. The schema files are the source of truth for
  * structure; nothing here knows field names.
  */
@@ -17,12 +17,21 @@ const addFormats = ((addFormatsModule as unknown as { default?: unknown }).defau
 /** Keywords `ifw` reads from a schema; other validators ignore them (README, JSON Schemas). */
 export const IFW_KEYWORDS = ['errorMessage', 'severity', 'vocabulary', 'formerFields'];
 
+/** The schemas of files an author writes, which `ifw check` reads. */
 export type SpecFile = 'info' | 'ifw';
 export const SPEC_FILES: SpecFile[] = ['info', 'ifw'];
 
-const loaded = new Map<SpecFile, JsonSchema>();
+/** The four record types of the shared hardware lists, by id prefix. */
+export type HardwareType = 'mfr' | 'dev' | 'fam' | 'plt';
+export const HARDWARE_TYPES: HardwareType[] = ['mfr', 'dev', 'fam', 'plt'];
 
-export function loadSpecSchema(name: SpecFile): JsonSchema {
+/** Every schema in schemas/: the spec files, the hardware records and their shared `hardware` definitions. */
+export type SchemaName = SpecFile | HardwareType | 'hardware';
+export const SCHEMA_NAMES: SchemaName[] = [...SPEC_FILES, 'hardware', ...HARDWARE_TYPES];
+
+const loaded = new Map<SchemaName, JsonSchema>();
+
+export function loadSpecSchema(name: SchemaName): JsonSchema {
   let schema = loaded.get(name);
   if (!schema) {
     schema = JSON.parse(readFileSync(`${SCHEMAS_DIR}${name}/v1.json`, 'utf8')) as JsonSchema;
@@ -33,7 +42,7 @@ export function loadSpecSchema(name: SpecFile): JsonSchema {
 
 export const loadCoreSchema = (): JsonSchema => loadSpecSchema('info');
 
-export function schemaUrl(name: SpecFile): string {
+export function schemaUrl(name: SchemaName): string {
   return String(loadSpecSchema(name).$id);
 }
 
@@ -95,10 +104,10 @@ export function createAjv(options: { strict?: boolean } = {}): Ajv2020 {
 let spec: Ajv2020 | undefined;
 
 /** The validator for a spec schema, or one of its `$defs` (`info/v1.json#/$defs/resolved`). */
-export function specValidator(name: SpecFile, fragment = ''): ValidateFunction {
+export function specValidator(name: SchemaName, fragment = ''): ValidateFunction {
   if (!spec) {
     spec = createAjv();
-    for (const file of SPEC_FILES) spec.addSchema(loadSpecSchema(file));
+    for (const file of SCHEMA_NAMES) spec.addSchema(loadSpecSchema(file));
   }
   const fn = spec.getSchema(`${schemaUrl(name)}${fragment}`);
   if (!fn) throw new Error(`schema not found: ${name}${fragment}`);

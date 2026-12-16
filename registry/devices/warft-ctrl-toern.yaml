@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZH4V3PYK2T7SYW0TJ6
+slug: warft-ctrl-toern
+name: warft_ctrl TŒRN
+manufacturer: warft-ctrl
+form_factor: desktop
+categories:
+  - sequencer
+  - sampler
+platform: teensy-4-1
+links:
+  homepage: https://toern.live/
+refs:
+  usb:
+    - vid_pid: 16c0:048a
+      mode: app
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://toern.live/
+  - https://github.com/Soundpauli/toern/blob/main/platformio/platformio.ini
+  - https://github.com/Soundpauli/toern/blob/main/tools/firmware/Teensy-Loader.js

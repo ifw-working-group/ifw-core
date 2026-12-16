@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JESQ16RZA89JT1MMV5
+slug: esp32-s2
+name: ESP32-S2
+aliases:
+  - esp32s2
+kind: soc
+manufacturer: espressif
+arch: xtensa-lx7
+sources:
+  - https://github.com/espressif/esp-idf
+refs:
+  idf_target: esp32s2

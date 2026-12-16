@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TR5RM58ZGFERESY0KWGCF3
+slug: atmega2560
+name: ATmega2560
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://www.microchip.com/en-us/product/ATmega2560

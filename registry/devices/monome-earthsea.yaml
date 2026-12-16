@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS0B19ZF6D3KZ1HANYS
+slug: monome-earthsea
+name: monome earthsea
+status: discontinued
+manufacturer: monome
+series: trilogy
+form_factor: eurorack
+categories:
+  - sequencer
+platform: at32uc3b
+released: 2014
+links:
+  homepage: https://monome.org/docs/earthsea/
+refs:
+  usb:
+    - vid_pid: 03eb:2ff6
+      mode: bootloader
+sources:
+  - https://monome.org/docs/earthsea/
+  - https://monome.org/docs/modular/update/
+  - https://www.synthtopia.com/content/2014/12/02/monome-earthsea-grid-enabled-shape-memory-pattern-instrument/
+  - https://monome.org/past.html

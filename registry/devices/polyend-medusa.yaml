@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV4R53NYY699RXQYVP2
+slug: polyend-medusa
+name: Polyend Medusa
+manufacturer: polyend
+form_factor: desktop
+categories:
+  - synth
+released: 2018
+links:
+  homepage: https://polyend.com/legacy/medusa/
+sources:
+  - https://polyend.com/legacy/medusa/

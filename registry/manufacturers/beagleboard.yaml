@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TQVRT2D9GNCRMFK214ZNAF
+slug: beagleboard
+name: BeagleBoard.org Foundation
+aliases:
+  - beagleboard-org
+country: US
+links:
+  homepage: https://www.beagleboard.org/
+refs:
+  wikidata: Q50361551
+sources:
+  - https://www.beagleboard.org/
+  - https://www.wikidata.org/wiki/Q50361551

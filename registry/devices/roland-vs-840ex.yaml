@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWKA3AZWRAMV8JWE35R
+slug: roland-vs-840ex
+name: Roland VS-840EX
+manufacturer: roland
+form_factor: desktop
+categories:
+  - effects
+platform: h8s-2655
+processors:
+  - name: Roland ESP2 DSP (TC170C140)
+    role: dsp
+links:
+  homepage: https://www.roland.com/global/products/vs-840ex/
+sources:
+  - https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS

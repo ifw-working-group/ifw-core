@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: rp2040
+name: Raspberry Pi RP2040
+kind: soc
+sources: ["https://example.com/"]

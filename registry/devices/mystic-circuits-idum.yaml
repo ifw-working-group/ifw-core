@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT0QBJJB10RFN6C7FJM
+slug: mystic-circuits-idum
+name: Mystic Circuits IDUM
+manufacturer: mystic-circuits
+form_factor: eurorack
+categories:
+  - utility
+platform: arduino-nano-every
+released: 2022
+links:
+  homepage: https://www.mysticcircuits.com/product/idum
+sources:
+  - https://www.mysticcircuits.com/product/idum
+  - https://www.synthtopia.com/content/2022/04/20/new-eurorack-module-idum-lowers-the-barrier-to-making-intelligent-dance-music/

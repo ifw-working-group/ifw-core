@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABK35QF10B56G621CQ4
+slug: hermetic-modular
+name: Hermetic Modular
+country: US
+links:
+  homepage: https://hermeticmodular.com/
+sources:
+  - https://hermeticmodular.com/
+  - https://hermeticmodular.com/about/hermetic-modular

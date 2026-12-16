@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ1SQ4ZXRGD55KTNV3K
+slug: trimui-brick
+name: TrimUI Brick
+manufacturer: trimui
+form_factor: handheld
+categories:
+  - game-console
+platform: a133p
+released: 2024
+sources:
+  - https://www.notebookcheck.net/TrimUI-teases-new-vertical-retro-gaming-handheld-following-TrimUI-Smart-Pro-success.888682.0.html
+  - https://www.notebookcheck.net/TrimUI-Brick-New-retro-gaming-refresh-lands-with-a-lower-starting-price.918547.0.html

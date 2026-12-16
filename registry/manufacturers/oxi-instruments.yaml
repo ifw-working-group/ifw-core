@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACG5QCDHDZCPB8ZSHFR
+slug: oxi-instruments
+name: OXI Instruments
+country: ES
+links:
+  homepage: https://oxiinstruments.com/
+refs:
+  midi_sysex_id: 00 21 5B
+sources:
+  - https://oxiinstruments.com/
+  - https://oxiinstruments.com/legal-advice
+  - https://midi.org/sysexidtable

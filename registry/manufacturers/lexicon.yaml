@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABSEV57K1MGVDZ6QDHX
+slug: lexicon
+name: Lexicon
+country: US
+links:
+  homepage: https://lexiconpro.com/
+refs:
+  midi_sysex_id: "06"
+sources:
+  - https://lexiconpro.com/
+  - https://en.wikipedia.org/wiki/Lexicon_(company)
+  - https://midi.org/sysexidtable

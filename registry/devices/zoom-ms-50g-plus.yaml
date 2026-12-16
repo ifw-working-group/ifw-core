@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT22N3Y4HM6FR2TWVWY0X
+slug: zoom-ms-50g-plus
+name: Zoom MS-50G+
+aliases:
+  - zoom-ms-50gplus
+manufacturer: zoom
+series: MultiStomp
+form_factor: pedal
+categories:
+  - effects
+variant_of: zoom-ms-50g
+released: 2023
+sources:
+  - https://github.com/mungewell/zoom-zt2
+  - https://zoomcorp.com/en/gb/multi-effects/multistomp-pedals/ms-50gplus/
+  - https://www.bonedo.de/artikel/zoom-stellt-das-ms-50gplus-multistomp-vor/
+notes: Only partly supported by the ZD2 tools.

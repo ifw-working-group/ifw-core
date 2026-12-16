@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATVWP6S6WBJSPNRTSP1
+slug: paintaudio-midi-captain-mini-6
+name: PaintAudio MIDI Captain Mini 6
+manufacturer: paintaudio
+series: MIDI Captain
+form_factor: pedal
+categories:
+  - controller
+links:
+  homepage: https://paintaudio.com/
+sources:
+  - https://paintaudio.com/

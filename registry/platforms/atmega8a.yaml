@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAF4PDGXK9SQNYSB05H5
+slug: atmega8a
+name: ATmega8A
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://www.microchip.com/en-us/product/ATmega8A

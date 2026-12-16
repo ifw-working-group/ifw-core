@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANQQ4X0MYJCJP283ZN2
+slug: korg-volca-fm-2
+name: Korg volca fm2
+manufacturer: korg
+series: volca
+categories:
+  - synth
+succeeds: korg-volca-fm
+released: 2022
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_fm2/
+sources:
+  - https://www.korg.com/us/products/dj/volca_fm2/
+  - https://www.shimamura.co.jp/update/digital-dj/2022/04/dl-145738/

@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAABDG05F0QHJ5F0BRPK
+slug: alesis
+name: Alesis
+parent: inmusic
+country: US
+links:
+  homepage: https://www.alesis.com/
+refs:
+  midi_sysex_id: 00 00 0E
+  wikidata: Q248294
+sources:
+  - https://www.alesis.com/
+  - https://en.wikipedia.org/wiki/Alesis
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q248294

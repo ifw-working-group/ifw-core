@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K38GMNSXCCSMXMP0XG
+slug: novation-launchpad-x
+name: Novation Launchpad X
+aliases:
+  - launchpad-x
+manufacturer: novation
+series: Launchpad
+form_factor: desktop
+categories:
+  - controller
+released: 2019
+links:
+  homepage: https://novationmusic.com/products/launchpad-x
+sources:
+  - https://novationmusic.com/products/launchpad-x
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

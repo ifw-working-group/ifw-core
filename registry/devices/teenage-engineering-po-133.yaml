@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYRBHGCG8H51GM4NHZ4
+slug: teenage-engineering-po-133
+name: Teenage Engineering PO-133 Street Fighter
+manufacturer: teenage-engineering
+made_with:
+  - capcom
+series: Pocket Operator
+form_factor: handheld
+categories:
+  - sampler
+variant_of: teenage-engineering-po-33
+released: 2020
+links:
+  homepage: https://teenage.engineering/store/po-133-street-fighter
+sources:
+  - https://teenage.engineering/store/po-133-street-fighter
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

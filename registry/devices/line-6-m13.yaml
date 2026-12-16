@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPF7PTYH1J0FPABBXM4
+slug: line-6-m13
+name: Line 6 M13
+status: discontinued
+manufacturer: line-6
+series: M-Series
+form_factor: pedal
+categories:
+  - effects
+released: 2008
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

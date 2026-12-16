@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS4HYKJWK2Z2J49CBF1
+slug: monome-norns-shield
+name: monome norns shield
+manufacturer: monome
+form_factor: board
+platform_options:
+  - raspberry-pi-3-model-b
+  - raspberry-pi-3-model-b-plus
+  - raspberry-pi-4-model-b
+released: 2019
+links:
+  homepage: https://monome.org/docs/norns/
+sources:
+  - https://monome.org/docs/norns/
+  - https://monome.org/past/shield.html

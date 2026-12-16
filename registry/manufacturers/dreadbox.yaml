@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB5ADB67MYC4Z7SRZ80
+slug: dreadbox
+name: Dreadbox
+country: GR
+links:
+  homepage: https://dreadbox-fx.com/
+refs:
+  midi_sysex_id: 00 21 35
+sources:
+  - https://dreadbox-fx.com/
+  - https://midi.org/sysexidtable

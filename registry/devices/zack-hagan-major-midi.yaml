@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZZ1TA3716X5M5ZRT99
+slug: zack-hagan-major-midi
+name: Zack Hagan Major MIDI
+manufacturer: zack-hagan
+form_factor: eurorack
+categories:
+  - synth
+platform: daisy-patch-sm
+links:
+  homepage: https://zackhagan.com/major-midi/
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://zackhagan.com/major-midi/
+  - https://github.com/zhagan/major-midi/blob/main/README.md

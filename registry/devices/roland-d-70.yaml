@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVNP0S9DZV4EKWYN6B4
+slug: roland-d-70
+name: Roland D-70
+manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
+released: 1990
+links:
+  homepage: https://www.roland.com/global/support/by_product/d-70/
+sources:
+  - https://www.roland.com/global/support/by_product/d-70/
+  - https://en.wikipedia.org/wiki/Roland_D-70

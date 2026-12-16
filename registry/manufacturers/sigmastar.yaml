@@ -1,0 +1,6 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RAD3YGFEBT6C9SJDYE
+slug: sigmastar
+name: SigmaStar
+sources:
+  - https://en.wikipedia.org/wiki/MStar_Semiconductor

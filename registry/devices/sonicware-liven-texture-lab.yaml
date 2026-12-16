@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXNHYQGHATAVQC77S2X
+slug: sonicware-liven-texture-lab
+name: Sonicware LIVEN Texture Lab
+manufacturer: sonicware
+series: LIVEN
+categories:
+  - synth
+  - sequencer
+  - effects
+links:
+  homepage: https://sonicware.jp/pages/liven-texturelab
+sources:
+  - https://sonicware.jp/pages/liven-texturelab

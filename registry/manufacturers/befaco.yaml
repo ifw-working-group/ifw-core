@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGGZNX06VV4M8MX79NN
+slug: befaco
+name: Befaco
+country: ES
+links:
+  homepage: https://www.befaco.org/
+sources:
+  - https://www.befaco.org/

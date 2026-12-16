@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAM7HG7X13DZQW589KBD
+slug: elkayem-midi2cv
+name: elkayem MIDI2CV
+manufacturer: elkayem
+categories:
+  - midi-interface
+  - utility
+platform: arduino-nano
+links:
+  homepage: https://github.com/elkayem/midi2cv
+sources:
+  - https://github.com/elkayem/midi2cv

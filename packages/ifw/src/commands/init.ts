@@ -6,6 +6,7 @@ import { stringify } from 'yaml';
 import { collectFlag, fail } from '../lib/args.js';
 import { detectProject, type Detected } from '../lib/detect.js';
 import { ENTRY_FILENAMES, findInfoFile, parseInfo } from '../lib/document.js';
+import { checkHardwareRef, registrySeeded } from '../lib/hardware.js';
 import { pinId } from '../lib/identity.js';
 import { DISCOVERY_TOPIC } from '../lib/paths.js';
 import { bundledSchema, currentSchemaUrl, findPlugin, plugins, type Plugin } from '../lib/plugins.js';
@@ -192,7 +193,14 @@ function checkSlugs(value: string | undefined, required: boolean): string | unde
   const items = slugList(value ?? '');
   if (required && !items.length) return 'At least one is required.';
   const bad = items.find((item) => !HARDWARE_REF.test(item));
-  return bad ? `\`${bad}\` is not a kebab-case slug such as korg-nts-1.` : undefined;
+  if (bad) return `\`${bad}\` is not a kebab-case slug such as korg-nts-1.`;
+  if (!registrySeeded()) return undefined;
+  for (const item of items) {
+    const finding = checkHardwareRef(item);
+    // An alias is fine here: `ifw fix` turns it into the slug later.
+    if (finding?.severity === 'error') return finding.message.replace(/; to add hardware.*$/, '.');
+  }
+  return undefined;
 }
 
 /** Runs the prompts and fills `draft` in place. */

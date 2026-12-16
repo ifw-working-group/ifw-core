@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD4AQ4RR7PVHQCPKZ1E
+slug: sonicware
+name: Sonicware
+country: JP
+links:
+  homepage: https://sonicware.jp/
+refs:
+  midi_sysex_id: 00 48 04
+sources:
+  - https://sonicware.jp/
+  - https://sonicware.jp/pages/companyprofile
+  - https://midi.org/sysexidtable

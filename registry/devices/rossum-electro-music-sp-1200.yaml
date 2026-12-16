@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWN7XSATCJB13KVTSTN
+slug: rossum-electro-music-sp-1200
+name: Rossum Electro-Music SP-1200
+manufacturer: rossum-electro-music
+categories:
+  - drum-machine
+platform: z80
+released: 2021
+links:
+  homepage: https://www.rossum-electro.com/products/sp-1200
+sources:
+  - https://www.rossum-electro.com/pages/documentation
+  - https://en.wikipedia.org/wiki/E-mu_SP-1200

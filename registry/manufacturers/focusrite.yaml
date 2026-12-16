@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGDFP50956H2ZVZV13N
+slug: focusrite
+name: Focusrite
+country: GB
+links:
+  homepage: https://focusrite.com/
+refs:
+  midi_sysex_id: 00 20 29
+  wikidata: Q3915128
+sources:
+  - https://focusrite.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q3915128

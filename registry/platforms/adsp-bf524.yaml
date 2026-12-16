@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARX6MWG6BMR4W8SD1RC
+slug: adsp-bf524
+name: Analog Devices ADSP-BF524
+kind: soc
+manufacturer: analog-devices
+arch: blackfin
+sources:
+  - https://github.com/Tolsi/op1dumps

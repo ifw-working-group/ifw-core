@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHHSQ3MG7WN78B8KC43
+slug: atari-lynx
+name: Atari Lynx
+manufacturer: atari
+form_factor: handheld
+categories:
+  - game-console
+platform: 65sc02
+released: 1989
+links:
+  homepage: https://en.wikipedia.org/wiki/Atari_Lynx
+sources:
+  - https://atarilynxdev.net/doku.php/lynx:start
+  - https://en.wikipedia.org/wiki/Atari_Lynx

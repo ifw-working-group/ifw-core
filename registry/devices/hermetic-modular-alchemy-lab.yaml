@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMVV1ZR003W5ER0FHWA
+slug: hermetic-modular-alchemy-lab
+name: Hermetic Modular Alchemy Lab
+manufacturer: hermetic-modular
+form_factor: eurorack
+platform: stm32h750
+links:
+  homepage: https://hermeticmodular.com/modules/alchemy-lab
+refs:
+  usb:
+    - vid_pid: 0483:5740
+      mode: app
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://hermeticmodular.com/modules/alchemy-lab
+  - https://hermeticmodular.com/program

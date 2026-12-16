@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TPCM3GAXEH2W31HGC90WR8
+slug: nintendo-game-boy-micro
+name: Nintendo Game Boy Micro
+manufacturer: nintendo
+series: Game Boy
+form_factor: handheld
+categories:
+  - game-console
+platform: nintendo-cpu-agb
+variant_of: nintendo-game-boy-advance
+released: 2005
+refs:
+  wikidata: Q865012
+sources:
+  - https://en.wikipedia.org/wiki/Game_Boy_Micro
+  - https://www.wikidata.org/wiki/Q865012

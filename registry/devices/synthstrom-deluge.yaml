@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAY90MQ0AKSJ5B22GNGW
+slug: synthstrom-deluge
+name: Synthstrom Audible Deluge
+manufacturer: synthstrom-audible
+form_factor: desktop
+categories:
+  - groovebox
+platform: rza1l
+released: 2017
+links:
+  homepage: https://synthstrom.com/product/deluge/
+refs:
+  usb:
+    - vid_pid: 16d0:0ce2
+      mode: app
+sources:
+  - https://synthstrom.com/product/deluge/
+  - https://github.com/SynthstromAudible/DelugeFirmware/blob/community/src/deluge/io/midi/r_usb_pmidi_descriptor.c
+  - https://www.synthtopia.com/content/2017/05/19/synthstrom-deluge-review/

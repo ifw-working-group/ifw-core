@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASANA9XM2NNHF710J10
+slug: moog-memorymoog
+name: Moog Music Memorymoog
+manufacturer: moog-music
+form_factor: keyboard
+categories:
+  - synth
+platform: z80
+released: 1982
+refs:
+  wikidata: Q6815765
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/moog/memorymoog.cpp
+  - https://en.wikipedia.org/wiki/Memorymoog
+  - https://www.wikidata.org/wiki/Q6815765

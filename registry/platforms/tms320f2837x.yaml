@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR49Y6NVDM3FHVMAT57
+slug: tms320f2837x
+name: TI TMS320F2837x (C2000)
+kind: soc
+manufacturer: texas-instruments
+sources:
+  - https://github.com/benjamindehli/matriarch-firmware-fixes

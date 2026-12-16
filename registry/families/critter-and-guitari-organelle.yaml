@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TNAB0P6XCDQJ8663GYE6D5
+slug: critter-and-guitari-organelle
+name: Critter & Guitari Organelle (OS 5)
+manufacturer: critter-and-guitari
+scope: firmware
+description: Organelle OS 5.x runs on the Organelle M, S and S2 from one disk image.
+members:
+  - critter-and-guitari-organelle-m
+  - critter-and-guitari-organelle-s
+  - critter-and-guitari-organelle-s2
+sources:
+  - https://docs.critterandguitari.com/Organelle/og_sms2/
+  - https://forum.critterandguitari.com/t/new-organelle-os-v5/11291
+notes: The original Organelle is not supported by OS 5.

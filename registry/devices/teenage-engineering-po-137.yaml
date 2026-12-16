@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYSACQSKHFDRYEVD4DD
+slug: teenage-engineering-po-137
+name: Teenage Engineering PO-137 Rick and Morty
+manufacturer: teenage-engineering
+series: Pocket Operator
+form_factor: handheld
+categories:
+  - synth
+released: 2019
+sources:
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

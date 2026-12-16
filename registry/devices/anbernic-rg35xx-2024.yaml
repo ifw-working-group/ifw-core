@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAH6CATF3M9AYPD22N3F
+slug: anbernic-rg35xx-2024
+name: Anbernic RG35XX 2024
+manufacturer: anbernic
+form_factor: handheld
+categories:
+  - game-console
+platform: allwinner-h700
+variant_of: anbernic-rg35xx
+released: 2024
+links:
+  homepage: https://anbernic.com/products/rg35xx
+sources:
+  - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-2024.dts
+  - https://www.gizmochina.com/2024/03/28/anbernics-rg35xx-handheld-launch/

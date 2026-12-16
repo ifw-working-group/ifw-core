@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAGNNYP94R2B70SV029V
+slug: akai-s1000
+name: Akai Professional S1000
+manufacturer: akai-professional
+form_factor: rack
+categories:
+  - sampler
+released: 1988
+sources:
+  - https://en.wikipedia.org/wiki/Akai_S1000

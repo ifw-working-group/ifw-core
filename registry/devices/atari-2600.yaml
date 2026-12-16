@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAHGPHVVW3K7PXMQNQYG
+slug: atari-2600
+name: Atari 2600
+manufacturer: atari
+form_factor: console
+categories:
+  - game-console
+platform: mos-6507
+released: 1977
+links:
+  homepage: https://en.wikipedia.org/wiki/Atari_2600
+sources:
+  - https://www.ifixit.com/Teardown/Atari+2600+Teardown/3541
+  - https://en.wikipedia.org/wiki/Atari_2600

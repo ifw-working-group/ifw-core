@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASEZWWZK7HYG253Z35S
+slug: mutable-instruments-beads
+name: Mutable Instruments Beads
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - effects
+  - synth
+platform: stm32h743
+succeeds: mutable-instruments-clouds
+released: 2021
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/

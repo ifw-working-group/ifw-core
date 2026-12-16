@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJDBMPHVPZTQEWJZ167
+slug: bela-gem
+name: Bela Gem
+manufacturer: bela
+form_factor: board
+categories:
+  - dev-board
+platform: pocketbeagle-2
+links:
+  homepage: https://bela.io/products/bela-gem-stereo-and-multi/
+sources:
+  - https://bela.io/products/bela-gem-stereo-and-multi/

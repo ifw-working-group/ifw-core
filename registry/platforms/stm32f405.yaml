@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQ8VWK6H5Q62PJ4RF02
+slug: stm32f405
+name: STM32F405
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://github.com/jakplugg/Monsoon

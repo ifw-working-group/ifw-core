@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASXFQWTA9NWJ6ZVTG24
+slug: mutable-instruments-tides-original
+name: Mutable Instruments Tides (original)
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - utility
+platform: stm32f103
+released: 2014
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_original/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_original/

@@ -14,15 +14,16 @@
     "plugins",
     "guide",
     "skills",
-    "data"
+    "data",
+    "registry"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "tsx --test test/*.test.ts",
-    "prepack": "rm -rf schemas && cp -R ../../schemas schemas",
-    "postpack": "rm -rf schemas"
+    "prepack": "rm -rf schemas registry && cp -R ../../schemas schemas && cp -R ../../registry registry",
+    "postpack": "rm -rf schemas registry"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",

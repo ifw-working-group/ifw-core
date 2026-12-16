@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAV93WKP1DZK6AHTJKS
+slug: buchla
+name: Buchla
+links:
+  homepage: https://buchla.com/
+refs:
+  midi_sysex_id: 00 02 37
+  wikidata: Q4676716
+sources:
+  - https://buchla.com/
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q4676716

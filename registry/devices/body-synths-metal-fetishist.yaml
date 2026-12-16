@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJMZVT2JXRCZA8AVG5W
+slug: body-synths-metal-fetishist
+name: Body Synths Metal Fetishist
+manufacturer: body-synths
+form_factor: desktop
+categories:
+  - synth
+  - effects
+links:
+  homepage: https://bodysynths.com/products/metal-fetishist
+sources:
+  - https://bodysynths.com/products/metal-fetishist

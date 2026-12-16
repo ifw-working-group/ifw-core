@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJCXHV6JNCJKRN4ZYSG
+slug: bela-mini
+name: Bela Mini
+status: discontinued
+manufacturer: bela
+form_factor: board
+categories:
+  - dev-board
+platform: pocketbeagle
+released: 2018
+links:
+  homepage: https://bela.io/products/bela-gem-stereo-and-multi/
+sources:
+  - https://bela.io/products/bela-gem-stereo-and-multi/
+  - https://blog.bela.io/introducing-bela-mini/

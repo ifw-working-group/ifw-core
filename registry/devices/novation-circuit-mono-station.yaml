@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATD12XJJKZ5TH0YXACS
+slug: novation-circuit-mono-station
+name: Novation Circuit Mono Station
+manufacturer: novation
+series: Circuit
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+released: 2017
+links:
+  homepage: https://novationmusic.com/products/circuit-mono-station
+sources:
+  - https://novationmusic.com/products/circuit-mono-station
+  - https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems

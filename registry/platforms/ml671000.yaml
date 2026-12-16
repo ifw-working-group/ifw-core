@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQM9YDQX5HD43MWEBJS
+slug: ml671000
+name: OKI ML671000
+kind: soc
+manufacturer: oki
+arch: arm7tdmi
+sources:
+  - http://willem.engen.nl/projects/bc2000-dev/

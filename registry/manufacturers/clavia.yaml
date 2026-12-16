@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAAYP8CQQNQ21T0RC248
+slug: clavia
+name: Clavia
+country: SE
+links:
+  homepage: https://www.nordkeyboards.com/
+refs:
+  midi_sysex_id: "33"
+  wikidata: Q1099064
+sources:
+  - https://www.nordkeyboards.com/
+  - https://en.wikipedia.org/wiki/Clavia
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q1099064

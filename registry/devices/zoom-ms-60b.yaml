@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0AZP8ACR841HCM569C
+slug: zoom-ms-60b
+name: Zoom MS-60B
+manufacturer: zoom
+series: MultiStomp
+form_factor: pedal
+categories:
+  - effects
+released: 2013
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/
+  - https://www.notreble.com/?p=27269

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMMK85285V7XRHQ651T
+slug: flame-instruments-takt
+name: Flame Instruments TAKT
+manufacturer: flame-instruments
+form_factor: eurorack
+categories:
+  - sequencer
+links:
+  homepage: https://www.flame-instruments.de/flame2/instruments_modular.html#takt
+sources:
+  - https://www.flame-instruments.de/flame2/instruments_modular.html#takt

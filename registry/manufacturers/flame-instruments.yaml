@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABCA6J24TE3V0ADR7FE
+slug: flame-instruments
+name: Flame Instruments
+country: DE
+links:
+  homepage: https://www.flame-instruments.de/
+sources:
+  - https://www.flame-instruments.de/
+  - https://www.flame-instruments.de/flame2/contact.html

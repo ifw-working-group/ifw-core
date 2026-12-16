@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAEMBJPP9Y8S7C1E23C0
+slug: stm32f427
+name: STM32F427
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32f427-437.html

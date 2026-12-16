@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQQG6ZXNF0T5S0JA4PK
+slug: msm6283
+name: OKI MSM6283 (Casio custom CPU)
+kind: soc
+manufacturer: oki
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/casio/sk1.cpp

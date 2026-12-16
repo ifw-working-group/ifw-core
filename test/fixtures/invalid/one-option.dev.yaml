@@ -1,0 +1,7 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: one-option
+name: One option
+manufacturer: acme
+platform_options: [rp2040]
+sources: ["https://example.com/"]

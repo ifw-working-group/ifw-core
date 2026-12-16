@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAFYCRZXEPP3PESD2HSG
+slug: ableton-push-1
+name: Ableton Push 1
+manufacturer: ableton
+categories:
+  - controller
+released: 2013
+sources:
+  - https://web.archive.org/web/20150104195551/https://www.ableton.com/en/push/
+  - https://en.wikipedia.org/wiki/Ableton

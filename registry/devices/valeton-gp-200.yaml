@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ6W2SV6XPQN7EPCG2F
+slug: valeton-gp-200
+name: Valeton GP-200
+manufacturer: valeton
+series: GP
+form_factor: pedal
+categories:
+  - effects
+  - drum-machine
+  - looper
+platform: imxrt1062
+links:
+  homepage: https://www.valeton.net/product/gp-200/
+sources:
+  - https://gp200-reversing.hashnode.dev/inside-the-gp-200
+  - https://www.valeton.net/product/gp-200/

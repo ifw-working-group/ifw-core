@@ -41,7 +41,7 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 ## Fields people get wrong
 
 - `kind`: `firmware` runs on the device. `tool` supports a device from somewhere else (a computer, a phone, a web page).
-- `hosts`: what the entry runs on, by shared device slug. Firmware needs it. A tool lists here only boards it runs on as firmware itself. Do not invent a slug. List the device you first wrote for first.
+- `hosts`: what the entry runs on, by its slug in the shared hardware lists: a device, a family (every member) or a platform. A platform covers only itself (the bare module or board), unless it is an open design such as Ornament & Crime, which covers every build of it. Find slugs with `ifw hardware <name>`. Firmware needs it. A tool lists here only boards it runs on as firmware itself. Do not invent a slug: if the hardware is missing, ask for it on the spec repo. A hardware revision (an MK II) is a device of its own. List the device you first wrote for first.
 - `works_with`: devices or entries it works with but doesn't run on: the device an editor is for, a controller a firmware supports, a firmware's companion editor. Each item is `{ device: … }` or `{ entry: ent_… }`.
 - `features` and `tags`: once the `features` vocabulary is published, `features` takes only its terms, and everything else is a tag. Until then, keep both to plain kebab-case descriptions.
 - Versions are strings, in quotes: `"1.3"`, not `1.3`. That includes `versions` keys, `requires_stock` and `tested` versions. `ifw fix` quotes them.

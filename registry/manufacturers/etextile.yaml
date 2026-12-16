@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAADYV8ZKG1EW5Y00M04N
+slug: etextile
+name: eTextile
+kind: project
+country: FR
+sources:
+  - https://github.com/eTextile
+  - https://github.com/eTextile/Synth

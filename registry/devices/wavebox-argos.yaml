@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZJYC53RXPXH3WNWTZA
+slug: wavebox-argos
+name: Wavebox Argos
+manufacturer: wavebox
+form_factor: pedal
+categories:
+  - effects
+sources:
+  - https://forum.cifraclub.com.br/forum/7/132556/
+  - https://www.scribd.com/document/327008445/Manual-Wavebox-Argos-1

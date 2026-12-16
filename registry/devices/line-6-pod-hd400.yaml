@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPQH0H5TZSHETWTB6CK
+slug: line-6-pod-hd400
+name: Line 6 POD HD400
+status: discontinued
+manufacturer: line-6
+series: POD HD
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+released: 2010
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

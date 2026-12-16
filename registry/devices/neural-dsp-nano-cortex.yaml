@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAT23CS7QA1SRSQE64XB
+slug: neural-dsp-nano-cortex
+name: Neural DSP Nano Cortex
+manufacturer: neural-dsp
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+released: 2024
+links:
+  homepage: https://neuraldsp.com/nano-cortex
+sources:
+  - https://neuraldsp.com/nano-cortex
+  - https://neuraldsp.com/nano-cortex-updates/neural-dsp-technologies-introduces-nano-cortex

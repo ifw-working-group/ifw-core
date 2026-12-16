@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZDHZTKFTQ3RDZ5MY25
+slug: waldorf-blofeld
+name: Waldorf Blofeld
+manufacturer: waldorf
+categories:
+  - synth
+released: 2007
+links:
+  homepage: https://waldorfmusic.com/blofeld/
+sources:
+  - https://waldorfmusic.com/blofeld/
+  - https://en.wikipedia.org/wiki/Waldorf_Music

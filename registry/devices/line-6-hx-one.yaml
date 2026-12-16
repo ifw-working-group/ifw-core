@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPAB6NTJY3361SF2840
+slug: line-6-hx-one
+name: Line 6 HX One
+manufacturer: line-6
+series: HX
+form_factor: pedal
+categories:
+  - effects
+released: 2023
+links:
+  homepage: https://line6.com/hx-one/
+sources:
+  - https://line6.com/hx-one/
+  - https://line6.com/timeline/

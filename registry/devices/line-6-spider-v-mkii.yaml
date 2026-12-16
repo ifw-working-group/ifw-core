@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ6HJZGYYHFM8T31TSP
+slug: line-6-spider-v-mkii
+name: Line 6 Spider V MkII
+manufacturer: line-6
+form_factor: amplifier
+categories:
+  - amplifier
+  - amp-modeler
+variant_of: line-6-spider-v
+released: 2019
+links:
+  homepage: https://line6.com/spider-v-mkii/
+sources:
+  - https://line6.com/spider-v-mkii/
+  - https://line6.com/timeline/

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9RFRE5DS6RE44PN1W0K
+slug: hitachi
+name: Hitachi
+country: JP
+notes: Its microcontroller business is now part of Renesas.
+refs:
+  wikidata: Q53238
+sources:
+  - https://en.wikipedia.org/wiki/Hitachi
+  - https://www.wikidata.org/wiki/Q53238

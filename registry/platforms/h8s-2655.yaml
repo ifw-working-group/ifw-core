@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXARN5362RCBSVRJB4ABQ
+slug: h8s-2655
+name: Renesas (Hitachi) H8S/2655
+kind: soc
+manufacturer: renesas
+sources:
+  - https://github.com/yuyoi/vs-840ex-sampler-conversion-Rosetta-OS

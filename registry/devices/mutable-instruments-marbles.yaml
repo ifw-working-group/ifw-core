@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASPZW31EFVK1YS2G6BB
+slug: mutable-instruments-marbles
+name: Mutable Instruments Marbles
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - sampler
+platform: stm32f405
+released: 2018
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/

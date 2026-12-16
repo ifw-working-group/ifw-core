@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMYZT5BCW0JGE6HXHCF
+slug: kawai-k1
+name: Kawai K1
+manufacturer: kawai
+form_factor: keyboard
+categories:
+  - synth
+released: 1988
+sources:
+  - https://en.wikipedia.org/wiki/Kawai_K1

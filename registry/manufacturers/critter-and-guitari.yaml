@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAB0KG4VXVWWNGF6W0AD
+slug: critter-and-guitari
+name: Critter & Guitari
+country: US
+links:
+  homepage: https://www.critterandguitari.com/
+sources:
+  - https://www.critterandguitari.com/
+  - https://www.critterandguitari.com/policies/contact-information

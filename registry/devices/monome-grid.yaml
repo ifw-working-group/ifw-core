@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAS16CRKTMD23MX6DX3D
+slug: monome-grid
+name: monome grid
+manufacturer: monome
+form_factor: desktop
+categories:
+  - controller
+released: 2006
+links:
+  homepage: https://monome.org/docs/grid/
+sources:
+  - https://monome.org/docs/grid/
+  - https://en.wikipedia.org/wiki/Monome

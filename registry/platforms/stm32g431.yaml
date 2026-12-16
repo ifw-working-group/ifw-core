@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TNAAES17H7J0WXP5F68JRS
+slug: stm32g431
+name: STM32G431
+kind: soc
+manufacturer: stmicroelectronics
+arch: cortex-m4
+sources:
+  - https://www.st.com/en/microcontrollers-microprocessors/stm32g431rb.html

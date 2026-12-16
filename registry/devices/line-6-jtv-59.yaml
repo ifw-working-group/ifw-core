@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQC9PFC35GM0TTADQT8
+slug: line-6-jtv-59
+name: Line 6 James Tyler Variax JTV-59
+status: discontinued
+manufacturer: line-6
+series: Variax
+form_factor: guitar
+released: 2010
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

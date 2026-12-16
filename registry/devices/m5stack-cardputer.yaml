@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TM65K7Y3M0YC7KBEXFNSR1
+slug: m5stack-cardputer
+name: M5Stack Cardputer
+aliases:
+  - cardputer
+manufacturer: m5stack
+form_factor: handheld
+categories:
+  - dev-board
+platform: m5stack-stamp-s3
+released: 2023
+links:
+  docs: https://docs.m5stack.com/en/core/Cardputer
+refs:
+  usb:
+    - vid_pid: 303a:1001
+      mode: bootloader
+sources:
+  - https://docs.m5stack.com/en/core/Cardputer
+  - https://github.com/mucho613/cardputer-midi-controller/blob/main/README.md
+notes: The original Cardputer (SKU K132). The v1.1 and Cardputer-Adv use the Stamp-S3A module and are not listed yet.

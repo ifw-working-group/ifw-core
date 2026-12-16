@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQB95PVYX2GKN7CPA13
+slug: line-6-variax-standard
+name: Line 6 Variax Standard
+status: discontinued
+manufacturer: line-6
+series: Variax
+form_factor: guitar
+released: 2015
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

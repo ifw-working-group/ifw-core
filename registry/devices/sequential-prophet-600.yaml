@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWTSB5MWRGKH8XY29SR
+slug: sequential-prophet-600
+name: Sequential Circuits Prophet-600
+manufacturer: sequential-circuits
+form_factor: keyboard
+categories:
+  - synth
+platform: z80
+released: 1982
+sources:
+  - https://github.com/gligli/p600fw
+  - https://www.vintagesynth.com/sequential-circuits/prophet-600

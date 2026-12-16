@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAASKTFGDRY75M534SRRR
+slug: mutable-instruments-elements
+name: Mutable Instruments Elements
+status: discontinued
+manufacturer: mutable-instruments
+form_factor: eurorack
+categories:
+  - synth
+platform: stm32f405
+released: 2015
+links:
+  homepage: https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/
+sources:
+  - https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/

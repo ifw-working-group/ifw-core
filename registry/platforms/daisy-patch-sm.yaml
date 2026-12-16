@@ -1,0 +1,20 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JQNG9D0FE7F3GC9FB2
+slug: daisy-patch-sm
+name: Daisy Patch SM
+aliases:
+  - daisy-patch-submodule
+kind: module
+based_on: stm32h750
+manufacturer: electrosmith
+links:
+  docs: https://docs.daisy.audio/hardware/PatchSM/
+refs:
+  libdaisy_board: daisy_patch_sm
+  platformio:
+    platform: ststm32
+    board: electrosmith_daisy_patch_sm
+sources:
+  - https://docs.daisy.audio/hardware/PatchSM/
+  - https://github.com/electro-smith/libDaisy/tree/master/src
+  - https://github.com/platformio/platform-ststm32/blob/develop/boards/electrosmith_daisy_patch_sm.json

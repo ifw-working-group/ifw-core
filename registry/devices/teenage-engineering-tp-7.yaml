@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYYVS0BG9RA9ZFJPVPK
+slug: teenage-engineering-tp-7
+name: Teenage Engineering TP-7
+manufacturer: teenage-engineering
+series: field
+form_factor: handheld
+released: 2023
+links:
+  homepage: https://teenage.engineering/products/tp-7
+sources:
+  - https://teenage.engineering/products/tp-7
+  - https://en.wikipedia.org/wiki/Teenage_Engineering

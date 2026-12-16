@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAVKGD1XWDE48HW73T54
+slug: roland-d-110
+name: Roland D-110
+manufacturer: roland
+form_factor: rack
+categories:
+  - synth
+platform: i8097
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_d10.cpp

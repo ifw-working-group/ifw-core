@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAABYTZPF1HN1AV0BNDSM
+slug: make-noise
+name: Make Noise
+country: US
+links:
+  homepage: https://www.makenoisemusic.com/
+sources:
+  - https://www.makenoisemusic.com/
+  - https://www.makenoisemusic.com/about/

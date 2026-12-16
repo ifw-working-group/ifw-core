@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT2208E6Z7DRWWM52QNF8
+slug: ornament-and-crime-orn8-diy
+name: O.R.N.8 DIY build (O_C T4.1)
+manufacturer: ornament-and-crime-open-hardware
+form_factor: eurorack
+categories:
+  - utility
+platform: ornament-and-crime-orn8
+links:
+  source: https://github.com/PaulStoffregen/O_C_T41
+sources:
+  - https://github.com/PaulStoffregen/O_C_T41

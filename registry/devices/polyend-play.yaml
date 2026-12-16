@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV5PGGXMH3JG801MV40
+slug: polyend-play
+name: Polyend Play
+manufacturer: polyend
+series: Play
+form_factor: desktop
+categories:
+  - groovebox
+links:
+  homepage: https://polyend.com/play/
+sources:
+  - https://polyend.com/play/
+  - https://polyend.com/play-plus/

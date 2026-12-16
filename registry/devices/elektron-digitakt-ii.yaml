@@ -1,0 +1,25 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKTAHD4101NN1FF29BE
+slug: elektron-digitakt-ii
+name: Elektron Digitakt II
+manufacturer: elektron
+form_factor: desktop
+categories:
+  - sampler
+processors:
+  - name: NXP ColdFire
+    role: main
+  - platform: adsp-21569
+    role: dsp
+succeeds: elektron-digitakt
+released: 2024
+links:
+  homepage: https://www.elektron.se/explore/digitakt-ii
+refs:
+  usb:
+    - vid_pid: 1935:0b2b
+      mode: app
+sources:
+  - https://www.elektron.se/explore/digitakt-ii
+  - https://github.com/dagargo/overwitch/blob/master/res/devices.json
+  - https://en.wikipedia.org/wiki/Elektron_(company)

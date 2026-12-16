@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAATADS2MMTV9FB2QPF43
+slug: noise-engineering-legio
+name: Noise Engineering Legio
+manufacturer: noise-engineering
+form_factor: eurorack
+categories:
+  - effects
+  - synth
+platform: daisy-seed
+links:
+  homepage: https://noiseengineering.us/pages/world-of-legio
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://noiseengineering.us/pages/world-of-legio
+  - https://noiseengineering.us/04dc02c87f74bfe3fcd8bce331dc837078b8184e-18258dce0bb585165323.js

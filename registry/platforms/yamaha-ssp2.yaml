@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAS13DDKEY0GY3N4JVNS
+slug: yamaha-ssp2
+name: Yamaha SSP2 (uPD800500F1)
+kind: soc
+manufacturer: yamaha
+sources:
+  - http://sandsoftwaresound.net/inside-reface-dx-and-cs/

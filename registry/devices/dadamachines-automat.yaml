@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAKCFNDBRA6JQTP29CP5
+slug: dadamachines-automat
+name: dadamachines automat
+manufacturer: dadamachines
+form_factor: desktop
+categories:
+  - controller
+platform: samd21g18a
+links:
+  homepage: https://dadamachines.com/products/automat-controller/
+refs:
+  usb:
+    - vid_pid: 16d0:0cda
+      mode: bootloader
+sources:
+  - https://dadamachines.com/products/automat-controller/
+  - https://github.com/dadamachines/uf2-samdx1/blob/master/boards/dadamachines-automat/board_config.h

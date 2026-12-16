@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJZR4ATKHEMQJPY6CHG
+slug: chase-bliss-lost-and-found
+name: Chase Bliss Lost + Found
+manufacturer: chase-bliss
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://www.chasebliss.com/lost-and-found
+sources:
+  - https://www.chasebliss.com/lost-and-found

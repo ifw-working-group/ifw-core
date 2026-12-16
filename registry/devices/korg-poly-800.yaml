@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANE5YCS8KF18R9AA11T
+slug: korg-poly-800
+name: Korg Poly-800
+manufacturer: korg
+form_factor: keyboard
+categories:
+  - synth
+platform: 80c85
+released: 1983
+refs:
+  wikidata: Q1274997
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/korg/poly800.cpp
+  - https://en.wikipedia.org/wiki/Korg_Poly-800
+  - https://www.wikidata.org/wiki/Q1274997

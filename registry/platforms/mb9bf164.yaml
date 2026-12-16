@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR1SWXD83C0ZBT4GD0V
+slug: mb9bf164
+name: Cypress FM4 MB9BF164L
+kind: soc
+manufacturer: infineon
+arch: cortex-m4
+sources:
+  - https://www.ifixit.com/Teardown/KORG+Volca+Sample+Teardown/77494

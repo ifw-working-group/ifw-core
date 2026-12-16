@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TQVRTVN1CG98MBTK9K47JZ
+slug: norns
+name: norns scripts
+manufacturer: monome
+scope: plugin
+description: norns, norns shield and Fates run the same open-source norns software, so scripts and mods run on all of them; their disk images differ.
+members:
+  - monome-norns
+  - monome-norns-shield
+  - okyeron-fates
+sources:
+  - https://monome.org/docs/norns/shield/
+  - https://github.com/okyeron/fates/blob/master/README.md

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TTX9R0K1H09ABYCMV5GAY1
+slug: radxa
+name: Radxa
+country: CN
+links:
+  homepage: https://radxa.com/
+refs:
+  wikidata: Q17637462
+sources:
+  - https://radxa.com/
+  - https://www.wikidata.org/wiki/Q17637462

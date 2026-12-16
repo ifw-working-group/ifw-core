@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQZ8EYR59VE7S2HB9SR
+slug: 80c85
+name: OKI MSM80C85A (CMOS 8085)
+kind: soc
+manufacturer: oki
+sources:
+  - https://github.com/mamedev/mame/blob/master/src/mame/korg/poly800.cpp

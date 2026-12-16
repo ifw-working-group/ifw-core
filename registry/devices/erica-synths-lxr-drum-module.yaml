@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMBWRZM13JJ6PRXFSWB
+slug: erica-synths-lxr-drum-module
+name: Erica Synths LXR Drum Module
+manufacturer: erica-synths
+form_factor: eurorack
+categories:
+  - drum-machine
+  - synth
+platform: stm32f765
+links:
+  homepage: https://www.ericasynths.lv/lxr-drum-module-2388/
+sources:
+  - https://www.ericasynths.lv/lxr-drum-module-2388/

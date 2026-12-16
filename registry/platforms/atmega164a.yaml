@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAQSYSCBPDAQ5M59HZH5
+slug: atmega164a
+name: Microchip ATmega164A
+kind: soc
+manufacturer: microchip
+arch: avr
+sources:
+  - https://github.com/critterandguitari/201-PocketPiano/blob/main/hw/atmega164/Makefile

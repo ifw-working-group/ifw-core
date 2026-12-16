@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR2RHP94EAD4H921CHC
+slug: adsp-21469
+name: Analog Devices ADSP-21469 SHARC
+kind: soc
+manufacturer: analog-devices
+arch: sharc
+sources:
+  - https://tonymckenzie.com/line6-helix-effects-unit-floor-pedal-inside-and-out-review.htm

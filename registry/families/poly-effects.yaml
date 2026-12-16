@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TPCM3N8KD1ES47NZ6SPZXP
+slug: poly-effects
+name: Poly Effects pedal firmware
+manufacturer: poly-effects
+scope: firmware
+description: Beebo, Hector and the earlier Digit share one firmware.
+members:
+  - poly-effects-beebo
+  - poly-effects-hector
+  - poly-effects-digit
+sources:
+  - https://web.archive.org/web/20210807122327/https://www.polyeffects.com/polyeffects/p/hector
+  - https://www.polyeffects.com/firmware/21012021
+  - https://www.engadget.com/poly-effects-merges-digit-and-beebo-into-one-super-guitar-pedal-namm-044854562.html

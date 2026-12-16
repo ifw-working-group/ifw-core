@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAACC2J0MPNR1NAXYSCN2
+slug: mystic-circuits
+name: Mystic Circuits
+links:
+  homepage: https://www.mysticcircuits.com/
+sources:
+  - https://www.mysticcircuits.com/

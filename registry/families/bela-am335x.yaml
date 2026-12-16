@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TNAB0QH5GXDAZG345A1N8A
+slug: bela-am335x
+name: Bela image (TI AM335x boards)
+manufacturer: bela
+scope: firmware
+description: Bela, Bela Mini and the Salt and Pepper modules run the same Bela image line, built by bela-image-builder.
+members:
+  - bela
+  - bela-mini
+  - bela-salt
+  - bela-pepper
+sources:
+  - https://learn.bela.io/using-bela/bela-techniques/managing-your-sd-card/
+  - https://github.com/BelaPlatform/bela-image-builder/releases/tag/v0.3.8h
+  - https://learn.bela.io/products/modular/salt/
+  - https://learn.bela.io/products/modular/pepper/
+notes: Bela Gem uses its own arm64 image and is not a member.

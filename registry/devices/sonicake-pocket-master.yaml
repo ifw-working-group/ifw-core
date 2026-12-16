@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX7JRV69P6SKC3TENB4
+slug: sonicake-pocket-master
+name: Sonicake Pocket Master
+manufacturer: sonicake
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://www.sonicake.com/products/pocket-master
+sources:
+  - https://www.sonicake.com/products/pocket-master

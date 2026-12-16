@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAD049V0G18XH8H8SW5J
+slug: shantea-controls
+name: Shantea Controls
+country: HR
+links:
+  homepage: https://shanteacontrols.com/
+sources:
+  - https://shanteacontrols.com/

@@ -11,6 +11,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["test"],
+  "include": ["test", "scripts"],
   "exclude": ["packages"]
 }

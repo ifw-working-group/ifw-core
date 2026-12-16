@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGT2VBT0W996GGDD9H6
+slug: gary-hall
+name: Gary Hall
+kind: person
+sources:
+  - https://www.4mscompany.com/dld.php
+  - https://www.sonicstate.com/news/2015/04/15/messe-2015-4ms-dual-looping-delay/

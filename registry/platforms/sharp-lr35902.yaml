@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TTXAR9JX2SA7D0AXJK6P4F
+slug: sharp-lr35902
+name: Sharp LR35902 (Nintendo DMG-CPU, SM83 core)
+kind: soc
+manufacturer: sharp
+sources:
+  - https://en.wikipedia.org/wiki/Game_Boy

@@ -1,0 +1,22 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TM65JWBWE03C5XGSN56N78
+slug: teensy-4-1
+name: Teensy 4.1
+aliases:
+  - teensy41
+kind: board
+based_on: imxrt1062
+manufacturer: pjrc
+links:
+  homepage: https://www.pjrc.com/store/teensy41.html
+refs:
+  arduino_fqbn: teensy:avr:teensy41
+  platformio:
+    platform: teensy
+    board: teensy41
+  zephyr_board: teensy41
+  wikidata: Q139735732
+sources:
+  - https://docs.piolabs.com/hardware/boards/teensy/teensy41
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/pjrc/teensy4/board.yml
+  - https://www.wikidata.org/wiki/Q139735732

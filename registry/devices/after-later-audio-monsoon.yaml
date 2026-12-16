@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAG151ZF1228BCZW9J78
+slug: after-later-audio-monsoon
+name: After Later Audio Monsoon
+manufacturer: after-later-audio
+form_factor: eurorack
+categories:
+  - effects
+platform: stm32f405
+links:
+  homepage: https://afterlateraudio.com/products/monsoon
+sources:
+  - https://github.com/jakplugg/Monsoon

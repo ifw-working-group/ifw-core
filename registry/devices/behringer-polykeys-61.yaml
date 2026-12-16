@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAJ6YYENMVP3D6VF3VCA
+slug: behringer-polykeys-61
+name: Behringer Polykeys 61
+manufacturer: behringer
+form_factor: keyboard
+categories:
+  - controller
+sources:
+  - https://synthanatomy.com/2026/11/behringer-polykeys-61-an-open-source-midi-keyboard-controller-with-polyphonic-aftertouch.html
+  - https://www.synthtopia.com/content/2026/11/02/behringer-teases-200-polykeys-61-midi-controller-with-polyphonic-aftertouch/

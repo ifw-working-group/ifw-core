@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPP2HQ1AYGHC1WNRP47
+slug: line-6-pod-hd300
+name: Line 6 POD HD300
+status: discontinued
+manufacturer: line-6
+series: POD HD
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+released: 2010
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAE7DRTRWHAN03QC05KP
+slug: wgd-modular
+name: wgd modular
+kind: person
+country: DE
+links:
+  homepage: https://wgdmodular.de/
+sources:
+  - https://wgdmodular.de/
+  - https://wgdmodular.de/page/impressum/

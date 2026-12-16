@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPDQQK31WM7FWKG27JY
+slug: line-6-m5
+name: Line 6 M5
+status: discontinued
+manufacturer: line-6
+form_factor: pedal
+categories:
+  - effects
+released: 2011
+links:
+  homepage: https://line6.com/legacy/
+sources:
+  - https://line6.com/legacy/
+  - https://line6.com/timeline/

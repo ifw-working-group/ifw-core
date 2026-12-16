@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAYD1R5WPFW2R25MMDJ3
+slug: synthux-spotykach
+name: Synthux Academy Spotykach
+manufacturer: synthux-academy
+categories:
+  - sampler
+  - looper
+  - utility
+platform: daisy-seed
+links:
+  homepage: https://synthux.academy/store/spotykach
+refs:
+  usb:
+    - vid_pid: 0483:df11
+      mode: bootloader
+sources:
+  - https://synthux.academy/store/spotykach
+  - https://www.synthux.academy/firmware

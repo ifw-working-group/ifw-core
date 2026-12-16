@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB00GA0E213E3CWRR6TW
+slug: zlosynth-achordion
+name: Zlosynth Achordion
+manufacturer: zlosynth
+form_factor: eurorack
+categories:
+  - synth
+platform: daisy-patch-sm
+released: 2022
+links:
+  homepage: https://zlosynth.com/achordion
+sources:
+  - https://zlosynth.com/achordion
+  - https://modulargrid.net/u/vendors/view/1022

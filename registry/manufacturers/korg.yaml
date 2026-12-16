@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TM65HQZ5ZK875ES7HKRYH2
+slug: korg
+name: Korg
+country: JP
+links:
+  homepage: https://www.korg.com/
+refs:
+  midi_sysex_id: "42"
+  usb_vids:
+    - "0944"
+  wikidata: Q386773
+sources:
+  - https://midi.org/sysexidtable
+  - https://www.wikidata.org/wiki/Q386773

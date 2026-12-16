@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAMXER6ZDVZ5MN7495VW
+slug: irijule-theoryboard-thy333
+name: Irijule TheoryBoard THY333
+manufacturer: irijule
+categories:
+  - controller
+platform: stm32f407
+links:
+  homepage: https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy
+sources:
+  - https://www.kickstarter.com/projects/irijule/theoryboard-thy333-music-theory-made-easy

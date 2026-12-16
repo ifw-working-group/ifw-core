@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXGZ0JFQ6QWFYJ1BN3Q
+slug: sonicware-liven-bass-and-beats
+name: Sonicware LIVEN BASS&BEATS
+manufacturer: sonicware
+series: LIVEN
+categories:
+  - groovebox
+links:
+  homepage: https://sonicware.jp/pages/liven-bassandbeats
+sources:
+  - https://sonicware.jp/pages/liven-bassandbeats

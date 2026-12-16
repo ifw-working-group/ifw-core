@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAB0DV5A9N1HMESKA7MS0
+slug: zoom-g3n
+name: Zoom G3n
+manufacturer: zoom
+form_factor: pedal
+categories:
+  - effects
+released: 2016
+links:
+  homepage: https://zoomcorp.com/en/us/
+sources:
+  - https://zoomcorp.com/en/us/
+  - https://www.musicradar.com/news/guitars/zoom-unveils-affordable-g3n-and-g3xn-guitar-multi-effects-pedals-643413

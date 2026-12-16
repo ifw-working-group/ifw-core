@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TNAAC4K8TA622TJHRJFCC8
+slug: meris
+name: Meris
+country: US
+links:
+  homepage: https://meris.us/
+refs:
+  midi_sysex_id: 00 02 10
+sources:
+  - https://meris.us/
+  - https://meris.us/pages/about
+  - https://midi.org/sysexidtable

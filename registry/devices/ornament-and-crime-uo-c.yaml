@@ -1,0 +1,23 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNT21ZKS5C79ZKMFC79YF9
+slug: ornament-and-crime-uo-c
+name: uO_C (micro Ornament & Crime)
+aliases:
+  - uo-c
+  - micro-o-c
+manufacturer: ornament-and-crime-open-hardware
+form_factor: eurorack
+categories:
+  - utility
+platform_options:
+  - ornament-and-crime
+  - ornament-and-crime-t4
+links:
+  source: https://github.com/jakplugg/uO_c
+refs:
+  usb:
+    - vid_pid: 16c0:0478
+      mode: bootloader
+sources:
+  - https://github.com/jakplugg/uO_c
+notes: The 8HP DIY layout by jakplugg, built with a Teensy 3.2 or a Teensy 4.0.

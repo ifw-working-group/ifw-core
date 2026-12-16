@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAZ04P899PJJ7VPW72X1
+slug: trash80-ym2149-synth
+name: trash80 YM2149 Synth
+manufacturer: trash80
+categories:
+  - synth
+platform: teensy-3-2
+sources:
+  - https://github.com/trash80/Ym2149Synth/blob/master/platformio.ini

@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRTS39GC45T7Z0WJG26Z
+slug: weact-black-pill-f411
+name: WeAct Black Pill (STM32F411)
+aliases:
+  - black-pill-f411
+  - blackpill-f411
+kind: board
+based_on: stm32f411
+manufacturer: weact-studio
+refs:
+  zephyr_board: blackpill_f411ce
+  platformio:
+    platform: ststm32
+    board: blackpill_f411ce
+sources:
+  - https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/weact/blackpill_f411ce/board.yml
+  - https://github.com/platformio/platform-ststm32/blob/develop/boards/blackpill_f411ce.json

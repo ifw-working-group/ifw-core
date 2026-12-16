@@ -1,0 +1,21 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX3ZJAJS4AWEM71H84N
+slug: shot-modules-wt-vco
+name: SHOT MODULES WT VCO
+manufacturer: shot-modules
+form_factor: other
+categories:
+  - synth
+platform: rp2350
+processors:
+  - platform: pic16f18426
+    role: coprocessor
+links:
+  homepage: https://github.com/sazuma0219-sudo/wt-vco
+refs:
+  usb:
+    - vid_pid: 2e8a:000f
+      mode: bootloader
+sources:
+  - https://github.com/sazuma0219-sudo/wt-vco
+  - https://github.com/sazuma0219-sudo/wt-vco/blob/main/firmware/README.md

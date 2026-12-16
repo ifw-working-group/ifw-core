@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAY0P0EJJZVYK5KVCF25
+slug: suzuki-omnichord-om-27
+name: Suzuki Omnichord OM-27
+manufacturer: suzuki
+series: Omnichord
+categories:
+  - synth
+released: 1981
+links:
+  homepage: https://www.suzuki-music.co.jp/special/omnichord_om-108/en/
+sources:
+  - https://www.suzuki-music.co.jp/special/omnichord_om-108/en/

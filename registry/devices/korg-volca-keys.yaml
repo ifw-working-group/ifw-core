@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAANR37MNTKZ255YZSQVN
+slug: korg-volca-keys
+name: Korg volca keys
+manufacturer: korg
+series: volca
+categories:
+  - synth
+  - effects
+released: 2013
+links:
+  homepage: https://www.korg.com/us/products/dj/volca_keys/
+sources:
+  - https://www.korg.com/us/products/dj/volca_keys/
+  - https://en.wikipedia.org/wiki/Korg_Volca

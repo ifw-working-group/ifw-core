@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/fam/v1.json
+id: fam_01M9TNAB0SWCKN3WS380TNXBWB
+slug: zoom-zdl-effects
+name: Zoom ZDL effect pedals
+manufacturer: zoom
+scope: plugin
+description: These pedals load the same ZDL effect files; ZD2 pedals cannot use them.
+members:
+  - zoom-g1on
+  - zoom-g1xon
+  - zoom-b1on
+  - zoom-b1xon
+  - zoom-ms-50g
+  - zoom-ms-60b
+  - zoom-ms-70cdr
+sources:
+  - https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor

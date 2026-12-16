@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAXCKF6QFJDEVE6NPJRP
+slug: sonicware-elz-1-core
+name: Sonicware ELZ_1 core
+manufacturer: sonicware
+form_factor: desktop
+categories:
+  - synth
+links:
+  homepage: https://sonicware.jp/pages/elz_1-core
+sources:
+  - https://sonicware.jp/pages/elz_1-core

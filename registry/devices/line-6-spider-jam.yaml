@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAQ33KX2CKRDB9HZW036
+slug: line-6-spider-jam
+name: Line 6 Spider Jam
+manufacturer: line-6
+form_factor: amplifier
+categories:
+  - looper
+released: 2008
+links:
+  homepage: https://line6.com/
+sources:
+  - https://line6.com/
+  - https://line6.com/timeline/

@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAWA70AR61QHE9CQDPAS
+slug: roland-sp-404-mkii
+name: Roland SP-404MKII
+manufacturer: roland
+form_factor: desktop
+categories:
+  - sampler
+  - sequencer
+  - effects
+succeeds: roland-sp-404
+released: 2021
+links:
+  homepage: https://www.roland.com/global/products/sp-404mk2/
+sources:
+  - https://www.roland.com/global/products/sp-404mk2/
+  - https://en.wikipedia.org/wiki/Roland_SP-404

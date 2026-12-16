@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/plt/v1.json
+id: plt_01M9TQVRT81BYC9HEHP06ZSATS
+slug: bcm2837b0
+name: Broadcom BCM2837B0
+kind: soc
+manufacturer: broadcom
+arch: cortex-a53
+sources:
+  - https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/

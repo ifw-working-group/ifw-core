@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAV3EA8697H4H9EBTG83
+slug: polyend-endless
+name: Polyend Endless
+manufacturer: polyend
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://polyend.com/endless/
+sources:
+  - https://polyend.com/endless/

@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01M9TRFTGPGP34KY4PVNZ95MBD
+slug: sonic-charge
+name: Sonic Charge
+country: SE
+sources:
+  - https://soniccharge.com/
+  - https://soniccharge.com/privacy

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAX64R476REW68KMAHPG
+slug: sonicake-matribox-ii-pro
+name: Sonicake Matribox II Pro
+manufacturer: sonicake
+form_factor: pedal
+categories:
+  - effects
+links:
+  homepage: https://www.sonicake.com/products/matribox-ii-pro
+sources:
+  - https://www.sonicake.com/products/matribox-ii-pro

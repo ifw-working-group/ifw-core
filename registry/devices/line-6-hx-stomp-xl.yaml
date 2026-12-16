@@ -1,0 +1,24 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01M9TNAAPC9YD8PX22JAPY2H9J
+slug: line-6-hx-stomp-xl
+name: Line 6 HX Stomp XL
+manufacturer: line-6
+series: HX
+form_factor: pedal
+categories:
+  - effects
+platform: adsp-21469
+released: 2021
+links:
+  homepage: https://line6.com/hx-stomp-xl/
+refs:
+  usb:
+    - vid_pid: 0e41:4253
+      mode: app
+    - vid_pid: 1fc9:000c
+      mode: bootloader
+sources:
+  - https://line6.com/hx-stomp-xl/
+  - https://github.com/torvalds/linux/blob/master/sound/usb/format.c
+  - https://nocaseguy.github.io/hx-stomp-nam-lite/web/ramrun.js
+  - https://line6.com/timeline/
