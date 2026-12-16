@@ -1,0 +1,22 @@
+{
+  "site": "examplesite",
+  "url": "https://example.org/fw/example-oscillator",
+  "fields": {
+    "name": "Example Oscillator",
+    "kind": "firmware",
+    "summary": "Adds a wavetable oscillator to the device.",
+    "authors": [{ "name": "Example Author" }],
+    "license": "MIT",
+    "hosts": [{ "device": "korg-nts-1", "tested": [{ "version": "1.2.0", "result": "works" }] }],
+    "firmware_type": "app",
+    "homepage": "https://example.org/example-oscillator",
+    "project_status": "maintained",
+    "deprecated": false,
+    "status": "active",
+    "rating": 4,
+    "x-examplesite": { "maturity": "beta" }
+  },
+  "references": {
+    "description": "One of the liveliest oscillators for the NTS-1: easy to install and a favourite of our editors."
+  }
+}

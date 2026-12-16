@@ -159,7 +159,7 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 - **`ifw hardware [name]`**: searches the hardware lists, so authors can find the slug to write in `hosts`. `--json` prints the lists with every reference normalised to an id, for consumers.
 - **GitHub Action** for authors' repos: checks on every push. It only reads the repo and never commits to it. *Planned.*
 
-Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo.
+Site-specific checks, ingestion flows and previews are `ifw` plugins, or live in each site's own repo. A plugin can also offer a seed: the site's existing listing of a project, which `ifw init --for <site>` starts from, keeping only core facts and marking each one for the author to check ([packages/ifw](packages/ifw/README.md#seeds-starting-from-a-sites-listing)).
 
 ### Author and AI-assistant support
 

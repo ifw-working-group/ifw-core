@@ -5,7 +5,7 @@ import { paint } from '../lib/report.js';
 import { createAjv, schemaVersion, type JsonSchema } from '../lib/schema.js';
 
 const list = defineCommand({
-  meta: { name: 'list', description: 'List site plugins: the bundled ones and those in IFW_PLUGIN_PATH, with their extension schemas and publish methods.' },
+  meta: { name: 'list', description: 'List site plugins: the bundled ones and those in IFW_PLUGIN_PATH, with their extension schemas, publish methods and seeds.' },
   args: { json: { type: 'boolean', description: 'Print the manifests as JSON.' } },
   run({ args }) {
     const all = plugins();
@@ -20,7 +20,7 @@ const list = defineCommand({
         ? `${plugin.namespace} ${url ? `(public, ${schemaVersion(url)})` : '(unsupported: no public schema)'}`
         : 'no extension';
       console.log(
-        `${paint('bold', plugin.name.padEnd(width))}  ${extension}  ${paint('dim', `publish: ${plugin.publish?.type ?? 'none'}`)}`,
+        `${paint('bold', plugin.name.padEnd(width))}  ${extension}  ${paint('dim', `publish: ${plugin.publish?.type ?? 'none'}  seed: ${plugin.seed?.type ?? 'none'}`)}`,
       );
       if (plugin.description) console.log(`${' '.repeat(width)}  ${paint('dim', plugin.description)}`);
     }

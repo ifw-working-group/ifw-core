@@ -1,7 +1,9 @@
 /**
  * Site plugins. A plugin is what one site adds on top of the neutral tool: an
  * offline copy of the public schema of its `x-<site>` block, how to ask it for
- * a listing, and optionally a module of checks a schema cannot express.
+ * a listing, where to read its existing listing of a project as a starting
+ * point for `ifw init` (a seed, see seed.ts), and optionally a module of checks
+ * a schema cannot express.
  *
  * There is no registry of namespaces (spec §3.1). A block says for itself
  * whether it is public, by carrying a `schema` URL; plugins only give `ifw` an
@@ -24,6 +26,36 @@ export interface PublishConfig {
   [key: string]: unknown;
 }
 
+/**
+ * Where a site serves its listing of a project as a seed for `ifw init --for`.
+ * `http`: GET `url`, whose `{id}`, `{forge}`, `{repo_id}` and `{dir}` are
+ * filled in (SEED_VARIABLES). `mock`: read `file`, relative to the plugin
+ * folder, for every project; nothing is fetched.
+ */
+export interface SeedConfig {
+  type: string;
+  url?: string;
+  file?: string;
+  [key: string]: unknown;
+}
+
+/** The variables a seed URL may use: the entry id, and the parts the fallback id is computed from (spec §4.4). */
+export const SEED_VARIABLES = ['id', 'forge', 'repo_id', 'dir'] as const;
+
+const SEED_TYPES = ['http', 'mock'];
+
+function seedProblems(seed: unknown): string[] {
+  if (!seed || typeof seed !== 'object' || Array.isArray(seed)) return ['`seed` must be an object'];
+  const { type, url, file } = seed as SeedConfig;
+  if (typeof type !== 'string') return ['`seed.type` is required when `seed` is set'];
+  if (!SEED_TYPES.includes(type)) return [`\`seed.type\` must be one of: ${SEED_TYPES.join(', ')}`];
+  if (type === 'mock') return typeof file === 'string' && file ? [] : ['a `mock` seed needs `file`'];
+  if (typeof url !== 'string' || !/^https?:\/\/[^/{}]+/.test(url)) return ['an `http` seed needs an http(s) `url`'];
+  const unknown = [...url.matchAll(/\{([^}]*)\}/g)].map((match) => match[1]!).filter((name) => !(SEED_VARIABLES as readonly string[]).includes(name));
+  if (unknown.length) return [`\`seed.url\` may only use ${SEED_VARIABLES.map((name) => `{${name}}`).join(', ')}, not ${unknown.map((name) => `{${name}}`).join(', ')}`];
+  return [];
+}
+
 export interface PluginManifest {
   name: string;
   title?: string;
@@ -38,6 +70,8 @@ export interface PluginManifest {
   /** A module, relative to the plugin folder, whose default export is a `PluginCheck`. */
   checks?: string;
   publish?: PublishConfig;
+  /** Where the site serves its existing listing, for `ifw init --for`. */
+  seed?: SeedConfig;
 }
 
 export interface PluginCheckContext {
@@ -71,6 +105,7 @@ export function checkManifest(value: unknown, origin: string): PluginManifest {
   if (manifest.publish !== undefined && typeof manifest.publish?.type !== 'string') {
     problems.push('`publish.type` is required when `publish` is set');
   }
+  if (manifest.seed !== undefined) problems.push(...seedProblems(manifest.seed));
   if (problems.length) throw new Error(`${origin} is not a valid plugin manifest: ${problems.join('; ')}`);
   return manifest as PluginManifest;
 }

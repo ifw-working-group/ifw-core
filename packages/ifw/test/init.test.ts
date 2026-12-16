@@ -221,10 +221,12 @@ describe('ifw init --for', () => {
 
   test('the stub is all comments, so the file parses the same as without it', () =>
     withTempDir(async (dir) => {
-      cli(['init', '--yes', '--for', 'examplesite', 'with'], dir);
-      cli(['init', '--yes', 'without'], dir);
-      const strip = (data: Record<string, unknown>) => ({ ...data, id: undefined, name: undefined });
-      assert.deepEqual(strip(parse(await read(dir, 'with/info.yaml'))), strip(parse(await read(dir, 'without/info.yaml'))));
+      cli(['init', '--yes', '--for', 'examplesite'], dir);
+      const text = await read(dir);
+      const stub = text.indexOf('# Example Site (illustrative site)');
+      assert.ok(stub > 0);
+      assert.deepEqual(parse(text), parse(text.slice(0, stub)));
+      assert.equal(parse(text)['x-examplesite'], undefined);
     }));
 
   test('the flag may be repeated or comma-separated, and a repeat adds one stub', () =>
