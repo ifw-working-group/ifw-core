@@ -1,0 +1,36 @@
+name: Vocabulary term
+description: Propose a new term for the governed `features` vocabulary, or a change to one.
+title: "Term: "
+labels: [vocabulary]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A term has to meet the rules in [vocabulary/README.md](https://github.com/ifw-working-group/ifw-core/blob/main/vocabulary/README.md#what-makes-a-term): it is true or false of an entry and anyone would agree which, it names a capability rather than the whole product, it isn't already a field, it isn't a judgment or genre, and projects use it. Anything else belongs in `tags`.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: Lowercase kebab-case.
+      placeholder: granular
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One sentence. It should let anyone decide whether an entry has the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence of use
+      description: Projects that would list it. Links to their repos, `info.yaml` files or `tags`, from more than one source if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Overlap
+      description: Existing terms, tags or fields it is close to, and why it is different. `ifw vocabulary` lists the terms.

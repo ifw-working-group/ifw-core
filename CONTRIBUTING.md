@@ -1,0 +1,71 @@
+# Contributing
+
+Thanks for helping. This repo holds a spec, the data it refers to, and a CLI, and each changes in its own way. Find the kind of change you have below.
+
+Questions and early ideas go in [Discussions](https://github.com/ifw-working-group/ifw-core/discussions). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems are reported privately: see [SECURITY.md](SECURITY.md).
+
+## Set up
+
+You need Node 22 (see [.node-version](.node-version)) and pnpm 10, which `corepack enable` provides.
+
+```sh
+git clone https://github.com/ifw-working-group/ifw-core.git
+cd ifw-core
+corepack enable
+pnpm install
+pnpm test          # schemas, hardware lists and vocabulary
+pnpm typecheck
+pnpm test:ifw      # the CLI's own tests
+```
+
+`pnpm ifw <args>` runs the CLI from source.
+
+## Adding or fixing hardware
+
+The [hardware lists](registry/) (manufacturers, devices, families and platforms) grow all the time, and they are the easiest place to start. If you only want to ask for a record, [open a hardware request](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
+
+To add one yourself:
+
+1. Check it isn't there already: `pnpm ifw hardware <name>` searches slugs, aliases and names.
+2. Mint its id: `pnpm registry:new <mfr|dev|fam|plt> <slug> "<Name>"`. Never write an id by hand.
+3. Fill in the fields. The [schemas](schemas/) and [spec §5](info-yaml-v1.md#5-hardware-lists) say what each one means; existing records of the same type are good models.
+4. List the pages that back the facts in `sources`: the maker's own pages where they exist, otherwise neutral references (datasheets, official repositories, standards registries, Wikidata, Wikipedia). Never a catalog or site that consumes these lists.
+5. Run `pnpm test`.
+
+Ids are permanent. To rename a record, move the old slug into `aliases`. A duplicate gets `replaced_by`, and a mistake gets `status: withdrawn`; neither is deleted. The full rules are in [GOVERNANCE.md](GOVERNANCE.md#hardware-lists).
+
+If you make the hardware, a pull request about your own products is the strongest source there is. Say so in the pull request.
+
+## Proposing a `features` term
+
+New terms start as an issue, not a pull request: [propose a term](https://github.com/ifw-working-group/ifw-core/issues/new?template=vocabulary-term.yml). A term has to pass the rules in [vocabulary/README.md](vocabulary/README.md#what-makes-a-term), and the proposal needs evidence that projects use it. Once it is agreed, the pull request changes [vocabulary/features.json](vocabulary/features.json), regenerates [TERMS.md](vocabulary/TERMS.md) with `pnpm vocabulary:md`, and adds a line to the [changelog](vocabulary/CHANGELOG.md).
+
+## Changing the spec or schemas
+
+Open an issue first ([propose a spec change](https://github.com/ifw-working-group/ifw-core/issues/new?template=spec-change.yml)) so the Working Group can discuss it before anyone writes it. Typos and broken links don't need one.
+
+A pull request that changes the spec keeps these in step:
+
+- [info-yaml-v1.md](info-yaml-v1.md), the spec;
+- the [JSON Schemas](schemas/), with a fixture in [test/fixtures/](test/fixtures/) for each new rule, under `valid/`, `warning/` or `invalid/`;
+- [docs/validation.md](docs/validation.md), if an error or warning changes;
+- `ifw` and its tests, if the CLI checks or fixes the rule;
+- the [author guide](packages/ifw/guide/author-guide.md), if authors need to know.
+
+## Changing `ifw`
+
+Bug reports and fixes are welcome without discussion. For a new command or option, open an issue first. The CLI's layout and how checking works are in [packages/ifw/README.md](packages/ifw/README.md). Add a test for each behaviour you change, and run `pnpm typecheck` and `pnpm test` in `packages/ifw`. Each pull request that touches the CLI gets a preview build; the bot comments with the `npx` command.
+
+## Writing
+
+The spec, the docs and `ifw`'s messages follow the same rules the spec sets for authors: facts, plainly said. Short sentences, concrete examples, no marketing words. British spelling (`licence`, `behaviour`) in prose; field names stay as they are.
+
+## Pull requests
+
+- Keep one change per pull request, and say what it changes and why.
+- `pnpm test` and `pnpm typecheck` must pass; CI runs them on every pull request.
+- Link the issue it closes, if there is one.
+
+## Licence of contributions
+
+By contributing, you agree that your contribution is licensed under the licence of the part of the repo it changes: MIT for code, CC BY 4.0 for the spec and documentation, CC0 1.0 for schemas and data. The [README](README.md#licence) has the details.
