@@ -20,6 +20,19 @@
       "pattern": "^[^*]*\\*[^*]*$",
       "errorMessage": "must contain exactly one `*`, which stands for the version (e.g. `turing-machine-v*`)"
     },
+    "releases": {
+      "description": "Hand-written versions, newest first: the release list when the forge has none (or there is no forge). Versions only: files stay on artifacts, details in `versions`. The forge wins for any version it has (spec §4.3).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": { "$ref": "#/$defs/version" },
+          "date": { "description": "The release date, YYYY-MM-DD.", "type": "string", "format": "date" }
+        },
+        "required": ["version"],
+        "additionalProperties": false
+      }
+    },
     "versions": {
       "description": "Per-version overrides. Keys: an exact version or a range.",
       "type": "object",
@@ -75,7 +88,7 @@
     "targets": "renamed `hosts`: what the entry runs on. Devices it works with but doesn't run on go in `works_with`",
     "runs_on": "now `hosts`, for tools as well as firmware",
     "distributions": "merged into `artifacts`: each way to get the firmware is one artifact with a `method`",
-    "version": "the current version is the newest release; set `recommended_version` when it isn't",
+    "version": "the current version is the newest release; set `recommended_version` when it isn't. With no forge releases, list versions in `releases`",
     "projects": "a monorepo lists its entries in `entries` in a root `.ifw.yaml`, not in `info.yaml`",
     "concerns": "concerns are consumer data: each site keeps its own, and `info.yaml` doesn't hold them",
     "updated_at": "dates are read from the repository, not written by hand"
@@ -248,6 +261,10 @@
         "release_tags": {
           "not": {},
           "errorMessage": "can't vary by version: set `release_tags` once for the entry"
+        },
+        "releases": {
+          "not": {},
+          "errorMessage": "can't vary by version: set `releases` once for the entry"
         },
         "versions": { "not": {}, "errorMessage": "can't vary by version: set `versions` once for the entry" }
       },

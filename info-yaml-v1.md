@@ -19,6 +19,7 @@ An `info.yaml` describes one firmware or tool project, in the project's own repo
 - **Host:** a device, family or platform an entry runs on (`hosts`). They are records in the shared hardware lists (§5), published by the schema repo and named by slug, alias or id; `ifw check` resolves `hosts`, `works_with` devices, `artifacts[].host`, `requires_stock` keys and `install.requires_hardware` against them. A hardware revision (a variant) is a device of its own.
 - **Locator:** the field that says where an artifact's bytes are: `file`, `release_asset`, `url` or `parts`. With method `purchase` or `installer`, a `url` is a page to buy or install from, not the bytes, and it takes no `sha256`.
 - **Derived fact:** a fact that comes from git or the forge, not from the author. Not core: consumers read it there, and nothing in the repo records it (§2.4).
+- **Release list:** an entry's releases, newest first: the forge's releases or the repo's tags, and, where those have none, the versions the author lists in `releases` (§4.3).
 - **Repo:** the repo (or monorepo folder) hosting the `info.yaml`, the derived `repo`. Not to be confused with `source`, where the code lives when it isn't there.
 - **Overlay:** applying one set of values over another: `.ifw.yaml` defaults, then the entry, then a `versions` override (§2.5).
 - **Resolved entry:** an entry after every overlay, as consumers see it.
@@ -168,9 +169,10 @@ artifacts:
   - name: Prebuilt                    # OPTIONAL. A label.
     method: download                  # OPTIONAL. download (default) | installer | purchase | patch-your-own
     release_asset: "example-*.bin"    # Locator, one of: file | release_asset | url | parts (below).
-                                      # release_asset: the newest release's asset matching the pattern (under a
-                                      # `versions` key, that release's). Its hash is derived (§2.4).
-                                      # Patterns: §2.6. More than one match in a release is an error for this artifact.
+                                      # release_asset: the asset matching the pattern in the release being resolved
+                                      # (§2.5: `recommended_version` by default). Its hash is derived (§2.4).
+                                      # Patterns: §2.6. More than one match in a release is an error for this artifact,
+                                      # and so is a hand-written version, which has no forge release (§4.3).
     format: bin                       # OPTIONAL. uf2 | bin | hex | syx | dfu | zip | elf | other
     host: korg-nts-1-mk2              # OPTIONAL. Only for this device or variant, or a list of them: [a, b]. Omitted: every host.
     requires_stock: ">=1.2"           # OPTIONAL. Stock OS needed: one range, or per host { korg-nts-1-mk2: ">=1.2" }.
@@ -212,15 +214,21 @@ links:                                # OPTIONAL. Everything else, by name: a UR
   editor: https://janedoe.github.io/editor/
 
 # ---- lifecycle ----
-recommended_version: "1.3.0"          # OPTIONAL. Default: the newest release (§4.3).
+recommended_version: "1.3.0"          # OPTIONAL. Default: the newest release that isn't a pre-release (§4.3).
 release_tags: "turing-machine-v*"     # OPTIONAL. Monorepos: the tags that are this entry's releases; `*` is the version (§2.6).
                                       # Default: every tag if the repo has one entry, none otherwise (§4.3).
+releases:                             # OPTIONAL. Hand-written versions, newest first, for an entry the forge has no
+                                      # releases or tags for (a monorepo folder, or no forge). Versions only: files
+                                      # stay on artifacts, and per-version details in `versions`. The forge wins
+                                      # for any version it has; older ones are history, newer ones pending (§4.3).
+  - version: "1.0.0"                  # REQUIRED. Here: a version from before the forge's releases.
+    date: "2023-05-01"                # OPTIONAL. YYYY-MM-DD.
 deprecated: false                     # OPTIONAL. The author declares end of life.
 superseded_by: ent_01J…               # OPTIONAL, only with deprecated: true (otherwise a warning, and it is ignored). An `ent_` id: another entry; otherwise a version of this one.
 
 # OPTIONAL. Per-version overrides of any field above except `schema`, `id`, `name`, `kind`,
-# and the fields that choose versions: `recommended_version` and `release_tags`.
-# The release list itself is derived (§2.4). Keys: an exact version or a range (§2.6: "<1.2",
+# and the fields that choose versions: `recommended_version`, `release_tags` and `releases`.
+# The release list itself is derived, or hand-written in `releases` (§2.4). Keys: an exact version or a range (§2.6: "<1.2",
 # ">=1.0 <2.0"); the exact key wins, and overlapping ranges are an error. Applied after
 # `.ifw.yaml` defaults, with the same overlay rule (§2.5): lists replace, never append.
 # To change one version's install facts, replace its `artifacts`.
@@ -229,6 +237,9 @@ versions:
     deprecated: true                  # the usual case: an old line is end of life
     superseded_by: "1.3.0"
     version_status: "Maintenance mode"   # OPTIONAL. Author attestation only, like project_status, for these versions (alpha, beta…).
+    artifacts:                        # 1.0.0 is only in `releases`, so it has no release asset (§4.3)
+      - url: https://example.com/example-1.0.0.bin
+        sha256: e3b0c442…
   "1.3.0":
     media: [{ type: video, url: "https://www.youtube.com/watch?v=…" }]
     artifacts:                        # replaces the list above, for 1.3.0
@@ -255,13 +266,17 @@ Each consumer decides whether `tags` and `features` flow through to what it show
 
 ### 2.4 Derived facts (not core)
 
-Some facts come from the repo and its forge rather than from the author: `repo` (the repo hosting this `info.yaml`; not the same as the authored `source`, which says where the code lives when that is elsewhere), the release list with tags and dates, release asset and repo file `sha256`, fork parent, last commit and last release dates, `archived` (the repo's archived flag), and `updated_at` / `revision` (RFC §5.6). They are facts, but they are not core: nobody writes them.
+Some facts come from the repo and its forge rather than from the author: `repo` (the repo hosting this `info.yaml`; not the same as the authored `source`, which says where the code lives when that is elsewhere), the release list with tags and dates (where the forge has one, below), release asset and repo file `sha256`, fork parent, last commit and last release dates, `archived` (the repo's archived flag), and `updated_at` / `revision` (RFC §5.6). They are facts, but they are not core: nobody writes them.
 
-**If it lives in git or on a recognised forge (§4.4), it doesn't belong in core.** Derived facts are not copied into `info.yaml` or into any file beside it, and no tool commits them. Consumers read them from git and the forge, so they can't fall out of step with their source. Each consumer decides which it uses and how it stores them. Where an authored field depends on one (`release_asset`, `versions` keys, `recommended_version`, `based_on`, availability), every consumer derives it by the same rules (§4.3), so the file means the same thing on every site.
+**If it lives in git or on a recognised forge (§4.4), it doesn't belong in core.** Derived facts are not copied into `info.yaml` or into any file beside it, and no tool commits them. Consumers read them from git and the forge, so they can't fall out of step with their source.
+
+**The release list is the one exception, for versions git and the forge don't hold.** It comes from the forge where the forge has releases or tags for the entry. Where it doesn't (a monorepo folder with no releases or tags of its own, or a project with no forge), the author may write it, as versions and optional dates in `releases`. Where both have a version, the forge wins (§4.3). A hand-written list holds only what git and the forge can't say; it is never a copy of theirs.
+
+Each consumer decides which it uses and how it stores them. Where an authored field depends on one (`release_asset`, `versions` keys, `recommended_version`, `based_on`, availability), every consumer derives it by the same rules (§4.3), so the file means the same thing on every site.
 
 | Fact | Derived from |
 |---|---|
-| release list: version, tag, date | the forge's releases, or git tags when there are none (§2.6). `versions` keys and `recommended_version` match against it. |
+| release list: version, tag, date | the forge's releases, or git tags when there are none (§2.6), combined with the author's `releases` (§4.3). `versions` keys and `recommended_version` match against it. |
 | `sha256` of release assets | the asset's bytes, downloaded from the forge and hashed by the consumer. The first hash seen for a release is kept (below). |
 | `sha256` of repo `file` artifacts | the file in git |
 | `repo` | where the consumer found the `info.yaml` |
@@ -274,7 +289,7 @@ Some facts come from the repo and its forge rather than from the author: `repo` 
 
 **Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering (README, Consumer behaviour). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
 
-**No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1: no release list, so artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
+**No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1. The release list is whatever the author writes in `releases`, and artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
 
 **Availability, derived from `source_status` and whether there is anything to install**, per host where artifacts name one. Something to install is any of:
 
@@ -297,7 +312,7 @@ An entry's values can come from several places. Consumers combine them in this o
 
 1. `.ifw.yaml` defaults: the repo root's, then each deeper one down to the entry's directory (§4.2);
 2. the entry's `info.yaml`;
-3. the `versions` key matching the version being resolved (§2.2). Unless a consumer asks for a specific version, that is `recommended_version`, which defaults to the newest release; with no releases, this step is skipped;
+3. the `versions` key matching the version being resolved (§2.2). Unless a consumer asks for a specific version, that is `recommended_version`, which defaults to the newest release that isn't a pre-release (§4.3); with no releases, this step is skipped;
 4. for each artifact, its `install`, then each part's: entry < artifact < part.
 
 Steps 1 to 3 use one **overlay rule**: a top-level key replaces the inherited value whole, lists and maps included, and `key: null` removes an inherited value. The exceptions are `install` and `built_with`, which overlay one level deeper, per key: an entry that sets `built_with.dependencies` keeps the inherited `built_with.languages`, and `install.writes` keeps the inherited `install.mechanism`.
@@ -310,7 +325,9 @@ Step 4 applies the same per-key rule one level down. So a version-level `install
 
 ### 2.6 Releases, versions and patterns
 
-**Release.** A forge release object (GitHub, GitLab or Forgejo/Gitea Releases): its tag, publish date and uploaded assets. Draft releases never count. A repo with no forge releases at all uses its tags instead, each dated by the tagged commit's date, with no assets.
+**Release.** A forge release object (GitHub, GitLab or Forgejo/Gitea Releases): its tag, publish date and uploaded assets. Draft releases never count. A repo with no forge releases at all uses its tags instead, each dated by the tagged commit's date, with no assets. An entry with neither may list hand-written versions in `releases` (§4.3): a version and an optional date, with no tag and no assets.
+
+**Pre-release.** A release flagged as one on the forge (the `prerelease` flag of GitHub and Forgejo/Gitea releases; GitLab has none), or any release whose version has a `-prerelease` part (below), such as `2.0.0-beta.1`. Pre-releases are in the release list, and `versions` keys and `recommended_version` match them, but the default `recommended_version` passes over them (§4.3). `releases` has no pre-release flag: write the version with a `-prerelease` part.
 
 **A release's version** is the part of its tag that `release_tags`' `*` matches, or, without `release_tags`, the whole tag with one leading `v` or `V` removed.
 
@@ -414,8 +431,12 @@ A `.ifw.yaml` in a subdirectory may hold `defaults` (not `entries`) for the entr
 
 This spec defines no format for derived facts (§2.4): each consumer decides which it computes and how it stores them. These rules are shared, because authored fields depend on them:
 
-- **The release list** is the forge's releases, or the repo's tags when it has none (§2.6), newest first. The newest release is the default `recommended_version`.
-- **A `release_asset`** resolves against one release's assets (§2.6): the newest release's, or, under a `versions` key, that version's. Its `sha256` is the asset's, kept as first seen (§2.4).
+- **The release list** starts from the derived releases: the forge's releases, or the repo's tags when it has none (§2.6), those the entry claims (below), newest first. Then the author's `releases`:
+  - With no derived releases, `releases` is the release list, in the order written.
+  - With both, the forge wins for every version it has: its date, tag and assets. A hand-written version it doesn't have is **history** when it is older than the oldest derived release (by version when both parse, otherwise by date when both have one), and follows the derived releases in the list. Any other is **pending**: not released yet, and not in the release list until the forge has it. `ifw check` reports it. So a site's CI can create a forge release from the newest pending version, and the two lists never disagree.
+  - `versions` keys and `recommended_version` match against the release list and the pending versions.
+- **The default `recommended_version`** is the newest release that isn't a pre-release (§2.6), or the newest release when every one is.
+- **A `release_asset`** resolves against the assets of the release being resolved (§2.5): `recommended_version` by default, or a version a consumer asks for. Its `sha256` is the asset's, kept as first seen (§2.4). A hand-written version has no forge release, so a `release_asset` in force for one is an error for that artifact for that version; give it `file`, or `url` with `sha256`, in a `versions` key.
 - **Dependency pins** are read only where a manifest or submodule states them (`.gitmodules`, `platformio.ini`, `Cargo.lock`, `package.json`…): at each release's tag, and at the default branch for an entry without releases. A dependency with an authored `version` keeps it, and licenses are never derived in v1.
 - **`based_on`** defaults to the forge's fork parent. An author writes it only to name a parent the forge doesn't show, or to correct it, and the authored value wins.
 
@@ -423,6 +444,7 @@ This spec defines no format for derived facts (§2.4): each consumer decides whi
 
 - `repo` is the entry's folder URL on the default branch.
 - **Releases are claimed by `release_tags`** (§2.2). In a repo with more than one entry, an entry gets only the releases whose tag matches its pattern, and `release_asset` matches only their assets. With one entry, every release is its own.
+- **An entry the forge has no releases for** (several entries and no `release_tags`, or a pattern no tag matches yet) lists its versions in `releases`, such as a Workshop Computer card. Once releases matching its `release_tags` exist, the forge wins for those versions.
 - **Defaults are authored, so they are never derived.** `.ifw.yaml` has no derived facts of its own.
 
 ### 4.4 Identity

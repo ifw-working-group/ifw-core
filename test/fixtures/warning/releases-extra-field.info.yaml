@@ -1,0 +1,10 @@
+# A release holds only versions: files stay on artifacts, and pre-releases come from the version.
+schema: https://instrument-firmware.example/info/v1.json
+name: X
+kind: firmware
+summary: A thing.
+authors: [{ name: A }]
+license: MIT
+hosts: [korg-nts-1]
+releases:
+  - { version: "1.0", prerelease: true }

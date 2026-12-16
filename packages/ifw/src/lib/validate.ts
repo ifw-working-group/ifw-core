@@ -60,7 +60,7 @@ export interface ValidationResult {
   /** Entries only: the `versions` key applied, if any. */
   versionKey?: string;
   /** Entries only: where the known releases came from. */
-  releasesFrom?: 'forge' | 'tags';
+  releasesFrom?: 'forge' | 'tags' | 'authored';
   /** Entries only: the entry as consumers see it. */
   resolved?: FieldMap;
   /** Found in a walk but not checked: an `info.yaml` with no `schema` is not an entry (spec §4.1). */

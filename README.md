@@ -88,23 +88,24 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `download` artifact with a `url` and no `sha256`
 - a missing `file:` or `built_with.environment` path
 - a `release_asset` that matches more than one asset in a release (that artifact, for that release)
+- a `release_asset` in force for a hand-written version: one in `releases` that the forge doesn't have, so there is no release to match (that artifact, for that version)
 
 **Versions and releases**
 - a `release_tags` without exactly one `*`
 - two entries in one repo whose `release_tags` claim the same tag
 - two `versions` range keys that overlap
-- a `versions` key overriding `recommended_version` or `release_tags`
+- a `versions` key overriding `recommended_version`, `release_tags` or `releases`
 
 **Files and defaults**
 - both `info.yaml` and `info.yml` (or `.ifw.yaml` and `.ifw.yml`) in one directory
-- `.ifw.yaml` defaults setting `schema`, `id`, `name`, `versions` or `release_tags`
+- `.ifw.yaml` defaults setting `schema`, `id`, `name`, `versions`, `release_tags` or `releases`
 - `entries` in a `.ifw.yaml` below the repo root
 
 ### Warnings
 
 **Fields and values**
 - an unknown core key
-- an unquoted numeric version (`recommended_version`, a `versions` key, `hosts[].tested.version`, `requires_stock`)
+- an unquoted numeric version (`recommended_version`, a `versions` key, `releases[].version`, `hosts[].tested.version`, `requires_stock`)
 - `firmware_type` on a tool, or `tool_role` on firmware
 - `superseded_by` without `deprecated: true`
 - evaluative words in `summary` or `tags`
@@ -115,10 +116,12 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `full-replacement` or `framework` whose `hosts` names a family that shares only plugins or ROMs (spec §5)
 
 **Versions and releases**
-- a `recommended_version` that is not a known release
+- a `recommended_version` that is not a known release, or is pending (below). Known releases are the release list, hand-written versions included (spec §4.3)
 - a `versions` key that matches no known version
+- a pending version in `releases`: one the forge doesn't have that is newer than its oldest release, so it is not released yet
+- dates, or versions that parse, going backwards in `releases`, which lists the newest first
 - a version that doesn't parse (spec §2.6), which no range can match
-- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases)
+- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets none of them, only its own `releases`)
 
 **Artifacts and install facts**
 - a `release_asset` off a recognised forge, or on one the validator can't read releases from (use `url` + `sha256`)
