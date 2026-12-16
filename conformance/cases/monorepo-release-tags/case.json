@@ -1,0 +1,5 @@
+{
+  "description": "In a repo with two entries, `release_tags` claims this entry's tags; its `*` is the version.",
+  "entry": "cards/turing",
+  "entries": 2
+}

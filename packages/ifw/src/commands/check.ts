@@ -1,7 +1,10 @@
 import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { defineCommand } from 'citty';
 import { stringify } from 'yaml';
 import { fail, schemasFromFlags } from '../lib/args.js';
+import { dottedPath } from '../lib/diagnostics.js';
+import { prune } from '../lib/prune.js';
 import { paint, REPORT_FORMATS, report, type ReportFormat } from '../lib/report.js';
 import { entryFields } from '../lib/schema.js';
 import { checkPaths } from '../lib/validate.js';
@@ -17,7 +20,10 @@ export default defineCommand({
       required: false,
       description: 'Files or directories. A directory means every entry under it. Default: the current directory.',
     },
-    resolved: { type: 'boolean', description: 'Also print each entry as consumers see it, after defaults and `versions` are applied.' },
+    resolved: {
+      type: 'boolean',
+      description: 'Also print each entry as consumers see it, after defaults and `versions` are applied, and what consumers drop from it or why they reject it.',
+    },
     at: { type: 'string', valueHint: 'version', description: 'Resolve entries for this version instead of `recommended_version` or the newest release.' },
     schema: {
       type: 'string',
@@ -60,6 +66,21 @@ export default defineCommand({
         const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
         const sorted = Object.fromEntries(Object.entries(result.resolved).sort(([a], [b]) => rank(a) - rank(b)));
         console.log(`\n${paint('bold', `${result.file}, resolved${version}:`)}\n${stringify(sorted, { lineWidth: 0 }).trimEnd()}`);
+        // What consumers keep of it (README, Consumer behaviour on errors), by the library's `prune`.
+        const dir = dirname(resolve(result.file));
+        const pruned = prune(result.resolved, { files: (path) => existsSync(resolve(dir, path)) });
+        const where = (pointer: string) => paint('bold', dottedPath(pointer) || 'the entry');
+        if (pruned.rejected.length) {
+          console.log(`\n${paint('red', 'Consumers reject this file:')}`);
+          for (const problem of pruned.rejected) console.log(`  ${where(problem.pointer)}: ${problem.reason}`);
+        }
+        if (pruned.dropped.length) {
+          console.log(`\n${paint('yellow', pruned.rejected.length ? 'Before rejecting it, consumers drop:' : 'Consumers drop:')}`);
+          for (const item of pruned.dropped) {
+            const inner = item.at ? ` (${dottedPath(item.at)})` : '';
+            console.log(`  ${where(item.pointer)}${inner}: ${item.reason}`);
+          }
+        }
       }
     }
 

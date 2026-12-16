@@ -176,6 +176,27 @@ describe('ifw check --resolved and --at', () => {
       assert.equal(file.releasesFrom, 'tags');
     }));
 
+  test('--resolved says nothing more about an entry consumers keep whole', () =>
+    inRepo(files, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.doesNotMatch(r.stdout, /Consumers/);
+    }));
+
+  test('--resolved lists what consumers drop, and why they reject a file', () =>
+    inRepo({ 'info.yaml': entry({ hosts: ['korg-nts-1', 'not-a-real-device'], media: [{ type: 'image', file: 'missing.png' }] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers drop:\n.*hosts\[1\].*: `not-a-real-device` is not in the shared hardware lists/);
+      assert.match(r.stdout, /media\[0\].*\(media\[0\]\.file\): no file at `missing\.png`/);
+      assert.doesNotMatch(r.stdout, /reject/);
+    }));
+
+  test('--resolved says when consumers reject the file', () =>
+    inRepo({ 'info.yaml': entry({ hosts: ['not-a-real-device'] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers reject this file:\n.*the entry.*: firmware needs `hosts`/);
+      assert.match(r.stdout, /Before rejecting it, consumers drop:\n.*hosts\[0\]/);
+    }));
+
   test('--resolved with --format json adds nothing to the JSON (resolved is already in it)', () =>
     inRepo(files, {}, async (dir) => {
       const r = cli(['check', '--resolved', '--format', 'json'], dir);

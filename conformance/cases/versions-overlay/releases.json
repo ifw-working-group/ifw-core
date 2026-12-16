@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "v2.2.0",
+    "date": "2025-03-01",
+    "draft": true,
+    "assets": [
+      "example-2.2.0.syx"
+    ]
+  },
+  {
+    "tag": "v2.1.0",
+    "date": "2025-02-01",
+    "assets": [
+      {
+        "name": "example-2.1.0.syx"
+      },
+      {
+        "name": "example-2.1.0.bin"
+      }
+    ]
+  },
+  {
+    "tag": "v1.0.0",
+    "date": "2024-01-01",
+    "assets": [
+      "example-1.0.0.bin"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: Example Firmware
+kind: firmware
+summary: Replaces the NTS-1 stock OS with a four-voice wavetable engine.
+authors:
+  - name: Jane Doe
+license: proprietary
+hosts: [korg-nts-1]
+source_status: closed
+artifacts:
+  - method: purchase
+    url: not a url

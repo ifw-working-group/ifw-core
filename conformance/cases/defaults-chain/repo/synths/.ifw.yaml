@@ -1,0 +1,5 @@
+schema: https://instrument-firmware.example/ifw/v1.json
+defaults:
+  name: Not Allowed
+  hosts: [korg-nts-1-mk2]
+  homepage: null

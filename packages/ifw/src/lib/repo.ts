@@ -11,6 +11,7 @@ import {
   findDefaultsFile,
   findInfoFile,
   loadInfo,
+  defaultsBlock,
   type InfoDocument,
 } from './document.js';
 import { createForgeClient, type ForgeClient, type ForgeRelease } from './forge.js';
@@ -18,15 +19,10 @@ import { listTags, remoteUrl, repoRoot, submodulePaths } from './git.js';
 import { parseForge, recogniseForge, type Forge, type ForgeKind } from './identity.js';
 import { isMap, resolveEntry, type FieldMap, type Resolution } from './resolve.js';
 import { isSpecUrl } from './schema.js';
-import { globToRegExp, sortReleasesNewestFirst, versionFromTag } from './versions.js';
+import { claimReleases, type Release } from './releases.js';
+import { globToRegExp } from './versions.js';
 
-export interface Release {
-  version: string;
-  tag: string;
-  date?: string;
-  /** Names of the assets uploaded to it: forge releases only. */
-  assets?: string[];
-}
+export type { Release } from './releases.js';
 
 export interface Entry {
   /** Absolute path of the entry's `info.yaml`. */
@@ -197,7 +193,7 @@ export function defaultsChain(repo: Repo, dir: string): string[] {
 
 /** The `defaults` block of a `.ifw.yaml`, when it parses. */
 export function defaultsOf(doc: InfoDocument): FieldMap {
-  return isMap(doc.data) && isMap(doc.data.defaults) ? doc.data.defaults : {};
+  return defaultsBlock(doc);
 }
 
 export interface KnownReleases {
@@ -246,23 +242,10 @@ export function forgeReleases(repo: Repo, options: ReleaseOptions): Promise<{ re
  */
 export function knownReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): KnownReleases | undefined {
   const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
-  const claims = Boolean(releaseTags) || repo.entries.length <= 1;
-  if (fromForge?.length) {
-    const byVersion = new Map<string, Release>();
-    for (const { tag, date, assets } of claims ? fromForge : []) {
-      const version = versionFromTag(tag, releaseTags);
-      if (version !== undefined && !byVersion.has(version)) byVersion.set(version, { version, tag, date, assets: assets.map((asset) => asset.name) });
-    }
-    return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'forge' };
-  }
+  const claim = { releaseTags, entries: repo.entries.length };
+  if (fromForge?.length) return { releases: claimReleases(fromForge, claim), from: 'forge' };
   if (!repo.isGit) return undefined;
-  if (!claims) return { releases: [], from: 'tags' };
-  const byVersion = new Map<string, Release>();
-  for (const { tag, date } of listTags(repo.root)) {
-    const version = versionFromTag(tag, releaseTags);
-    if (version !== undefined && !byVersion.has(version)) byVersion.set(version, { version, tag, date });
-  }
-  return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'tags' };
+  return { releases: claimReleases(listTags(repo.root), claim), from: 'tags' };
 }
 
 export interface LoadedEntry {

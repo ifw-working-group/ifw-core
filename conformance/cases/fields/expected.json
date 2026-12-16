@@ -1,0 +1,59 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/built_with/dependencies",
+      "reason": "`Not-A-Licence` is not a valid SPDX expression (for example `MIT`, `GPL-3.0-only` or `MIT OR Apache-2.0`), `proprietary` or `unspecified`",
+      "at": "/built_with/dependencies/0/license"
+    },
+    {
+      "pointer": "/built_with/languages",
+      "reason": "must be one of: c, cpp, rust, lua, python, javascript, typescript, faust, max, pd, supercollider, assembly, other",
+      "at": "/built_with/languages/1"
+    },
+    {
+      "pointer": "/features",
+      "reason": "`sparkly` is not in the `features` vocabulary",
+      "at": "/features/1"
+    },
+    {
+      "pointer": "/homepage",
+      "reason": "must be a valid URL"
+    },
+    {
+      "pointer": "/install/writes",
+      "reason": "must be one of: app-region, bootloader, full-flash, external-storage-only, user-data, calibration, unknown",
+      "at": "/install/writes/0"
+    },
+    {
+      "pointer": "/runtime",
+      "reason": "must be one of: browser, desktop, mobile, cli, on-device, daw-plugin",
+      "at": "/runtime/1"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "install": {
+      "mechanism": [
+        "usb-dfu"
+      ]
+    },
+    "built_with": {
+      "build": "make"
+    }
+  },
+  "warnings": []
+}

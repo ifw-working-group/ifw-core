@@ -1,0 +1,15 @@
+{
+  "rejected": [
+    {
+      "pointer": "/license",
+      "reason": "`GPL v3` is not a valid SPDX expression (for example `MIT`, `GPL-3.0-only` or `MIT OR Apache-2.0`), `proprietary` or `unspecified`"
+    },
+    {
+      "pointer": "/summary",
+      "reason": "must be 280 characters or fewer (it is 281)"
+    }
+  ],
+  "dropped": [],
+  "releases": [],
+  "warnings": []
+}

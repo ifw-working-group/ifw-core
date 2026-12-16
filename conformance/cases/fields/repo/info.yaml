@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/info/v1.json
+name: Example Firmware
+kind: firmware
+summary: Replaces the NTS-1 stock OS with a four-voice wavetable engine.
+authors:
+  - name: Jane Doe
+license: GPL-3.0-only
+hosts: [korg-nts-1]
+runtime: [on-device, toaster]
+features: [wavetable, sparkly]
+homepage: not a url
+install:
+  mechanism: [usb-dfu]
+  writes: [everything]
+built_with:
+  languages: [cpp, cobol]
+  build: make
+  dependencies:
+    - { name: daisysp, license: Not-A-Licence }

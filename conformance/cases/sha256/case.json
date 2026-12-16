@@ -1,0 +1,3 @@
+{
+  "description": "A `url` download with a missing or malformed `sha256` is always dropped; a purchase page needs none; a valid one is kept."
+}

@@ -16,7 +16,8 @@ This repo is neutral: it belongs to the [Schema Working Group](#governance), not
 | [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) that `hosts` and `works_with` resolve against (spec §5). See [Hardware lists](#hardware-lists) | Draft, seeded |
 | [vocabulary/](vocabulary/) | The governed `features` vocabulary: 84 terms, each with a definition and former names ([readable list](vocabulary/TERMS.md)), with where the seed came from | Draft |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why | Draft |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill. See [Tooling](#tooling) | Draft |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI: `init`, `check`, `fix`, `publish`, with the author guide and agent skill; and `instrument-firmware/core`, the consumer rules as a library. See [Tooling](#tooling) | Draft |
+| [conformance/](conformance/) | Input repos and release lists with what every consumer must make of them: the resolved entry, what is dropped, or why the file is rejected | Draft |
 
 ### Planned
 
@@ -147,13 +148,16 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 - **Never offer** a release asset whose hash differs from the one recorded the first time that asset was seen in that release (spec §2.4). Report it as possible tampering, and hold it until reviewed.
 - **Keep and ignore** unknown keys (a warning).
 - **Parse safely:** as YAML 1.2, so a `<<` merge key is an ordinary unknown key and every consumer gets the same data, and with a limit on alias expansion (e.g. `maxAliasCount` in the `yaml` npm library), so a small file can't expand into a huge one. A file over the limit is rejected like a syntax error.
-- **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does.
+- **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does, and `ifw check --resolved` lists what consumers drop.
+
+These rules are functions in `instrument-firmware/core` (`prune`, `ingest`; see [packages/ifw](packages/ifw/README.md#the-library-instrument-firmwarecore)), and the [conformance fixtures](conformance/) pin their results for consumers in other languages.
 
 ## Tooling
 
 *Draft, in [packages/ifw](packages/ifw/); not on npm yet. Pull requests that change it get a [pkg.pr.new](https://pkg.pr.new) preview build to try with `npx`.* The neutral package (working name `instrument-firmware`, CLI `ifw`):
 
 - **`ifw check`**: the validator library and CLI. It covers structure plus the cross-file and network rules: host and device resolution against the [hardware lists](#hardware-lists), files, `sha256`, release tags. `--online` reads the forge's releases, so a `release_asset` that matches several assets in a release is caught before a crawler sees it. `--resolved` prints the entry as consumers see it. It also validates any public extension against its `schema` URL (spec §3.1).
+- **`instrument-firmware/core`**: the consumer rules as a library: parsing, resolution, release matching, fallback ids and tolerant ingestion. It never fetches; consumers pass in what they read.
 - **`ifw init`**: writes a starter `info.yaml`, working out what it can from the repo.
 - **`ifw fix`**: applies the fixes `ifw check` suggests.
 - **`ifw hardware [name]`**: searches the hardware lists, so authors can find the slug to write in `hosts`. `--json` prints the lists with every reference normalised to an id, for consumers.

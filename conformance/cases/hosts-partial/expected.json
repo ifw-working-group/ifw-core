@@ -1,0 +1,43 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/hosts/1",
+      "reason": "`not-a-real-device` is not in the shared hardware lists. `ifw hardware <name>` searches them; to add hardware, open an issue on the spec repo"
+    },
+    {
+      "pointer": "/hosts/2",
+      "reason": "`korg` is a manufacturer (Korg), not a device, family or platform"
+    },
+    {
+      "pointer": "/hosts/4",
+      "reason": "repeats an earlier item"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1",
+      {
+        "device": "korg-nts-1-mk2",
+        "flashed_by": "me"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "pointer": "/hosts/3/flashed_by",
+      "reason": "unknown field `flashed_by`"
+    }
+  ]
+}

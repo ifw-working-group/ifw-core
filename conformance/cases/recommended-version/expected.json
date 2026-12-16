@@ -1,0 +1,43 @@
+{
+  "rejected": [],
+  "dropped": [],
+  "releases": [
+    {
+      "version": "2.0",
+      "tag": "v2.0",
+      "date": "2025-01-01",
+      "assets": []
+    },
+    {
+      "version": "1.2",
+      "tag": "v1.2",
+      "date": "2024-06-01",
+      "assets": []
+    }
+  ],
+  "version": "1.2",
+  "versionKey": "1.2",
+  "release": {
+    "version": "1.2",
+    "tag": "v1.2",
+    "date": "2024-06-01",
+    "assets": []
+  },
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "The exact key.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "recommended_version": "1.2"
+  },
+  "warnings": []
+}

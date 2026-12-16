@@ -1,0 +1,33 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "pointer": "/artifacts/0",
+      "reason": "must be one of: uf2, bin, hex, syx, dfu, zip, elf, other",
+      "at": "/artifacts/0/parts/1/format"
+    }
+  ],
+  "releases": [],
+  "entry": {
+    "schema": "https://instrument-firmware.example/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "artifacts": [
+      {
+        "name": "One file",
+        "file": "build/app.bin"
+      }
+    ]
+  },
+  "warnings": []
+}
