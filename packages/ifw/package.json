@@ -34,15 +34,16 @@
     "guide",
     "skills",
     "data",
-    "registry"
+    "registry",
+    "LICENSES"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "IFW_VOCABULARY= tsx --test test/*.test.ts",
-    "prepack": "rm -rf schemas registry vocabulary && cp -R ../../schemas schemas && cp -R ../../registry registry && cp -R ../../vocabulary vocabulary",
-    "postpack": "rm -rf schemas registry vocabulary"
+    "prepack": "rm -rf schemas registry vocabulary LICENSES && cp -R ../../schemas schemas && cp -R ../../registry registry && cp -R ../../vocabulary vocabulary && mkdir LICENSES && cp ../../LICENSES/CC0-1.0.txt LICENSES/",
+    "postpack": "rm -rf schemas registry vocabulary LICENSES"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",

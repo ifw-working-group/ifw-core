@@ -23,7 +23,7 @@ The package carries its own copy of the schemas, the hardware lists and the voca
 
 ### From a pull request
 
-Each pull request that changes the CLI or the schemas gets a preview build on [pkg.pr.new](https://pkg.pr.new). A comment on the PR gives the command, along these lines:
+Each pull request that changes the CLI, the schemas, the hardware lists or the vocabulary gets a preview build on [pkg.pr.new](https://pkg.pr.new). A comment on the PR gives the command, along these lines:
 
 ```sh
 npx https://pkg.pr.new/ifw-working-group/ifw-core/instrument-firmware@<pr-number> check
@@ -156,4 +156,8 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 - `guide/author-guide.md`: the author guide. `skills/ifw/SKILL.md`: the agent skill.
 - `examples/`: `firmware/`, `tool/` and `monorepo/` are valid. `invalid/` has deliberate problems.
 - `test/`: `pnpm test` runs the tests, and `pnpm typecheck` type-checks source and tests.
-- The schemas are read from `../../schemas/`. `pnpm pack` copies them in.
+- The schemas, hardware lists and vocabulary are read from the repo root. `pnpm pack` copies them in, with the CC0 licence text.
+
+## Licence
+
+The code is [MIT](LICENSE). The copies of the schemas, hardware lists and vocabulary that the package carries (`schemas/`, `registry/` and `vocabulary/`) are [CC0 1.0](../../LICENSES/CC0-1.0.txt), and the package includes that text in `LICENSES/`. The [repo's README](../../README.md#licence) has the details.

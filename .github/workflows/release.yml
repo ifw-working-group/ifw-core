@@ -90,9 +90,15 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      - run: npm install -g npm@11 # npm >= 11.15.0 for trusted and staged publishing
+      - run: npm install -g npm@11.21.3 # npm >= 11.15.0 for trusted and staged publishing
       - run: pnpm install --frozen-lockfile
-      - name: Test before publishing
+      # The package ships the schemas, hardware lists and vocabulary, so their
+      # tests at the repo root run too, not only the CLI's.
+      - name: Test the schemas, hardware lists and vocabulary
+        run: |
+          pnpm typecheck
+          pnpm test
+      - name: Test the ifw CLI
         working-directory: packages/ifw
         run: |
           pnpm typecheck
