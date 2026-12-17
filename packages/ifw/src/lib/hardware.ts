@@ -22,7 +22,7 @@ import { parse } from 'yaml';
 import { isMap, type FieldMap } from './diagnostics.js';
 import { idPattern } from './identity.js';
 import { REGISTRY_DIR } from './paths.js';
-import { HARDWARE_TYPES, schemaUrl, specValidator, type HardwareType } from './schema.js';
+import { HARDWARE_TYPES, movedSchemaUrl, schemaUrl, specValidator, type HardwareType } from './schema.js';
 
 export type { HardwareType } from './schema.js';
 
@@ -182,6 +182,9 @@ export function loadRegistry(dir = REGISTRY_DIR): Registry {
         problem(file, 'is not a YAML mapping');
         continue;
       }
+      // A record copied from a release that used a former schema host still counts.
+      const moved = movedSchemaUrl(data.schema);
+      if (moved) data.schema = moved;
       if (data.schema !== schemaUrl(type)) {
         problem(file, `\`schema\` must be \`${schemaUrl(type)}\`: files in ${TYPE_DIRS[type]}/ are ${TYPE_NAMES[type]} records`);
       }

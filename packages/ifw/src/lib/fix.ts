@@ -3,6 +3,8 @@
  * the YAML document in place, so comments and key order are kept.
  *
  * In an entry (`info.yaml`):
+ * - `schema` on a former schema host (`instrument-firmware.example`) moved to
+ *   the current one, and the `yaml-language-server` comment with it
  * - `schema` added when missing, and an `id` pinned (computed from the forge
  *   when it can be, else minted)
  * - keys respelled to the field they stand for (`License` -> `license`)
@@ -20,14 +22,14 @@
  *   when an id was written)
  * - `schema` added to a block whose public schema `ifw` knows
  *
- * In a `.ifw.yaml`, the same inside `defaults`.
+ * In a `.ifw.yaml`, `schema` moved or added the same way, and the rest inside `defaults`.
  */
 import { Scalar, isMap, isScalar, isSeq, parseDocument, type Document, type Pair, type YAMLMap, type YAMLSeq } from 'yaml';
 import { kindFromName, type FileKind } from './document.js';
 import { checkHardwareRef, HOST_TYPES, registrySeeded, type HardwareType } from './hardware.js';
 import { pinId } from './identity.js';
 import { currentSchemaUrl, pluginForNamespace } from './plugins.js';
-import { coreSchemaUrl, entryFields, schemaUrl } from './schema.js';
+import { coreSchemaUrl, entryFields, movedSchemaUrl, schemaUrl } from './schema.js';
 import { normalizeKey } from './validate.js';
 import { canonicalFeature, kebab, vocabularySeeded } from './vocabulary.js';
 
@@ -257,15 +259,38 @@ function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string)
   }
 }
 
+/** The editor hint at the top of a file: `# yaml-language-server: $schema=<url>`. */
+const LANGUAGE_SERVER = /^(#\s*yaml-language-server:\s*\$schema=)(\S+)/gm;
+
+/** A `schema` on a former schema host, moved to the current one. */
+function moveSchema(map: YAMLMap, changes: string[]): void {
+  const node = findPair(map, 'schema')?.value;
+  if (!isScalar(node)) return;
+  const moved = movedSchemaUrl(node.value);
+  if (!moved) return;
+  changes.push(`\`schema\`: \`${String(node.value)}\` -> \`${moved}\` (the spec's schemas moved)`);
+  node.value = moved;
+}
+
 export async function fixText(file: string, text: string, options: FixOptions = {}): Promise<FixResult> {
   const kind = options.kind ?? kindFromName(file);
 
-  const doc = parseDocument(text, { prettyErrors: false, uniqueKeys: true, version: '1.2', merge: false });
+  const changes: string[] = [];
+  // A comment is not part of the parsed document, so the editor hint is moved in the text.
+  const source = text.replace(LANGUAGE_SERVER, (line, prefix: string, url: string) => {
+    const moved = movedSchemaUrl(url);
+    if (!moved) return line;
+    changes.push(`\`yaml-language-server\` comment: \`${url}\` -> \`${moved}\``);
+    return `${prefix}${moved}`;
+  });
+  const inText = changes.length;
+
+  const doc = parseDocument(source, { prettyErrors: false, uniqueKeys: true, version: '1.2', merge: false });
   if (doc.errors.length) return { text, changes: [], problem: doc.errors[0]!.message };
   const map = doc.contents;
   if (!isMap(map)) return { text, changes: [], problem: 'the file must contain a mapping of fields at the top level' };
-  const changes: string[] = [];
 
+  moveSchema(map, changes);
   if (kind === 'defaults') {
     if (!findPair(map, 'schema')) {
       insertAfter(doc, map, undefined, 'schema', schemaUrl('ifw'));
@@ -315,6 +340,7 @@ export async function fixText(file: string, text: string, options: FixOptions = 
     }
   }
 
-  if (changes.length === 0) return { text, changes };
+  // Only the comment changed (or nothing): keep the text as written.
+  if (changes.length === inText) return { text: source, changes };
   return { text: doc.toString({ lineWidth: 0, flowCollectionPadding: false }), changes };
 }
