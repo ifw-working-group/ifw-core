@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="IFW">
   <title>IFW</title>
   <rect width="512" height="512" fill="#000"/>
-  <g transform="translate(54.4762 168.381) scale(1.75238)">
+  <g transform="translate(15.0476 151.238) scale(2.09524)">
     <defs>
       <mask id="ifw-pad-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="230" height="100">
         <rect width="230" height="100" fill="#fff"/>

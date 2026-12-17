@@ -6,7 +6,7 @@ The IFW mark: the "I" is a 1/4" TS jack plug for the instruments, and "FW" is dr
 |---|---|
 | [ifw-mark-black.svg](ifw-mark-black.svg) | The mark on light backgrounds. Transparent background. |
 | [ifw-mark-white.svg](ifw-mark-white.svg) | The mark on dark backgrounds. Transparent background. |
-| [ifw-icon.svg](ifw-icon.svg), [ifw-icon-512.png](ifw-icon-512.png) | Square icon, white on black: the GitHub organisation avatar and other profile pictures. The mark stays inside a circle crop. |
+| [ifw-icon.svg](ifw-icon.svg), [ifw-icon-512.png](ifw-icon-512.png) | Square icon, white on black: the GitHub organisation avatar, which GitHub shows as a rounded square at sizes down to 16 px. The mark fills 86% of the width so it stays readable small, which means a circle crop would clip its ends. |
 | [favicon.svg](favicon.svg) | Browser tab icon: a rounded black square. |
 | [ifw-social.svg](ifw-social.svg), [ifw-social-1280x640.png](ifw-social-1280x640.png) | Link preview image, the size GitHub's social preview setting asks for. |
 
