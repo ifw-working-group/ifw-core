@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/ifw-mark-white.svg">
+    <img src="logo/ifw-mark-black.svg" alt="IFW" width="360">
+  </picture>
+</p>
+
 # instrument-firmware
 
 [![npm](https://img.shields.io/npm/v/instrument-firmware?logo=npm&color=cb3837)](https://www.npmjs.com/package/instrument-firmware)
@@ -119,6 +126,7 @@ Adding a missing device, proposing a `features` term, fixing a bug in `ifw` and 
 |---|---|
 | Code: `packages/`, `scripts/`, `test/`, `.github/` | [MIT](LICENSE) |
 | The spec and documentation: `info-yaml-v1.md`, `rfcs/`, `docs/` and the Markdown files at the root | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| The logo: `logo/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | Schemas and data: `schemas/`, `registry/`, `vocabulary/` | [CC0 1.0](LICENSES/CC0-1.0.txt), so any consumer can embed them without attribution |
 
 [REUSE.toml](REUSE.toml) records the same, per path. Contributions are accepted under the licence of the part of the repo they change.

@@ -9,7 +9,7 @@ SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and 
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["*.md", "rfcs/**", "docs/**", "REUSE.toml"]
+path = ["*.md", "rfcs/**", "docs/**", "logo/**", "REUSE.toml"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
