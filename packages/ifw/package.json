@@ -1,6 +1,6 @@
 {
   "name": "instrument-firmware",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "The ifw CLI for the info.yaml spec: init, check, fix and publish metadata for instrument firmware and tools. Draft.",
   "license": "MIT AND CC0-1.0",
