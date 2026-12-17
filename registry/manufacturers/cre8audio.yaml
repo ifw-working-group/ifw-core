@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T3RRSA23963QZGFNSMVQ1
+slug: cre8audio
+name: Cre8audio
+links:
+  homepage: https://www.cre8audio.com/
+sources:
+  - https://www.cre8audio.com/

@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T41SXV32K3FYDG2A3EM4N
+slug: sonicake-amphonix-2
+name: Sonicake Amphonix 2
+manufacturer: sonicake
+form_factor: other
+categories:
+  - amp-modeler
+  - effects
+links:
+  homepage: https://www.sonicake.com/products/amphonix-ii
+sources:
+  - https://www.sonicake.com/products/amphonix-ii

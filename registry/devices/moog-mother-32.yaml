@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4G0ZSGFW1CSM2KMX53S8
+slug: moog-mother-32
+name: Moog Music Mother-32
+manufacturer: moog-music
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+released: 2015
+links:
+  homepage: https://www.moogmusic.com/synthesizers/mother-32/
+refs:
+  wikidata: Q56275651
+sources:
+  - https://www.moogmusic.com/synthesizers/mother-32/
+  - https://www.wikidata.org/wiki/Q56275651

@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4DRJ8CR5M1RJ32JMRBW6
+slug: elektron-analog-four-mkii
+name: Elektron Analog Four MKII
+manufacturer: elektron
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+variant_of: elektron-analog-four
+released: 2018
+links:
+  homepage: https://www.elektron.se/explore/analog-four-mkii
+sources:
+  - https://www.elektron.se/explore/analog-four-mkii
+  - https://www.musicradar.com/news/elektron-announces-mkii-versions-of-the-analog-four-synth-and-analog-rytm-drum-machine
+  - https://www.soundonsound.com/reviews/elektron-mkii-analog-four-analog-rytm-octatrack

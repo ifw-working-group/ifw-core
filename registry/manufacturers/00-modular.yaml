@@ -1,0 +1,8 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T3TQBS63Z12XG5FY51NH2
+slug: 00-modular
+name: 00 Modular
+links:
+  homepage: https://00modular.com/
+sources:
+  - https://00modular.com/

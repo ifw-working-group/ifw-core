@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4J8BT5JBQ8MDHVD8K2BM
+slug: oberheim-teo-5
+name: Oberheim TEO-5
+manufacturer: oberheim
+form_factor: keyboard
+categories:
+  - synth
+released: 2024
+links:
+  homepage: https://oberheim.com/products/teo-5
+refs:
+  wikidata: Q128680090
+sources:
+  - https://oberheim.com/products/teo-5
+  - https://www.soundonsound.com/news/oberheim-teo-5-polysynth-released-superbooth
+  - https://www.wikidata.org/wiki/Q128680090

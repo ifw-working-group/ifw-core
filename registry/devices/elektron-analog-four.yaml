@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4CZTJ7SZDJW636MERMAA
+slug: elektron-analog-four
+name: Elektron Analog Four
+manufacturer: elektron
+form_factor: desktop
+categories:
+  - synth
+  - sequencer
+links:
+  homepage: https://www.elektron.se/explore/analog-four-mkii
+sources:
+  - https://www.soundonsound.com/reviews/elektron-analog-four
+  - https://www.musicradar.com/reviews/tech/elektron-analog-four-573041

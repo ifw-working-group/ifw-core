@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T3A2506ZD1NGKPGSPJBRE
+slug: modor-dr-2
+name: Modor DR-2
+manufacturer: modor
+form_factor: rack
+categories:
+  - drum-machine
+links:
+  homepage: https://www.modormusic.com/dr2.html
+sources:
+  - https://www.modormusic.com/dr2.html
+  - https://www.modormusic.com/

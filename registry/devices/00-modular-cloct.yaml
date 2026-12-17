@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T44A8EW0HNCYMM2HM87Z9
+slug: 00-modular-cloct
+name: 00 Modular Cloct
+manufacturer: 00-modular
+form_factor: eurorack
+categories:
+  - utility
+  - sequencer
+platform: stm32f405
+links:
+  homepage: https://00modular.com/products/cloct
+sources:
+  - https://00modular.com/products/cloct

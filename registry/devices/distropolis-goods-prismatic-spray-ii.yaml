@@ -1,0 +1,12 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T43Q5J4J8G0M5ND833ZS0
+slug: distropolis-goods-prismatic-spray-ii
+name: Distropolis Goods Prismatic Spray II
+manufacturer: distropolis-goods
+form_factor: desktop
+categories:
+  - synth
+links:
+  homepage: https://distropolisgoods.com/products/prismatic-spray-bytebeat-adventure-synth
+sources:
+  - https://distropolisgoods.com/products/prismatic-spray-bytebeat-adventure-synth

@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T2446GH3K0JAB98T5M41E
+slug: 1010music-bluebox-desktop
+name: 1010music bluebox (desktop edition)
+manufacturer: 1010music
+form_factor: desktop
+categories:
+  - mixer
+aliases:
+  - 1010music-bluebox-desktop-edition
+links:
+  homepage: https://1010music.com/product/bluebox
+sources:
+  - https://1010music.com/product/bluebox
+  - https://www.synthtopia.com/content/2023/09/09/1010music-debuts-bluebox-eurorack-edition-mixer-at-knobcon-2023/

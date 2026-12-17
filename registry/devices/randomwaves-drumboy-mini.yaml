@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T3DQ0XSK641Z0APB7PSQ7
+slug: randomwaves-drumboy-mini
+name: Randomwaves Drumboy Mini
+manufacturer: randomwaves
+form_factor: handheld
+categories:
+  - drum-machine
+processors:
+  - name: STM32H723ZGT6
+    role: main
+links:
+  homepage: https://www.randomwaves.io/
+  source: https://github.com/Randomwaves/Drumboy
+sources:
+  - https://github.com/Randomwaves/Drumboy
+  - https://www.randomwaves.io/

@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4A3GVKM0K8E909STENJX
+slug: roland-system-1m
+name: Roland System-1m
+manufacturer: roland
+series: AIRA
+form_factor: eurorack
+categories:
+  - synth
+variant_of: roland-system-1
+released: 2015
+links:
+  homepage: https://www.roland.com/global/products/system-1m/
+sources:
+  - https://www.roland.com/global/products/system-1m/
+  - https://www.roland.com/us/company/press_releases/30149/

@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T285RQTRA1PDPKG07D32Z
+slug: making-sound-machines-plinky-12
+name: Plinky 12
+manufacturer: making-sound-machines
+form_factor: desktop
+categories:
+  - synth
+  - controller
+released: 2026
+platform: rp2350
+aliases:
+  - plinky-plinky12
+links:
+  homepage: https://plinky12.com/
+sources:
+  - https://www.musicradar.com/music-tech/plinky-12-is-an-expressive-touch-synthesizer-available-with-three-swappable-faceplates-for-different-kinds-of-musical-thinking
+  - https://www.synthtopia.com/content/2026/04/24/making-sound-machines-plinky-12-first-look/
+  - https://github.com/plinkysynth/community-panels

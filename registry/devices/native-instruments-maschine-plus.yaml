@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T417BFF3F2W2J4GSANPW7
+slug: native-instruments-maschine-plus
+name: Native Instruments Maschine+
+manufacturer: native-instruments
+series: Maschine
+form_factor: desktop
+categories:
+  - groovebox
+released: 2020
+links:
+  homepage: https://www.native-instruments.com/en/products/maschine/production-systems/maschine-plus/
+sources:
+  - https://www.native-instruments.com/en/products/maschine/production-systems/maschine-plus/
+  - https://en.wikipedia.org/wiki/Maschine

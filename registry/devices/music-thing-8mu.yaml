@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T44A8H4NGY8A1K9E0P8VM
+slug: music-thing-8mu
+name: Music Thing Modular 8mu
+aliases:
+  - 8mu
+manufacturer: music-thing-modular
+form_factor: other
+categories:
+  - controller
+links:
+  homepage: https://musicthing.co.uk/8mu/
+  docs: https://musicthing.co.uk/8mu/
+sources:
+  - https://musicthing.co.uk/8mu/
+  - https://github.com/TomWhitwell/8mu_Public
+notes: Pocket MIDI controller with eight faders and an accelerometer. v1 units use a SAMD21 chip and v2 units (sold after summer 2026) an RP2040.

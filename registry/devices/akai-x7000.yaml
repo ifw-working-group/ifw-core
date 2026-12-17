@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T40NH6JX75SXC90D34EG5
+slug: akai-x7000
+name: Akai X7000
+manufacturer: akai-professional
+form_factor: keyboard
+categories:
+  - sampler
+released: 1986
+sources:
+  - https://en.wikipedia.org/wiki/Akai_X7000

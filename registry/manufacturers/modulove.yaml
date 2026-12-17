@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T33KAYMGRQASJ257Y91F7
+slug: modulove
+name: Modulove
+links:
+  homepage: https://modulove.io/
+sources:
+  - https://modulove.io/
+  - https://github.com/modulove/A-RYTH-MATIK

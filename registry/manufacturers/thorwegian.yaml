@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T381KWHZ60W614FDM9K5C
+slug: thorwegian
+name: Thorwegian
+kind: person
+links:
+  homepage: https://thj.no/synth/
+sources:
+  - https://thj.no/synth/
+  - https://github.com/Thorwegian/noaidi-fpga-synth-kicad

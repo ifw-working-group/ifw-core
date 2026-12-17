@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T32T8QR6Q0YPD5EXD4BWQ
+slug: modor
+name: Modor
+country: BE
+links:
+  homepage: https://www.modormusic.com/
+sources:
+  - https://www.modormusic.com/

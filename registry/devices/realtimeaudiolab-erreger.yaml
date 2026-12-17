@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T3FRY405E03VKAS7FZZHH
+slug: realtimeaudiolab-erreger
+name: RealTimeAudioLab Erreger
+manufacturer: realtimeaudiolab
+form_factor: board
+categories:
+  - synth
+platform: esp32-s3
+links:
+  source: https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer
+sources:
+  - https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer

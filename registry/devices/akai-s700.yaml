@@ -1,0 +1,11 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T401FZ1ET50S50QXQN745
+slug: akai-s700
+name: Akai S700
+manufacturer: akai-professional
+form_factor: rack
+categories:
+  - sampler
+released: 1986
+sources:
+  - https://en.wikipedia.org/wiki/Akai_X7000

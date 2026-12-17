@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T45234MT5GGQMBG4WA879
+slug: fishman
+name: Fishman
+links:
+  homepage: https://www.fishman.com/
+sources:
+  - https://www.fishman.com/about/
+notes: Legal name Fishman Transducers Inc.

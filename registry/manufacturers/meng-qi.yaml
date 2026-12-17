@@ -1,0 +1,10 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T3240R8JDJH1DBRAQ5H9B
+slug: meng-qi
+name: Meng Qi
+kind: person
+links:
+  homepage: http://mengqimusic.com
+sources:
+  - http://mengqimusic.com
+  - https://github.com/mengqimusic/Wingie2

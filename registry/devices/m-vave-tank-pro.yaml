@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T24TKWM32X4WB3B22TVHG
+slug: m-vave-tank-pro
+name: M-VAVE Tank-PRO
+manufacturer: m-vave
+form_factor: pedal
+categories:
+  - effects
+  - amp-modeler
+links:
+  homepage: https://www.cuvave.com/product?id=tank-pro
+sources:
+  - https://github.com/unlikelytheorist/mvave-re/blob/main/tank-pro/README.md

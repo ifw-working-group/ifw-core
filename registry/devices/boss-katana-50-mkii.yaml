@@ -1,0 +1,16 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T3VBP6J5EK6SXFMKCR54W
+slug: boss-katana-50-mkii
+name: Boss Katana-50 MkII
+manufacturer: boss
+series: Katana
+form_factor: amplifier
+categories:
+  - amplifier
+  - effects
+released: 2019
+links:
+  homepage: https://www.boss.info/us/products/katana-50_mk2/
+sources:
+  - https://www.boss.info/us/products/katana-50_mk2/
+  - https://www.roland.com/us/company/press_releases/2019/BOSS-INTRODUCES-KATANA-MKII-GUITAR-AMPLIFIER-LINEU/

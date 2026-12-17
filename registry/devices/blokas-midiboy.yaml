@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4AAJEJ76JS12HNRB842K
+slug: blokas-midiboy
+name: Blokas Midiboy
+manufacturer: blokas
+form_factor: handheld
+categories:
+  - midi-interface
+  - game-console
+platform: atmega328p
+released: 2020
+links:
+  homepage: https://blokas.io/midiboy/
+sources:
+  - https://blokas.io/midiboy/
+  - https://www.synthtopia.com/content/2020/01/19/midiboy-overview-build/
+notes: DIY kit, Arduino-compatible, with two MIDI DIN ports and a 128x64 OLED. Released year is that of Synthtopia's January 2020 overview.

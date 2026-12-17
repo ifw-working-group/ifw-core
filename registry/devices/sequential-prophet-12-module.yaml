@@ -1,0 +1,18 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4C4VZ7EBT9CQJFD644SX
+slug: sequential-prophet-12-module
+name: Sequential Prophet 12 Module
+aliases:
+  - sequential-prophet-12-desktop
+status: discontinued
+manufacturer: sequential-circuits
+form_factor: desktop
+categories:
+  - synth
+variant_of: sequential-prophet-12
+released: 2014
+links:
+  homepage: https://sequential.com/product/prophet-12-module-2/
+sources:
+  - https://sequential.com/product/prophet-12-module-2/
+  - https://www.sonicstate.com/news/2014/02/07/-prophet-12-module-is-now-shipping/

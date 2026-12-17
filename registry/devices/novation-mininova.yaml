@@ -1,0 +1,14 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4FAAKHB8TKY9QCA756VA
+slug: novation-mininova
+name: Novation MiniNova
+manufacturer: novation
+form_factor: keyboard
+categories:
+  - synth
+released: 2012
+links:
+  homepage: https://novationmusic.com/products/mininova
+sources:
+  - https://novationmusic.com/products/mininova
+  - https://www.engadget.com/2012-08-29-novation-launches-mininova-compact-hardware-synth.html

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T36N7M6D8TGHQ4ZSJJ4JA
+slug: randomwaves
+name: Randomwaves
+links:
+  homepage: https://www.randomwaves.io/
+sources:
+  - https://www.randomwaves.io/
+  - https://github.com/randomwaves

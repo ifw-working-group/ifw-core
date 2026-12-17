@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T3SD99JCYRB3PR5NZFQTJ
+slug: deemonoise
+name: deemonoise
+kind: person
+links:
+  homepage: https://github.com/deemonoise
+sources:
+  - https://github.com/deemonoise

@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T31C06TXB1D2DVSPYKZCD
+slug: maasijam
+name: maasijam
+kind: person
+links:
+  homepage: https://github.com/maasijam
+sources:
+  - https://github.com/maasijam/eurorack

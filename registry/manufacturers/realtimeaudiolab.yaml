@@ -1,0 +1,9 @@
+schema: https://instrument-firmware.example/mfr/v1.json
+id: mfr_01MA2T37BM72FPCHZCTJ0PXFCW
+slug: realtimeaudiolab
+name: RealTimeAudioLab
+kind: person
+links:
+  homepage: https://github.com/RealTimeAudioLab
+sources:
+  - https://github.com/RealTimeAudioLab/RTAL-EAI-019-ERREGER-Synthesizer

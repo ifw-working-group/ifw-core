@@ -1,0 +1,17 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T3ARM98FHJ9T0GGMTK27P
+slug: modulove-a-ryth-matik
+name: Modulove A-RYTH-MATIK
+manufacturer: modulove
+made_with:
+  - hagiwo
+form_factor: eurorack
+categories:
+  - sequencer
+platform: arduino-nano
+links:
+  homepage: https://modulove.io/arythmatik/
+  source: https://github.com/modulove/A-RYTH-MATIK
+sources:
+  - https://modulove.io/arythmatik/
+  - https://github.com/modulove/A-RYTH-MATIK

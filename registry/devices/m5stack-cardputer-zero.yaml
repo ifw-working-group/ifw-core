@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T43QC623S197N1ECGDPWC
+slug: m5stack-cardputer-zero
+name: M5Stack CardputerZero
+aliases:
+  - cardputerzero
+  - m5stack-cardputerzero
+manufacturer: m5stack
+form_factor: handheld
+platform: rp3a0
+links:
+  docs: https://docs.m5stack.com/en/CardputerZero
+sources:
+  - https://docs.m5stack.com/en/CardputerZero
+notes: A pocket Linux computer on a Raspberry Pi Compute Module 0 (RP3A0), not an ESP32 Cardputer. SKU C154-V1; Kickstarter SKUs include a CardputerZero-Lite.

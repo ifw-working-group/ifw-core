@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4AN66WQW3WDE8HZD3CWH
+slug: roland-system-8
+name: Roland System-8
+status: discontinued
+manufacturer: roland
+form_factor: keyboard
+categories:
+  - synth
+released: 2016
+links:
+  homepage: https://www.roland.com/global/products/system-8/
+sources:
+  - https://www.roland.com/global/products/system-8/
+  - https://www.roland.com/us/company/press_releases/2016/ROLAND-ANNOUNCES-SYSTEM-8-PLUG-OUT-SYNTHESIZER/

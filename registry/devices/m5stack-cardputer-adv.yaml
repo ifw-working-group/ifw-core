@@ -1,0 +1,19 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T433AMCZ4AX7WYACFW2DF
+slug: m5stack-cardputer-adv
+name: M5Stack Cardputer-Adv
+aliases:
+  - cardputer-adv
+manufacturer: m5stack
+form_factor: handheld
+categories:
+  - dev-board
+platform: m5stack-stamp-s3a
+succeeds: m5stack-cardputer-v1-1
+released: 2025
+links:
+  docs: https://docs.m5stack.com/en/core/Cardputer-Adv
+sources:
+  - https://docs.m5stack.com/en/core/Cardputer-Adv
+  - https://linuxgizmos.com/m5stack-introduces-cardputer-adv-with-expanded-features-and-higher-capacity-battery/
+notes: SKU K132-Adv. Adds an ES8311 audio codec with a 3.5 mm jack, a BMI270 IMU and a TCA8418 keyboard expander over the v1.1.

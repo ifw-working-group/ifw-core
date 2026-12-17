@@ -1,0 +1,15 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T4HJ788PE8MKHE6Q6B2SG
+slug: clavia-nord-lead-4
+name: Clavia Nord Lead 4
+status: discontinued
+manufacturer: clavia
+form_factor: keyboard
+categories:
+  - synth
+released: 2013
+links:
+  homepage: https://www.nordkeyboards.com/legacy-products/nord-lead-4
+sources:
+  - https://www.nordkeyboards.com/legacy-products/nord-lead-4
+  - https://www.musicradar.com/news/tech/musikmesse-2013-nord-lead-4-revealed-by-clavia-573512

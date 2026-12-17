@@ -1,0 +1,13 @@
+schema: https://instrument-firmware.example/dev/v1.json
+id: dev_01MA2T38PTENPRP9GX7CG6V64B
+slug: maasijam-osgo
+name: maasijam OSGO
+manufacturer: maasijam
+form_factor: eurorack
+categories:
+  - utility
+platform: arduino-nano
+links:
+  source: https://github.com/maasijam/eurorack/tree/master/3u/osgo
+sources:
+  - https://github.com/maasijam/eurorack/tree/master/3u/osgo
