@@ -16,8 +16,8 @@ export const TOOL_EXAMPLE = `${EXAMPLES}tool/info.yaml`;
 export const MONOREPO_EXAMPLE = `${EXAMPLES}monorepo/`;
 export const INVALID_EXAMPLE = `${EXAMPLES}invalid/info.yaml`;
 
-export const CORE_URL = 'https://instrument-firmware.example/info/v1.json';
-export const IFW_URL = 'https://instrument-firmware.example/ifw/v1.json';
+export const CORE_URL = 'https://schema.ifw-wg.org/info/v1.json';
+export const IFW_URL = 'https://schema.ifw-wg.org/ifw/v1.json';
 export const EXAMPLESITE_URL = 'https://example.org/schema/x-examplesite/v1.json';
 
 /** The smallest entry that has no errors and no warnings (only infos) when checked without a repo. */

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAVJ0G5EQ3Z4Z4Z4Y3ZG
 slug: roland-d-05
 name: Roland D-05

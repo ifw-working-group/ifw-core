@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT22VM7W36GRN159CD8Y7
 slug: roland-tr-09
 name: Roland TR-09

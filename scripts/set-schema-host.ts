@@ -44,8 +44,8 @@ if (current === host) {
   process.exit(1);
 }
 
-/** History: what a release or a pending bump said at the time. */
-const skip = (file: string): boolean => /(^|\/)CHANGELOG\.md$/.test(file) || file.startsWith('.bumpy/');
+/** History (what a release or a pending bump said at the time), and this script. */
+const skip = (file: string): boolean => /(^|\/)CHANGELOG\.md$/.test(file) || file.startsWith('.bumpy/') || file === 'scripts/set-schema-host.ts';
 
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 const from = [`https://${current}/`, 'https://<tbd>/'];

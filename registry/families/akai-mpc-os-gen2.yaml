@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/fam/v1.json
+schema: https://schema.ifw-wg.org/fam/v1.json
 id: fam_01M9TPQ9AJ86F75EJK9P8SA9B6
 slug: akai-mpc-os-gen2
 name: Akai MPC OS Gen2 (aarch64)

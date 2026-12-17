@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAT48QE6FD4868BTP8F7
 slug: nintendo-ds
 name: Nintendo DS

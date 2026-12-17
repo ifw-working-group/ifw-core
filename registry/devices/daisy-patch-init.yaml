@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65KC5K7W447M9T9ZS766
 slug: daisy-patch-init
 name: Daisy Patch.Init()

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65KDDQYQCZDDKFQNNM67
 slug: daisy-pod
 name: Daisy Pod

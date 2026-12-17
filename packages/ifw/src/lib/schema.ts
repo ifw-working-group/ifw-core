@@ -67,7 +67,7 @@ export const schemaHost = (): string => HOST.exec(coreSchemaUrl())?.[1] ?? '';
 
 /**
  * A URL on a former schema host, at the current host instead
- * (`https://instrument-firmware.example/info/v1.json` -> `https://<host>/info/v1.json`).
+ * (`https://schema.ifw-wg.org/info/v1.json` -> `https://<host>/info/v1.json`).
  * Undefined for anything else, including a URL already at the current host.
  */
 export function movedSchemaUrl(url: unknown): string | undefined {

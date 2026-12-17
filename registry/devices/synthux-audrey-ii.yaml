@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYA2QH2Y3NKM1W2EJNE
 slug: synthux-audrey-ii
 name: Synthux Academy Audrey II

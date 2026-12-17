@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAW8JY4F2ZE11NKT2QHC
 slug: roland-sp-404sx
 name: Roland SP-404SX

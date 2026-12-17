@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPS4446FAWX0QSR9QBF
 slug: line-6-pod-hd500x
 name: Line 6 POD HD500X

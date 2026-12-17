@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPBDM0T3KB6NA1F7KVA
 slug: line-6-hx-stomp
 name: Line 6 HX Stomp

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAGZVQ6AY6N9J04CX5CG
 slug: alm-busy-circuits-squid-salmple
 name: ALM Busy Circuits Squid Salmple

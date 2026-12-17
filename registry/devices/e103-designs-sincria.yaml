@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAKNX33MSXZ8VKTVE1BW
 slug: e103-designs-sincria
 name: E103-designs SINCRIA

@@ -22,8 +22,8 @@ This repo is the shared home of that format: the spec, its JSON Schemas, the sha
 > **Status: draft.** The spec, schemas and CLI work end to end, but field names and shapes may still change before v1 is final. Discussion of the overall design is in [RFC 0001](rfcs/0001-shared-schema.md) and [Discussion #15](https://github.com/ifw-working-group/ifw-core/discussions/15).
 
 ```yaml
-# yaml-language-server: $schema=https://instrument-firmware.example/info/v1.json
-schema: https://instrument-firmware.example/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4
 name: Example Firmware
 kind: firmware

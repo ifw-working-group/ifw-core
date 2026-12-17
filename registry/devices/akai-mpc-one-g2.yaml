@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TPQ9AGCMMZ6FZ17BP1Q04G
 slug: akai-mpc-one-g2
 name: Akai MPC One G2

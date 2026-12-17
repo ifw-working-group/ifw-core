@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAG0HNCCD7RB40TPFFZF
 slug: ableton-push-3
 name: Ableton Push 3 Standalone

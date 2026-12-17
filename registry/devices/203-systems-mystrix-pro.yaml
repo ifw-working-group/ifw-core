@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAFS9CKVJ2BCYPC36H51
 slug: 203-systems-mystrix-pro
 name: 203 Systems Mystrix Pro

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAW0RQTBDKK9RYHK57SN
 slug: roland-mks-20
 name: Roland MKS-20

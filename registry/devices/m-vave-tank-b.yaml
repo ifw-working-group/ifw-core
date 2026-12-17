@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAR1C4ZDB2JRG9CKME8C
 slug: m-vave-tank-b
 name: M-VAVE Tank-B

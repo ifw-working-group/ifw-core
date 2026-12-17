@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAWYQYMMKHQFHKJV441G
 slug: sequential-take-5
 name: Sequential Circuits Take 5

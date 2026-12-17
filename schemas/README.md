@@ -28,7 +28,7 @@ Unknown keys (`unevaluatedProperties` / `additionalProperties`) are always warni
 
 Each schema is published at its `$id`. `pnpm site:build` writes the site to `dist/site/`: the schemas at those paths, with a `_headers` file (the `application/schema+json` media type, CORS) and a `_redirects` file, for Cloudflare. It fails when an `$id` doesn't match where its file sits.
 
-The schema URLs use the placeholder host `instrument-firmware.example` until the schema site's domain is chosen ([#33](https://github.com/ifw-working-group/ifw-core/issues/33)). `pnpm schema-host <host>` moves every URL in the repo to the new host in one go. `ifw` keeps reading the placeholder as the same schema, with an info, and `ifw fix` moves a file over (`FORMER_SCHEMA_HOSTS` in `packages/ifw/src/lib/schema.ts`).
+The schemas are at `https://schema.ifw-wg.org/`. Drafts used the placeholder host `instrument-firmware.example` ([#33](https://github.com/ifw-working-group/ifw-core/issues/33)), which `ifw` 0.1.x wrote into files; `ifw` reads it as the same schema, with an info, and `ifw fix` moves a file over (`FORMER_SCHEMA_HOSTS` in `packages/ifw/src/lib/schema.ts`). If the host ever changes again, `pnpm schema-host <host>` moves every URL in the repo in one go.
 
 ## Tests
 

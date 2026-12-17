@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TR5RM3515M1X4WBYA5RZ3J
 slug: stm32f745
 name: STM32F745

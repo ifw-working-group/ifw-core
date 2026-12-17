@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARF2DCQ2GN09MEHGVF5
 slug: mk66fx1m0
 name: NXP Kinetis MK66FX1M0

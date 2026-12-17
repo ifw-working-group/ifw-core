@@ -39,7 +39,8 @@ describe('pnpm schema-host', () => {
   const files = {
     'schemas/info/v1.json': JSON.stringify({ $id: url('info') }),
     'registry/devices/a.yaml': `schema: ${url('dev')}\n`,
-    'spec.md': `schema: https://<tbd>/info/v1.json\n`,
+    // Split, so `pnpm schema-host` doesn't rewrite this fixture along with the repo.
+    'spec.md': `schema: https://${'<tbd>'}/info/v1.json\n`,
     'notes.md': `the host is ${CURRENT}\n`,
     'packages/ifw/CHANGELOG.md': `- writes ${url('info')}\n`,
     '.bumpy/change.md': `- writes ${url('info')}\n`,

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARH8BAT2QTCZQZE4Y7C
 slug: nec-v25
 name: NEC V25
