@@ -295,9 +295,9 @@ describe('ifw init --skills', () => {
 });
 
 describe('ifw init logo', () => {
-  test('is seven lines that fit a narrow terminal, with no trailing spaces', () => {
+  test('is nine lines that fit a narrow terminal, with no trailing spaces', () => {
     const lines = LOGO.split('\n');
-    assert.equal(lines.length, 7);
+    assert.equal(lines.length, 9);
     for (const line of lines) {
       assert.ok([...line].length <= 40, line);
       assert.equal(line, line.trimEnd());
