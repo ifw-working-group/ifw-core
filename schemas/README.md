@@ -34,7 +34,7 @@ Each schema is published at its `$id`. The same site serves the data the schemas
 | `https://schema.ifw-wg.org/vocabulary/features.json` | the `features` vocabulary, as in [vocabulary/features.json](../vocabulary/features.json) |
 | `https://schema.ifw-wg.org/registry/manufacturers.json`, `devices.json`, `families.json`, `platforms.json` | the [hardware lists](../registry/): one JSON array per type, of the records as written, sorted by slug |
 
-`pnpm site:build` writes the site to `dist/site/`, with a `_headers` file (media types, CORS) and a `_redirects` file, for Cloudflare. It fails when an `$id` doesn't match where its file sits, when the hardware lists have errors, or when a data file names a schema the site doesn't serve.
+`pnpm site:build` writes the site to `dist/site/`, with a `_headers` file (media types, CORS) and a `_redirects` file. It fails when an `$id` doesn't match where its file sits, when the hardware lists have errors, or when a data file names a schema the site doesn't serve. The site is an assets-only Cloudflare Worker, `ifw-schema-site` ([cloudflare.config.ts](../cloudflare.config.ts)); `pnpm site:deploy` builds and deploys it, and the release workflow runs that after each publish.
 
 The schemas are at `https://schema.ifw-wg.org/`. Drafts used the placeholder host `instrument-firmware.example` ([#33](https://github.com/ifw-working-group/ifw-core/issues/33)), which `ifw` 0.1.x wrote into files; `ifw` reads it as the same schema, with an info, and `ifw fix` moves a file over (`FORMER_SCHEMA_HOSTS` in `packages/ifw/src/lib/schema.ts`). If the host ever changes again, `pnpm schema-host <host>` moves every URL in the repo in one go.
 
