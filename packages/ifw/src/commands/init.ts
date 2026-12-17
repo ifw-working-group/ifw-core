@@ -4,6 +4,7 @@ import { cancel, confirm, intro, isCancel, multiselect, select, text } from '@cl
 import { defineCommand } from 'citty';
 import { stringify } from 'yaml';
 import { collectFlag, fail } from '../lib/args.js';
+import { LOGO } from '../lib/banner.js';
 import { detectProject, type Detected } from '../lib/detect.js';
 import { ENTRY_FILENAMES, findInfoFile, parseInfo } from '../lib/document.js';
 import { checkHardwareRef, registrySeeded } from '../lib/hardware.js';
@@ -363,6 +364,7 @@ export default defineCommand({
     try {
       if (interactive) {
         if (!process.stdin.isTTY) return fail('no terminal to ask questions in. Pass --yes to take the detected values.');
+        console.log(`\n${LOGO}\n`);
         intro(paint('bold', 'ifw init'));
       }
       if (found.length) {

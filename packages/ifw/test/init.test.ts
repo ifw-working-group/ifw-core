@@ -3,6 +3,7 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { parse } from 'yaml';
+import { LOGO } from '../src/lib/banner.js';
 import { ID_PATTERN } from '../src/lib/identity.js';
 import { CORE_URL, GITHUB_REMOTE, IFW_URL, cli, inRepo, makeRepo, withTempDir, writeTree } from './helpers.js';
 
@@ -290,5 +291,23 @@ describe('ifw init --skills', () => {
       await writeTree(dir, { '.claude/keep': '' });
       cli(['init', '--yes', '--no-skills'], dir);
       assert.equal(await exists(join(dir, '.claude/skills')), false);
+    }));
+});
+
+describe('ifw init logo', () => {
+  test('is nine lines that fit a narrow terminal, with no trailing spaces', () => {
+    const lines = LOGO.split('\n');
+    assert.equal(lines.length, 9);
+    for (const line of lines) {
+      assert.ok([...line].length <= 40, line);
+      assert.equal(line, line.trimEnd());
+    }
+  });
+
+  test('is shown only when init asks questions, not with --yes', () =>
+    withTempDir(async (dir) => {
+      const r = cli(['init', '--yes'], dir);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.equal(r.stdout.includes(LOGO.split('\n')[0]!), false);
     }));
 });
