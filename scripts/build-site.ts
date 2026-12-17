@@ -1,34 +1,61 @@
 /**
- * Builds the schema site: every schema in schemas/ at the path of its `$id`,
- * as static files for Cloudflare (Pages, or Workers static assets):
+ * Builds the schema site, as static files for Cloudflare (Pages, or Workers
+ * static assets):
  *
  *   pnpm site:build [--out <dir>]      (default: dist/site/)
  *
- * The site is the `$id`s and nothing else, so a validator or editor that
- * fetches a `schema` URL gets the file `ifw` bundles. The build fails when a
- * schema's `$id` doesn't match where it sits in schemas/, when the schemas
- * disagree on the host, or when an absolute `$ref` points at a schema the
- * site wouldn't serve.
+ * It serves:
+ * - every schema in schemas/, at the path of its `$id` (`/info/v1.json`…),
+ *   so a validator or editor that fetches a `schema` URL gets the file `ifw`
+ *   bundles
+ * - the `features` vocabulary, as written: `/vocabulary/features.json`
+ * - the hardware lists, one JSON array per type, of the records as written
+ *   (each keeps its `schema`), sorted by slug: `/registry/manufacturers.json`,
+ *   `/registry/devices.json`, `/registry/families.json`, `/registry/platforms.json`
  *
- * Next to the schemas it writes `_headers` (the JSON Schema media type, CORS
- * for browser validators, caching) and `_redirects` (the bare host to the
- * schemas' README). Deploying the output is left to the release workflow,
- * once the domain and the Cloudflare project exist.
+ * The build fails when a schema's `$id` doesn't match where it sits in
+ * schemas/, when the schemas disagree on the host, when an absolute `$ref`
+ * points at a schema the site wouldn't serve, when the hardware lists have
+ * errors (`ifw`'s own checks), or when a data file names a schema the site
+ * doesn't serve.
+ *
+ * Next to them it writes `_headers` (media types, CORS for browser
+ * validators, caching) and `_redirects` (the bare host to the schemas'
+ * README). Deploying the output is left to the release workflow, once the
+ * domain and the Cloudflare project exist.
+ *
+ * `--schemas`, `--registry` and `--vocabulary` read other copies (tests).
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
+import { TYPE_DIRS, loadRegistry } from '../packages/ifw/src/lib/hardware.js';
+import { HARDWARE_TYPES } from '../packages/ifw/src/lib/schema.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
-const outAt = args.indexOf('--out');
-const out = outAt === -1 ? join(root, 'dist/site') : resolve(args[outAt + 1]!);
-const schemasAt = args.indexOf('--schemas');
-const schemasDir = schemasAt === -1 ? join(root, 'schemas') : resolve(args[schemasAt + 1]!);
+const option = (name: string, fallback: string): string => {
+  const at = args.indexOf(name);
+  return at === -1 ? fallback : resolve(args[at + 1]!);
+};
+const out = option('--out', join(root, 'dist/site'));
+const schemasDir = option('--schemas', join(root, 'schemas'));
+const registryDir = option('--registry', join(root, 'registry'));
+const vocabularyFile = option('--vocabulary', join(root, 'vocabulary/features.json'));
 
 const README = 'https://github.com/ifw-working-group/ifw-core/blob/main/schemas/README.md';
+const SCHEMA_TYPE = 'application/schema+json; charset=utf-8';
+const DATA_TYPE = 'application/json; charset=utf-8';
+
+interface SiteFile {
+  path: string;
+  text: string;
+  type: string;
+}
+
 const problems: string[] = [];
-const files: { path: string; text: string; refs: string[] }[] = [];
+const schemas: (SiteFile & { refs: string[] })[] = [];
 const hosts = new Set<string>();
 
 /** Every absolute `$ref` in a schema, without its fragment. */
@@ -43,6 +70,7 @@ function refsOf(node: unknown, found: string[] = []): string[] {
   return found;
 }
 
+// ---- schemas, at their `$id`s ----
 for (const name of readdirSync(schemasDir, { withFileTypes: true })) {
   if (!name.isDirectory()) continue;
   for (const file of readdirSync(join(schemasDir, name.name)).filter((f) => /^v\d+\.json$/.test(f))) {
@@ -56,15 +84,36 @@ for (const name of readdirSync(schemasDir, { withFileTypes: true })) {
     }
     hosts.add(id[1]!);
     if (id[2] !== `/${name.name}/${file}`) problems.push(`${where}: \`$id\` ${String(schema.$id)} doesn't match where the file sits`);
-    files.push({ path: id[2]!, text, refs: refsOf(schema) });
+    schemas.push({ path: id[2]!, text, type: SCHEMA_TYPE, refs: refsOf(schema) });
   }
 }
 
 const [host] = hosts;
 if (hosts.size !== 1) problems.push(`the schemas must share one host; they name ${[...hosts].join(', ') || 'none'}`);
-const served = new Set(files.map((f) => `https://${host}${f.path}`));
-for (const file of files) {
+const served = new Set(schemas.map((f) => `https://${host}${f.path}`));
+for (const file of schemas) {
   for (const ref of file.refs) if (ref.startsWith(`https://${host}/`) && !served.has(ref)) problems.push(`${file.path}: \`$ref\` ${ref} is not a schema this site serves`);
+}
+
+// ---- the vocabulary, as written ----
+const data: SiteFile[] = [];
+const vocabularyText = readFileSync(vocabularyFile, 'utf8');
+const vocabularySchema = (JSON.parse(vocabularyText) as { $schema?: unknown }).$schema;
+if (!served.has(String(vocabularySchema))) problems.push(`vocabulary/features.json: \`$schema\` ${String(vocabularySchema)} is not a schema this site serves`);
+data.push({ path: '/vocabulary/features.json', text: vocabularyText, type: DATA_TYPE });
+
+// ---- the hardware lists, one array per type ----
+for (const problem of loadRegistry(registryDir).problems) {
+  if (problem.severity === 'error') problems.push(`registry/${problem.file}: ${problem.message}`);
+}
+for (const type of HARDWARE_TYPES) {
+  const dir = join(registryDir, TYPE_DIRS[type]);
+  const names = existsSync(dir) ? readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort() : [];
+  const records = names.map((name) => parse(readFileSync(join(dir, name), 'utf8'), { version: '1.2', maxAliasCount: 100 }) as { schema?: unknown });
+  records.forEach((record, i) => {
+    if (!served.has(String(record.schema))) problems.push(`registry/${TYPE_DIRS[type]}/${names[i]}: \`schema\` ${String(record.schema)} is not a schema this site serves`);
+  });
+  data.push({ path: `/registry/${TYPE_DIRS[type]}.json`, text: `${JSON.stringify(records)}\n`, type: DATA_TYPE });
 }
 
 if (problems.length) {
@@ -72,6 +121,8 @@ if (problems.length) {
   process.exit(1);
 }
 
+// ---- write ----
+const files: SiteFile[] = [...schemas, ...data];
 rmSync(out, { recursive: true, force: true });
 for (const file of files) {
   mkdirSync(dirname(join(out, file.path)), { recursive: true });
@@ -80,12 +131,12 @@ for (const file of files) {
 
 // One rule per file, so no pattern syntax is relied on.
 const headers = files
-  .map((f) => f.path)
-  .sort()
-  .map((path) =>
+  .slice()
+  .sort((a, b) => a.path.localeCompare(b.path))
+  .map((file) =>
     [
-      path,
-      '  Content-Type: application/schema+json; charset=utf-8',
+      file.path,
+      `  Content-Type: ${file.type}`,
       '  Access-Control-Allow-Origin: *',
       '  Cache-Control: public, max-age=3600',
       '  X-Content-Type-Options: nosniff',
@@ -94,4 +145,4 @@ const headers = files
 writeFileSync(join(out, '_headers'), `${headers.join('\n')}\n`);
 writeFileSync(join(out, '_redirects'), `/ ${README} 302\n`);
 
-console.log(`built ${files.length} schemas for https://${host}/ in ${out}`);
+console.log(`built ${schemas.length} schemas, the vocabulary and ${HARDWARE_TYPES.length} hardware lists for https://${host}/ in ${out}`);

@@ -4,11 +4,12 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const CURRENT = new URL(JSON.parse(await readFile(join(root, 'schemas/info/v1.json'), 'utf8')).$id).host;
@@ -93,8 +94,32 @@ describe('pnpm site:build', () => {
       }
       const headers = await readFile(join(dir, 'site/_headers'), 'utf8');
       assert.match(headers, /^\/info\/v1\.json\n {2}Content-Type: application\/schema\+json/m);
+      assert.match(headers, /^\/registry\/devices\.json\n {2}Content-Type: application\/json/m);
+      assert.match(headers, /^\/vocabulary\/features\.json\n {2}Content-Type: application\/json/m);
       assert.match(headers, /Access-Control-Allow-Origin: \*/);
       assert.match(await readFile(join(dir, 'site/_redirects'), 'utf8'), /^\/ https:\/\/github\.com\/.+ 302$/m);
+    }));
+
+  test('serves the vocabulary as written, and each hardware list as an array of its records', () =>
+    withDir(async (dir) => {
+      assert.equal(run('build-site.ts', ['--out', join(dir, 'site')]).status, 0);
+      assert.equal(await readFile(join(dir, 'site/vocabulary/features.json'), 'utf8'), await readFile(join(root, 'vocabulary/features.json'), 'utf8'));
+      for (const [list, type] of [['manufacturers', 'mfr'], ['devices', 'dev'], ['families', 'fam'], ['platforms', 'plt']] as const) {
+        const records = JSON.parse(await readFile(join(dir, 'site/registry', `${list}.json`), 'utf8'));
+        const names = (await readdir(join(root, 'registry', list))).filter((f) => f.endsWith('.yaml')).sort();
+        assert.deepEqual(records.map((r: { slug: string }) => `${r.slug}.yaml`), names, list);
+        assert.deepEqual(records[0], parse(await readFile(join(root, 'registry', list, names[0]!), 'utf8')), list);
+        assert.ok(records.every((r: { schema: string }) => r.schema === `https://${CURRENT}/${type}/v1.json`), list);
+      }
+    }));
+
+  test('fails when a hardware record has errors', () =>
+    withDir(async (dir) => {
+      await cp(join(root, 'registry'), join(dir, 'registry'), { recursive: true });
+      await writeFile(join(dir, 'registry/devices/broken.yaml'), 'name: no id or slug\n');
+      const r = run('build-site.ts', ['--registry', join(dir, 'registry'), '--out', join(dir, 'site')]);
+      assert.equal(r.status, 1);
+      assert.match(r.out, /^registry\/devices\/broken\.yaml: /m);
     }));
 
   test('fails when an $id does not match where the file sits', () =>
