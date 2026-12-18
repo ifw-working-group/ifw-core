@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T3ARM98FHJ9T0GGMTK27P
 slug: modulove-a-ryth-matik
 name: Modulove A-RYTH-MATIK

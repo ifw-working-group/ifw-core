@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T41SXV32K3FYDG2A3EM4N
 slug: sonicake-amphonix-2
 name: Sonicake Amphonix 2

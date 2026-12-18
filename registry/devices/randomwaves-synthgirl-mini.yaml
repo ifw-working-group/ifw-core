@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T3F49VWH4KSCADPZ04J1Y
 slug: randomwaves-synthgirl-mini
 name: Randomwaves Synthgirl Mini

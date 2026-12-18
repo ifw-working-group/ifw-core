@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T22S45ZFKVH1CWJY367ZJ
 slug: 1010music-blackbox-2
 name: 1010music blackbox 2

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T4DRJ8CR5M1RJ32JMRBW6
 slug: elektron-analog-four-mkii
 name: Elektron Analog Four MKII

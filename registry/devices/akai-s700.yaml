@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T401FZ1ET50S50QXQN745
 slug: akai-s700
 name: Akai S700

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T24TKWM32X4WB3B22TVHG
 slug: m-vave-tank-pro
 name: M-VAVE Tank-PRO

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01MA2T28WJK1PE1KCBMFBGAJDP
 slug: freepoet
 name: FREEPOET

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01MA2T35BS88SHY4HJCYF9EP4M
 slug: nanopolis
 name: Nanopolis

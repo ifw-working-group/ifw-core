@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01MA2T381KWHZ60W614FDM9K5C
 slug: thorwegian
 name: Thorwegian

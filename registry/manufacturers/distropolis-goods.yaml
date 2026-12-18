@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01MA2T3T3WPF646QW345F9C3MV
 slug: distropolis-goods
 name: Distropolis Goods

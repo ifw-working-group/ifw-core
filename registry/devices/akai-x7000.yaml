@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T40NH6JX75SXC90D34EG5
 slug: akai-x7000
 name: Akai X7000

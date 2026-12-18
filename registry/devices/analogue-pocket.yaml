@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T48X0V33AQCETWK6YQ0Q9
 slug: analogue-pocket
 name: Analogue Pocket

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T39D1WB8MB18SYY1J5YM1
 slug: meng-qi-wingie2
 name: Meng Qi Wingie2

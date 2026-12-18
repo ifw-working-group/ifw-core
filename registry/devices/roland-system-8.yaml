@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01MA2T4AN66WQW3WDE8HZD3CWH
 slug: roland-system-8
 name: Roland System-8
