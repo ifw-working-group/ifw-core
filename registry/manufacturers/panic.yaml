@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TNAACM8CYW1EA9NV7XKSQ2
 slug: panic
 name: Panic

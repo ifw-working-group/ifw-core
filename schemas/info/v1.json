@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/info/v1.json",
+  "$id": "https://schema.ifw-wg.org/info/v1.json",
   "title": "info.yaml v1",
   "description": "Repo-native metadata for one instrument firmware or tool entry (info-yaml-v1.md). This schema checks one file as written; $defs/resolved checks an entry after .ifw.yaml defaults and versions overrides are applied. The host in $id is a placeholder until the spec names one. Four keywords here are read by `ifw` and ignored by other validators: `errorMessage` (the message for a failure of the schema it sits on), `severity` (`warning` where the spec says a rule warns instead of failing), `vocabulary` (the list a value is checked against) and `formerFields` (what to say about a field an earlier draft had).",
   "type": "object",
   "properties": {
     "schema": {
       "description": "Marks the file as an info.yaml entry; the major version is in the URL.",
-      "const": "https://instrument-firmware.example/info/v1.json",
-      "errorMessage": "must be `https://instrument-firmware.example/info/v1.json`; this URL is what marks the file as an info.yaml entry"
+      "const": "https://schema.ifw-wg.org/info/v1.json",
+      "errorMessage": "must be `https://schema.ifw-wg.org/info/v1.json`; this URL is what marks the file as an info.yaml entry"
     },
     "id": { "$ref": "#/$defs/entId" },
     "name": { "type": "string", "minLength": 1 },

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAH113HJZSSG3BJQRW1V
 slug: anbernic-rg-nano
 name: Anbernic RG Nano

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TPQ9AF9CFPMM8R7RSGS04T
 slug: akai-mpc-xl
 name: Akai MPC XL

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYE508A9XSCE9XHC0DP
 slug: synthux-touch-2
 name: Synthux Academy Touch 2 (Simple Touch)

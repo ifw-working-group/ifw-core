@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JBYP00B3D9ZSV0AKKJ
 slug: stm32h750
 name: STM32H750

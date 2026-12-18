@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TRFTGXT3D06MAP0E4XXCT2
 slug: cuvave
 name: Cuvave

@@ -13,8 +13,16 @@
 # environment: see `fledgling` in the root package.json, and run
 # `npx fledgling sync` after changing either name.
 #
-# Secret: BUMPY_GH_TOKEN (recommended), a fine-grained token with contents and
-# pull-requests write on this repo, so CI runs on the version pull request.
+# After a publish, `site` deploys the schema site (https://schema.ifw-wg.org/:
+# the schemas, vocabulary and hardware lists, see schemas/README.md), so what
+# it serves matches the release.
+#
+# Secrets:
+# - BUMPY_GH_TOKEN (recommended), a fine-grained token with contents and
+#   pull-requests write on this repo, so CI runs on the version pull request.
+# - CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, for `site`: a token with
+#   Account / Workers Scripts: Edit and, on the ifw-wg.org zone, Workers
+#   Routes: Edit.
 name: Release
 
 on:
@@ -112,3 +120,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUMPY_GH_TOKEN: ${{ secrets.BUMPY_GH_TOKEN }}
+
+  site:
+    needs: [plan, publish]
+    if: needs.plan.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Builds dist/site and deploys it as the `ifw-schema-site` Worker
+      # (cloudflare.config.ts).
+      - run: pnpm site:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_SEND_TELEMETRY: 'false'

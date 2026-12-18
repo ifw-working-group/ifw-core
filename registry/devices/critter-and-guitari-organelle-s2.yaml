@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAK97ZDM7MW6S3XAVM63
 slug: critter-and-guitari-organelle-s2
 name: Critter & Guitari Organelle S2

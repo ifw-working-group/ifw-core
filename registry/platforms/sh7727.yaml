@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQC8RJC4MB2APSQ9GJ7
 slug: sh7727
 name: Renesas (Hitachi) SH7727 (HD6417727)

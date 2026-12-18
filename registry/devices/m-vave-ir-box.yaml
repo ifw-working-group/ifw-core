@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAQSAR0K27E90ZM6EAWG
 slug: m-vave-ir-box
 name: M-VAVE IR Box

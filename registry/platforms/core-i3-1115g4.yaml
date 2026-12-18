@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQ7ESYSPRZZJ7SA11CS
 slug: core-i3-1115g4
 name: Intel Core i3-1115G4

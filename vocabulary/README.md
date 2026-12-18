@@ -1,6 +1,6 @@
 # `features` vocabulary
 
-The governed terms an entry may list under `features` in `info.yaml` (spec §2.3), in [features.json](features.json), checked by [schemas/vocabulary/v1.json](../schemas/vocabulary/v1.json). Each term has a one-sentence definition and its `aliases`: its former names. Anything that is not a term goes in `tags`; `ifw fix` moves it there, rewrites a former name to its term, and moves a tag that is a term into `features`. `ifw vocabulary` lists the terms, and so does [TERMS.md](TERMS.md), generated from `features.json` by `pnpm vocabulary:md` (a test fails when it is out of date).
+The governed terms an entry may list under `features` in `info.yaml` (spec §2.3), in [features.json](features.json), checked by [schemas/vocabulary/v1.json](../schemas/vocabulary/v1.json). Each term has a one-sentence definition and its `aliases`: its former names. Anything that is not a term goes in `tags`; `ifw fix` moves it there, rewrites a former name to its term, and moves a tag that is a term into `features`. It is published at `https://schema.ifw-wg.org/vocabulary/features.json` ([schemas/README.md](../schemas/README.md#where-theyre-published)). `ifw vocabulary` lists the terms, and so does [TERMS.md](TERMS.md), generated from `features.json` by `pnpm vocabulary:md` (a test fails when it is out of date).
 
 Governance is in [GOVERNANCE.md](../GOVERNANCE.md#features-vocabulary): proposals and decisions are public issues, a new term is a minor release and a rename or removal a major one, recorded in [CHANGELOG.md](CHANGELOG.md).
 

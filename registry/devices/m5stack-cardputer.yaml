@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65K7Y3M0YC7KBEXFNSR1
 slug: m5stack-cardputer
 name: M5Stack Cardputer

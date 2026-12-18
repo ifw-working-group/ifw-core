@@ -12,12 +12,15 @@ export const PKG_ROOT = fileURLToPath(new URL('../../', import.meta.url));
  * from there so there is one copy. A packed copy of the package carries its
  * own `schemas/` (copied in by `prepack`), which wins when present.
  */
-export const SCHEMAS_DIR = existsSync(`${PKG_ROOT}schemas/info/v1.json`)
+const BUNDLED_SCHEMAS = existsSync(`${PKG_ROOT}schemas/info/v1.json`)
   ? `${PKG_ROOT}schemas/`
   : fileURLToPath(new URL('../../../../schemas/', import.meta.url));
 
+/** The schemas `ifw` checks against; `IFW_SCHEMAS` names another directory laid out the same way. */
+export const SCHEMAS_DIR = process.env.IFW_SCHEMAS ? `${process.env.IFW_SCHEMAS.replace(/\/$/, '')}/` : BUNDLED_SCHEMAS;
+
 /** The governed `features` vocabulary; `IFW_VOCABULARY` names another file (an empty value: none). */
-export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${SCHEMAS_DIR}../vocabulary/features.json`;
+export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${BUNDLED_SCHEMAS}../vocabulary/features.json`;
 
 /**
  * The shared hardware lists (manufacturers, devices, families, platforms), one

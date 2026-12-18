@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAATJCWXJJGASY3BA066F
 slug: novation-launchpad-pro-mk3
 name: Novation Launchpad Pro MK3
