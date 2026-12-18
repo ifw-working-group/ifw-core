@@ -262,14 +262,25 @@ function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string)
 /** The editor hint at the top of a file: `# yaml-language-server: $schema=<url>`. */
 const LANGUAGE_SERVER = /^(#\s*yaml-language-server:\s*\$schema=)(\S+)/gm;
 
-/** A `schema` on a former schema host, moved to the current one. */
-function moveSchema(map: YAMLMap, changes: string[]): void {
+/**
+ * A `schema` on a former schema host, moved to the current one. Returns the
+ * same move made in `source` as text, for when it is the only change, so the
+ * rest of the file keeps its formatting (undefined when the URL isn't written
+ * out as is, e.g. with escapes).
+ */
+function moveSchema(map: YAMLMap, source: string, changes: string[]): string | undefined {
   const node = findPair(map, 'schema')?.value;
-  if (!isScalar(node)) return;
-  const moved = movedSchemaUrl(node.value);
-  if (!moved) return;
-  changes.push(`\`schema\`: \`${String(node.value)}\` -> \`${moved}\` (the spec's schemas moved)`);
+  if (!isScalar(node)) return undefined;
+  const from = node.value;
+  const moved = movedSchemaUrl(from);
+  if (typeof from !== 'string' || !moved) return undefined;
+  changes.push(`\`schema\`: \`${from}\` -> \`${moved}\` (the spec's schemas moved)`);
   node.value = moved;
+  const [start, end] = node.range ?? [];
+  if (start === undefined || end === undefined) return undefined;
+  const written = source.slice(start, end);
+  if (!written.includes(from)) return undefined;
+  return `${source.slice(0, start)}${written.replace(from, moved)}${source.slice(end)}`;
 }
 
 export async function fixText(file: string, text: string, options: FixOptions = {}): Promise<FixResult> {
@@ -290,7 +301,8 @@ export async function fixText(file: string, text: string, options: FixOptions = 
   const map = doc.contents;
   if (!isMap(map)) return { text, changes: [], problem: 'the file must contain a mapping of fields at the top level' };
 
-  moveSchema(map, changes);
+  const movedInText = moveSchema(map, source, changes);
+  const hostMoves = changes.length;
   if (kind === 'defaults') {
     if (!findPair(map, 'schema')) {
       insertAfter(doc, map, undefined, 'schema', schemaUrl('ifw'));
@@ -342,5 +354,7 @@ export async function fixText(file: string, text: string, options: FixOptions = 
 
   // Only the comment changed (or nothing): keep the text as written.
   if (changes.length === inText) return { text: source, changes };
+  // Only the host moved: make the move in the text, so the rest of the file stays as written.
+  if (changes.length === hostMoves && movedInText !== undefined) return { text: movedInText, changes };
   return { text: doc.toString({ lineWidth: 0, flowCollectionPadding: false }), changes };
 }

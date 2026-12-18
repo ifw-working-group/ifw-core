@@ -88,6 +88,21 @@ describe('a former schema host', () => {
       }),
     ));
 
+  test('ifw fix leaves flow mappings as written when it only moves the host', () => {
+    const flow = 'authors: [{ name: Jane Doe, url: https://example.com }]\n';
+    const info = entry.replace('authors:\n  - name: Jane Doe\n', flow);
+    assert.ok(info.includes(flow), info);
+    const defaults = `schema: ${old('ifw')}\ndefaults:\n  ${flow}  license: MIT\n`;
+    return moved((env) =>
+      inRepo({ '.ifw.yaml': defaults, 'info.yaml': info }, {}, async (dir) => {
+        const r = cli(['fix'], dir, env);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.equal(await readFile(join(dir, 'info.yaml'), 'utf8'), info.split(old('info')).join(now('info')));
+        assert.equal(await readFile(join(dir, '.ifw.yaml'), 'utf8'), defaults.replace(old('ifw'), now('ifw')));
+      }),
+    );
+  });
+
   test('another host is not ours', () =>
     moved((env) =>
       inRepo({ 'info.yaml': entry.split(FORMER).join('instrument-firmware.invalid') }, {}, async (dir) => {
