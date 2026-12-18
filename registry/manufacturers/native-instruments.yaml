@@ -1,0 +1,8 @@
+schema: https://schema.ifw-wg.org/mfr/v1.json
+id: mfr_01MA2T3R5YFZ884KXCYQAAQ1WF
+slug: native-instruments
+name: Native Instruments
+links:
+  homepage: https://www.native-instruments.com/
+sources:
+  - https://www.native-instruments.com/

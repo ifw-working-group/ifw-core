@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T43114HKHGNJY2SD1VT72
+slug: deemonoise-d-trk
+name: deemonoise D-TRK
+manufacturer: deemonoise
+form_factor: handheld
+categories:
+  - sequencer
+  - synth
+platform: esp32-s3
+processors:
+  - platform: teensy-4-1
+    role: dsp
+links:
+  homepage: https://github.com/deemonoise/D-TRK
+sources:
+  - https://github.com/deemonoise/D-TRK

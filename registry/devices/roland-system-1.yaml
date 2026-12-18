@@ -1,0 +1,16 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T49BNSQXVHNWQNH2VXG4G
+slug: roland-system-1
+name: Roland System-1
+status: discontinued
+manufacturer: roland
+series: AIRA
+form_factor: keyboard
+categories:
+  - synth
+released: 2014
+links:
+  homepage: https://www.roland.com/global/products/system-1/
+sources:
+  - https://www.roland.com/global/products/system-1/
+  - https://factmag.com/2016/09/10/roland-aira-system-8-jupiter-8-juno-106-plug-out-synth

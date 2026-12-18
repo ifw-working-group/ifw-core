@@ -19,4 +19,4 @@ refs:
 sources:
   - https://docs.m5stack.com/en/core/Cardputer
   - https://github.com/mucho613/cardputer-midi-controller/blob/main/README.md
-notes: The original Cardputer (SKU K132). The v1.1 and Cardputer-Adv use the Stamp-S3A module and are not listed yet.
+notes: The original Cardputer (SKU K132). The v1.1 and the Cardputer-Adv use the Stamp-S3A module and are separate devices.
