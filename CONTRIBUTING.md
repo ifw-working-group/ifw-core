@@ -57,9 +57,13 @@ A pull request that changes the spec keeps these in step:
 
 Bug reports and fixes are welcome without discussion. For a new command or option, open an issue first. The CLI's layout and how checking works are in [packages/ifw/README.md](packages/ifw/README.md). Add a test for each behaviour you change, and run `pnpm typecheck` and `pnpm test` in `packages/ifw`. Each pull request that touches the CLI gets a preview build; the bot comments with the `npx` command.
 
+## Adding or changing a site plugin
+
+A site's plugin lives in [plugins/](plugins/), one folder per site: its extension schema, and optionally how `ifw publish` asks the site for a listing, a seed and checks. A pull request adding one is what makes a site's extension public knowledge. [plugins/README.md](plugins/README.md) has the layout; run `pnpm ifw plugins pack plugins/<name>` before opening the pull request. Each plugin is its own package, `ifw-plugin-<name>`, with its own bump files and releases.
+
 ## Bump files
 
-`ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas, hardware lists and vocabulary, which the package carries a copy of. CI checks for it and comments the release plan on the pull request.
+`ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas, hardware lists and vocabulary, which the package carries a copy of. A change to a site plugin carries one for `ifw-plugin-<name>`. CI checks for it and comments the release plan on the pull request.
 
 ```sh
 pnpm bumpy add                                  # asks which bump and what to say
@@ -70,7 +74,7 @@ While the package is below 1.0, a change that could make existing files fail `if
 
 ## Releases
 
-Maintainers don't publish by hand. When pull requests with bump files are merged, the release workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) opens or updates a "Versioned release" pull request with the new version and changelog. Merging it stages the package on npm with provenance, and creates the git tag and the GitHub release; a maintainer then approves the staged release on npmjs.com with 2FA. The workflow publishes through npm trusted publishing, with no token. That trust is configured with [fledgling](https://github.com/dmno-dev/fledgling) from the `fledgling` block in the root `package.json`: if the workflow or environment name changes, update it there and run `npx fledgling sync`.
+Maintainers don't publish by hand. When pull requests with bump files are merged, the release workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) opens or updates a "Versioned release" pull request with the new version and changelog. Merging it stages the package on npm with provenance, and creates the git tag and the GitHub release; a maintainer then approves the staged release on npmjs.com with 2FA. A site plugin's release is a GitHub release only, tagged `ifw-plugin-<name>@<version>`, with the plugin's files attached; the CLI's release stays the repo's Latest. The workflow publishes through npm trusted publishing, with no token. That trust is configured with [fledgling](https://github.com/dmno-dev/fledgling) from the `fledgling` block in the root `package.json`: if the workflow or environment name changes, update it there and run `npx fledgling sync`.
 
 ## Writing
 

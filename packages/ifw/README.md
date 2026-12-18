@@ -86,7 +86,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | `ifw schema [info, ifw, mfr, dev, fam, plt or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
 | `ifw hardware [name]` | Searches the shared hardware lists (manufacturers, devices, families, platforms) by slug, alias, name, id or manufacturer. `--type mfr|dev|fam|plt` limits it to one type. `--json` prints the records with references normalised to ids; with no name, the whole index. |
 | `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. |
-| `ifw plugins` | Lists site plugins, with how each is asked for a listing and whether it offers a seed. `ifw plugins check <file>` checks an extension schema. |
+| `ifw plugins` | Lists site plugins and where each came from, with how each is asked for a listing and whether it offers a seed. `available` lists the plugins released from ifw-core, `add <name>[@<version>]` installs one, `update` moves installed ones to their newest release, and `remove` takes one out. `pack` lays a plugin folder out as its release. `check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
 | `ifw skills install` | Installs the agent skill as `.claude/skills/ifw/SKILL.md`, a marked block in `AGENTS.md`, or both. |
 
@@ -113,7 +113,25 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 
 A block is public when it carries a `schema` URL, and is then checked against that schema alone (spec §3.1). A block without one is unsupported and isn't checked, even when `ifw` knows a schema for its namespace; `ifw fix` adds the URL then. A block that restates a core field gets a warning.
 
-A site plugin is a folder with a `plugin.json`, the site's extension schema (an offline copy, keyed by its URL), how to ask the site for a listing, where it serves the listings it already has (a seed), and optionally a `checks` module for rules its schema can't express. The package bundles one: the spec's illustrative `x-examplesite`. A site keeps its own plugin in its own repo, and `IFW_PLUGIN_PATH` points `ifw` at it (a plugin folder, or a folder of them).
+A site plugin is a folder with a `plugin.json`: the site's extension schema (an offline copy, keyed by its URL), and optionally how to ask the site for a listing, where it serves the listings it already has (a seed), and a `checks` module for rules its schema can't express. A site's block works without one: `ifw check --online` fetches the schema its `schema` URL names. A plugin is what makes the extension public knowledge. It is added to ifw-core by pull request, in [plugins/](../../plugins/), and released from there on its own version line, apart from `ifw`. The package bundles only the spec's illustrative `x-examplesite`.
+
+### Installing a plugin
+
+```sh
+ifw plugins available            # what has been released, newest versions
+ifw plugins add altstrument      # the newest release
+ifw plugins add altstrument@1.2.0
+ifw plugins update               # every installed plugin, to its newest release
+ifw plugins remove altstrument
+```
+
+Each version of a plugin is a GitHub release of ifw-core, tagged `ifw-plugin-<name>@<version>` (the CLI's own releases are `instrument-firmware@<version>`), whose assets are `plugin.json` and the files it names. `add` never installs a draft, and installs a pre-release only when named. It checks each file against the SHA-256 GitHub reports for it, and refuses a release whose `ifw` range this version of `ifw` isn't in. The plugin goes into `$IFW_HOME/plugins/<name>/` (by default `~/.local/share/ifw`, or `$XDG_DATA_HOME/ifw`), with an `installed.json` recording the tag and each file's hash. `gh`'s sign-in, `GITHUB_TOKEN` or `GH_TOKEN` is used when there is one; none is needed. `IFW_PLUGIN_REPO=owner/repo` reads releases from another repo, such as a fork, to try the release flow.
+
+Plugins are loaded in this order, and a later one with the same name replaces an earlier one: the bundled one, the installed ones, then `IFW_PLUGIN_PATH` (a plugin folder, or a folder of them), which is how a plugin is tried before it is released.
+
+### Releasing a plugin
+
+[plugins/README.md](../../plugins/README.md) says how to add one. In short: `plugins/<name>/` is a private package, `ifw-plugin-<name>`, whose version bumpy bumps from bump files like the CLI's. `plugin.json` leaves out `version`, and may give `ifw`, the range of CLI versions the plugin works with. When the "Versioned release" pull request is merged, bumpy creates the plugin's release and runs `ifw plugins pack`, which copies the files flat into `.release/`, writes the version into `plugin.json` and checks each schema as `ifw plugins check` does; the files are then uploaded to the release.
 
 ### Seeds: starting from a site's listing
 
@@ -163,7 +181,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 - **The evaluative-word list** in `data/evaluative.json` is `ifw`'s own heuristic, not part of the spec.
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.
 - **`node_modules`** is skipped in the walk as well as dot-directories and submodules.
-- **Site requests:** `ifw publish <site>` and the plugin manifest are not in the spec, which expects sites to offer a request form that takes a repo URL. Nor are seeds.
+- **Site requests:** `ifw publish <site>` and the plugin manifest are not in the spec, which expects sites to offer a request form that takes a repo URL. Nor are seeds, or how plugins are released and installed.
 - **Not built:** `llms.txt`, the GitHub Action, the tolerant ingestion mode consumers use, and the crawler.
 
 ## Layout
@@ -180,7 +198,8 @@ Both real paths act under the author's GitHub account through `gh`, so they show
   - `fix.ts`: fixes
   - `forge.ts`: reading a forge's releases
   - `identity.ts`: ids and forges
-  - `plugins.ts`, `seed.ts`, `git.ts`, `report.ts` and the rest
+  - `plugins.ts`: loading plugins; `plugin-install.ts`: their releases, `pack` and the store
+  - `seed.ts`, `git.ts`, `report.ts` and the rest
 - `src/publishers/`: the topic, the site issue and the mock.
 - `plugins/examplesite/`: the bundled example site, with a mock seed.
 - `data/evaluative.json`: the word list.

@@ -46,7 +46,7 @@ export default defineCommand({
         .filter((candidate) => currentSchemaUrl(candidate))
         .map((candidate) => candidate.namespace)
         .join(', ');
-      return fail(`no schema called \`${name}\`. The spec's: ${SCHEMA_NAMES.join(', ')}. Bundled extensions: ${known || 'none'}.`);
+      return fail(`no schema called \`${name}\`. The spec's: ${SCHEMA_NAMES.join(', ')}. Extensions ifw has: ${known || 'none'}. \`ifw plugins available\` lists the plugins you can install.`);
     }
     console.log(JSON.stringify(bundledSchema(url), null, 2));
   },

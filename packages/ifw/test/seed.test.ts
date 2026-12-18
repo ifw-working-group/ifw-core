@@ -19,6 +19,7 @@ const MINTED: PinnedId = { id: 'ent_01MA0CZ376EYP02QDGBVC6GDPM', how: 'minted', 
 const httpSite = (url = 'https://seeds.example/{forge}/{repo_id}/{dir}/{id}.json'): Plugin => ({
   name: 'testsite',
   dir: '/nowhere/',
+  source: { kind: 'path' },
   seed: { type: 'http', url },
 });
 

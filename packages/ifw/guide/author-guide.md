@@ -54,7 +54,7 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 
 ## Site blocks
 
-A site can read extra fields from its own `x-<site>` block. A block that carries a `schema` URL is a public extension and is checked against that schema. A block without one is unsupported: nothing checks it, and its owner can change what it means at any time. A block can't restate a core field with a different value for one site. `ifw plugins` lists the sites this version knows, and `ifw init --for <site>` adds a commented stub of a site's block.
+A site can read extra fields from its own `x-<site>` block. A block that carries a `schema` URL is a public extension and is checked against that schema. A block without one is unsupported: nothing checks it, and its owner can change what it means at any time. A block can't restate a core field with a different value for one site. `ifw plugins` lists the sites `ifw` knows, and `ifw plugins available` the plugins you can install: `ifw plugins add <site>` installs one. `ifw init --for <site>` then adds a commented stub of the site's block.
 
 If a site already lists your project, `ifw init --for <site>` can start from its listing (a seed), when the site offers one. You get only its facts: never its own block, its opinions or anything only you can state, such as `tested`, `project_status` or `deprecated`. What the repo says wins over the site. Each value taken from the site is marked `# from <site>: check`: check it against the project, then delete the mark. The site's own description of the project is a comment next to `summary`, for reference; write the summary yourself.
 

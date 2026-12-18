@@ -73,8 +73,10 @@ export interface CliResult {
  * Runs the CLI in a child process. `IFW_OFFLINE` keeps `init` and `fix` from
  * asking a forge for a repository id, and stdin is closed so nothing can
  * prompt or confirm. `env` sets variables a test needs (`IFW_PLUGIN_PATH`,
- * `IFW_VOCABULARY`, `IFW_REGISTRY`, `IFW_SCHEMAS`, `IFW_GITHUB_REPO`); they are cleared
- * otherwise. `IFW_VOCABULARY` is cleared to an empty path, so the CLI runs
+ * `IFW_HOME`, `IFW_VOCABULARY`, `IFW_REGISTRY`, `IFW_SCHEMAS`, `IFW_GITHUB_REPO`);
+ * they are cleared otherwise. `IFW_HOME` points at a folder that doesn't
+ * exist, so plugins installed on the machine running the tests are never
+ * loaded. `IFW_VOCABULARY` is cleared to an empty path, so the CLI runs
  * unseeded rather than reading the repo's vocabulary/features.json, unless a
  * test names a vocabulary file.
  */
@@ -83,6 +85,8 @@ export function cli(args: string[], cwd = PKG, env: Record<string, string> = {})
   delete base.FORCE_COLOR;
   delete base.IFW_GITHUB_REPO;
   delete base.IFW_PLUGIN_PATH;
+  delete base.IFW_PLUGIN_REPO;
+  base.IFW_HOME = join(PKG, 'test', '.no-ifw-home');
   base.IFW_VOCABULARY = '';
   delete base.IFW_REGISTRY;
   delete base.IFW_SCHEMAS;

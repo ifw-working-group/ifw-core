@@ -488,7 +488,7 @@ export default defineCommand({
     for (const name of [...new Set(collectFlag(rawArgs, 'for'))]) {
       const plugin = findPlugin(name);
       if (!plugin) {
-        return fail(`unknown site \`${name}\`. Known: ${plugins().map((candidate) => candidate.name).join(', ')}.`);
+        return fail(`unknown site \`${name}\`. Known: ${plugins().map((candidate) => candidate.name).join(', ')}. \`ifw plugins available\` lists the plugins you can install.`);
       }
       sites.push(plugin);
       const url = currentSchemaUrl(plugin);
