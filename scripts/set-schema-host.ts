@@ -9,6 +9,14 @@
  * `const`s, the hardware lists, the examples, the fixtures and the docs.
  * Changelogs and pending bump files are history, so they are left alone.
  *
+ * Data files (`.yaml`, `.yml`, `.json`) that still name a former host
+ * (FORMER_SCHEMA_HOSTS) are moved to `https://<host>/` too: records a branch
+ * added before the last move. Prose and code are left alone there, since they
+ * name a former host on purpose. Run with the current host, the script does
+ * only that, so a branch can merge main and catch up:
+ *
+ *   pnpm schema-host <current host>
+ *
  * `ifw` reads the host from the `$id`s, so nothing else in its code changes.
  * The old host must be in FORMER_SCHEMA_HOSTS (packages/ifw/src/lib/schema.ts)
  * so the files authors already published keep working; the script says so
@@ -39,17 +47,17 @@ if (!current) {
   console.error(`schemas/info/v1.json has no https \`$id\` (${id})`);
   process.exit(1);
 }
-if (current === host) {
-  console.error(`the schemas are already at ${host}`);
-  process.exit(1);
-}
+/** Only catching up data files on a former host: the schemas are already at `host`. */
+const catchUp = current === host;
 
 /** History (what a release or a pending bump said at the time), and this script. */
 const skip = (file: string): boolean => /(^|\/)CHANGELOG\.md$/.test(file) || file.startsWith('.bumpy/') || file === 'scripts/set-schema-host.ts';
 
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
-const from = [`https://${current}/`, 'https://<tbd>/'];
 const to = `https://${host}/`;
+const from = catchUp ? [] : [`https://${current}/`, 'https://<tbd>/'];
+const formerFrom = FORMER_SCHEMA_HOSTS.filter((h) => h !== host && h !== current).map((h) => `https://${h}/`);
+const isData = (file: string): boolean => /\.(ya?ml|json)$/.test(file);
 let changed = 0;
 let replacements = 0;
 const bare: string[] = [];
@@ -65,7 +73,7 @@ for (const file of files) {
   }
   if (text.includes('\0')) continue; // binary
   let next = text;
-  for (const old of from) {
+  for (const old of isData(file) ? [...from, ...formerFrom] : from) {
     const count = next.split(old).length - 1;
     if (count === 0) continue;
     replacements += count;
@@ -75,11 +83,12 @@ for (const file of files) {
     changed += 1;
     if (!dryRun) writeFileSync(path, next);
   }
-  if (next.includes(current)) bare.push(file);
+  if (!catchUp && next.includes(current)) bare.push(file);
 }
 
-console.log(`${dryRun ? 'would rewrite' : 'rewrote'} ${replacements} URLs in ${changed} files: https://${current}/ -> ${to}`);
-if (!FORMER_SCHEMA_HOSTS.includes(current)) {
+const moved = (catchUp ? formerFrom : [`https://${current}/`, ...formerFrom]).join(', ') || 'no former host';
+console.log(`${dryRun ? 'would rewrite' : 'rewrote'} ${replacements} URLs in ${changed} files: ${moved} -> ${to}`);
+if (!catchUp && !FORMER_SCHEMA_HOSTS.includes(current)) {
   console.log(`\n${current} is not in FORMER_SCHEMA_HOSTS (packages/ifw/src/lib/schema.ts). Add it, or files that name it stop being entries.`);
 }
 if (bare.length) {

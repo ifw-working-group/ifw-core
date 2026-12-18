@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { FORMER_SCHEMA_HOSTS } from '../packages/ifw/src/lib/schema.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const CURRENT = new URL(JSON.parse(await readFile(join(root, 'schemas/info/v1.json'), 'utf8')).$id).host;
@@ -36,10 +37,14 @@ async function write(dir: string, files: Record<string, string>) {
 }
 
 describe('pnpm schema-host', () => {
+  const FORMER = FORMER_SCHEMA_HOSTS[0]!;
   const url = (name: string, host = CURRENT) => `https://${host}/${name}/v1.json`;
   const files = {
     'schemas/info/v1.json': JSON.stringify({ $id: url('info') }),
     'registry/devices/a.yaml': `schema: ${url('dev')}\n`,
+    // A record a branch added before the last move, and prose that names the former host on purpose.
+    'registry/devices/b.yaml': `schema: ${url('dev', FORMER)}\n`,
+    'former.md': `drafts wrote ${url('info', FORMER)}\n`,
     // Split, so `pnpm schema-host` doesn't rewrite this fixture along with the repo.
     'spec.md': `schema: https://${'<tbd>'}/info/v1.json\n`,
     'notes.md': `the host is ${CURRENT}\n`,
@@ -59,10 +64,12 @@ describe('pnpm schema-host', () => {
     repo(async (dir) => {
       const r = run('set-schema-host.ts', ['schema.example.org', '--root', dir]);
       assert.equal(r.status, 0, r.out);
-      assert.match(r.out, /rewrote 3 URLs in 3 files/);
+      assert.match(r.out, /rewrote 4 URLs in 4 files/);
       assert.equal(JSON.parse(await readFile(join(dir, 'schemas/info/v1.json'), 'utf8')).$id, url('info', 'schema.example.org'));
       assert.equal(await readFile(join(dir, 'registry/devices/a.yaml'), 'utf8'), `schema: ${url('dev', 'schema.example.org')}\n`);
+      assert.equal(await readFile(join(dir, 'registry/devices/b.yaml'), 'utf8'), `schema: ${url('dev', 'schema.example.org')}\n`);
       assert.equal(await readFile(join(dir, 'spec.md'), 'utf8'), `schema: ${url('info', 'schema.example.org')}\n`);
+      assert.equal(await readFile(join(dir, 'former.md'), 'utf8'), files['former.md']);
       assert.equal(await readFile(join(dir, 'packages/ifw/CHANGELOG.md'), 'utf8'), files['packages/ifw/CHANGELOG.md']);
       assert.equal(await readFile(join(dir, '.bumpy/change.md'), 'utf8'), files['.bumpy/change.md']);
       assert.match(r.out, /without https:\/\/[^]*notes\.md/);
@@ -72,14 +79,25 @@ describe('pnpm schema-host', () => {
     repo(async (dir) => {
       const r = run('set-schema-host.ts', ['schema.example.org', '--root', dir, '--dry-run']);
       assert.equal(r.status, 0, r.out);
-      assert.match(r.out, /would rewrite 3 URLs/);
+      assert.match(r.out, /would rewrite 4 URLs/);
       assert.equal(await readFile(join(dir, 'registry/devices/a.yaml'), 'utf8'), files['registry/devices/a.yaml']);
     }));
 
-  test('refuses a bad host and the current one', () =>
+  test('with the current host, moves only data files still on a former host', () =>
+    repo(async (dir) => {
+      const r = run('set-schema-host.ts', [CURRENT, '--root', dir]);
+      assert.equal(r.status, 0, r.out);
+      assert.match(r.out, /rewrote 1 URLs in 1 files/);
+      assert.equal(await readFile(join(dir, 'registry/devices/b.yaml'), 'utf8'), `schema: ${url('dev')}\n`);
+      for (const name of ['schemas/info/v1.json', 'registry/devices/a.yaml', 'spec.md', 'notes.md', 'former.md']) {
+        assert.equal(await readFile(join(dir, name), 'utf8'), files[name as keyof typeof files], name);
+      }
+      assert.doesNotMatch(r.out, /without https:\/\//);
+    }));
+
+  test('refuses a bad host', () =>
     repo(async (dir) => {
       assert.equal(run('set-schema-host.ts', ['https://schema.example.org/', '--root', dir]).status, 2);
-      assert.equal(run('set-schema-host.ts', [CURRENT, '--root', dir]).status, 1);
     }));
 });
 
