@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/fam/v1.json
+schema: https://schema.ifw-wg.org/fam/v1.json
 id: fam_01M9TPCM3P2N99K971C635QC63
 slug: yamaha-reface-dx-cs
 name: Yamaha reface DX and CS firmware

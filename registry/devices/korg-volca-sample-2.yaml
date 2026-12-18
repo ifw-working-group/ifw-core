@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAANT2KYFH07YB2KTVMXB
 slug: korg-volca-sample-2
 name: Korg volca sample2

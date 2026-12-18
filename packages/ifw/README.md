@@ -129,6 +129,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 
 - **The hardware lists** are read from `registry/` at the repo root (or the directory `IFW_REGISTRY` names); a packed copy of the package carries its own. Without them, hardware references aren't resolved.
 - **The vocabulary** is read from `vocabulary/features.json` at the repo root (or the file `IFW_VOCABULARY` names); a packed copy of the package carries its own. Without it, `features` takes any kebab-case term, as the schema says.
+- **The schemas** are read from `schemas/` at the repo root (or the directory `IFW_SCHEMAS` names); a packed copy of the package carries its own. `schema` URLs on the placeholder host `instrument-firmware.example`, which `ifw` 0.1.x wrote, are read as the same schema at the current host, with an info; `ifw fix` moves them, and the `yaml-language-server` comment with them.
 - **The evaluative-word list** in `data/evaluative.json` is `ifw`'s own heuristic, not part of the spec.
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.
 - **`node_modules`** is skipped in the walk as well as dot-directories and submodules.

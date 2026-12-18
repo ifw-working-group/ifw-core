@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAFRES7E2149QQM3DDFM
 slug: 203-systems-mystrix
 name: 203 Systems Mystrix

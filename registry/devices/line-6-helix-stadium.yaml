@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAP79WG86M6A1X104N48
 slug: line-6-helix-stadium
 name: Line 6 Helix Stadium

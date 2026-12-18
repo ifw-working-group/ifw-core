@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZZ1TA3716X5M5ZRT99
 slug: zack-hagan-major-midi
 name: Zack Hagan Major MIDI

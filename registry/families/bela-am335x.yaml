@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/fam/v1.json
+schema: https://schema.ifw-wg.org/fam/v1.json
 id: fam_01M9TNAB0QH5GXDAZG345A1N8A
 slug: bela-am335x
 name: Bela image (TI AM335x boards)

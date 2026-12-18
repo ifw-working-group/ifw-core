@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT2292W0JJ4KVM97ZQ57M
 slug: anbernic-rg40xx-h
 name: Anbernic RG40XX H

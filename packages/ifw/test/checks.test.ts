@@ -4,7 +4,7 @@ import { stringify } from 'yaml';
 import { checkPaths } from '../src/lib/validate.js';
 import { spdxProblem } from '../src/lib/checks.js';
 import type { ForgeRelease } from '../src/lib/forge.js';
-import { GITHUB_REMOTE, IFW_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
+import { CORE_URL, GITHUB_REMOTE, IFW_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
 
 const ID = 'ent_5VRP0NJCM9QH9P6XS69T92HEC4';
 
@@ -403,7 +403,7 @@ describe('.ifw.yaml', () => {
     ));
   test('defaults fill in required fields, and the error message says where to look', () =>
     inRepo(
-      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT', authors: [{ name: 'J' }] } }), 'info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), name: 'n', kind: 'tool', summary: 's', runtime: ['browser'], tool_role: ['editor'], id: ID }) },
+      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT', authors: [{ name: 'J' }] } }), 'info.yaml': stringify({ schema: CORE_URL, name: 'n', kind: 'tool', summary: 's', runtime: ['browser'], tool_role: ['editor'], id: ID }) },
       {},
       async (dir) => {
         const r = await run(dir);
@@ -414,7 +414,7 @@ describe('.ifw.yaml', () => {
     ));
   test('a missing required field mentions the defaults when there are some', () =>
     inRepo(
-      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT' } }), 'info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), name: 'n', id: ID }) },
+      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT' } }), 'info.yaml': stringify({ schema: CORE_URL, name: 'n', id: ID }) },
       {},
       async (dir) => {
         assert.ok(has(await run(dir), 'error', /missing required field `kind`, here or in a `\.ifw\.yaml` above it/));
@@ -524,7 +524,7 @@ describe('entries discovery', () => {
       {
         '.ifw.yaml': defaults({ defaults: { license: 'MIT', homepage: 'https://root.example' } }),
         'cards/.ifw.yaml': defaults({ defaults: { license: 'GPL-3.0-only' } }),
-        'cards/a/info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), id: ID, name: 'A', kind: 'firmware', summary: 's', authors: [{ name: 'J' }], hosts: ['korg-nts-1'], firmware_type: 'app' }),
+        'cards/a/info.yaml': stringify({ schema: CORE_URL, id: ID, name: 'A', kind: 'firmware', summary: 's', authors: [{ name: 'J' }], hosts: ['korg-nts-1'], firmware_type: 'app' }),
       },
       {},
       async (dir) => {

@@ -1,5 +1,5 @@
 # Spec §3.1
-schema: https://instrument-firmware.example/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 name: Example
 kind: tool
 summary: Edits NTS-1 user oscillators in the browser.

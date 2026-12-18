@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMXER6ZDVZ5MN7495VW
 slug: irijule-theoryboard-thy333
 name: Irijule TheoryBoard THY333

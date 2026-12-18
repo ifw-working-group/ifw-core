@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMF4FKM9WPHC89EDCWQ
 slug: expert-sleepers-disting-mk4
 name: Expert Sleepers disting mk4

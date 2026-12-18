@@ -4,6 +4,7 @@ The manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`
 
 - **Add a record:** `pnpm registry:new <mfr|dev|fam|plt> <slug> "<Name>"`, fill in the fields, list the pages that back them in `sources`, then `pnpm test`.
 - **Search:** `ifw hardware <name>`; `ifw hardware --json` prints every record with references normalised to ids.
+- **Read them over HTTP:** `https://schema.ifw-wg.org/registry/<manufacturers|devices|families|platforms>.json`, one JSON array per type of the records as written, sorted by slug ([schemas/README.md](../schemas/README.md#where-theyre-published)).
 
 ## Sources
 

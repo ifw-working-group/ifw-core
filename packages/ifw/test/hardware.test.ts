@@ -22,7 +22,7 @@ function files(records: Rec[]): Record<string, string> {
   const out: Record<string, string> = {};
   for (const { type, n, file, ...rest } of records) {
     out[`${DIRS[type]}/${file ?? rest.slug}.yaml`] = stringify({
-      schema: `https://instrument-firmware.example/${URLS[type]}/v1.json`,
+      schema: `https://schema.ifw-wg.org/${URLS[type]}/v1.json`,
       id: id(type, n),
       name: rest.slug,
       sources: ['https://example.com/'],
@@ -438,7 +438,7 @@ describe('ifw check: hardware references', () => {
   });
 
   test('`.ifw.yaml` defaults are checked too', async () => {
-    const r = await check({ schema: 'https://instrument-firmware.example/ifw/v1.json', defaults: { hosts: ['not-a-device'] } }, {}, 'defaults');
+    const r = await check({ schema: 'https://schema.ifw-wg.org/ifw/v1.json', defaults: { hosts: ['not-a-device'] } }, {}, 'defaults');
     assert.match(messages(r), /error: defaults\.hosts\[0\]: `not-a-device` is not in the shared hardware lists/);
   });
 

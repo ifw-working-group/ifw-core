@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAY1N7D1VB6C53TPV3PY
 slug: suzuki-omnichord-om-36
 name: Suzuki Omnichord OM-36

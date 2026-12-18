@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAFGV4F5BGMR23WTPHQT
 slug: spin-fv-1
 name: Spin Semiconductor FV-1

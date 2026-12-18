@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/vocabulary/v1.json",
+  "$id": "https://schema.ifw-wg.org/vocabulary/v1.json",
   "title": "features vocabulary v1",
   "description": "The governed `features` vocabulary (vocabulary/features.json): each term with a one-sentence definition and its former names (`aliases`). `ifw` reads it to check `features` and to move terms between `features` and `tags`. See vocabulary/README.md.",
   "type": "object",

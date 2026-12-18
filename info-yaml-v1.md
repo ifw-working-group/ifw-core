@@ -56,8 +56,8 @@ When a useful field fails the test, the fix is usually to **put the underlying f
 A minimal `info.yaml` has only the required core fields, plus the recommended `id`:
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
-schema: https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 name: Example Firmware
 kind: firmware
@@ -76,10 +76,10 @@ This example and the next (§2.2) define core: every top-level key they show is 
 ### 2.2 All core fields
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
 
 # ---- identity ----
-schema: https://<tbd>/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
+schema: https://schema.ifw-wg.org/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4   # RECOMMENDED; REQUIRED off a recognised forge (§4.4). Pinned by `ifw init`/`fix`. Never edit.
 draft: false                          # OPTIONAL. true: not ready to be listed anywhere.
 
@@ -378,7 +378,7 @@ How a site ingests `info.yaml` changes (review before publishing, auto-accept, o
 
 ### 4.1 `info.yaml` and finding entries
 
-- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://<tbd>/info/v<major>.json`). Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
+- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://schema.ifw-wg.org/info/v<major>.json`). Drafts of v1 used the placeholder host `instrument-firmware.example`; a consumer reads `https://instrument-firmware.example/info/v1.json` as the same URL. Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
 - **Localisation has no rule in v1.** Prose may be in any language, with none declared. Filenames of the form `info.<lang>.yaml` or `info.<lang>.yml` (e.g. `info.fr.yaml`) are reserved for a later localisation rule, and are not entries in v1.
 - **Consumers find entries by walking the repo tree** (one call on most forges) and taking every `info.yaml` that counts. No index file is needed. The walk skips dot-directories and git submodules.
 - **A repo may have an optional `.ifw.yaml`** at its root (§4.2), which narrows the walk and holds defaults shared by its entries.
@@ -389,7 +389,7 @@ A `.ifw.yaml` at the repo root narrows the walk and holds defaults shared by eve
 
 ```yaml
 # .ifw.yaml at the repo root
-schema: https://<tbd>/ifw/v1.json     # REQUIRED
+schema: https://schema.ifw-wg.org/ifw/v1.json     # REQUIRED
 entries: ["releases/*"]               # OPTIONAL. Directories (globs) to look in instead of the whole tree.
                                       # Also lets a single-entry repo keep its metadata elsewhere: entries: [meta]
 defaults:                             # OPTIONAL. Values every entry below inherits.

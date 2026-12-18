@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT22N3Y4HM6FR2TWVWY0X
 slug: zoom-ms-50g-plus
 name: Zoom MS-50G+

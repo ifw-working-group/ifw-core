@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARVB5HP2FYW970PFBPB
 slug: weact-black-pill-f401
 name: WeAct Black Pill (STM32F401)

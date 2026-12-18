@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/ifw/v1.json",
+  "$id": "https://schema.ifw-wg.org/ifw/v1.json",
   "title": ".ifw.yaml v1",
   "description": "Shared defaults for the entries below it, and, at the repo root only, where to look for entries. See info-yaml-v1.md §4.2. Uses the same `ifw` keywords as info/v1.json.",
   "type": "object",
   "properties": {
     "schema": {
-      "const": "https://instrument-firmware.example/ifw/v1.json",
-      "errorMessage": "must be `https://instrument-firmware.example/ifw/v1.json`"
+      "const": "https://schema.ifw-wg.org/ifw/v1.json",
+      "errorMessage": "must be `https://schema.ifw-wg.org/ifw/v1.json`"
     },
     "entries": {
       "$comment": "Root .ifw.yaml only; ifw checks the file's location.",
@@ -28,11 +28,11 @@
   "$defs": {
     "defaults": {
       "description": "Values every entry below inherits. May not set schema, id, name, versions or release_tags.",
-      "allOf": [{ "$ref": "https://instrument-firmware.example/info/v1.json#/$defs/overridable" }],
+      "allOf": [{ "$ref": "https://schema.ifw-wg.org/info/v1.json#/$defs/overridable" }],
       "properties": {
-        "kind": { "$ref": "https://instrument-firmware.example/info/v1.json#/$defs/nullableKind" },
+        "kind": { "$ref": "https://schema.ifw-wg.org/info/v1.json#/$defs/nullableKind" },
         "recommended_version": {
-          "$ref": "https://instrument-firmware.example/info/v1.json#/$defs/nullableVersion"
+          "$ref": "https://schema.ifw-wg.org/info/v1.json#/$defs/nullableVersion"
         },
         "schema": {
           "not": {},

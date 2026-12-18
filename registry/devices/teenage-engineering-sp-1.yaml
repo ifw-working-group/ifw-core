@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYX6GVNKWZP3X1F47BS
 slug: teenage-engineering-sp-1
 name: Teenage Engineering SP-1

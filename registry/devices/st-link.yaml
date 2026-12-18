@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65K5HSN63Z9BX4X7Z7Q2
 slug: st-link
 name: ST-LINK in-circuit debugger/programmer

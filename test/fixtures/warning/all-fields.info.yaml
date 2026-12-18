@@ -1,6 +1,6 @@
 # Spec §2.2, with placeholders filled in. Expected warnings: tool_role on firmware,
 # superseded_by without deprecated: true (the example shows every field at once).
-schema: https://instrument-firmware.example/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4
 draft: false
 name: Example Firmware

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAGFSA44YXAQ8201HWP3
 slug: akai-mpc2000xl
 name: Akai MPC2000XL

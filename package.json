@@ -10,13 +10,17 @@
     "vocabulary:md": "tsx scripts/vocabulary-md.ts",
     "ifw": "tsx packages/ifw/src/cli.ts",
     "test:ifw": "pnpm --filter instrument-firmware test",
-    "registry:new": "tsx scripts/registry-new.ts"
+    "registry:new": "tsx scripts/registry-new.ts",
+    "schema-host": "tsx scripts/set-schema-host.ts",
+    "site:build": "tsx scripts/build-site.ts",
+    "site:deploy": "tsx scripts/build-site.ts && cf deploy dist/site"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@varlock/bumpy": "1.19.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "cf": "1.1.0",
     "pkg-pr-new": "^0.0.95",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0",
