@@ -59,7 +59,7 @@ Bug reports and fixes are welcome without discussion. For a new command or optio
 
 ## Adding or changing a site plugin
 
-A site's plugin lives in [plugins/](plugins/), one folder per site: its extension schema, and optionally how `ifw publish` asks the site for a listing, a seed and checks. A pull request adding one is what makes a site's extension public knowledge. [plugins/README.md](plugins/README.md) has the layout; run `pnpm ifw plugins pack plugins/<name>` before opening the pull request. Each plugin is its own package, `ifw-plugin-<name>`, with its own bump files and releases.
+A site's plugin lives in [plugins/](plugins/), one folder per site: its extension schema, and optionally how `ifw publish` asks the site for a listing, a seed and checks. A pull request adding one is what makes a site's extension public knowledge. Start with a [site plugin issue](https://github.com/ifw-working-group/ifw-core/issues/new?template=site-plugin.yml), so the Working Group knows the site is asking for it ([GOVERNANCE.md](GOVERNANCE.md#site-plugins)). [plugins/README.md](plugins/README.md) is the guide: what belongs in a block, the manifest, examples, and how to try a plugin before it is released. Each plugin is its own package, `ifw-plugin-<name>`, with its own bump files and releases.
 
 ## Bump files
 

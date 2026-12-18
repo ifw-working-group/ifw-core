@@ -1,0 +1,52 @@
+name: Site plugin
+description: Propose a plugin for your site, service or tool, so its x-<site> extension becomes public knowledge.
+title: "Plugin: "
+labels: [plugin]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A site doesn't need a plugin to use its own `x-<site>` block: an author's block that names your published schema is already checked with `ifw check --online`. A plugin makes the extension public knowledge, and can add publish automation, a seed and checks. [plugins/README.md](https://github.com/ifw-working-group/ifw-core/blob/main/plugins/README.md) says what goes in one, and [GOVERNANCE.md](https://github.com/ifw-working-group/ifw-core/blob/main/GOVERNANCE.md#site-plugins) how they are reviewed.
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      description: Its name and URL.
+      placeholder: My Site, https://mysite.example
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      description: Your site's short name, in lowercase kebab-case. Authors type it (`ifw plugins add <name>`), and your namespace is `x-<name>`.
+      placeholder: mysite
+    validations:
+      required: true
+  - type: textarea
+    id: speaks-for
+    attributes:
+      label: Who speaks for the site
+      description: Who will open or approve the pull request and keep the plugin up to date, and where that is shown publicly (the site's repo, its domain, its own pages).
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: What authors would write in your block
+      description: Each field, what it means, and why it is the author's statement for your site rather than a fact for core (spec §1.1, §3.2). A draft schema, or a link to one, is welcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: parts
+    attributes:
+      label: What the plugin would add besides the schema
+      options:
+        - label: "Publish automation: `ifw publish` opens an issue on our GitHub repo"
+        - label: "A seed: `ifw init --for` starts from our existing listing of a project"
+        - label: "Checks: rules our schema can't express"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: How you ingest and review listings, existing authors who would use it, questions.

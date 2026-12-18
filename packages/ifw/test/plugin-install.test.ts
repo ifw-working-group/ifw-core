@@ -514,6 +514,10 @@ describe("ifw-core's own plugins", () => {
         assert.equal(r.status, 0, r.stderr);
         const packed = JSON.parse(await readFile(join(dir, 'out', 'plugin.json'), 'utf8'));
         assert.equal(packed.name, name, 'the folder is named for the plugin');
+        if (packed.namespace !== undefined) assert.equal(packed.namespace, `x-${name}`, 'the namespace is x-<name> (GOVERNANCE.md, Site plugins)');
+        assert.ok(packed.schemas && Object.keys(packed.schemas).length, 'every plugin has its extension schema');
+        const pkg = JSON.parse(await readFile(join(root, name, 'package.json'), 'utf8'));
+        assert.equal(pkg.private, true, 'a plugin package is private: it is released on GitHub, not npm');
       }));
   }
   test('plugins/ is a workspace folder with a README', () => assert.ok(existsSync(join(root, 'README.md'))));
