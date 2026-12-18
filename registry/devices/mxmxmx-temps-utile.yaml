@@ -1,0 +1,14 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3BEYJ9C2ZS241EJRGZQZ
+slug: mxmxmx-temps-utile
+name: mxmxmx Temps Utile
+manufacturer: mxmxmx
+form_factor: eurorack
+categories:
+  - sequencer
+  - utility
+platform: teensy-3-2
+links:
+  source: https://github.com/mxmxmx/temps_utile-
+sources:
+  - https://github.com/mxmxmx/temps_utile-

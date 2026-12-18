@@ -13,7 +13,7 @@ This skill is a pointer. The author guide is the source of truth, and it wins ov
 - `ifw schema` prints the JSON Schema for `info.yaml`; `ifw schema ifw` prints the one for `.ifw.yaml`.
 - `ifw vocabulary` lists the `features` terms, with their definitions and former names.
 
-`ifw` is not on npm yet. Use it if it is on PATH; if it is not, ask the user how they run it. Do not guess an `npx` command.
+`ifw` is the npm package `instrument-firmware`. Use `ifw` if it is on PATH; if it is not, run `npx instrument-firmware <command>`, or ask the user how they run it.
 
 ## Rules
 

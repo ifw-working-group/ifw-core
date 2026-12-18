@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAKFQF06K9BMDV6TNF6R
 slug: detroit-underground-du-ino
 name: Detroit Underground DU-INO

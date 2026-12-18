@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAVGKNM52NESH19EMMG4
 slug: roland-jp-08
 name: Roland JP-08

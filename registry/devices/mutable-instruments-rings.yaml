@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAASSJX4PYNWZQX2YW1GN
 slug: mutable-instruments-rings
 name: Mutable Instruments Rings

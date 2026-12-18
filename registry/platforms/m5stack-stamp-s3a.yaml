@@ -1,0 +1,15 @@
+schema: https://schema.ifw-wg.org/plt/v1.json
+id: plt_01MA2T41YE0JFWGDKNVMKJBZJ0
+slug: m5stack-stamp-s3a
+name: M5Stack Stamp-S3A
+aliases:
+  - stamp-s3a
+  - m5stack-stamps3a
+kind: module
+based_on: esp32-s3
+manufacturer: m5stack
+links:
+  docs: https://docs.m5stack.com/en/core/Stamp-S3A
+sources:
+  - https://docs.m5stack.com/en/core/Stamp-S3A
+notes: ESP32-S3FN8 module with 8 MB flash. Differs from the Stamp-S3 in its antenna, boot button and RGB LED power.

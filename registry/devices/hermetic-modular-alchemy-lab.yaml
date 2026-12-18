@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMVV1ZR003W5ER0FHWA
 slug: hermetic-modular-alchemy-lab
 name: Hermetic Modular Alchemy Lab

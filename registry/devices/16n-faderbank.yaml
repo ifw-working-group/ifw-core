@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAFNBYZ6RSZ3T8GSY1HE
 slug: 16n-faderbank
 name: 16n faderbank

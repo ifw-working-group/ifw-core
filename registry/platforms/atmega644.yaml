@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TR5RM479CAZWN4P2E0AAQT
 slug: atmega644
 name: ATmega644

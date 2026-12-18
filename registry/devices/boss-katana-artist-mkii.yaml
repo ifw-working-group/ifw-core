@@ -1,0 +1,16 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3Y22N5XYT173DS04RJBM
+slug: boss-katana-artist-mkii
+name: Boss Katana-Artist MkII
+manufacturer: boss
+series: Katana
+form_factor: amplifier
+categories:
+  - amplifier
+  - effects
+released: 2020
+links:
+  homepage: https://www.boss.info/us/products/katana-artist_mk2/
+sources:
+  - https://www.boss.info/us/products/katana-artist_mk2/
+  - https://www.roland.com/us/company/press_releases/2020/BOSS-UNVEILS-KATANA-ARTIST-MKII-GUITAR-AMPLIFIER/

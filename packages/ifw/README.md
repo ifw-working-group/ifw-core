@@ -2,19 +2,34 @@
 
 `ifw` (package `instrument-firmware`) is the draft CLI for the `info.yaml` spec in this repo. It writes, checks, fixes and publishes the metadata files the spec defines: `info.yaml` and `.ifw.yaml`.
 
-It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the validation rules in the [README](../../README.md#validation). It reads the JSON Schemas in [schemas/](../../schemas/) directly, so there is one copy of each. The spec is a draft, so field names and shapes will change. `ifw` is not on npm.
+It follows [info-yaml-v1.md](../../info-yaml-v1.md) and the [validation rules](../../docs/validation.md). It reads the JSON Schemas in [schemas/](../../schemas/) directly, so there is one copy of each. The spec is a draft, so field names and shapes will change.
 
 ## Try it
 
+### From npm
+
+```sh
+npx instrument-firmware check
+```
+
+or install it, which gives you `ifw`:
+
+```sh
+npm install -g instrument-firmware
+ifw check
+```
+
+The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md) once there is one. How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
+
 ### From a pull request
 
-Each pull request that changes the CLI or the schemas gets a preview build on [pkg.pr.new](https://pkg.pr.new). A comment on the PR gives the command, along these lines:
+Each pull request that changes the CLI, the schemas, the hardware lists or the vocabulary gets a preview build on [pkg.pr.new](https://pkg.pr.new). A comment on the PR gives the command, along these lines:
 
 ```sh
 npx https://pkg.pr.new/ifw-working-group/ifw-core/instrument-firmware@<pr-number> check
 ```
 
-Nothing goes to npm. The workflow is [.github/workflows/ifw-preview.yml](../../.github/workflows/ifw-preview.yml).
+Preview builds don't go to npm. The workflow is [.github/workflows/ifw-preview.yml](../../.github/workflows/ifw-preview.yml).
 
 ### From a checkout
 
@@ -44,7 +59,7 @@ This file is wrong on purpose. Part of its output:
 ✖ examples/invalid/info.yaml: 11 errors, 10 warnings, 1 info (checked against info v1, x-examplesite v1)
 ```
 
-The three levels are the README's. An error makes the file invalid. A warning is kept but is probably not what the author meant. An info is a suggestion. Only errors give exit code 1, unless `--strict` is passed.
+The three levels are those of the [validation rules](../../docs/validation.md). An error makes the file invalid. A warning is kept but is probably not what the author meant. An info is a suggestion. Only errors give exit code 1, unless `--strict` is passed.
 
 ```sh
 pnpm exec tsx src/cli.ts check examples/monorepo/cards/looper --resolved
@@ -77,7 +92,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 
 ## How checking works
 
-**Schemas.** Structure comes from the spec's schemas, validated with Ajv. `ifw` reads the four extra keywords the README describes: `errorMessage`, `severity`, `vocabulary` and `formerFields`. Unknown keys are warnings. Two kinds of Ajv noise are dropped. When a value fails, Ajv stops counting the fields around it as evaluated, so they would come back as "unknown"; those are dropped. So are the branch-by-branch failures of an `anyOf`.
+**Schemas.** Structure comes from the spec's schemas, validated with Ajv. `ifw` reads the four extra keywords the [schemas README](../../schemas/README.md) describes: `errorMessage`, `severity`, `vocabulary` and `formerFields`. Unknown keys are warnings. Two kinds of Ajv noise are dropped. When a value fails, Ajv stops counting the fields around it as evaluated, so they would come back as "unknown"; those are dropped. So are the branch-by-branch failures of an `anyOf`.
 
 **Resolution.** Required fields are checked on the resolved entry, using `$defs/resolved`: `.ifw.yaml` defaults, then the file, then the `versions` key for the recommended version (or the newest known release). An error caused only by a `versions` key says which version it is for.
 
@@ -143,7 +158,8 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 ## Where this goes beyond or falls short of the spec
 
 - **The hardware lists** are read from `registry/` at the repo root (or the directory `IFW_REGISTRY` names); a packed copy of the package carries its own. Without them, hardware references aren't resolved.
-- **The vocabulary isn't seeded.** `ifw` reads it from `vocabulary/features.json` at the repo root (or `IFW_VOCABULARY`) once it exists. Until then `features` takes any kebab-case term, as the schema says.
+- **The vocabulary** is read from `vocabulary/features.json` at the repo root (or the file `IFW_VOCABULARY` names); a packed copy of the package carries its own. Without it, `features` takes any kebab-case term, as the schema says.
+- **The schemas** are read from `schemas/` at the repo root (or the directory `IFW_SCHEMAS` names); a packed copy of the package carries its own. `schema` URLs on the placeholder host `instrument-firmware.example`, which `ifw` 0.1.x wrote, are read as the same schema at the current host, with an info; `ifw fix` moves them, and the `yaml-language-server` comment with them.
 - **The evaluative-word list** in `data/evaluative.json` is `ifw`'s own heuristic, not part of the spec.
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.
 - **`node_modules`** is skipped in the walk as well as dot-directories and submodules.
@@ -171,4 +187,8 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 - `guide/author-guide.md`: the author guide. `skills/ifw/SKILL.md`: the agent skill.
 - `examples/`: `firmware/`, `tool/` and `monorepo/` are valid. `invalid/` has deliberate problems.
 - `test/`: `pnpm test` runs the tests, and `pnpm typecheck` type-checks source and tests.
-- The schemas are read from `../../schemas/`. `pnpm pack` copies them in.
+- The schemas, hardware lists and vocabulary are read from the repo root. `pnpm pack` copies them in, with the CC0 licence text.
+
+## Licence
+
+The code is [MIT](LICENSE). The copies of the schemas, hardware lists and vocabulary that the package carries (`schemas/`, `registry/` and `vocabulary/`) are [CC0 1.0](../../LICENSES/CC0-1.0.txt), and the package includes that text in `LICENSES/`. The [repo's README](../../README.md#licence) has the details.

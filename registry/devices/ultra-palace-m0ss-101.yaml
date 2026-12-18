@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZ2Z6WCM91ES7950Q0D
 slug: ultra-palace-m0ss-101
 name: Ultra Palace M0SS-101

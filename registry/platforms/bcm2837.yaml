@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TQVRT7YV766KZNS5GRKTBE
 slug: bcm2837
 name: Broadcom BCM2837

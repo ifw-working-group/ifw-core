@@ -1,8 +1,8 @@
 # `info.yaml` v1: draft spec
 
-Status: **draft for discussion**. Nothing here is implemented.
+Status: **draft for discussion**. `ifw` (in [packages/ifw](packages/ifw/)) implements it, but field names and shapes may still change.
 Context: RFC 0001 §5.7 (repo-native metadata), next step #5 (Phil and Dune).
-Scope: this file defines the schema. Validation rules, consumer behaviour, tooling (`ifw`, the GitHub Action) and governance are in [README.md](README.md).
+Scope: this file defines the schema. Validation rules and consumer behaviour are in [docs/validation.md](docs/validation.md), tooling in [packages/ifw](packages/ifw/), and governance in [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 1. Terms and the core test
 
@@ -56,8 +56,8 @@ When a useful field fails the test, the fix is usually to **put the underlying f
 A minimal `info.yaml` has only the required core fields, plus the recommended `id`:
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
-schema: https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 name: Example Firmware
 kind: firmware
@@ -76,10 +76,10 @@ This example and the next (§2.2) define core: every top-level key they show is 
 ### 2.2 All core fields
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
 
 # ---- identity ----
-schema: https://<tbd>/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
+schema: https://schema.ifw-wg.org/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4   # RECOMMENDED; REQUIRED off a recognised forge (§4.4). Pinned by `ifw init`/`fix`. Never edit.
 draft: false                          # OPTIONAL. true: not ready to be listed anywhere.
 
@@ -249,7 +249,7 @@ Fields that take values from a list fall into three kinds:
 | Governed vocabulary (descriptive) | `features`, each term with a written definition and aliases | an error; `ifw fix` moves it to `tags` |
 | Open | `tags`, `built_with.toolchain`, `built_with.dependencies`, `links` keys beyond the known ones | allowed. Lowercase kebab-case; validators suggest canonical spellings. `tags` are descriptive only, and the source for new `features`. |
 
-Spec-defined lists change only with spec versions, and `features` through the Schema Working Group (governance, in the README).
+Spec-defined lists change only with spec versions, and `features` through the Schema Working Group ([GOVERNANCE.md](GOVERNANCE.md)).
 
 Each consumer decides whether `tags` and `features` flow through to what it shows or indexes; nothing in core obliges a site to display them. Core sets no limit on how many `tags` an entry has. A site protects itself from tag floods by narrowing that in its own extension schema (for example, at most 20 tags), which applies only to that site's ingestion.
 
@@ -272,7 +272,7 @@ Some facts come from the repo and its forge rather than from the author: `repo` 
 | `archived` | the forge's archived flag |
 | availability (`needs_build`, `nothing_installable`, below) | the resolved entry and its derived release assets |
 
-**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering (README, Consumer behaviour). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
+**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering ([Consumer behaviour](docs/validation.md#consumer-behaviour-on-errors)). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
 
 **No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1: no release list, so artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
 
@@ -372,13 +372,13 @@ Labels a site derives from core and derived facts by its own thresholds or rules
 
 ### 3.4 Ingestion and review
 
-How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules (validation, in the README), which every site applies the same way.
+How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules ([docs/validation.md](docs/validation.md)), which every site applies the same way.
 
 ## 4. Files and identity
 
 ### 4.1 `info.yaml` and finding entries
 
-- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://<tbd>/info/v<major>.json`). Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
+- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://schema.ifw-wg.org/info/v<major>.json`). Drafts of v1 used the placeholder host `instrument-firmware.example`; a consumer reads `https://instrument-firmware.example/info/v1.json` as the same URL. Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
 - **Localisation has no rule in v1.** Prose may be in any language, with none declared. Filenames of the form `info.<lang>.yaml` or `info.<lang>.yml` (e.g. `info.fr.yaml`) are reserved for a later localisation rule, and are not entries in v1.
 - **Consumers find entries by walking the repo tree** (one call on most forges) and taking every `info.yaml` that counts. No index file is needed. The walk skips dot-directories and git submodules.
 - **A repo may have an optional `.ifw.yaml`** at its root (§4.2), which narrows the walk and holds defaults shared by its entries.
@@ -389,7 +389,7 @@ A `.ifw.yaml` at the repo root narrows the walk and holds defaults shared by eve
 
 ```yaml
 # .ifw.yaml at the repo root
-schema: https://<tbd>/ifw/v1.json     # REQUIRED
+schema: https://schema.ifw-wg.org/ifw/v1.json     # REQUIRED
 entries: ["releases/*"]               # OPTIONAL. Directories (globs) to look in instead of the whole tree.
                                       # Also lets a single-entry repo keep its metadata elsewhere: entries: [meta]
 defaults:                             # OPTIONAL. Values every entry below inherits.

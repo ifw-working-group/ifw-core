@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAWP3V8FR36ESPT56PDP
 slug: sega-master-system
 name: Sega Master System

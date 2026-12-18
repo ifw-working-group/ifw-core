@@ -1,0 +1,14 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T25K650N6AWQVF88FT2QY
+slug: hagiwo-mod2
+name: HAGIWO MOD2
+manufacturer: hagiwo
+form_factor: eurorack
+categories:
+  - utility
+released: 2025
+links:
+  homepage: https://note.com/solder_state/n/nce8f7defcf98
+sources:
+  - https://note.com/solder_state/n/nce8f7defcf98
+  - https://www.matrixsynth.com/2025/05/diy-eurorack-modular-synth-mod2-fm-drum.html

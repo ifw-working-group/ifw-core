@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAN2J7NTT4BQV09QR0A8
 slug: korg-dw-6000
 name: Korg DW-6000

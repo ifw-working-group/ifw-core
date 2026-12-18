@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAH6CATF3M9AYPD22N3F
 slug: anbernic-rg35xx-2024
 name: Anbernic RG35XX 2024

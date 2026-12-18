@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT22MV2GW2A5WB0ZNP158
 slug: zoom-g11
 name: Zoom G11

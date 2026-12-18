@@ -1,0 +1,15 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T4BDK79638337WNWTEPBQ
+slug: sequential-prophet-12
+name: Sequential Prophet 12
+status: discontinued
+manufacturer: sequential-circuits
+form_factor: keyboard
+categories:
+  - synth
+released: 2013
+links:
+  homepage: https://sequential.com/product/prophet-12-keyboard/
+sources:
+  - https://sequential.com/product/prophet-12-keyboard/
+  - https://www.musicradar.com/news/tech/namm-2013-dave-smith-unveils-prophet-12-analogue-synth-570114

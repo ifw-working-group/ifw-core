@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARGQJZTXV5MAHA71PHG
 slug: i8097
 name: Intel 8097 (MCS-96)

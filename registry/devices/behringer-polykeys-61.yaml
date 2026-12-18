@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAJ6YYENMVP3D6VF3VCA
 slug: behringer-polykeys-61
 name: Behringer Polykeys 61

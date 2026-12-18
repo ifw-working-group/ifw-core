@@ -14,7 +14,7 @@ export type JsonSchema = Record<string, unknown>;
 const addFormats = ((addFormatsModule as unknown as { default?: unknown }).default ??
   addFormatsModule) as (ajv: Ajv2020) => void;
 
-/** Keywords `ifw` reads from a schema; other validators ignore them (README, JSON Schemas). */
+/** Keywords `ifw` reads from a schema; other validators ignore them (schemas/README.md). */
 export const IFW_KEYWORDS = ['errorMessage', 'severity', 'vocabulary', 'formerFields'];
 
 /** The schemas of files an author writes, which `ifw check` reads. */
@@ -49,6 +49,35 @@ export function schemaUrl(name: SchemaName): string {
 /** The URL every entry names in `schema`. The major version is part of it. */
 export const coreSchemaUrl = (): string => schemaUrl('info');
 
+/**
+ * Hosts the spec's schema URLs used before the current one. A URL on one of
+ * these is read as the same schema at the current host, with an info that
+ * `ifw fix` moves it. `instrument-firmware.example` is the placeholder used
+ * before the schema site existed; files written by `ifw` 0.1.x carry it. A
+ * host stays here for the whole major version, so files in the wild keep
+ * working. The current host comes from the schemas' `$id`s, and
+ * `pnpm schema-host` changes it (scripts/set-schema-host.ts).
+ */
+export const FORMER_SCHEMA_HOSTS: readonly string[] = ['instrument-firmware.example'];
+
+const HOST = /^https:\/\/([^/]+)(\/.*)$/;
+
+/** The host the spec's schemas are published at, from the core schema's `$id`. */
+export const schemaHost = (): string => HOST.exec(coreSchemaUrl())?.[1] ?? '';
+
+/**
+ * A URL on a former schema host, at the current host instead
+ * (`https://schema.ifw-wg.org/info/v1.json` -> `https://<host>/info/v1.json`).
+ * Undefined for anything else, including a URL already at the current host.
+ */
+export function movedSchemaUrl(url: unknown): string | undefined {
+  if (typeof url !== 'string') return undefined;
+  const match = HOST.exec(url);
+  const host = schemaHost();
+  if (!match || match[1] === host || !FORMER_SCHEMA_HOSTS.includes(match[1]!)) return undefined;
+  return `https://${host}${match[2]}`;
+}
+
 /** `v1`, from a schema URL that ends in `/v1.json`. */
 export function schemaVersion(url: string): string {
   return /\/(v\d+)\.json$/.exec(url)?.[1] ?? 'unversioned';
@@ -56,15 +85,17 @@ export function schemaVersion(url: string): string {
 
 export const coreSchemaVersion = (): string => schemaVersion(coreSchemaUrl());
 
-/** Which spec file a `schema` value names, if any. */
+/** Which spec file a `schema` value names, if any. A former host counts. */
 export function specFileFor(url: unknown): SpecFile | undefined {
-  return SPEC_FILES.find((name) => url === schemaUrl(name));
+  const current = movedSchemaUrl(url) ?? url;
+  return SPEC_FILES.find((name) => current === schemaUrl(name));
 }
 
-/** True for a URL of this spec in any major version, which marks a file as ours (spec §4.1). */
+/** True for a URL of this spec in any major version, which marks a file as ours (spec §4.1). A former host counts. */
 export function isSpecUrl(url: unknown, name: SpecFile): boolean {
   const base = schemaUrl(name).replace(/v\d+\.json$/, '');
-  return typeof url === 'string' && url.startsWith(base) && /\/v\d+\.json$/.test(url);
+  const current = movedSchemaUrl(url) ?? url;
+  return typeof current === 'string' && current.startsWith(base) && /\/v\d+\.json$/.test(current);
 }
 
 const defsOf = (name: SpecFile): Record<string, JsonSchema> =>

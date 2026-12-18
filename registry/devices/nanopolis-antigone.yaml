@@ -1,0 +1,12 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3C68HEHWDJ7Q7Y34ETW2
+slug: nanopolis-antigone
+name: Nanopolis Antigone
+manufacturer: nanopolis
+form_factor: eurorack
+categories:
+  - synth
+links:
+  homepage: https://nanopol.is/products/antigone
+sources:
+  - https://nanopol.is/products/antigone

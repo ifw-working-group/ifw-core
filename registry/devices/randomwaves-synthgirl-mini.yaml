@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3F49VWH4KSCADPZ04J1Y
+slug: randomwaves-synthgirl-mini
+name: Randomwaves Synthgirl Mini
+manufacturer: randomwaves
+form_factor: handheld
+categories:
+  - synth
+processors:
+  - name: STM32H723ZGT6
+    role: main
+links:
+  homepage: https://www.randomwaves.io/
+  source: https://github.com/Randomwaves/Synthgirl
+sources:
+  - https://github.com/Randomwaves/Synthgirl
+  - https://www.randomwaves.io/

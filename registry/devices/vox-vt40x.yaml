@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZBT1DCA3B0AKBF1SAX
 slug: vox-vt40x
 name: Vox Valvetronix VT40X

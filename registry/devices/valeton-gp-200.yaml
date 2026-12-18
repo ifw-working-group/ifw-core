@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZ6W2SV6XPQN7EPCG2F
 slug: valeton-gp-200
 name: Valeton GP-200

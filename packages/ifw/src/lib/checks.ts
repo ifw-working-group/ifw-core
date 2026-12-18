@@ -1,5 +1,5 @@
 /**
- * Rules a JSON Schema cannot express (README, Validation): rules across
+ * Rules a JSON Schema cannot express (docs/validation.md): rules across
  * fields, against the vocabulary, about versions, and about the repo around a
  * file (paths, tags, the remote) and, with `--online`, the forge's releases.
  *

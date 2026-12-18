@@ -14,7 +14,7 @@ import { LineCounter, isMap, isScalar, isSeq, parseDocument, type Document, type
 export const ENTRY_FILENAMES = ['info.yaml', 'info.yml'] as const;
 export const DEFAULTS_FILENAMES = ['.ifw.yaml', '.ifw.yml'] as const;
 
-/** README, Consumer behaviour: a limit on alias expansion. */
+/** docs/validation.md, Consumer behaviour: a limit on alias expansion. */
 export const MAX_ALIAS_COUNT = 100;
 
 export type FileKind = 'entry' | 'defaults';

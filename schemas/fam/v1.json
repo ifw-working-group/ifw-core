@@ -1,19 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/fam/v1.json",
+  "$id": "https://schema.ifw-wg.org/fam/v1.json",
   "title": "Family record v1",
   "description": "One family in the shared hardware lists (registry/families/<slug>.yaml): devices and platforms that run the same build of something, as `scope` says. Naming a family in `hosts` means the entry runs on every member. A device may be in several families. Membership is listed here only. See info-yaml-v1.md §5.",
   "type": "object",
-  "allOf": [{ "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/record" }],
+  "allOf": [{ "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/record" }],
   "properties": {
     "schema": {
-      "const": "https://instrument-firmware.example/fam/v1.json",
-      "errorMessage": "must be `https://instrument-firmware.example/fam/v1.json`"
+      "const": "https://schema.ifw-wg.org/fam/v1.json",
+      "errorMessage": "must be `https://schema.ifw-wg.org/fam/v1.json`"
     },
-    "id": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/famId" },
+    "id": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/famId" },
     "replaced_by": {
       "description": "The record this one duplicates or was merged into.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/famRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/famRef"
     },
     "scope": {
       "description": "What the members share. firmware: the same system firmware image (full replacements, frameworks, apps). plugin: the same add-ons that the stock firmware loads (units, effects, plugins), while their system firmware differs. rom: the same programs loaded from a cartridge, card or disk (console ROMs, homebrew).",
@@ -29,11 +29,11 @@
       "type": "array",
       "minItems": 2,
       "uniqueItems": true,
-      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/memberRef" }
+      "items": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/memberRef" }
     },
     "manufacturer": {
       "description": "Only when one manufacturer defines the family. Families may span makers.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/mfrRef"
     }
   },
   "required": ["scope", "description", "members"],

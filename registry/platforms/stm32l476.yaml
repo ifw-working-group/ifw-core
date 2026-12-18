@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAEYR6ZRT6N9A4Z844CE
 slug: stm32l476
 name: STM32L476

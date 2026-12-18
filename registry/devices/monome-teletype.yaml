@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAS5FN4Z6G6VDMJT5C5S
 slug: monome-teletype
 name: monome teletype

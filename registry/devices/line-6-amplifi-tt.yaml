@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAANZ3MRPNS3TC34F2WZ5
 slug: line-6-amplifi-tt
 name: Line 6 AMPLIFi TT

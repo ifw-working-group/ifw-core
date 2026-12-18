@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65JYHFRV7TGJ94NRD5VR
 slug: korg-nts-1
 name: Korg NTS-1 digital kit

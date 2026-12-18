@@ -1,0 +1,8 @@
+schema: https://schema.ifw-wg.org/mfr/v1.json
+id: mfr_01MA2T35ZCARJNM02GTK1TQK7F
+slug: qu-bit-electronix
+name: Qu-Bit Electronix
+links:
+  homepage: https://www.qubitelectronix.com/
+sources:
+  - https://www.qubitelectronix.com/shop/p/nebulae

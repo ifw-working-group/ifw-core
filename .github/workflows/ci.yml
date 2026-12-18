@@ -1,0 +1,83 @@
+# Runs every test on pushes to main and on pull requests: the schemas against
+# their fixtures, the hardware lists and vocabulary, and the ifw CLI.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Schemas, hardware lists and vocabulary
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: ifw CLI
+        working-directory: packages/ifw
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+  # Checks that a pull request which changes the ifw package (or the schemas,
+  # hardware lists or vocabulary it ships) carries a bump file in .bumpy/, and
+  # comments the release plan on the pull request. A separate job, so a missing
+  # bump file doesn't hide the test results. See .bumpy/README.md.
+  #
+  # A pull request from a fork gets a read-only token, so this job can't comment
+  # there. It also writes the comment to an artifact, and bumpy-comment.yml posts
+  # it once this workflow finishes.
+  bumpy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - run: corepack enable
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec bumpy ci check --emit-comment ./bumpy-comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Upload even when the check fails: the comment says why it failed.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bumpy-comment
+          path: ./bumpy-comment
+          retention-days: 1

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAANXHH51H9S4FWKA8202
 slug: lexicon-pcm-70
 name: Lexicon PCM 70
