@@ -3,3 +3,5 @@ node_modules/
 *.log
 /dist/
 /.cloudflare/
+# `ifw plugins pack` output, uploaded by the release workflow.
+plugins/*/.release/

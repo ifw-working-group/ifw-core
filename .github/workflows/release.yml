@@ -1,4 +1,5 @@
-# Releases the ifw CLI (npm package `instrument-firmware`) with bumpy:
+# Releases the ifw CLI (npm package `instrument-firmware`) and the site plugins
+# (plugins/<name>/, packages `ifw-plugin-<name>`) with bumpy:
 # https://github.com/dmno-dev/bumpy/blob/main/docs/github-actions.md
 #
 # On each push to main, `plan` works out what to do:
@@ -6,7 +7,10 @@
 #   release" pull request, which bumps the version and writes the changelog;
 # - that pull request was just merged: `publish` builds the package, stages it
 #   on npm and creates the git tag and GitHub release. The release goes live on
-#   npm when a maintainer approves it there with 2FA.
+#   npm when a maintainer approves it there with 2FA. A plugin's release is a
+#   GitHub release only, tagged `ifw-plugin-<name>@<version>`, whose assets are
+#   the plugin's files (see `publishCommand` in .bumpy/_config.json); that is
+#   where `ifw plugins add` installs it from.
 #
 # Only `publish` can publish. It authenticates with OIDC (npm trusted
 # publishing, no token), and npm trusts only this workflow in the `publish`
@@ -120,6 +124,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUMPY_GH_TOKEN: ${{ secrets.BUMPY_GH_TOKEN }}
+      # GitHub marks a newly published release Latest, so a plugin's release
+      # (ifw-plugin-<name>@<version>) would take that from the CLI's. Give it
+      # back to the newest instrument-firmware release.
+      - name: Keep the CLI's release marked Latest
+        if: always()
+        run: |
+          tag=$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName \
+            --jq '[.[] | select(.tagName | startswith("instrument-firmware@"))][0].tagName // empty')
+          if [ -n "$tag" ]; then gh release edit "$tag" --latest; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   site:
     needs: [plan, publish]

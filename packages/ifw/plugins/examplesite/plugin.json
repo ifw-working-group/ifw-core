@@ -1,11 +1,17 @@
 {
   "name": "examplesite",
   "title": "Example Site",
-  "description": "The spec's illustrative site (§3.1). Shows a bundled public extension; it is not a real site and nothing is sent to it.",
+  "description": "The spec's illustrative site (\u00a73.1). Shows a bundled public extension; it is not a real site and nothing is sent to it.",
   "illustrative": true,
   "namespace": "x-examplesite",
   "schemas": {
     "https://example.org/schema/x-examplesite/v1.json": "./x-examplesite.v1.json"
   },
-  "publish": { "type": "mock" }
+  "publish": {
+    "type": "mock"
+  },
+  "seed": {
+    "type": "mock",
+    "file": "./seed.json"
+  }
 }
