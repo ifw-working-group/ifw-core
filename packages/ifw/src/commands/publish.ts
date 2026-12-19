@@ -93,13 +93,16 @@ export default defineCommand({
       return;
     }
     const entries = results.filter((result) => result.kind === 'entry' && result.resolved);
-    const listed = entries.filter((result) => result.resolved!.draft !== true);
+    // `listing: none` asks every consumer not to list the entry (spec §4.6); `draft: true` says it isn't ready yet.
+    const optedOut = (result: (typeof entries)[number]) => result.resolved!.listing === 'none';
+    const listed = entries.filter((result) => result.resolved!.draft !== true && !optedOut(result));
     if (listed.length === 0) {
-      console.error(
-        entries.length === 1
-          ? '\nNot published: the entry says `draft: true`, which means it is not ready to be listed anywhere.'
-          : '\nNot published: every entry says `draft: true`, which means none is ready to be listed anywhere.',
-      );
+      const why = entries.every(optedOut)
+        ? ['the entry says `listing: none`, which asks every site not to list it', 'every entry says `listing: none`, which asks every site not to list them']
+        : entries.some(optedOut)
+          ? ['', 'every entry says `draft: true` or `listing: none`, so none can be listed']
+          : ['the entry says `draft: true`, which means it is not ready to be listed anywhere', 'every entry says `draft: true`, which means none is ready to be listed anywhere'];
+      console.error(`\nNot published: ${entries.length === 1 ? why[0] : why[1]}.`);
       process.exitCode = 1;
       return;
     }

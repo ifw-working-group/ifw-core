@@ -405,6 +405,8 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   }
 
   // ---- what sites can't do without ----
+  // An entry that opts out of listings (spec §4.6) needs nothing else, so don't ask for more.
+  if (entry.listing === 'none') return out;
   if (maps(entry.artifacts).length === 0) {
     out.push(at(doc, 'info', '', 'no `artifacts`: installers cannot offer a download, and sites fall back to the release page', 'core'));
   }

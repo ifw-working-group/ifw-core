@@ -5,7 +5,7 @@ Draft 2020-12 schemas, hand-written and the source of truth: `ifw` loads them wi
 | Schema | Validates |
 |---|---|
 | [info/v1.json](info/v1.json) | one `info.yaml` as written |
-| `info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open |
+| `info/v1.json#/$defs/resolved` | an entry after `.ifw.yaml` defaults and `versions` overrides are applied: required fields, `hosts` for firmware, `hosts` or `works_with` for tools, a `homepage` or purchase artifact when the source isn't open. None of these apply to an entry with `listing: none` (spec §4.6) |
 | [ifw/v1.json](ifw/v1.json) | `.ifw.yaml` |
 | [mfr/v1.json](mfr/v1.json), [dev](dev/v1.json), [fam](fam/v1.json), [plt](plt/v1.json) | one record of the [hardware lists](../registry/): a manufacturer, device, family or platform |
 | [hardware/v1.json](hardware/v1.json) | definitions the four record schemas share: ids, slugs, references, links |

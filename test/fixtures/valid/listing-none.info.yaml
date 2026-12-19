@@ -1,0 +1,3 @@
+# The author asks not to be listed (spec §4.6). Nothing but `schema` is required.
+schema: https://schema.ifw-wg.org/info/v1.json
+listing: none
