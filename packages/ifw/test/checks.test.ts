@@ -27,6 +27,35 @@ describe('spdxProblem', () => {
   });
 });
 
+describe('listing: none from .ifw.yaml defaults', () => {
+  test('an entry that inherits it needs nothing but `schema`', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, true, messages(r));
+        assert.equal(r.resolved?.listing, 'none');
+      },
+    ));
+  test('an entry can set `listing: null` to be listed again, and then needs its fields', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID, listing: null }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, false);
+        assert.ok(has(r, 'error', /missing required field `name`/), messages(r));
+      },
+    ));
+});
+
 describe('id by location', () => {
   const noId = minimalText();
   test('a directory that is not a repo: a warning, like a repo with no remote', () =>

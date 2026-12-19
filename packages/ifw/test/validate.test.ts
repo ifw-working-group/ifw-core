@@ -236,6 +236,35 @@ describe('prose is descriptive only', () => {
   test('features must be kebab-case', async () => assert.ok(errors(await check({ ...minimal(), features: ['Wave Table'] })).length > 0));
 });
 
+describe('opting out of listings', () => {
+  const optOut = () => ({ schema: CORE_URL, id: 'ent_5VRP0NJCM9QH9P6XS69T92HEC4', listing: 'none' });
+  test('`schema` and `listing: none` are enough, and nothing more is asked for', async () => {
+    const r = await check(optOut());
+    assert.equal(r.valid, true, messages(r));
+    assert.deepEqual(r.diagnostics, [], messages(r));
+  });
+  test('other fields are still checked', async () => {
+    const r = await check({ ...optOut(), license: 'nope nope' });
+    assert.equal(r.valid, false);
+  });
+  test('`listing` takes only `none`', async () => {
+    const r = await check({ ...minimal(), listing: 'hidden' });
+    assert.ok(errors(r).some((d) => d.path === 'listing'), messages(r));
+  });
+  test('`listing: null` is no opt-out: the required fields apply', async () => {
+    const r = await check({ schema: CORE_URL, listing: null });
+    assert.ok(errors(r).some((d) => d.message === 'missing required field `name`'), messages(r));
+  });
+  test('`listing` can\'t vary by version', async () => {
+    const r = await check({ ...minimal(), versions: { '<1.2': { listing: 'none' } } });
+    assert.ok(errors(r).some((d) => /can't vary by version/.test(d.message)), messages(r));
+  });
+  test('defaults may set it', async () => {
+    const r = await check({ schema: IFW_URL, defaults: { listing: 'none' } }, {}, 'defaults');
+    assert.equal(r.valid, true, messages(r));
+  });
+});
+
 describe('defaults files', () => {
   test('a .ifw.yaml with defaults is valid', async () => {
     const r = await check({ schema: IFW_URL, defaults: { license: 'MIT', kind: 'firmware' } }, {}, 'defaults');

@@ -208,6 +208,16 @@ describe('ifw publish: refusals (nothing can reach the network)', () => {
       }
     }));
 
+  test('listing: none is not published, even with --dry-run', () =>
+    withTempDir(async (dir) => {
+      await pushedRepo(dir, { listing: 'none' });
+      for (const extra of [[], ['--dry-run']]) {
+        const r = cli(['publish', 'examplesite', ...extra], dir);
+        assert.equal(r.status, 1);
+        assert.match(r.stderr, /`listing: none`, which asks every site not to list it/);
+      }
+    }));
+
   test('an uncommitted file is refused', () =>
     withTempDir(async (dir) => {
       await makeRepo(dir, { remote: REMOTE, pushed: true, files: { 'README.md': 'x' } });
@@ -412,6 +422,20 @@ describe('ifw publish in a monorepo', () => {
       const r = cli(['publish', '--dry-run'], dir);
       assert.equal(r.status, 0, r.stdout + r.stderr);
       assert.match(r.stdout, /Dry run: nothing was changed/);
+    }));
+  test('an entry with listing: none is left out; the topic still goes ahead for the rest', () =>
+    withTempDir(async (dir) => {
+      await makeRepo(dir, { remote: REMOTE, pushed: true, files: { 'a/info.yaml': entry({ listing: 'none' }), 'b/info.yaml': second } });
+      const r = cli(['publish', '--dry-run'], dir);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.match(r.stdout, /Dry run: nothing was changed/);
+    }));
+  test('with every entry listing: none, nothing is published', () =>
+    withTempDir(async (dir) => {
+      await makeRepo(dir, { remote: REMOTE, pushed: true, files: { 'a/info.yaml': entry({ listing: 'none' }), 'b/info.yaml': entry({ listing: 'none', id: 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C' }) } });
+      const r = cli(['publish', '--dry-run'], dir);
+      assert.equal(r.status, 1);
+      assert.match(r.stderr, /every entry says `listing: none`/);
     }));
   test('with every entry draft, nothing is published', () =>
     withTempDir(async (dir) => {

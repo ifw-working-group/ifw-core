@@ -56,6 +56,17 @@ Consumers read these from the repo and its forge, so writing them by hand only l
 
 A site can read extra fields from its own `x-<site>` block. A block that carries a `schema` URL is a public extension and is checked against that schema. A block without one is unsupported: nothing checks it, and its owner can change what it means at any time. A block can't restate a core field with a different value for one site. `ifw plugins` lists the sites this version knows, and `ifw init --for <site>` adds a commented stub of a site's block.
 
+## Not wanting to be listed
+
+To ask every site not to list a project, put an `info.yaml` in its repo with only this in it:
+
+```yaml
+schema: https://schema.ifw-wg.org/info/v1.json
+listing: none
+```
+
+Nothing else is needed. Sites that follow the spec don't list the project, and take down a listing they already have. In a `.ifw.yaml`'s `defaults`, it covers every entry below. It is a request, not a lock: sites that don't follow the spec won't see it, so you may still need to ask some sites directly.
+
 ## Monorepos
 
 Put one `info.yaml` in each project folder; each folder is one entry. A `.ifw.yaml` holds defaults every entry below it inherits (`kind`, `authors`, `license`, `hosts`…), and at the repo root it may list `entries`, the folders to look in. Give each entry a `release_tags` pattern such as `"reverb-v*"`, so it gets only its own releases. `ifw check --resolved` shows each entry as consumers see it, after defaults and `versions` are applied.
