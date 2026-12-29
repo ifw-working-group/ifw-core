@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAWTSB5MWRGKH8XY29SR
 slug: sequential-prophet-600
 name: Sequential Circuits Prophet-600

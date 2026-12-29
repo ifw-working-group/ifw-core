@@ -1,0 +1,16 @@
+[
+  {
+    "tag": "v1.2",
+    "date": "2025-02-01",
+    "assets": [
+      "example-1.2.bin"
+    ]
+  },
+  {
+    "tag": "v1.1",
+    "date": "2024-06-01",
+    "assets": [
+      "example-1.1.bin"
+    ]
+  }
+]

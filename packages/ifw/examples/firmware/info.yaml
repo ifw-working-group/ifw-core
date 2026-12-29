@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=https://instrument-firmware.example/info/v1.json
-schema: https://instrument-firmware.example/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4  # permanent; never edit
 name: Example Firmware
 kind: firmware

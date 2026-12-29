@@ -200,7 +200,21 @@ describe('ifw check --resolved and --at', () => {
   test('--resolved with --format json adds nothing to the JSON (resolved is already in it)', () =>
     inRepo(files, {}, async (dir) => {
       const r = cli(['check', '--resolved', '--format', 'json'], dir);
-      assert.doesNotThrow(() => JSON.parse(r.stdout));
+      const file = JSON.parse(r.stdout).files.find((f: { kind: string }) => f.kind === 'entry');
+      assert.equal(file.release, undefined);
+    }));
+
+  test('--resolved says when the author opted out of listings', () =>
+    inRepo({ 'info.yaml': entry({ listing: 'none' }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers don't list this entry:.* it says `listing: none`/);
+      assert.doesNotMatch(r.stdout, /reject|Consumers drop/);
+    }));
+
+  test('--resolved drops a release_asset for a hand-written version', () =>
+    inRepo({ 'info.yaml': entry({ releases: [{ version: '1.0' }], artifacts: [{ release_asset: 'x-*.bin' }] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers drop:\n.*artifacts\[0\].*has no release to match: `1\.0` is hand-written/);
     }));
 });
 
@@ -231,7 +245,7 @@ describe('ifw schema', () => {
   test('an unknown name lists what there is', () => {
     const r = cli(['schema', 'nope']);
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw, hardware, mfr, dev, fam, plt\. Bundled extensions: x-examplesite\./);
+    assert.match(r.stderr, /ifw: no schema called `nope`\. The spec's: info, ifw, hardware, mfr, dev, fam, plt\. Extensions ifw has: x-examplesite\./);
     assert.equal(r.stdout, '');
   });
 });

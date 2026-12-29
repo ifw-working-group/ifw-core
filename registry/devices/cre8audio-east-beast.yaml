@@ -1,0 +1,14 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T42CVBEN5A37BZXHNAFQ0
+slug: cre8audio-east-beast
+name: Cre8audio East Beast
+manufacturer: cre8audio
+form_factor: desktop
+categories:
+  - synth
+released: 2022
+links:
+  homepage: https://www.cre8audio.com/eastbeast
+sources:
+  - https://www.cre8audio.com/eastbeast
+  - https://synthtopia.com/?p=129697

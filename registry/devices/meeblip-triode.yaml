@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAARC86NNP4QVYXNY73C2
 slug: meeblip-triode
 name: MeeBlip triode

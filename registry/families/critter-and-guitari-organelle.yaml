@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/fam/v1.json
+schema: https://schema.ifw-wg.org/fam/v1.json
 id: fam_01M9TNAB0P6XCDQJ8663GYE6D5
 slug: critter-and-guitari-organelle
 name: Critter & Guitari Organelle (OS 5)

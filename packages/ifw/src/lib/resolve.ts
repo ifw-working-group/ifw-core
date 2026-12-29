@@ -20,8 +20,12 @@ export const isMap = (value: unknown): value is FieldMap =>
 /** Keys that overlay per key instead of whole. */
 export const DEEP_KEYS = ['install', 'built_with'];
 
-/** Keys that belong to one entry and are never inherited or overridden per version. */
-const ENTRY_ONLY = ['versions'];
+/**
+ * Keys set once for the entry, whatever the version (spec §2.2): a `versions`
+ * key that sets one is an error, and resolution ignores it there. So a
+ * `versions` key can't undo `listing: none` (spec §4.6).
+ */
+export const FORBIDDEN_OVERRIDES = ['schema', 'id', 'name', 'kind', 'recommended_version', 'release_tags', 'releases', 'versions', 'listing'];
 
 function overlayMap(base: FieldMap, layer: FieldMap): FieldMap {
   const out: FieldMap = { ...base };
@@ -84,13 +88,13 @@ export interface Resolution {
 /**
  * Resolve an entry. `defaults` are the `defaults` blocks of each `.ifw.yaml`,
  * root first. `version` is the version to resolve for: a consumer's choice,
- * else `recommended_version`, else the newest known release; with none, step 3
- * is skipped.
+ * else `recommended_version`, else `defaultRelease` (the newest release that
+ * isn't a pre-release, spec §4.3); with none, step 3 is skipped.
  */
 export function resolveEntry(
   file: FieldMap,
   defaults: FieldMap[],
-  options: { version?: string; newestRelease?: string; skipVersions?: boolean } = {},
+  options: { version?: string; defaultRelease?: string; skipVersions?: boolean } = {},
 ): Resolution {
   let entry: FieldMap = {};
   for (const layer of defaults) entry = overlay(entry, layer);
@@ -100,13 +104,13 @@ export function resolveEntry(
   const version =
     options.version ??
     (typeof entry.recommended_version === 'string' ? entry.recommended_version : undefined) ??
-    options.newestRelease;
+    options.defaultRelease;
   const result: Resolution = { entry, version };
   if (version !== undefined && isMap(versions) && !options.skipVersions) {
     const match = matchVersionKey(versions, version);
     const layer = match ? versions[match.key] : undefined;
     if (match && isMap(layer)) {
-      const filtered = Object.fromEntries(Object.entries(layer).filter(([key]) => !ENTRY_ONLY.includes(key)));
+      const filtered = Object.fromEntries(Object.entries(layer).filter(([key]) => !FORBIDDEN_OVERRIDES.includes(key)));
       result.entry = overlay(entry, filtered);
       result.versionKey = match.key;
     }

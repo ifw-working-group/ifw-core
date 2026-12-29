@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYCN2RA5DKVBV2V1VCZ
 slug: synthux-simple-fix
 name: Synthux Academy Simple Fix

@@ -3,7 +3,7 @@
   "dropped": [],
   "releases": [],
   "entry": {
-    "schema": "https://instrument-firmware.example/info/v1.json",
+    "schema": "https://schema.ifw-wg.org/info/v1.json",
     "name": "Example Firmware",
     "kind": "firmware",
     "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",

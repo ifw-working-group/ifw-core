@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T46GENC9WT0HJRFT49MX3
+slug: fishman-tripleplay-connect
+name: Fishman TriplePlay Connect
+aliases:
+  - tripleplay-connect
+manufacturer: fishman
+form_factor: other
+categories:
+  - controller
+released: 2019
+links:
+  homepage: https://fishman.com/dp/tripleplay-connect/
+sources:
+  - https://fishman.com/dp/tripleplay-connect/
+  - https://musicradar.com/news/summer-namm-2019-fishmans-tripleplay-connect-lets-you-use-your-guitar-to-mix-like-a-dj
+notes: Cabled (USB and Lightning) hexaphonic MIDI guitar controller, introduced at Summer NAMM 2019 and no longer sold by Fishman.

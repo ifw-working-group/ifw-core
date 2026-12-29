@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TNAAE40N43CTDJ16A3S0H1
 slug: simonmueller-git
 name: simonmueller-git

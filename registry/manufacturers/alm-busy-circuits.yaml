@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TNAAA6QEPC774SP0HDFVBJ
 slug: alm-busy-circuits
 name: ALM Busy Circuits

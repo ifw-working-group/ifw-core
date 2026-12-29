@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARX6MWG6BMR4W8SD1RC
 slug: adsp-bf524
 name: Analog Devices ADSP-BF524

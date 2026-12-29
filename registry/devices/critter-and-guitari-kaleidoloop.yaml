@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAK62FSANEKW89KX0ZKA
 slug: critter-and-guitari-kaleidoloop
 name: Critter & Guitari Kaleidoloop

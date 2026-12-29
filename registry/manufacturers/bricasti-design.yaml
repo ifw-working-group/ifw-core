@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TNAAATVHRC1G4TRKD6NCQ4
 slug: bricasti-design
 name: Bricasti Design

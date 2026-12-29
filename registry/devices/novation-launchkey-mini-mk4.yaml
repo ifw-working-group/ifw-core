@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAATGENV65RM8K0BAQTEH
 slug: novation-launchkey-mini-mk4
 name: Novation Launchkey Mini MK4

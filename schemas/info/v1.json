@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/info/v1.json",
+  "$id": "https://schema.ifw-wg.org/info/v1.json",
   "title": "info.yaml v1",
   "description": "Repo-native metadata for one instrument firmware or tool entry (info-yaml-v1.md). This schema checks one file as written; $defs/resolved checks an entry after .ifw.yaml defaults and versions overrides are applied. The host in $id is a placeholder until the spec names one. Four keywords here are read by `ifw` and ignored by other validators: `errorMessage` (the message for a failure of the schema it sits on), `severity` (`warning` where the spec says a rule warns instead of failing), `vocabulary` (the list a value is checked against) and `formerFields` (what to say about a field an earlier draft had).",
   "type": "object",
   "properties": {
     "schema": {
       "description": "Marks the file as an info.yaml entry; the major version is in the URL.",
-      "const": "https://instrument-firmware.example/info/v1.json",
-      "errorMessage": "must be `https://instrument-firmware.example/info/v1.json`; this URL is what marks the file as an info.yaml entry"
+      "const": "https://schema.ifw-wg.org/info/v1.json",
+      "errorMessage": "must be `https://schema.ifw-wg.org/info/v1.json`; this URL is what marks the file as an info.yaml entry"
     },
     "id": { "$ref": "#/$defs/entId" },
     "name": { "type": "string", "minLength": 1 },
@@ -20,6 +20,19 @@
       "pattern": "^[^*]*\\*[^*]*$",
       "errorMessage": "must contain exactly one `*`, which stands for the version (e.g. `turing-machine-v*`)"
     },
+    "releases": {
+      "description": "Hand-written versions, newest first: the release list when the forge has none (or there is no forge). Versions only: files stay on artifacts, details in `versions`. The forge wins for any version it has (spec §4.3).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": { "$ref": "#/$defs/version" },
+          "date": { "description": "The release date, YYYY-MM-DD.", "type": "string", "format": "date" }
+        },
+        "required": ["version"],
+        "additionalProperties": false
+      }
+    },
     "versions": {
       "description": "Per-version overrides. Keys: an exact version or a range.",
       "type": "object",
@@ -27,7 +40,7 @@
       "additionalProperties": { "$ref": "#/$defs/versionOverride" }
     }
   },
-  "required": ["schema", "name"],
+  "required": ["schema"],
   "allOf": [
     { "$ref": "#/$defs/overridable" },
     {
@@ -75,7 +88,7 @@
     "targets": "renamed `hosts`: what the entry runs on. Devices it works with but doesn't run on go in `works_with`",
     "runs_on": "now `hosts`, for tools as well as firmware",
     "distributions": "merged into `artifacts`: each way to get the firmware is one artifact with a `method`",
-    "version": "the current version is the newest release; set `recommended_version` when it isn't",
+    "version": "the current version is the newest release; set `recommended_version` when it isn't. With no forge releases, list versions in `releases`",
     "projects": "a monorepo lists its entries in `entries` in a root `.ifw.yaml`, not in `info.yaml`",
     "concerns": "concerns are consumer data: each site keeps its own, and `info.yaml` doesn't hold them",
     "updated_at": "dates are read from the repository, not written by hand"
@@ -85,63 +98,71 @@
     "resolved": {
       "description": "An entry after every overlay (spec §2.5). Required fields may come from .ifw.yaml defaults, so they are checked here, not on the file.",
       "$ref": "#",
-      "required": ["schema", "name", "kind", "summary", "authors", "license"],
-      "properties": {
-        "kind": { "$ref": "#/$defs/kind" },
-        "summary": { "type": "string" },
-        "authors": { "type": "array" },
-        "license": { "type": "string" }
-      },
-      "allOf": [
-        {
-          "if": { "properties": { "kind": { "const": "firmware" } } },
-          "then": {
-            "required": ["hosts"],
-            "properties": { "hosts": { "type": "array" } },
-            "errorMessage": "firmware needs `hosts`: the devices, variants or platforms it runs on"
-          }
+      "if": { "$ref": "#/$defs/optedOut" },
+      "then": { "$comment": "listing: none needs only `schema` (spec §4.6)." },
+      "else": {
+        "required": ["schema", "name", "kind", "summary", "authors", "license"],
+        "properties": {
+          "kind": { "$ref": "#/$defs/kind" },
+          "summary": { "type": "string" },
+          "authors": { "type": "array" },
+          "license": { "type": "string" }
         },
-        {
-          "if": { "properties": { "kind": { "const": "tool" } } },
-          "then": {
-            "anyOf": [
-              { "required": ["hosts"], "properties": { "hosts": { "type": "array" } } },
-              { "required": ["works_with"], "properties": { "works_with": { "type": "array" } } }
-            ],
-            "errorMessage": "a tool needs `hosts` (boards it runs on as firmware) or `works_with` (the devices it is for), or both"
-          }
-        },
-        {
-          "if": {
-            "properties": { "source_status": { "enum": ["patcher-only", "binary-only", "closed"] } },
-            "required": ["source_status"]
+        "allOf": [
+          {
+            "if": { "properties": { "kind": { "const": "firmware" } } },
+            "then": {
+              "required": ["hosts"],
+              "properties": { "hosts": { "type": "array" } },
+              "errorMessage": "firmware needs `hosts`: the devices, variants or platforms it runs on"
+            }
           },
-          "then": {
-            "anyOf": [
-              { "required": ["homepage"], "properties": { "homepage": { "type": "string" } } },
-              {
-                "required": ["artifacts"],
-                "properties": {
-                  "artifacts": {
-                    "type": "array",
-                    "contains": {
-                      "required": ["method"],
-                      "properties": { "method": { "const": "purchase" } }
+          {
+            "if": { "properties": { "kind": { "const": "tool" } } },
+            "then": {
+              "anyOf": [
+                { "required": ["hosts"], "properties": { "hosts": { "type": "array" } } },
+                { "required": ["works_with"], "properties": { "works_with": { "type": "array" } } }
+              ],
+              "errorMessage": "a tool needs `hosts` (boards it runs on as firmware) or `works_with` (the devices it is for), or both"
+            }
+          },
+          {
+            "if": {
+              "properties": { "source_status": { "enum": ["patcher-only", "binary-only", "closed"] } },
+              "required": ["source_status"]
+            },
+            "then": {
+              "anyOf": [
+                { "required": ["homepage"], "properties": { "homepage": { "type": "string" } } },
+                {
+                  "required": ["artifacts"],
+                  "properties": {
+                    "artifacts": {
+                      "type": "array",
+                      "contains": {
+                        "required": ["method"],
+                        "properties": { "method": { "const": "purchase" } }
+                      }
                     }
                   }
                 }
-              }
-            ],
-            "errorMessage": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+              ],
+              "errorMessage": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "overridable": {
       "description": "Fields that .ifw.yaml defaults and versions overrides may set. 'key: null' removes an inherited value.",
       "type": "object",
       "properties": {
         "draft": { "type": ["boolean", "null"] },
+        "listing": {
+          "description": "none: the author asks every consumer not to list this entry (spec §4.6). Nothing else is required then.",
+          "enum": ["none", null]
+        },
         "summary": {
           "description": "1 to 280 characters, descriptive, no evaluative language.",
           "type": ["string", "null"],
@@ -237,6 +258,10 @@
       "allOf": [{ "$ref": "#/$defs/overridable" }],
       "properties": {
         "version_status": { "type": ["string", "null"], "minLength": 1 },
+        "listing": {
+          "not": {},
+          "errorMessage": "can't vary by version: a project is listed or not, so set `listing` once for the entry"
+        },
         "schema": { "not": {}, "errorMessage": "can't vary by version: set `schema` once for the entry" },
         "id": { "not": {}, "errorMessage": "can't vary by version: set `id` once for the entry" },
         "name": { "not": {}, "errorMessage": "can't vary by version: set `name` once for the entry" },
@@ -249,9 +274,18 @@
           "not": {},
           "errorMessage": "can't vary by version: set `release_tags` once for the entry"
         },
+        "releases": {
+          "not": {},
+          "errorMessage": "can't vary by version: set `releases` once for the entry"
+        },
         "versions": { "not": {}, "errorMessage": "can't vary by version: set `versions` once for the entry" }
       },
       "unevaluatedProperties": false
+    },
+    "optedOut": {
+      "description": "The entry says `listing: none` (spec §4.6).",
+      "properties": { "listing": { "const": "none" } },
+      "required": ["listing"]
     },
     "kind": { "enum": ["firmware", "tool"] },
     "nullableKind": { "enum": ["firmware", "tool", null] },

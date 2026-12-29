@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JMGPH0XX3K00BRE4HW
 slug: esp32-p4
 name: ESP32-P4

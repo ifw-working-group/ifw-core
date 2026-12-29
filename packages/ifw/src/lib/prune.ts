@@ -1,7 +1,10 @@
 /**
- * Tolerant ingestion (README, Consumer behaviour on errors): what a consumer
+ * Tolerant ingestion (docs/validation.md, Consumer behaviour on errors): what a consumer
  * keeps of a resolved entry, so a file shows the same on every site.
  *
+ * - **Opted out:** with `listing: none` (spec §4.6) nothing else is looked at.
+ *   The result is `optedOut`, never an entry or a rejection, so a consumer
+ *   can't take the request for a broken file and list the project anyway.
  * - **Reject the file** when a required field is missing or invalid after
  *   defaults (spec §2.5), including the rules that need a field: `hosts` for
  *   firmware, `hosts` or `works_with` for a tool, `homepage` or a purchase
@@ -9,7 +12,7 @@
  *   invalid counts as missing `hosts`.
  * - **Drop and report** any other invalid value at the smallest unit holding
  *   it: one artifact (a bad part drops its whole artifact), one host, one
- *   `works_with` item, one media item, or one field. A field is a top-level
+ *   `works_with` item, one media item, one `releases` item, or one field. A field is a top-level
  *   key, or one key of `install` or `built_with`, which overlay per key.
  * - **Always drop** an artifact with a missing or malformed `sha256` where one
  *   is required (the schema's rule for a `url` download).
@@ -24,12 +27,13 @@
  * Pure apart from reading the package's own schemas, vocabulary and hardware
  * lists. It never fetches.
  */
+import { ID_PATTERN } from './id.js';
 import { checkHardwareRef, hardwareSites, registry, registrySeeded, type Registry } from './hardware.js';
 import { pointerOf, pointerSegments } from './parse.js';
 import { matchReleaseAssets, type Release } from './releases.js';
 import { isMap, type FieldMap } from './resolve.js';
 import { schemaFindings } from './schema-errors.js';
-import { specValidator } from './schema.js';
+import { movedSchemaUrl, specValidator } from './schema.js';
 import { spdxProblem } from './spdx.js';
 import { matchFeature, vocabularySeeded } from './vocabulary.js';
 
@@ -56,13 +60,24 @@ export interface PruneOptions {
   vocabulary?: boolean;
   /** Whether a repo path exists, relative to the entry's directory. Omitted: paths are not checked. */
   files?: (path: string) => boolean;
-  /** The release the entry was resolved for, with its asset names. Omitted: `release_asset` matches are not checked. */
-  release?: Pick<Release, 'tag' | 'assets'>;
+  /** The release the entry was resolved for, with its asset names, or `authored` for a hand-written one. Omitted: `release_asset` matches are not checked. */
+  release?: Partial<Release>;
+}
+
+/** The author asks every consumer not to list the project (spec §4.6). */
+export interface OptedOut {
+  /** The entry's `id`, when it has a valid one: with the repo URL, all a consumer may keep, so it doesn't list the project again. */
+  id?: string;
 }
 
 export interface PruneResult {
-  /** What consumers keep. Undefined when the file is rejected. */
+  /** What consumers keep. Undefined when the file is rejected, and when the author opted out. */
   entry?: FieldMap;
+  /**
+   * Set when the entry says `listing: none`: don't list the project, from the
+   * file or from anything else known about it, and take down a listing it has.
+   */
+  optedOut?: OptedOut;
   /** Why the file is rejected. Empty when it is kept. */
   rejected: Problem[];
   /** Units dropped, each at its pointer in the entry given. */
@@ -72,7 +87,7 @@ export interface PruneResult {
 }
 
 /** Fields whose items are dropped one at a time. */
-export const ITEM_LISTS = ['artifacts', 'hosts', 'works_with', 'media'] as const;
+export const ITEM_LISTS = ['artifacts', 'hosts', 'works_with', 'media', 'releases'] as const;
 
 /** Fields that overlay per key, so each of their keys is a field of its own. */
 const DEEP = ['install', 'built_with'];
@@ -148,18 +163,21 @@ function ruleFindings(entry: FieldMap, options: PruneOptions): Finding[] {
   }
 
   const release = options.release;
-  if (release?.assets) {
-    const assets = release.assets;
-    const several = (pointer: string, pattern: string) => {
-      const hits = matchReleaseAssets(pattern, assets);
-      if (hits.length > 1) error(pointer, `matches ${hits.length} assets in ${release.tag} (${hits.join(', ')})`);
-    };
+  const eachAsset = (report: (pointer: string, pattern: string) => void) =>
     list(entry.artifacts).forEach((artifact, i) => {
       if (!isMap(artifact)) return;
-      if (typeof artifact.release_asset === 'string') several(`/artifacts/${i}/release_asset`, artifact.release_asset);
+      if (typeof artifact.release_asset === 'string') report(`/artifacts/${i}/release_asset`, artifact.release_asset);
       list(artifact.parts).forEach((part, j) => {
-        if (isMap(part) && typeof part.release_asset === 'string') several(`/artifacts/${i}/parts/${j}/release_asset`, part.release_asset);
+        if (isMap(part) && typeof part.release_asset === 'string') report(`/artifacts/${i}/parts/${j}/release_asset`, part.release_asset);
       });
+    });
+  if (release?.authored) {
+    eachAsset((pointer) => error(pointer, `has no release to match: \`${release.version}\` is hand-written in \`releases\`, not on the forge`));
+  } else if (release?.assets) {
+    const assets = release.assets;
+    eachAsset((pointer, pattern) => {
+      const hits = matchReleaseAssets(pattern, assets);
+      if (hits.length > 1) error(pointer, `matches ${hits.length} assets in ${release.tag ?? release.version} (${hits.join(', ')})`);
     });
   }
   return out;
@@ -252,7 +270,14 @@ function remove(entry: FieldMap, pointer: string): void {
  * Never changes its input. Pointers in the result are into the entry given.
  */
 export function prune(resolved: FieldMap, options: PruneOptions = {}): PruneResult {
+  if (resolved.listing === 'none') {
+    const id = typeof resolved.id === 'string' && ID_PATTERN.test(resolved.id) ? { id: resolved.id } : {};
+    return { optedOut: id, rejected: [], dropped: [], warnings: [] };
+  }
   const entry = structuredClone(resolved);
+  // A URL on a former schema host names the same schema (schemas/README.md), so it is kept as the current one.
+  entry.schema = movedSchemaUrl(entry.schema) ?? entry.schema;
+  if (entry.schema === undefined) delete entry.schema;
   const dropped: Dropped[] = [];
   const warnings: Problem[] = [];
   const warned = new Set<string>();

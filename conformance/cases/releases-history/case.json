@@ -1,0 +1,4 @@
+{
+  "description": "Resolving for a hand-written version from before the forge's releases: a `release_asset` has no release to match, so the artifact is dropped for it.",
+  "version": "1.0"
+}

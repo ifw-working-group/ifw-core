@@ -1,0 +1,3 @@
+{
+  "description": "The default version passes over pre-releases: one the forge flags, and a version with a `-prerelease` part. Both stay in the release list."
+}

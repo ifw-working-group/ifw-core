@@ -24,6 +24,8 @@ export interface ForgeRelease {
   /** Publish date, `YYYY-MM-DD`, UTC. */
   date: string;
   draft?: boolean;
+  /** Flagged as a pre-release on the forge (GitHub and Forgejo/Gitea; GitLab has no such flag). */
+  prerelease?: boolean;
   assets: ForgeAsset[];
 }
 
@@ -79,7 +81,7 @@ export function githubRelease(raw: unknown): ForgeRelease | undefined {
   if (!isMap(raw) || typeof raw.tag_name !== 'string') return undefined;
   const date = toDate(raw.published_at) ?? toDate(raw.created_at);
   if (!date) return undefined;
-  return { tag: raw.tag_name, date, draft: raw.draft === true, assets: assetNames(maps(raw.assets)) };
+  return { tag: raw.tag_name, date, draft: raw.draft === true, prerelease: raw.prerelease === true, assets: assetNames(maps(raw.assets)) };
 }
 
 export function gitlabRelease(raw: unknown): ForgeRelease | undefined {
@@ -93,7 +95,7 @@ export function forgejoRelease(raw: unknown): ForgeRelease | undefined {
   if (!isMap(raw) || typeof raw.tag_name !== 'string') return undefined;
   const date = toDate(raw.published_at) ?? toDate(raw.created_at);
   if (!date) return undefined;
-  return { tag: raw.tag_name, date, draft: raw.draft === true, assets: assetNames(maps(raw.assets)) };
+  return { tag: raw.tag_name, date, draft: raw.draft === true, prerelease: raw.prerelease === true, assets: assetNames(maps(raw.assets)) };
 }
 
 /** The real client for a recognised forge. */

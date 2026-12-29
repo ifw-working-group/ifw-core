@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAEHC5RKVNF41ZZ5MBQC
 slug: stm32f401
 name: STM32F401

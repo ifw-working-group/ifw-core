@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAQ2PT70ZK347A0BZ3VP
 slug: line-6-pod-x3-pro
 name: Line 6 POD X3 Pro

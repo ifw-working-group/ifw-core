@@ -1,45 +1,45 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/dev/v1.json",
+  "$id": "https://schema.ifw-wg.org/dev/v1.json",
   "title": "Device record v1",
   "description": "One device in the shared hardware lists (registry/devices/<slug>.yaml): a piece of hardware someone can buy or build and put firmware on, or a tool such as a programmer. A hardware revision (an MK II) is its own device with `variant_of`. A product that is also a platform (a Daisy Seed) has a device record and a platform record, linked by `platform`. See info-yaml-v1.md §5.",
   "type": "object",
   "properties": {
     "schema": {
-      "const": "https://instrument-firmware.example/dev/v1.json",
-      "errorMessage": "must be `https://instrument-firmware.example/dev/v1.json`"
+      "const": "https://schema.ifw-wg.org/dev/v1.json",
+      "errorMessage": "must be `https://schema.ifw-wg.org/dev/v1.json`"
     },
-    "id": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devId" },
+    "id": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devId" },
     "replaced_by": {
       "description": "The record this one duplicates or was merged into.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef"
     },
-    "manufacturer": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" },
+    "manufacturer": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/mfrRef" },
     "variant_of": {
       "description": "The device this is a revision or edition of: an MK II, an XL, a rack or keyboard version, a special edition. Says nothing about firmware compatibility: that is what families are for.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef"
     },
     "succeeds": {
       "description": "The device this one followed as a new product, rather than a revision of it (the Digitakt II succeeds the Digitakt; Pepper succeeds Salt).",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef"
     },
     "expands": {
       "description": "Devices this one adds to and does nothing without: an expander, a capelet, a companion panel.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef" }
+      "items": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef" }
     },
     "rebadge_of": {
       "description": "The device this is the same hardware as, sold under another name or brand. Firmware for one runs on the other.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/devRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef"
     },
     "made_with": {
       "description": "Other makers it was designed or made with, besides `manufacturer` (Roland made the SE-02 with Studio Electronics).",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/mfrRef" }
+      "items": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/mfrRef" }
     },
     "series": {
       "description": "The manufacturer's product line, as the manufacturer names it (Boutique, volca, Pocket Operator). A label for browsing: it says nothing about compatibility. Spell it the same on every device of the line.",
@@ -49,14 +49,14 @@
     },
     "platform": {
       "description": "The main compute platform inside: the chip, module or board that runs the firmware people replace. Other processors go in `processors`.",
-      "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef"
+      "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/pltRef"
     },
     "platform_options": {
       "description": "Instead of `platform`, when the device is built with one of several platforms (a DIY design that takes a Teensy 3.2 or a 4.0). Each unit has one of them.",
       "type": "array",
       "minItems": 2,
       "uniqueItems": true,
-      "items": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef" }
+      "items": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/pltRef" }
     },
     "processors": {
       "description": "Processors besides the main platform that run code of their own: a DSP, a front-panel or I/O microcontroller, a wireless chip. When the main processor has no platform record, it may be named here with role `main` and no `platform` field on the device.",
@@ -65,7 +65,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "platform": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/pltRef" },
+          "platform": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/pltRef" },
           "name": { "description": "The chip, when it has no platform record.", "type": "string", "minLength": 1 },
           "role": {
             "description": "main: the main processor, named only when `platform` can't be. dsp: audio or signal processing. panel: front panel and UI. io: I/O, CV or MIDI handling. wireless: radio. coprocessor: any other processor.",
@@ -160,14 +160,14 @@
           },
           "additionalProperties": false
         },
-        "wikidata": { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/wikidata" }
+        "wikidata": { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/wikidata" }
       },
       "additionalProperties": false
     }
   },
   "required": ["manufacturer"],
   "allOf": [
-    { "$ref": "https://instrument-firmware.example/hardware/v1.json#/$defs/record" },
+    { "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/record" },
     {
       "not": { "required": ["platform", "platform_options"] },
       "errorMessage": "set `platform` or `platform_options`, not both"

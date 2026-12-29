@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQX8JKT89H5W5FK290N
 slug: rp2354
 name: Raspberry Pi RP2354

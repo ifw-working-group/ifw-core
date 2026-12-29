@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TM65KMZYY4HW4XKT3MXF35
 slug: teensy-4-0
 name: Teensy 4.0

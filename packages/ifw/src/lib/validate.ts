@@ -7,7 +7,7 @@
  * against the schema it names; then the rules a schema cannot express
  * (checks.ts and the site plugins).
  *
- * Three levels, as in the README's validation section. An `error` makes the
+ * Three levels, as in docs/validation.md. An `error` makes the
  * file invalid (consumers reject it or drop the affected part). A `warning` is
  * kept but probably not what the author meant. An `info` is a suggestion.
  */
@@ -19,6 +19,7 @@ import { at, dottedPath, isMap, type Diagnostic, type FieldMap, type Severity } 
 import { findDefaultsFile, kindFromName, loadInfo, mergeKeys, type FileKind, type InfoDocument } from './document.js';
 import { bundledSchema, currentSchemaUrl, fetchSchema, pluginChecks, pluginForNamespace } from './plugins.js';
 import { entryContext, entryFor, loadEntry, loadRepo, type Entry, type LoadedEntry, type ReleaseOptions, type Repo } from './repo.js';
+import type { Release } from './releases.js';
 import { resolveEntry } from './resolve.js';
 import { schemaFindings } from './schema-errors.js';
 import {
@@ -26,12 +27,14 @@ import {
   coreDef,
   entryFields,
   isSpecUrl,
+  movedSchemaUrl,
   schemaUrl,
   schemaVersion,
   specValidator,
   type JsonSchema,
   type SpecFile,
 } from './schema.js';
+import { sameVersion } from './versions.js';
 
 export type { Diagnostic, Severity } from './diagnostics.js';
 export { at, dottedPath, isMap, type FieldMap } from './diagnostics.js';
@@ -62,7 +65,9 @@ export interface ValidationResult {
   /** Entries only: the `versions` key applied, if any. */
   versionKey?: string;
   /** Entries only: where the known releases came from. */
-  releasesFrom?: 'forge' | 'tags';
+  releasesFrom?: 'forge' | 'tags' | 'authored';
+  /** Entries only: the release of `version`, for `check --resolved`. Not in the JSON output. */
+  release?: Release;
   /** Entries only: the entry as consumers see it. */
   resolved?: FieldMap;
   /** Found in a walk but not checked: an `info.yaml` with no `schema` is not an entry (spec §4.1). */
@@ -177,6 +182,18 @@ function mergeKeyErrors(doc: InfoDocument): Diagnostic[] {
   );
 }
 
+/**
+ * A `schema` on a former host (FORMER_SCHEMA_HOSTS) names the same schema:
+ * the file is checked with the current URL in its place, and an info says
+ * `ifw fix` moves it.
+ */
+function movedSchema(doc: InfoDocument, data: FieldMap): { data: FieldMap; diagnostics: Diagnostic[] } {
+  const moved = movedSchemaUrl(data.schema);
+  if (!moved) return { data, diagnostics: [] };
+  const message = `\`schema\` uses the spec's former schema URL; it is read as \`${moved}\`, which \`ifw fix\` writes in its place`;
+  return { data: { ...data, schema: moved }, diagnostics: [at(doc, 'info', '', message, 'core', { key: 'schema', fixable: true })] };
+}
+
 /** Check every `x-<site>` block in `blocks` against the schema it names. */
 export async function checkExtensions(
   doc: InfoDocument,
@@ -257,24 +274,27 @@ async function checkLoadedEntry(loaded: LoadedEntry, repo: Repo | undefined, opt
   const { doc } = loaded;
   const result = baseResult(doc);
   if (doc.problems.length) return syntaxResult(doc, 'info');
-  const data = doc.data;
-  if (!isMap(data)) {
+  if (!isMap(doc.data)) {
     result.diagnostics.push({ severity: 'error', path: '', message: 'the file must contain a mapping of fields at the top level', line: 1, col: 1, source: 'core' });
     return finish(result);
   }
+  const moved = movedSchema(doc, doc.data);
+  const data = moved.data;
 
   result.version = loaded.resolution.version;
   result.versionKey = loaded.resolution.versionKey;
   result.releasesFrom = loaded.known?.from;
   result.resolved = loaded.resolution.entry;
+  const version = loaded.resolution.version;
+  if (version !== undefined) result.release = loaded.known?.releases.find((release) => sameVersion(release.version, version));
 
-  const diagnostics = [...mergeKeyErrors(doc), ...runSpec(specValidator('info'), data, doc)];
+  const diagnostics = [...mergeKeyErrors(doc), ...moved.diagnostics, ...runSpec(specValidator('info'), data, doc)];
 
   // What resolution adds: required fields, hosts or works_with, homepage when not open.
   const resolvedValidate = specValidator('info', '#/$defs/resolved');
   // Without `kind`, the firmware and tool rules both apply vacuously; only the missing `kind` is worth saying.
   const kindKnown = typeof loaded.resolution.entry.kind === 'string';
-  const resolvedEntry: unknown = loaded.resolution.entry;
+  const resolvedEntry: unknown = moved.data === doc.data ? loaded.resolution.entry : { ...loaded.resolution.entry, schema: data.schema };
   if (!resolvedValidate(resolvedEntry)) {
     const inherited = loaded.defaults.length > 0;
     // Name the version only for failures its `versions` key causes.
@@ -319,12 +339,13 @@ async function checkLoadedEntry(loaded: LoadedEntry, repo: Repo | undefined, opt
 async function checkDefaults(doc: InfoDocument, repo: Repo | undefined, options: ValidateOptions): Promise<ValidationResult> {
   if (doc.problems.length) return syntaxResult(doc, 'ifw');
   const result = baseResult(doc);
-  const data = doc.data;
-  if (!isMap(data)) {
+  if (!isMap(doc.data)) {
     result.diagnostics.push({ severity: 'error', path: '', message: 'the file must contain a mapping of fields at the top level', line: 1, col: 1, source: 'core' });
     return finish(result);
   }
-  const diagnostics = [...mergeKeyErrors(doc), ...runSpec(specValidator('ifw'), data, doc)];
+  const moved = movedSchema(doc, doc.data);
+  const data = moved.data;
+  const diagnostics = [...mergeKeyErrors(doc), ...moved.diagnostics, ...runSpec(specValidator('ifw'), data, doc)];
   if (isMap(data.defaults)) diagnostics.push(...(await checkExtensions(doc, data.defaults, '/defaults', options, result)));
   diagnostics.push(...defaultsChecks(doc, repo));
   result.diagnostics = diagnostics;

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAR8NX4F6DQHGAJJ32AT
 slug: nintendo-cpu-agb
 name: Nintendo CPU AGB (Game Boy Advance SoC)

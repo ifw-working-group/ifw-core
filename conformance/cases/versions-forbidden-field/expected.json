@@ -1,0 +1,42 @@
+{
+  "rejected": [],
+  "dropped": [
+    {
+      "file": "info.yaml",
+      "pointer": "/versions/1.0/name",
+      "reason": "`name` can't vary by version; it is set once for the entry"
+    }
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "tag": "v1.0",
+      "date": "2024-01-01",
+      "assets": []
+    }
+  ],
+  "version": "1.0",
+  "versionKey": "1.0",
+  "release": {
+    "version": "1.0",
+    "tag": "v1.0",
+    "date": "2024-01-01",
+    "assets": []
+  },
+  "entry": {
+    "schema": "https://schema.ifw-wg.org/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "The first release.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ]
+  },
+  "warnings": []
+}

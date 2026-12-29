@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPQH0H5TZSHETWTB6CK
 slug: line-6-pod-hd400
 name: Line 6 POD HD400

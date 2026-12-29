@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JF8EP8JM818HF04X52
 slug: esp32-s3
 name: ESP32-S3

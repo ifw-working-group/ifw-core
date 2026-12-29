@@ -1,0 +1,3 @@
+{
+  "description": "`listing: none` (spec §4.6): the result is `optedOut`, never an entry or a rejection, even with required fields missing and an invalid one present. The `id` is all a consumer may keep besides the repo URL."
+}

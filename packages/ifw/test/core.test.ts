@@ -13,6 +13,8 @@ import {
   comparePointers,
   computeId,
   defaultRelease,
+  FORBIDDEN_DEFAULTS,
+  FORBIDDEN_OVERRIDES,
   ingest,
   matchReleaseAsset,
   parseInfo,
@@ -53,6 +55,19 @@ describe('the core entry point', () => {
   });
 });
 
+describe('fields a layer may not set', () => {
+  /** The keys a schema definition refuses outright (`"not": {}`). */
+  const refused = (path: string, def: string) => {
+    const schema = JSON.parse(readFileSync(new URL(`../../../schemas/${path}`, import.meta.url), 'utf8'));
+    const properties = schema.$defs[def].properties as Record<string, { not?: unknown }>;
+    return Object.keys(properties).filter((key) => properties[key]!.not !== undefined).sort();
+  };
+  test('match the schemas: versions keys, and .ifw.yaml defaults', () => {
+    assert.deepEqual([...FORBIDDEN_OVERRIDES].sort(), refused('info/v1.json', 'versionOverride'));
+    assert.deepEqual([...FORBIDDEN_DEFAULTS].sort(), refused('ifw/v1.json', 'defaults'));
+  });
+});
+
 describe('claimReleases', () => {
   const releases = [
     { tag: 'v1.0', date: '2024-01-01', assets: [{ name: 'a.bin' }] },
@@ -71,8 +86,9 @@ describe('claimReleases', () => {
   test('with several entries and no release_tags, none', () => assert.deepEqual(claimReleases(releases, { entries: 2 }), []));
   test('the first release of a version wins', () =>
     assert.deepEqual(claimReleases([{ tag: 'v1.0' }, { tag: '1.0' }]).map((r) => r.tag), ['v1.0']));
-  test('the default version is the newest release', () => {
+  test('the default version is the newest release that is not a pre-release', () => {
     assert.equal(defaultRelease(claimReleases(releases, { releaseTags: 'v*' })), '1.0');
+    assert.equal(defaultRelease(claimReleases([{ tag: 'v2.0.0-beta.1' }, { tag: 'v1.0.0' }])), '1.0.0');
     assert.equal(defaultRelease([]), undefined);
   });
 });
@@ -113,6 +129,21 @@ describe('prune', () => {
     assert.deepEqual(result.dropped.map((d) => d.pointer), ['/hosts/0', '/hosts/2', '/hosts/3']);
     assert.deepEqual(result.entry?.hosts, ['korg-nts-1']);
   });
+  test('listing: none is optedOut, never an entry or a rejection, whatever else the entry says', () => {
+    const id = 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C';
+    const nothingElse = { rejected: [], dropped: [], warnings: [] };
+    assert.deepEqual(prune({ schema: CORE_URL, listing: 'none' }), { optedOut: {}, ...nothingElse });
+    assert.deepEqual(prune({ ...minimal(), id, license: 'not a licence', listing: 'none' }), { optedOut: { id }, ...nothingElse });
+    assert.deepEqual(prune({ schema: CORE_URL, id: 'mine', listing: 'none' }), { optedOut: {}, ...nothingElse });
+  });
+  test('a schema on a former host is the current one', () =>
+    assert.equal(prune({ ...minimal(), schema: 'https://instrument-firmware.example/info/v1.json' }).entry?.schema, CORE_URL));
+  test('a release_asset, in an artifact or a part, has nothing to match for a hand-written release', () => {
+    const artifacts = [{ release_asset: 'a-*' }, { parts: [{ role: 'app', release_asset: 'b-*' }] }, { file: 'c.bin' }];
+    const result = prune({ ...minimal(), artifacts }, { release: { version: '1.0', authored: true } });
+    assert.deepEqual(result.dropped.map((d) => d.at), ['/artifacts/0/release_asset', '/artifacts/1/parts/0/release_asset']);
+    assert.deepEqual(result.entry?.artifacts, [{ file: 'c.bin' }]);
+  });
   test('hardware: false leaves references alone', () => {
     const result = prune({ ...minimal(), hosts: ['not-a-real-device'] }, { hardware: false });
     assert.deepEqual(result.dropped, []);
@@ -149,6 +180,10 @@ describe('resolveFiles and ingest', () => {
     ];
     assert.equal(ingest({ entry: file, releases }).dropped.length, 0);
     assert.deepEqual(ingest({ entry: file, releases, version: '1.0' }).dropped.map((d) => d.pointer), ['/artifacts/0']);
+  });
+  test('an opted-out entry carries nothing else about the project', () => {
+    const file = parseInfo('info.yaml', `schema: ${CORE_URL}\nlisting: none\nreleases: [{ version: "1.0" }]\n`);
+    assert.deepEqual(ingest({ entry: file, releases: [{ tag: 'v2.0' }] }), { optedOut: {}, rejected: [], dropped: [], releases: [], warnings: [] });
   });
   test('computeId is exported for files with no id', () => assert.match(computeId('github.com', 123, '.'), /^ent_[0-9A-HJKMNP-TV-Z]{26}$/));
 });

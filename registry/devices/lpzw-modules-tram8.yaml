@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAQJ1V3ZQ2K5C5CGXRG0
 slug: lpzw-modules-tram8
 name: LPZW.modules TRAM8

@@ -1,7 +1,8 @@
 /**
  * The repo around an entry: where entries are (spec §4.1), the `.ifw.yaml`
  * files above each one (§4.2) and its releases (§2.6): the repo's tags, or
- * with `online`, the forge's releases.
+ * with `online`, the forge's releases, combined with the versions the author
+ * wrote in `releases` (§4.3).
  */
 import { existsSync, readdirSync, realpathSync, statSync, type Dirent } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
@@ -19,7 +20,7 @@ import { listTags, remoteUrl, repoRoot, submodulePaths } from './git.js';
 import { parseForge, recogniseForge, type Forge, type ForgeKind } from './identity.js';
 import { isMap, resolveEntry, type FieldMap, type Resolution } from './resolve.js';
 import { isSpecUrl } from './schema.js';
-import { claimReleases, type Release } from './releases.js';
+import { authoredReleases, claimReleases, combineReleases, defaultRelease, type Release } from './releases.js';
 import { globToRegExp } from './versions.js';
 
 export type { Release } from './releases.js';
@@ -197,9 +198,18 @@ export function defaultsOf(doc: InfoDocument): FieldMap {
 }
 
 export interface KnownReleases {
+  /** The release list, newest first. */
   releases: Release[];
-  /** Where they came from: the forge's releases, or the repo's own tags. */
-  from: 'forge' | 'tags';
+  /**
+   * Where it came from: the forge's releases, or the repo's own tags (followed by
+   * any older hand-written versions), or, when neither has any, `releases` alone.
+   */
+  from: 'forge' | 'tags' | 'authored';
+  /**
+   * Hand-written versions the forge (or the tags) doesn't have yet and that are
+   * newer than its oldest release: not released yet, so not in `releases`.
+   */
+  pending?: Release[];
   /** Why the forge's releases could not be read, when `online` asked for them. */
   problem?: string;
 }
@@ -234,18 +244,29 @@ export function forgeReleases(repo: Repo, options: ReleaseOptions): Promise<{ re
   return pending;
 }
 
-/**
- * The releases an entry knows about, newest first: the forge's releases when
- * they are given and there are any, otherwise the repo's tags (spec §2.6). In a
- * repo with more than one entry, only tags matching the entry's `release_tags`
- * count, and with no `release_tags` it gets none.
- */
-export function knownReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): KnownReleases | undefined {
+/** The forge's releases, or the repo's tags when it has none, claimed by this entry (spec §2.6, §4.3). */
+function derivedReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): Omit<KnownReleases, 'pending'> | undefined {
   const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
   const claim = { releaseTags, entries: repo.entries.length };
   if (fromForge?.length) return { releases: claimReleases(fromForge, claim), from: 'forge' };
   if (!repo.isGit) return undefined;
   return { releases: claimReleases(listTags(repo.root), claim), from: 'tags' };
+}
+
+/**
+ * The releases an entry knows about, newest first: the forge's releases when
+ * they are given and there are any, otherwise the repo's tags (spec §2.6),
+ * combined with the hand-written `releases` (`combineReleases`). In a repo with
+ * more than one entry, only tags matching the entry's `release_tags` count, and
+ * with no `release_tags` it gets none.
+ */
+export function knownReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): KnownReleases | undefined {
+  const derived = derivedReleases(repo, data, fromForge);
+  const authored = authoredReleases(data);
+  if (!authored.length) return derived;
+  if (!derived?.releases.length) return { releases: authored, from: 'authored' };
+  const { releases, pending } = combineReleases(derived.releases, authored);
+  return { releases, from: derived.from, ...(pending.length ? { pending } : {}) };
 }
 
 export interface LoadedEntry {
@@ -284,7 +305,7 @@ export async function entryContext(repo: Repo, entry: Entry, doc: InfoDocument, 
   const forge = options.online ? await forgeReleases(repo, options) : {};
   const known = knownReleases(repo, merged, forge.releases);
   if (known && forge.problem) known.problem = forge.problem;
-  const resolution = resolveEntry(data, layers, { version, newestRelease: known?.releases[0]?.version });
+  const resolution = resolveEntry(data, layers, { version, defaultRelease: defaultRelease(known?.releases ?? []) });
   return { entry, doc, defaults, known, resolution };
 }
 

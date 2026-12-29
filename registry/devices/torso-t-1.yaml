@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYZJ9WRXF028G4DM4EP
 slug: torso-t-1
 name: Torso Electronics T-1

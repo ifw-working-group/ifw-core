@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TR5RKYNWSP3MA2BTHK5M59
 slug: adsp-21569
 name: Analog Devices ADSP-21569 (SHARC+)

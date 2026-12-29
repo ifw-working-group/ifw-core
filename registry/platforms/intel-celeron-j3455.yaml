@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAS4G75FZ42R3Z0A7F2A
 slug: intel-celeron-j3455
 name: Intel Celeron J3455

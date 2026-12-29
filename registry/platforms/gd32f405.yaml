@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAFC6W22SR9YW535HXP0
 slug: gd32f405
 name: GD32F405

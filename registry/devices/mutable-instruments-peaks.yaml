@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAASQ45MJPS5ZX7VKMA2A
 slug: mutable-instruments-peaks
 name: Mutable Instruments Peaks

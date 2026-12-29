@@ -1,2 +1,4 @@
 packages:
   - 'packages/*'
+  # Site plugins, each its own private package (`ifw-plugin-<name>`), released by bumpy. See plugins/README.md.
+  - 'plugins/*'

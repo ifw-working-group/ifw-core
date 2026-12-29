@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMPVGAWCQ2DXW1SK7RW
 slug: free-modular-quantizer
 name: Free Modular Quantizer

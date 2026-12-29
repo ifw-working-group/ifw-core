@@ -1,0 +1,5 @@
+{
+  "description": "With no releases on the forge for the entry, `releases` is the release list (spec §4.3), and its newest is the version resolved for. An item with an invalid date is dropped alone. A `release_asset` has no release to match, so that artifact is dropped.",
+  "entry": "a",
+  "entries": 2
+}

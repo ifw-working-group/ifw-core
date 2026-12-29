@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNT21W9GS8S4F1K5B429XA
 slug: ornament-and-crime
 name: Ornament & Crime (Teensy 3.2)

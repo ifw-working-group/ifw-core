@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAEVN66H5B1CBQAK5E4J
 slug: stm32h725
 name: STM32H725

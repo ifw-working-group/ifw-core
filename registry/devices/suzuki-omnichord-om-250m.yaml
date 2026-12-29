@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAY6NSBMAFNXB3PYW72N
 slug: suzuki-omnichord-om-250m
 name: Suzuki Omnichord OM-250M

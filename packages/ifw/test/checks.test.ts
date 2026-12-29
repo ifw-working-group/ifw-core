@@ -4,7 +4,7 @@ import { stringify } from 'yaml';
 import { checkPaths } from '../src/lib/validate.js';
 import { spdxProblem } from '../src/lib/checks.js';
 import type { ForgeRelease } from '../src/lib/forge.js';
-import { GITHUB_REMOTE, IFW_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
+import { CORE_URL, GITHUB_REMOTE, IFW_URL, git, inRepo, makeRepo, messages, minimal, minimalText, withTempDir, writeTree } from './helpers.js';
 
 const ID = 'ent_5VRP0NJCM9QH9P6XS69T92HEC4';
 
@@ -25,6 +25,53 @@ describe('spdxProblem', () => {
   test('rejects the rest', () => {
     for (const v of ['GPL v3', 'Public Domain', '']) assert.match(spdxProblem(v) ?? '', /not a valid SPDX expression/, v);
   });
+});
+
+describe('listing: none from .ifw.yaml defaults', () => {
+  test('an entry that inherits it needs nothing but `schema`', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, true, messages(r));
+        assert.equal(r.resolved?.listing, 'none');
+      },
+    ));
+  test('an entry can set `listing: null` to be listed again, and then needs its fields', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID, listing: null }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, false);
+        assert.ok(has(r, 'error', /missing required field `name`/), messages(r));
+      },
+    ));
+  const nothing = /`listing: none` covers nothing here/;
+  const optOutDefaults = stringify({ schema: IFW_URL, defaults: { listing: 'none' } });
+  test('with no entry below, it warns that nothing is covered', () =>
+    inRepo({ '.ifw.yaml': optOutDefaults }, {}, async (dir) => {
+      const r = await run(dir, '.ifw.yaml');
+      assert.ok(has(r, 'warning', nothing), messages(r));
+      assert.equal(r.valid, true);
+    }));
+  test('with an entry below, it does not', () =>
+    inRepo({ '.ifw.yaml': optOutDefaults, 'a/info.yaml': stringify({ schema: CORE_URL, id: ID }) }, {}, async (dir) => {
+      const r = await run(dir, '.ifw.yaml');
+      assert.ok(!has(r, 'warning', nothing), messages(r));
+    }));
+  test('in a subdirectory, only entries below that directory count', () =>
+    inRepo({ 'sub/.ifw.yaml': optOutDefaults, 'sub-b/info.yaml': minimalText({ id: ID }) }, {}, async (dir) => {
+      const [r] = await checkPaths([`${dir}/sub/.ifw.yaml`]);
+      assert.ok(r && has(r, 'warning', nothing), r && messages(r));
+    }));
 });
 
 describe('id by location', () => {
@@ -197,6 +244,12 @@ describe('known releases: tags', () => {
       assert.deepEqual(r.releasesFrom, 'tags');
       assert.ok(!has(r, 'warning', /not a known release/), 'no known releases, so nothing to compare');
       assert.ok(has(r, 'warning', /this repo has releases and more than one entry, but this entry has no `release_tags`/));
+    }));
+  test('an entry with listing: none is not asked for release_tags; the others are', () =>
+    inRepo({ 'a/info.yaml': stringify({ schema: CORE_URL, id: ID, listing: 'none' }), 'b/info.yaml': entry({ id: 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C' }) }, { tag: ['v1.0'] }, async (dir) => {
+      const a = await run(dir, 'a/info.yaml');
+      assert.deepEqual(a.diagnostics, [], messages(a));
+      assert.ok(has(await run(dir, 'b/info.yaml'), 'warning', /has no `release_tags`/));
     }));
   test('release_tags picks an entry\'s own tags', () =>
     inRepo(
@@ -403,7 +456,7 @@ describe('.ifw.yaml', () => {
     ));
   test('defaults fill in required fields, and the error message says where to look', () =>
     inRepo(
-      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT', authors: [{ name: 'J' }] } }), 'info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), name: 'n', kind: 'tool', summary: 's', runtime: ['browser'], tool_role: ['editor'], id: ID }) },
+      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT', authors: [{ name: 'J' }] } }), 'info.yaml': stringify({ schema: CORE_URL, name: 'n', kind: 'tool', summary: 's', runtime: ['browser'], tool_role: ['editor'], id: ID }) },
       {},
       async (dir) => {
         const r = await run(dir);
@@ -414,7 +467,7 @@ describe('.ifw.yaml', () => {
     ));
   test('a missing required field mentions the defaults when there are some', () =>
     inRepo(
-      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT' } }), 'info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), name: 'n', id: ID }) },
+      { '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { license: 'MIT' } }), 'info.yaml': stringify({ schema: CORE_URL, name: 'n', id: ID }) },
       {},
       async (dir) => {
         assert.ok(has(await run(dir), 'error', /missing required field `kind`, here or in a `\.ifw\.yaml` above it/));
@@ -524,7 +577,7 @@ describe('entries discovery', () => {
       {
         '.ifw.yaml': defaults({ defaults: { license: 'MIT', homepage: 'https://root.example' } }),
         'cards/.ifw.yaml': defaults({ defaults: { license: 'GPL-3.0-only' } }),
-        'cards/a/info.yaml': stringify({ schema: IFW_URL.replace('ifw', 'info'), id: ID, name: 'A', kind: 'firmware', summary: 's', authors: [{ name: 'J' }], hosts: ['korg-nts-1'], firmware_type: 'app' }),
+        'cards/a/info.yaml': stringify({ schema: CORE_URL, id: ID, name: 'A', kind: 'firmware', summary: 's', authors: [{ name: 'J' }], hosts: ['korg-nts-1'], firmware_type: 'app' }),
       },
       {},
       async (dir) => {

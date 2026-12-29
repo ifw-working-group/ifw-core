@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TRFTGZNXWAKCXM75K0H548
 slug: cuvave-cube-baby
 name: Cuvave Cube Baby

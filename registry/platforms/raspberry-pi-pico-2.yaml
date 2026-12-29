@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JSZJZKKS1P1PEGNN02
 slug: raspberry-pi-pico-2
 name: Raspberry Pi Pico 2

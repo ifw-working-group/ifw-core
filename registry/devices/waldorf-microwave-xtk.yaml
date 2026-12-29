@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZG8Y7Y67ZDK1K029V8
 slug: waldorf-microwave-xtk
 name: Waldorf Microwave XTk

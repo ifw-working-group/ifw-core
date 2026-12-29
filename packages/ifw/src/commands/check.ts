@@ -24,7 +24,7 @@ export default defineCommand({
       type: 'boolean',
       description: 'Also print each entry as consumers see it, after defaults and `versions` are applied, and what consumers drop from it or why they reject it.',
     },
-    at: { type: 'string', valueHint: 'version', description: 'Resolve entries for this version instead of `recommended_version` or the newest release.' },
+    at: { type: 'string', valueHint: 'version', description: 'Resolve entries for this version instead of `recommended_version` or the newest release that is not a pre-release.' },
     schema: {
       type: 'string',
       valueHint: 'path',
@@ -66,10 +66,11 @@ export default defineCommand({
         const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
         const sorted = Object.fromEntries(Object.entries(result.resolved).sort(([a], [b]) => rank(a) - rank(b)));
         console.log(`\n${paint('bold', `${result.file}, resolved${version}:`)}\n${stringify(sorted, { lineWidth: 0 }).trimEnd()}`);
-        // What consumers keep of it (README, Consumer behaviour on errors), by the library's `prune`.
+        // What consumers keep of it (docs/validation.md, Consumer behaviour on errors), by the library's `prune`.
         const dir = dirname(resolve(result.file));
-        const pruned = prune(result.resolved, { files: (path) => existsSync(resolve(dir, path)) });
+        const pruned = prune(result.resolved, { files: (path) => existsSync(resolve(dir, path)), release: result.release });
         const where = (pointer: string) => paint('bold', dottedPath(pointer) || 'the entry');
+        if (pruned.optedOut) console.log(`\n${paint('yellow', 'Consumers don\'t list this entry:')} it says \`listing: none\` (spec §4.6).`);
         if (pruned.rejected.length) {
           console.log(`\n${paint('red', 'Consumers reject this file:')}`);
           for (const problem of pruned.rejected) console.log(`  ${where(problem.pointer)}: ${problem.reason}`);

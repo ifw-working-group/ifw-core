@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXARQGBF52F0C1G3NC73J
 slug: asrock-j3455-itx
 name: ASRock J3455-ITX

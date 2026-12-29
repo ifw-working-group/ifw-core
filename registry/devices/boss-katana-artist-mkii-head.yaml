@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3ZB4Q85DBF0R453PB8JG
+slug: boss-katana-artist-mkii-head
+name: Boss Katana-Artist MkII Head
+manufacturer: boss
+series: Katana
+form_factor: amplifier
+categories:
+  - amplifier
+  - effects
+variant_of: boss-katana-artist-mkii
+released: 2023
+links:
+  homepage: https://www.boss.info/us/products/katana-artist_mk2_head/
+sources:
+  - https://www.boss.info/us/products/katana-artist_mk2_head/
+  - https://www.roland.com/us/company/press_releases/2023/BOSS-Expands-Katana-Guitar-Amplifier-Range-with-Th/

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAYYVS0BG9RA9ZFJPVPK
 slug: teenage-engineering-tp-7
 name: Teenage Engineering TP-7

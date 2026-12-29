@@ -1,0 +1,10 @@
+schema: https://schema.ifw-wg.org/mfr/v1.json
+id: mfr_01MA2T49NY7STGAZ3VD6TGBR8G
+slug: blokas
+name: Blokas
+country: LT
+links:
+  homepage: https://blokas.io/
+sources:
+  - https://blokas.io/
+notes: Legal name Vilniaus Blokas UAB, based in Vilnius.

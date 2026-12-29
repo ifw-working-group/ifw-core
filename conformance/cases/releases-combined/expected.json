@@ -1,0 +1,74 @@
+{
+  "rejected": [],
+  "dropped": [],
+  "releases": [
+    {
+      "version": "1.2",
+      "tag": "v1.2",
+      "date": "2025-02-01",
+      "assets": [
+        "example-1.2.bin"
+      ]
+    },
+    {
+      "version": "1.1",
+      "tag": "v1.1",
+      "date": "2024-06-01",
+      "assets": [
+        "example-1.1.bin"
+      ]
+    },
+    {
+      "version": "1.0",
+      "authored": true
+    }
+  ],
+  "pending": [
+    {
+      "version": "2.0",
+      "authored": true
+    }
+  ],
+  "version": "1.2",
+  "release": {
+    "version": "1.2",
+    "tag": "v1.2",
+    "date": "2025-02-01",
+    "assets": [
+      "example-1.2.bin"
+    ]
+  },
+  "entry": {
+    "schema": "https://schema.ifw-wg.org/info/v1.json",
+    "name": "Example Firmware",
+    "kind": "firmware",
+    "summary": "Replaces the NTS-1 stock OS with a four-voice wavetable engine.",
+    "authors": [
+      {
+        "name": "Jane Doe"
+      }
+    ],
+    "license": "GPL-3.0-only",
+    "hosts": [
+      "korg-nts-1"
+    ],
+    "releases": [
+      {
+        "version": "2.0"
+      },
+      {
+        "version": "1.2",
+        "date": "2020-01-01"
+      },
+      {
+        "version": "1.0"
+      }
+    ],
+    "artifacts": [
+      {
+        "release_asset": "example-*.bin"
+      }
+    ]
+  },
+  "warnings": []
+}

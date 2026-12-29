@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAQV12KNX674NN03J5G0
 slug: m-vave-pocket-amp
 name: M-VAVE Pocket AMP

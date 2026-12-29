@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQ8VWK6H5Q62PJ4RF02
 slug: stm32f405
 name: STM32F405

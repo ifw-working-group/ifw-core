@@ -13,7 +13,7 @@
   ],
   "releases": [],
   "entry": {
-    "schema": "https://instrument-firmware.example/info/v1.json",
+    "schema": "https://schema.ifw-wg.org/info/v1.json",
     "name": "Example Editor",
     "kind": "tool",
     "summary": "A web editor for NTS-1 user oscillators.",

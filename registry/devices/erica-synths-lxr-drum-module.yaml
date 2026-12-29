@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMBWRZM13JJ6PRXFSWB
 slug: erica-synths-lxr-drum-module
 name: Erica Synths LXR Drum Module

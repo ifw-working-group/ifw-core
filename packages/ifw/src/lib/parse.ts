@@ -6,14 +6,14 @@
  * Files are read as YAML 1.2 (spec §2.5): a `<<` merge key is an ordinary key
  * (and an error, reported by the checks), a duplicate key is a syntax error,
  * and alias expansion is capped so a small file can't expand into a huge one
- * (README, Consumer behaviour).
+ * (docs/validation.md, Consumer behaviour).
  */
 import { LineCounter, isMap, isScalar, isSeq, parseDocument, type Document, type Node } from 'yaml';
 
 export const ENTRY_FILENAMES = ['info.yaml', 'info.yml'] as const;
 export const DEFAULTS_FILENAMES = ['.ifw.yaml', '.ifw.yml'] as const;
 
-/** README, Consumer behaviour: a limit on alias expansion. */
+/** docs/validation.md, Consumer behaviour: a limit on alias expansion. */
 export const MAX_ALIAS_COUNT = 100;
 
 export type FileKind = 'entry' | 'defaults';
