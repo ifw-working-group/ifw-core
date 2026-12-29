@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAXEH80DAB6JRCC4X7DW
 slug: sonicware-liven-8bit-warps
 name: Sonicware LIVEN 8bit warps

@@ -1,0 +1,20 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T45QYQZBGJJWYZAZYXHRG
+slug: fishman-tripleplay
+name: Fishman TriplePlay Wireless
+aliases:
+  - tripleplay
+  - tripleplay-wireless
+  - fishman-tripleplay-wireless
+manufacturer: fishman
+form_factor: other
+categories:
+  - controller
+released: 2014
+links:
+  homepage: https://fishman.com/dp/tripleplay-wireless-midi-guitar-controller/
+sources:
+  - https://fishman.com/dp/tripleplay-wireless-midi-guitar-controller/
+  - https://fishman.com/tripleplay/
+  - https://www.soundonsound.com/reviews/fishman-tripleplay
+notes: Hexaphonic guitar pickup and MIDI controller with a wireless 2.4 GHz link. Released year is that of Sound On Sound's August 2014 review.

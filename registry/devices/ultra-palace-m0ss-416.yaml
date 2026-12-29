@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAZ5Q0CD80Q73TRZJ5Z3
 slug: ultra-palace-m0ss-416
 name: Ultra Palace M0SS-416

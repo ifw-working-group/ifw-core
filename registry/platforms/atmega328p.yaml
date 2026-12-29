@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAEZHDAJYHV7WKP6FPMP
 slug: atmega328p
 name: ATmega328P

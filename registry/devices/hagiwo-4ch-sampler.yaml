@@ -1,0 +1,14 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T268QXE0WV2JKRJ8W9JDG
+slug: hagiwo-4ch-sampler
+name: HAGIWO 4ch Sampler
+manufacturer: hagiwo
+form_factor: eurorack
+categories:
+  - sampler
+  - drum-machine
+released: 2021
+links:
+  homepage: https://note.com/solder_state/n/n0209d16d0d08
+sources:
+  - https://note.com/solder_state/n/n0209d16d0d08

@@ -1,0 +1,9 @@
+schema: https://schema.ifw-wg.org/mfr/v1.json
+id: mfr_01MA2T26VEPB8YVSWEFS5NAEEZ
+slug: testbild-synth
+name: Testbild-synth
+kind: person
+links:
+  homepage: https://github.com/Testbild-synth
+sources:
+  - https://github.com/Testbild-synth/HAGIWO_arduino_oscillator

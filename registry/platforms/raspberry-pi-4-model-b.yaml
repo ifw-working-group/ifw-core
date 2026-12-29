@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TQVRTE1RE068BYVP1SZTP2
 slug: raspberry-pi-4-model-b
 name: Raspberry Pi 4 Model B

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT21ZKS5C79ZKMFC79YF9
 slug: ornament-and-crime-uo-c
 name: uO_C (micro Ornament & Crime)

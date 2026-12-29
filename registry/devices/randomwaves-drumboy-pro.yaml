@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T3EEF0FRN62P9VEX7W2NP
+slug: randomwaves-drumboy-pro
+name: Randomwaves Drumboy Pro
+manufacturer: randomwaves
+form_factor: handheld
+categories:
+  - groovebox
+processors:
+  - name: STM32H723ZGT6
+    role: main
+links:
+  homepage: https://www.randomwaves.io/
+  source: https://github.com/Randomwaves/Drumboy-Pro
+sources:
+  - https://github.com/Randomwaves/Drumboy-Pro
+  - https://www.randomwaves.io/

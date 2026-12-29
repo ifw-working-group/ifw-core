@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAKMSXR1AZDBQTG6381M
 slug: e103-designs-eurotrack
 name: E103-designs euroTrack

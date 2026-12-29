@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=https://instrument-firmware.example/info/v1.json
-schema: https://instrument-firmware.example/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 name: Example Editor
 kind: tool

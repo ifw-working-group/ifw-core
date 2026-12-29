@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAW1FTDH0PHAYFSZCRTB
 slug: roland-mks-70
 name: Roland MKS-70 Super JX

@@ -1,5 +1,5 @@
 /**
- * Rules a JSON Schema cannot express (README, Validation): rules across
+ * Rules a JSON Schema cannot express (docs/validation.md): rules across
  * fields, against the vocabulary, about versions, and about the repo around a
  * file (paths, tags, the remote) and, with `--online`, the forge's releases.
  *
@@ -12,7 +12,7 @@
  * device doesn't offer, forks carrying a copied `id`.
  */
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
 import parseSpdx from 'spdx-expression-parse';
 import { at, isMap, type Diagnostic, type FieldMap } from './diagnostics.js';
 import { findDefaultsFile, loadInfo, numericKeys, type InfoDocument } from './document.js';
@@ -471,6 +471,8 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
   }
 
   // ---- what sites can't do without ----
+  // An entry that opts out of listings (spec §4.6) needs nothing else, so don't ask for more.
+  if (entry.listing === 'none') return out;
   if (maps(entry.artifacts).length === 0) {
     out.push(at(doc, 'info', '', 'no `artifacts`: installers cannot offer a download, and sites fall back to the release page', 'core'));
   }
@@ -493,6 +495,12 @@ export function defaultsChecks(doc: InfoDocument, repo: Repo | undefined): Diagn
   if (typeof defaults.license === 'string') {
     const problem = spdxProblem(defaults.license);
     if (problem) out.push(at(doc, 'error', '/defaults/license', problem, 'core'));
+  }
+  if (repo && doc.dir && defaults.listing === 'none') {
+    const below = doc.dir === repo.root ? repo.entries : repo.entries.filter((entry) => entry.dir === doc.dir || entry.dir.startsWith(doc.dir + sep));
+    if (below.length === 0) {
+      out.push(at(doc, 'warning', '/defaults/listing', '`listing: none` covers nothing here: there is no entry below. Add an `info.yaml` with `schema` to the project, or sites will not see the request', 'core'));
+    }
   }
   out.push(...hardwareChecks(doc, defaults, '/defaults'));
   return out;
@@ -520,7 +528,8 @@ export async function repoChecks(repo: Repo): Promise<{ path: string; diagnostic
     for (const item of loaded) {
       const pattern = typeof item.resolution.entry.release_tags === 'string' ? item.resolution.entry.release_tags : undefined;
       if (!pattern) {
-        if (tags.length) {
+        // An entry that opts out of listings (spec §4.6) has no use for releases.
+        if (tags.length && item.resolution.entry.listing !== 'none') {
           const own = Array.isArray(item.resolution.entry.releases) && item.resolution.entry.releases.length > 0;
           const gets = own ? 'so it gets none of them, only the versions in its `releases`' : 'so it gets no releases';
           out.push({

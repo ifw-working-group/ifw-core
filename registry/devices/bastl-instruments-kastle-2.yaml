@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAHVM53F0P2AKJJHGAXD
 slug: bastl-instruments-kastle-2
 name: Bastl Instruments Kastle 2

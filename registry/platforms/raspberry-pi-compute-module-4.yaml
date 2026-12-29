@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TQVRTHCHX5ZFQ00WQY8KCE
 slug: raspberry-pi-compute-module-4
 name: Raspberry Pi Compute Module 4

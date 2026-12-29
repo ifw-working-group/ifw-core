@@ -1,0 +1,39 @@
+name: Spec change
+description: Propose a change to the info.yaml spec, the JSON Schemas or the validation rules.
+title: "Spec: "
+labels: [Core]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spec changes are discussed in an issue before anyone writes them. For an open question rather than a proposal, start a [discussion](https://github.com/ifw-working-group/ifw-core/discussions). Typos and broken links can go straight to a pull request.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't be said, or is said wrongly, today? A real project or consumer that runs into it helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The fields, values or rules you'd change, with an `info.yaml` example.
+    validations:
+      required: true
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Additions are minor versions; renames and removals are major.
+      options:
+        - Addition (existing files stay valid)
+        - Change or removal (existing files would need editing)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who you represent
+      description: Optional. The site, installer, tool or project you are speaking for, if any.

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAMT3AR0563R38133RF5
 slug: hagiwo-mod1
 name: HAGIWO MOD1

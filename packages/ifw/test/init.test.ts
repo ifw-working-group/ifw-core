@@ -3,6 +3,7 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { parse } from 'yaml';
+import { LOGO } from '../src/lib/banner.js';
 import { ID_PATTERN } from '../src/lib/identity.js';
 import { CORE_URL, GITHUB_REMOTE, IFW_URL, cli, inRepo, makeRepo, withTempDir, writeTree } from './helpers.js';
 
@@ -49,6 +50,15 @@ describe('ifw init --yes', () => {
       assert.equal(checked.status, 1);
       assert.match(checked.stdout, /kind: must be one of: firmware, tool/);
     }));
+
+  for (const [tag, now] of [['v1.2.0', ' (now 1.2.0)'], ['v2.0.0-beta.1', '']] as const) {
+    test(`says what the recommended version is by default, with the tag ${tag}`, () =>
+      withTempDir(async (dir) => {
+        await makeRepo(dir, { files: { 'README.md': '# Looper\n' }, tag });
+        cli(['init', '--yes'], dir);
+        assert.ok((await read(dir)).includes(`The recommended version is the newest release\n# that isn't a pre-release${now};\n`));
+      }));
+  }
 
   test('a firmware entry lists hosts as a TODO, and filling it in makes it valid', () =>
     withTempDir(async (dir) => {
@@ -221,10 +231,12 @@ describe('ifw init --for', () => {
 
   test('the stub is all comments, so the file parses the same as without it', () =>
     withTempDir(async (dir) => {
-      cli(['init', '--yes', '--for', 'examplesite', 'with'], dir);
-      cli(['init', '--yes', 'without'], dir);
-      const strip = (data: Record<string, unknown>) => ({ ...data, id: undefined, name: undefined });
-      assert.deepEqual(strip(parse(await read(dir, 'with/info.yaml'))), strip(parse(await read(dir, 'without/info.yaml'))));
+      cli(['init', '--yes', '--for', 'examplesite'], dir);
+      const text = await read(dir);
+      const stub = text.indexOf('# Example Site (illustrative site)');
+      assert.ok(stub > 0);
+      assert.deepEqual(parse(text), parse(text.slice(0, stub)));
+      assert.equal(parse(text)['x-examplesite'], undefined);
     }));
 
   test('the flag may be repeated or comma-separated, and a repeat adds one stub', () =>
@@ -290,5 +302,23 @@ describe('ifw init --skills', () => {
       await writeTree(dir, { '.claude/keep': '' });
       cli(['init', '--yes', '--no-skills'], dir);
       assert.equal(await exists(join(dir, '.claude/skills')), false);
+    }));
+});
+
+describe('ifw init logo', () => {
+  test('is nine lines that fit a narrow terminal, with no trailing spaces', () => {
+    const lines = LOGO.split('\n');
+    assert.equal(lines.length, 9);
+    for (const line of lines) {
+      assert.ok([...line].length <= 40, line);
+      assert.equal(line, line.trimEnd());
+    }
+  });
+
+  test('is shown only when init asks questions, not with --yes', () =>
+    withTempDir(async (dir) => {
+      const r = cli(['init', '--yes'], dir);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.equal(r.stdout.includes(LOGO.split('\n')[0]!), false);
     }));
 });

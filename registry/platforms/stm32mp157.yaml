@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQ6AKDJ9BH82JPW9PC4
 slug: stm32mp157
 name: STM32MP157

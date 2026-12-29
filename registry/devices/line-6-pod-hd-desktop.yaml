@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPT5DGEA3RZAR2JABN3
 slug: line-6-pod-hd-desktop
 name: Line 6 POD HD Desktop

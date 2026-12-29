@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAX7JRV69P6SKC3TENB4
 slug: sonicake-pocket-master
 name: Sonicake Pocket Master

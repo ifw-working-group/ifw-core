@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAWZ86ZRA329ZKT72MF8
 slug: serious-shit-samplooler
 name: Serious S.H.I.T. Samplooler Stack

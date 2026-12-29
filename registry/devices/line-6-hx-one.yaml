@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPAB6NTJY3361SF2840
 slug: line-6-hx-one
 name: Line 6 HX One

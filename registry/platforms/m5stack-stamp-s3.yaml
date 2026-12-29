@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JXWD79VTD9FGNXX1Q8
 slug: m5stack-stamp-s3
 name: M5Stack Stamp-S3

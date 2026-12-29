@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAPKSRTY4XVX0SR5Y7HG
 slug: line-6-pocketpod
 name: Line 6 PocketPOD

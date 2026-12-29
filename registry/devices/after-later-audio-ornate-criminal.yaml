@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT224Z7KTNWZSWD7WN797
 slug: after-later-audio-ornate-criminal
 name: After Later Audio Ornate Criminal

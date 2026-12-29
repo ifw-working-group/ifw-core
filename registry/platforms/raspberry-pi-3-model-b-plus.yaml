@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TQVRTDFERN2EA77M28C3X3
 slug: raspberry-pi-3-model-b-plus
 name: Raspberry Pi 3 Model B+

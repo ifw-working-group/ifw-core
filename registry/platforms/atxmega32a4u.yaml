@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TNAAF6FSTC1P1B6P04WEJW
 slug: atxmega32a4u
 name: ATxmega32A4U

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAH2T9Z3EKPE2C1T0CJN
 slug: anbernic-rg35xx
 name: Anbernic RG35XX

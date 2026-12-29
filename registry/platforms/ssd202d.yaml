@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAR3VA088NFV4PXEWPHY
 slug: ssd202d
 name: SigmaStar SSD202D

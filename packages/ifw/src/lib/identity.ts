@@ -200,6 +200,8 @@ export interface PinnedId {
   how: 'computed' | 'minted';
   /** Why a ULID was minted, for the message. */
   reason?: string;
+  /** What a computed id was computed from (spec §4.4). */
+  parts?: { forge: string; repoId: string; dir: string };
 }
 
 /**
@@ -215,7 +217,8 @@ export async function pinId(dir: string, options: { offline?: boolean } = {}): P
   const forge = await recogniseForge(location.forge);
   if (!forge) return { id: mintId(), how: 'minted', reason: `${location.forge.host} is not a recognised forge` };
   try {
-    return { id: computeId(forge.host, await fetchRepoId(forge), location.dir), how: 'computed' };
+    const repoId = await fetchRepoId(forge);
+    return { id: computeId(forge.host, repoId, location.dir), how: 'computed', parts: { forge: forge.host, repoId, dir: location.dir } };
   } catch (error) {
     return { id: mintId(), how: 'minted', reason: `could not read the repository id (${(error as Error).message})` };
   }

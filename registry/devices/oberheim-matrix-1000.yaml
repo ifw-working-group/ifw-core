@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAATPGENW8JKM57AREW59
 slug: oberheim-matrix-1000
 name: Oberheim Matrix-1000

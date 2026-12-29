@@ -1,8 +1,8 @@
 # `info.yaml` v1: draft spec
 
-Status: **draft for discussion**. Nothing here is implemented.
+Status: **draft for discussion**. `ifw` (in [packages/ifw](packages/ifw/)) implements it, but field names and shapes may still change.
 Context: RFC 0001 §5.7 (repo-native metadata), next step #5 (Phil and Dune).
-Scope: this file defines the schema. Validation rules, consumer behaviour, tooling (`ifw`, the GitHub Action) and governance are in [README.md](README.md).
+Scope: this file defines the schema. Validation rules and consumer behaviour are in [docs/validation.md](docs/validation.md), tooling in [packages/ifw](packages/ifw/), and governance in [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 1. Terms and the core test
 
@@ -44,7 +44,7 @@ A field belongs in core only when **anyone reading the repo would write the same
 | "deprecated, superseded by X" (the author's declared fact) | "recommended", "best for beginners" |
 | `midi-clock` (a feature it has) | `essential`, `experimental` as tags |
 
-**Author attestations.** A few fields record what the author states rather than something a reader could check: `hosts[].tested`, `deprecated`, `project_status` and `version_status`. They pass as facts about the statement ("the author says it is in maintenance mode" is true whoever reads the file). Consumers present them as the author's word, never as their own judgment, and derive their own labels (activity, maturity) separately.
+**Author attestations.** A few fields record what the author states rather than something a reader could check: `hosts[].tested`, `deprecated`, `project_status`, `version_status` and `listing`. They pass as facts about the statement ("the author says it is in maintenance mode" is true whoever reads the file). Consumers present them as the author's word, never as their own judgment, and derive their own labels (activity, maturity) separately.
 
 Prose (`summary`, `description`) and free `tags` can't be checked mechanically. The core rule for them is **descriptive only**: what it does, not how good it is. Validators can flag obvious superlatives, but that is guidance, not enforcement.
 
@@ -57,8 +57,8 @@ When a useful field fails the test, the fix is usually to **put the underlying f
 A minimal `info.yaml` has only the required core fields, plus the recommended `id`:
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
-schema: https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 id: ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
 name: Example Firmware
 kind: firmware
@@ -70,19 +70,20 @@ license: GPL-3.0-only
 hosts: [korg-nts-1]
 ```
 
-Required: `schema`, `name`, `kind`, `summary`, `authors`, `license`, and `hosts` for firmware. A tool needs `hosts` (if it runs as firmware on a device) or `works_with` (the devices it is for), or both.
+Required: `schema`, `name`, `kind`, `summary`, `authors`, `license`, and `hosts` for firmware. A tool needs `hosts` (if it runs as firmware on a device) or `works_with` (the devices it is for), or both. An entry that says `listing: none` needs only `schema` (§4.6).
 
 This example and the next (§2.2) define core: every top-level key they show is a core field. Anything else belongs in an `x-<site>` block (§3) or on a site's own side (§3.3).
 
 ### 2.2 All core fields
 
 ```yaml
-# yaml-language-server: $schema=https://<tbd>/info/v1.json
+# yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
 
 # ---- identity ----
-schema: https://<tbd>/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
+schema: https://schema.ifw-wg.org/info/v1.json   # REQUIRED. Marks the file as ours; the major version is in the URL.
 id: ent_5VRP0NJCM9QH9P6XS69T92HEC4   # RECOMMENDED; REQUIRED off a recognised forge (§4.4). Pinned by `ifw init`/`fix`. Never edit.
 draft: false                          # OPTIONAL. true: not ready to be listed anywhere.
+listing: none                         # OPTIONAL. none: the author asks every consumer not to list it (§4.6). The only value.
 
 # ---- what it is ----
 name: Example Firmware                # REQUIRED
@@ -227,7 +228,7 @@ deprecated: false                     # OPTIONAL. The author declares end of lif
 superseded_by: ent_01J…               # OPTIONAL, only with deprecated: true (otherwise a warning, and it is ignored). An `ent_` id: another entry; otherwise a version of this one.
 
 # OPTIONAL. Per-version overrides of any field above except `schema`, `id`, `name`, `kind`,
-# and the fields that choose versions: `recommended_version`, `release_tags` and `releases`.
+# `listing`, and the fields that choose versions: `recommended_version`, `release_tags` and `releases`.
 # The release list itself is derived, or hand-written in `releases` (§2.4). Keys: an exact version or a range (§2.6: "<1.2",
 # ">=1.0 <2.0"); the exact key wins, and overlapping ranges are an error. Applied after
 # `.ifw.yaml` defaults, with the same overlay rule (§2.5): lists replace, never append.
@@ -260,7 +261,7 @@ Fields that take values from a list fall into three kinds:
 | Governed vocabulary (descriptive) | `features`, each term with a written definition and aliases | an error; `ifw fix` moves it to `tags` |
 | Open | `tags`, `built_with.toolchain`, `built_with.dependencies`, `links` keys beyond the known ones | allowed. Lowercase kebab-case; validators suggest canonical spellings. `tags` are descriptive only, and the source for new `features`. |
 
-Spec-defined lists change only with spec versions, and `features` through the Schema Working Group (governance, in the README).
+Spec-defined lists change only with spec versions, and `features` through the Schema Working Group ([GOVERNANCE.md](GOVERNANCE.md)).
 
 Each consumer decides whether `tags` and `features` flow through to what it shows or indexes; nothing in core obliges a site to display them. Core sets no limit on how many `tags` an entry has. A site protects itself from tag floods by narrowing that in its own extension schema (for example, at most 20 tags), which applies only to that site's ingestion.
 
@@ -287,7 +288,7 @@ Each consumer decides which it uses and how it stores them. Where an authored fi
 | `archived` | the forge's archived flag |
 | availability (`needs_build`, `nothing_installable`, below) | the resolved entry and its derived release assets |
 
-**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering (README, Consumer behaviour). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
+**Asset integrity.** Nothing in the repo pins a release asset's hash. A consumer records each asset's `sha256` the first time it sees that asset in a release, and never offers a later copy that differs. It reports the change as possible tampering ([Consumer behaviour](docs/validation.md#consumer-behaviour-on-errors)). Hashes of repo files and `url` downloads don't need this: git's commit pins a repo file, and the author writes a `url` download's `sha256`.
 
 **No forge, no derived facts.** Core is forge-neutral: the file can live on any forge or website that serves it at a raw URL. Derived facts depend on a forge's API, so off a recognised forge there are none in v1. The release list is whatever the author writes in `releases`, and artifacts use `file`, or `url` with `sha256`. A consumer that can't reach a recognised forge (offline, or a forge API it doesn't read) has no derived facts for the entry until it can. It does not guess them.
 
@@ -382,20 +383,20 @@ Labels a site derives from core and derived facts by its own thresholds or rules
 | activity status (active, dormant, …) | derived dates + `archived` + `deprecated` + `nothing_installable` (§2.4) |
 | risk level | `install.writes` / `preserves` / `mechanism` / `requires_hardware`, plus the device's recovery paths (hardware graph) |
 | audience ("newcomer-friendly") | derived `needs_build` (§2.4), `runtime`, `artifacts[].method` |
-| quality, exclusions, pinning | the site's own metrics and curators (RFC §5.9) |
+| quality, exclusions, pinning | the site's own metrics and curators (RFC §5.9). An author's `listing: none` is not one of these: every consumer honours it (§4.6) |
 | concerns (legal, trademark, redistribution) | the consumer's own judgment. Consumer data: ifw-core doesn't define, host or exchange them (RFC §5.9) |
 | primary host | the first listed host by convention; the site may override it |
 | overrides of author fields | a curator overlay, which should be shown as edited by the site |
 
 ### 3.4 Ingestion and review
 
-How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules (validation, in the README), which every site applies the same way.
+How a site ingests `info.yaml` changes (review before publishing, auto-accept, or a mix) is site policy. The only shared rules are the consumer error rules ([docs/validation.md](docs/validation.md)), which every site applies the same way.
 
 ## 4. Files and identity
 
 ### 4.1 `info.yaml` and finding entries
 
-- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://<tbd>/info/v<major>.json`). Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
+- **An entry is a directory holding `info.yaml`.** One file, one entry. The filename is `info.yaml` or `info.yml`, and both are read the same way; in this spec, `info.yaml` means either. A directory holding both is an error, and neither is used. Likewise `.ifw.yaml` may be `.ifw.yml`. A file is an entry only when its `schema:` is a URL of this spec (`https://schema.ifw-wg.org/info/v<major>.json`). Drafts of v1 used the placeholder host `instrument-firmware.example`; a consumer reads `https://instrument-firmware.example/info/v1.json` as the same URL. Any other `info.yaml` is someone else's and is skipped without a warning. A consumer skips major versions it doesn't support.
 - **Localisation has no rule in v1.** Prose may be in any language, with none declared. Filenames of the form `info.<lang>.yaml` or `info.<lang>.yml` (e.g. `info.fr.yaml`) are reserved for a later localisation rule, and are not entries in v1.
 - **Consumers find entries by walking the repo tree** (one call on most forges) and taking every `info.yaml` that counts. No index file is needed. The walk skips dot-directories and git submodules.
 - **A repo may have an optional `.ifw.yaml`** at its root (§4.2), which narrows the walk and holds defaults shared by its entries.
@@ -406,7 +407,7 @@ A `.ifw.yaml` at the repo root narrows the walk and holds defaults shared by eve
 
 ```yaml
 # .ifw.yaml at the repo root
-schema: https://<tbd>/ifw/v1.json     # REQUIRED
+schema: https://schema.ifw-wg.org/ifw/v1.json     # REQUIRED
 entries: ["releases/*"]               # OPTIONAL. Directories (globs) to look in instead of the whole tree.
                                       # Also lets a single-entry repo keep its metadata elsewhere: entries: [meta]
 defaults:                             # OPTIONAL. Values every entry below inherits.
@@ -478,6 +479,28 @@ id  = "ent_" + base32(first 16 bytes of SHA-256(UTF-8 key))
 The GitHub topic `instrument-firmware` (for now). Crawlers search for it, and site request forms can also accept a repo URL. The topic marks the repo; the entries in it are found by walking its tree (§4.1).
 
 In v1 the schema repo's crawler searches GitHub only. Projects on other forges (Codeberg, GitLab, SourceHut, a plain website) are added by URL through a site's request form. Later additions: topic crawling on Codeberg/Forgejo and GitLab, and a well-known URL (`/.well-known/instrument-firmware.yaml`) for sites with no forge.
+
+### 4.6 Opting out of listings
+
+An author who doesn't want a project listed says so in the project's own repo, once, for every consumer:
+
+```yaml
+# info.yaml: the whole file
+schema: https://schema.ifw-wg.org/info/v1.json
+listing: none
+```
+
+Today an author who doesn't want to be listed has to ask each site separately, and a copy of a site's data keeps the listing. A website owner can refuse crawlers in robots.txt, but an author can't edit their forge's robots.txt. `listing: none` is a request the author can make where every consumer already looks. It records the author's word, so it is an attestation (§1.1): "the author asks not to be listed" is true whoever reads the file.
+
+- **Nothing else is required.** When the resolved entry (§2.5) says `listing: none`, every field but `schema` is optional, `name` included. Fields that are present are still checked. Off a recognised forge, `ifw` still asks for an `id` (§4.4), but consumers honour the request without one.
+- **What it covers.** In an `info.yaml`, the entry: its directory, and the project as consumers know it, by `repo` or `id`. In a `.ifw.yaml`'s `defaults`, every entry below it; at the repo root, every entry in the repo. A `.ifw.yaml` is not an entry itself (§4.2), so with no `info.yaml` below it the request covers nothing. An entry can set `listing: null` to override an inherited value. It can't be set under `versions`: a project is listed or not, whatever the version.
+- **Consumers don't list it, whatever else they know.** A consumer doesn't list an entry whose resolved `listing` is `none`. That includes a project the consumer knows from somewhere other than the file: its own data, a request form or another site. A consumer that lists projects from such sources looks for an `info.yaml` in the project's repo before listing it, and again each time it refreshes the listing.
+- **Existing listings come down.** A consumer that already lists the entry removes it the next time it reads the file. To avoid listing it again, it may keep the `repo` URL and `id`, and nothing else about the project.
+- **Not `draft`.** `draft: true` says the entry isn't ready yet, and consumers wait for it. `listing: none` asks not to be listed at all, and covers what a consumer knows from elsewhere.
+- **Withdrawing it.** Removing `listing: none` withdraws the request. A consumer may still keep its own exclusion (§3.3), for example one the author asked for directly.
+- **Reading the file is fine.** A consumer has to read `info.yaml` to see the request, so this doesn't ask consumers to stop fetching the repo. Fetching is a matter for the forge's terms and robots.txt.
+- **Forks.** A fork that copies the file copies the request. Whoever controls the fork can remove it there.
+- **It isn't enforced.** Like robots.txt, it relies on consumers following this spec. `ifw publish` refuses to publish an entry that says `listing: none`.
 
 ## 5. Hardware lists
 

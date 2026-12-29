@@ -1,5 +1,5 @@
 # A release holds only versions: files stay on artifacts, and pre-releases come from the version.
-schema: https://instrument-firmware.example/info/v1.json
+schema: https://schema.ifw-wg.org/info/v1.json
 name: X
 kind: firmware
 summary: A thing.

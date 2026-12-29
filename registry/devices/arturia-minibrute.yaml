@@ -1,0 +1,17 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01MA2T4EHQY0366BM1R5QBC2QY
+slug: arturia-minibrute
+name: Arturia MiniBrute
+manufacturer: arturia
+form_factor: keyboard
+categories:
+  - synth
+released: 2012
+links:
+  homepage: https://www.arturia.com/company/press/press-releases/press-release-minibrute-19012012
+refs:
+  wikidata: Q21041400
+sources:
+  - https://www.arturia.com/company/press/press-releases/press-release-minibrute-19012012
+  - https://www.soundonsound.com/reviews/arturia-minibrute
+  - https://www.wikidata.org/wiki/Q21041400

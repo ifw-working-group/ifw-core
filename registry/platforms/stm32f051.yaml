@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TTXAQRD7Q8FRCB0E4MM2T6
 slug: stm32f051
 name: STMicroelectronics STM32F051

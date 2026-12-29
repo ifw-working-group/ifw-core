@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TNAAA86ZFBPP2RGJG478K5
 slug: ableton
 name: Ableton

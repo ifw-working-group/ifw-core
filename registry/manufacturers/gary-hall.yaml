@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/mfr/v1.json
+schema: https://schema.ifw-wg.org/mfr/v1.json
 id: mfr_01M9TRFTGT2VBT0W996GGDD9H6
 slug: gary-hall
 name: Gary Hall

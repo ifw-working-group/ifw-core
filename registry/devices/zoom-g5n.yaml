@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAB0FF4DR2HX1Z7RZZPH7
 slug: zoom-g5n
 name: Zoom G5n

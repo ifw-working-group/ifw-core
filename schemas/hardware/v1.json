@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://instrument-firmware.example/hardware/v1.json",
+  "$id": "https://schema.ifw-wg.org/hardware/v1.json",
   "title": "Shared hardware lists v1: common definitions",
   "description": "Definitions shared by the four hardware list schemas: manufacturers (mfr/v1.json), devices (dev/v1.json), families (fam/v1.json) and platforms (plt/v1.json). Each record is one YAML file under registry/. A record has a permanent opaque id (type prefix + 26 Crockford base32 characters), a slug that authors write and that may be renamed (the old slug becomes an alias), and a display name. See info-yaml-v1.md §5. Uses the same `ifw` keywords as info/v1.json.",
   "$defs": {

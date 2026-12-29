@@ -21,7 +21,7 @@ import addFormatsModule from 'ajv-formats';
 import { parse } from 'yaml';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const BASE = 'https://instrument-firmware.example';
+const BASE = new URL(JSON.parse(readFileSync(join(root, 'schemas/info/v1.json'), 'utf8')).$id).origin;
 
 /** Keywords `ifw` reads from a schema; other validators ignore them. */
 const IFW_KEYWORDS = ['errorMessage', 'severity', 'vocabulary', 'formerFields'];

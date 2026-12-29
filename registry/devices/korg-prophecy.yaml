@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAANGZ3JPJBCHH988XET8
 slug: korg-prophecy
 name: Korg Prophecy

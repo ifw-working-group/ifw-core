@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNT22Q73951WQDN3WFXFSX
 slug: zoom-ms-70cdr-plus
 name: Zoom MS-70CDR+

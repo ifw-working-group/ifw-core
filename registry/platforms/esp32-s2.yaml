@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/plt/v1.json
+schema: https://schema.ifw-wg.org/plt/v1.json
 id: plt_01M9TM65JESQ16RZA89JT1MMV5
 slug: esp32-s2
 name: ESP32-S2

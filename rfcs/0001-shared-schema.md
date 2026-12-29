@@ -6,7 +6,7 @@
 | **Started** | 2026-11-25 |
 | **Revised** | 2026-12-15: rewritten to match `info.yaml` v1 and the Schema Working Group |
 | **Authors** | Phil, Dune (altstrument). Invited co-authors: Richie (Rackears), Sven (thefirmwarehub), Vincenzo (fwradar) |
-| **Owner** | [Schema Working Group](../README.md#governance) |
+| **Owner** | [Schema Working Group](../GOVERNANCE.md) |
 | **Discussion** | [Discussion #15](https://github.com/ifw-working-group/ifw-core/discussions/15) |
 
 **History.** The first draft was a shared document, then moved to public PRs on altstrument ([philmillman/altstrument#56](https://github.com/philmillman/altstrument/pull/56) for the spec, [philmillman/altstrument#57](https://github.com/philmillman/altstrument/pull/57) for tooling). That work now lives in this repo, which belongs to the Working Group, not to any one site. This rewrite describes the current design; where it departs from the first draft, and why, is in [docs/rfc-0001-differences.md](../docs/rfc-0001-differences.md).
@@ -86,7 +86,7 @@ A second rule follows: **if it lives in git or on a forge, it isn't core.** Rele
 | 5.4 | Install facts and risk | **Settled** (author side) | [spec §2.2](../info-yaml-v1.md#22-all-core-fields) (`install`) |
 | 5.5 | Compatibility | **Settled** (author side); aggregator side open | [spec §2.2](../info-yaml-v1.md#22-all-core-fields) (`hosts[].tested`) |
 | 5.6 | Versioning and sync | **Settled** for derived facts; feed between sites open | [spec §2.4, §4.3](../info-yaml-v1.md#24-derived-facts-not-core) |
-| 5.7 | `info.yaml` | **Settled** (draft v1) | [info-yaml-v1.md](../info-yaml-v1.md), [README](../README.md) |
+| 5.7 | `info.yaml` | **Settled** (draft v1) | [info-yaml-v1.md](../info-yaml-v1.md), [validation](../docs/validation.md) |
 | 5.8 | Core vs extension | **Settled** | [spec §2, §3](../info-yaml-v1.md#3-site-extensions) |
 | 5.9 | Curation and removal | **Settled** for concerns (consumer data, outside ifw-core); exclusion record open | — |
 
@@ -167,7 +167,7 @@ This replaces altstrument's `also_devices` lists and its pseudo-devices: `korg-l
 - **Device facts:** which install mechanisms a device offers, how to reach its bootloader, and its recovery paths. They belong on device records, not in entries, and sites combine them with what an entry's install writes (§5.4). They aren't in v1 records yet.
 - **Publishing:** a stable URL and versioning for the lists' index (`ifw hardware --json`), and the schema site's domain (§6).
 - **Ownership:** who owns a record, and who may change it beyond a pull request to this repo.
-- **Licence:** the lists' own licence (§6).
+- **Licence:** CC0 1.0 (§6).
 - **Defaults to confirm:** a device may be in several families; a family's members are devices or platforms; membership is listed on the family only.
 
 ### 5.3 Entry classification
@@ -273,7 +273,7 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 - **Monorepos:** consumers walk the repo tree. An optional root `.ifw.yaml` narrows the walk (`entries`) and holds `defaults` shared by entries; `release_tags` assigns releases to each entry.
 - **Discovery:** the GitHub topic `instrument-firmware`. Other forges are added by URL through a site's request form in v1; topic crawling elsewhere and a well-known URL are later additions.
 - **Precedence:** how a site combines author data with its own is site policy. Curator overrides are shown as edited by the site.
-- **Validation:** strict for authors (`ifw check`), tolerant for consumers, with one set of error rules every site applies the same way, so a file never shows on one site and not another ([README, Validation](../README.md#validation)).
+- **Validation:** strict for authors (`ifw check`), tolerant for consumers, with one set of error rules every site applies the same way, so a file never shows on one site and not another ([Validation](../docs/validation.md)).
 - **Tooling:** `ifw init`, `check`, `fix` and `publish`, an author guide and an agent skill. A GitHub Action is planned.
 
 **Main fields beyond identity and classification**
@@ -323,8 +323,8 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 ## 6. Feeds, licensing, attribution and governance
 
 - **Schemas** are JSON Schema at stable, versioned URLs. Spec-defined lists and fields follow semver: additions are minor, renames and removals are major. The schema site's domain is not chosen yet (`<tbd>` in the spec).
-- **Governance:** the core schema and the `features` vocabulary are governed by the [Schema Working Group](../README.md#governance). Proposals and decisions are public issues on this repo. Once this RFC settles the core, each later change is its own proposal, not a reopening of the whole RFC.
-- **Data licence:** keep CC BY 4.0 for feeds, and say how attribution should look when data is re-syndicated. The hardware lists in [registry/](../registry/), manufacturers included, need a licence of their own; it isn't chosen yet. They were seeded from altstrument's catalog (CC BY 4.0), credited in [registry/README.md](../registry/README.md).
+- **Governance:** the core schema and the `features` vocabulary are governed by the [Schema Working Group](../GOVERNANCE.md). Proposals and decisions are public issues on this repo. Once this RFC settles the core, each later change is its own proposal, not a reopening of the whole RFC.
+- **Data licence:** keep CC BY 4.0 for feeds, and say how attribution should look when data is re-syndicated. The schemas, the hardware lists in [registry/](../registry/) and the `features` vocabulary are CC0 1.0, so any consumer can embed them; the spec and documentation are CC BY 4.0, and code is MIT (see the [README](../README.md#licence)). The hardware lists were seeded from altstrument's catalog, credited in [registry/README.md](../registry/README.md).
 - Sites that consume another site's data or editorial content link back to the source.
 
 ## 7. Next steps
@@ -342,12 +342,12 @@ Note the name clash: in `info.yaml`, `versions` is a map of **per-version overri
 | 9 | Choose the schema site's domain (§6) | | |
 | 10 | Ship the `ifw` GitHub Action (§5.7) | | |
 | 11 | Add device facts (mechanisms, bootloader access, recovery) to device records (§5.2, §5.4) | | |
-| 12 | Publish the hardware lists' index at a stable, versioned URL, and choose their licence (§5.2, §6) | | |
+| 12 | Publish the hardware lists' index at a stable, versioned URL (§5.2, §6). Their licence is chosen: CC0 1.0 | | |
 
 ## 8. Open questions (rollup)
 
 1. Ids for curator-written entries with no `info.yaml` (§5.1). *Entry and hardware ids are settled.*
-2. Hardware lists: device facts (install mechanisms, bootloader access, recovery), a stable URL and versioning for the index, record ownership, the lists' licence, and the family defaults still to confirm (§5.2).
+2. Hardware lists: device facts (install mechanisms, bootloader access, recovery), a stable URL and versioning for the index, record ownership, and the family defaults still to confirm (§5.2).
 3. Community compatibility: threshold for `community-confirmed`, where reports live, and pooling between sites (§5.5).
 4. Feed between sites: cursor vs timestamp, tombstone retention, and whether a git dataset is an acceptable channel (§5.6).
 5. A shared exclusion/removal record (§5.9).

@@ -1,4 +1,4 @@
-schema: https://instrument-firmware.example/dev/v1.json
+schema: https://schema.ifw-wg.org/dev/v1.json
 id: dev_01M9TNAAKGC6PH6DY69WJKXMA7
 slug: dirtywave-m8
 name: Dirtywave M8 Headless

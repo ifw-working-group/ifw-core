@@ -16,8 +16,8 @@ export const TOOL_EXAMPLE = `${EXAMPLES}tool/info.yaml`;
 export const MONOREPO_EXAMPLE = `${EXAMPLES}monorepo/`;
 export const INVALID_EXAMPLE = `${EXAMPLES}invalid/info.yaml`;
 
-export const CORE_URL = 'https://instrument-firmware.example/info/v1.json';
-export const IFW_URL = 'https://instrument-firmware.example/ifw/v1.json';
+export const CORE_URL = 'https://schema.ifw-wg.org/info/v1.json';
+export const IFW_URL = 'https://schema.ifw-wg.org/ifw/v1.json';
 export const EXAMPLESITE_URL = 'https://example.org/schema/x-examplesite/v1.json';
 
 /** The smallest entry that has no errors and no warnings (only infos) when checked without a repo. */
@@ -73,8 +73,10 @@ export interface CliResult {
  * Runs the CLI in a child process. `IFW_OFFLINE` keeps `init` and `fix` from
  * asking a forge for a repository id, and stdin is closed so nothing can
  * prompt or confirm. `env` sets variables a test needs (`IFW_PLUGIN_PATH`,
- * `IFW_VOCABULARY`, `IFW_REGISTRY`, `IFW_GITHUB_REPO`); they are cleared
- * otherwise. `IFW_VOCABULARY` is cleared to an empty path, so the CLI runs
+ * `IFW_HOME`, `IFW_VOCABULARY`, `IFW_REGISTRY`, `IFW_SCHEMAS`, `IFW_GITHUB_REPO`);
+ * they are cleared otherwise. `IFW_HOME` points at a folder that doesn't
+ * exist, so plugins installed on the machine running the tests are never
+ * loaded. `IFW_VOCABULARY` is cleared to an empty path, so the CLI runs
  * unseeded rather than reading the repo's vocabulary/features.json, unless a
  * test names a vocabulary file.
  */
@@ -83,8 +85,11 @@ export function cli(args: string[], cwd = PKG, env: Record<string, string> = {})
   delete base.FORCE_COLOR;
   delete base.IFW_GITHUB_REPO;
   delete base.IFW_PLUGIN_PATH;
+  delete base.IFW_PLUGIN_REPO;
+  base.IFW_HOME = join(PKG, 'test', '.no-ifw-home');
   base.IFW_VOCABULARY = '';
   delete base.IFW_REGISTRY;
+  delete base.IFW_SCHEMAS;
   const r = spawnSync(process.execPath, [`${PKG}node_modules/tsx/dist/cli.mjs`, `${PKG}src/cli.ts`, ...args], {
     cwd,
     // Ignore the machine's git config, so `init` sees no user.name unless a
