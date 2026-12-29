@@ -104,7 +104,7 @@ describe('the mock publisher', () => {
     const log = console.log;
     console.log = (...args: unknown[]) => void lines.push(args.join(' '));
     try {
-      const outcome = await mockPublisher.publish(context({ id: ID }, { plugin: { name: 'examplesite', title: 'Rackears', dir: '' } }));
+      const outcome = await mockPublisher.publish(context({ id: ID }, { plugin: { name: 'examplesite', title: 'Rackears', dir: '', source: { kind: 'bundled' } } }));
       assert.equal(outcome.status, 'not-sent');
       assert.match(outcome.message, /Nothing was sent: Rackears has no request endpoint yet/);
     } finally {

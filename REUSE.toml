@@ -3,7 +3,7 @@
 version = 1
 
 [[annotations]]
-path = ["packages/**", "scripts/**", "test/**", ".github/**", ".bumpy/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "cloudflare.config.ts", ".gitignore", ".node-version", "LICENSE"]
+path = ["packages/**", "plugins/**", "scripts/**", "test/**", ".github/**", ".bumpy/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "cloudflare.config.ts", ".gitignore", ".node-version", "LICENSE"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
 SPDX-License-Identifier = "MIT"

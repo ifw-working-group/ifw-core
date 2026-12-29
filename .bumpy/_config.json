@@ -9,7 +9,21 @@
     // fledgling, see `fledgling` in package.json) may only stage.
     "npmStaged": true
   },
+  // Site plugins (plugins/<name>/) are private packages named
+  // `ifw-plugin-<name>`. Bumpy versions them and creates their GitHub
+  // releases, tagged `ifw-plugin-<name>@<version>`, apart from the CLI's.
+  "include": ["ifw-plugin-*"],
   "packages": {
+    // A plugin's release is its files, not an npm package. Bumpy has made the
+    // draft release when this runs (in the plugin's folder), and publishes it
+    // after: `ifw plugins pack` lays the files out flat, with the version
+    // written into plugin.json, and they are uploaded to the draft.
+    "ifw-plugin-*": {
+      "publishCommand": [
+        "pnpm --dir ../.. ifw plugins pack \"$PWD\" --out \"$PWD/.release\"",
+        "gh release upload {{name}}@{{version}} .release/* --clobber"
+      ]
+    },
     "instrument-firmware": {
       "buildCommand": "pnpm build",
       // Tests, examples and the README don't change what users install.

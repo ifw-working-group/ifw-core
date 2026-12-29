@@ -1,31 +1,77 @@
 /**
  * Site plugins. A plugin is what one site adds on top of the neutral tool: an
  * offline copy of the public schema of its `x-<site>` block, how to ask it for
- * a listing, and optionally a module of checks a schema cannot express.
+ * a listing, where to read its existing listing of a project as a starting
+ * point for `ifw init` (a seed, see seed.ts), and optionally a module of checks
+ * a schema cannot express.
  *
  * There is no registry of namespaces (spec §3.1). A block says for itself
  * whether it is public, by carrying a `schema` URL; plugins only give `ifw` an
- * offline copy of schemas it knows. The package bundles the spec's
- * illustrative `x-examplesite`. A site keeps its own plugin in its own repo
- * and points `IFW_PLUGIN_PATH` at it.
+ * offline copy of schemas it knows, and a block works without one. A plugin
+ * is what makes a site's extension public knowledge: it is added to ifw-core
+ * by pull request, under `plugins/<name>/`, and released from there on its own
+ * version line, apart from the CLI (see plugin-install.ts). `ifw plugins add`
+ * installs a release into the plugin store. The package bundles only the
+ * spec's illustrative `x-examplesite`, and `IFW_PLUGIN_PATH` points `ifw` at a
+ * plugin folder being worked on.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { delimiter, resolve } from 'node:path';
+import { homedir } from 'node:os';
+import { delimiter, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Diagnostic } from './diagnostics.js';
 import type { InfoDocument } from './document.js';
 import { PLUGINS_DIR, VERSION } from './paths.js';
 import type { FieldMap } from './resolve.js';
 import type { JsonSchema } from './schema.js';
+import { parseRange } from './versions.js';
 
 export interface PublishConfig {
   type: string;
   [key: string]: unknown;
 }
 
+/**
+ * Where a site serves its listing of a project as a seed for `ifw init --for`.
+ * `http`: GET `url`, whose `{id}`, `{forge}`, `{repo_id}` and `{dir}` are
+ * filled in (SEED_VARIABLES). `mock`: read `file`, relative to the plugin
+ * folder, for every project; nothing is fetched.
+ */
+export interface SeedConfig {
+  type: string;
+  url?: string;
+  file?: string;
+  [key: string]: unknown;
+}
+
+/** The variables a seed URL may use: the entry id, and the parts the fallback id is computed from (spec §4.4). */
+export const SEED_VARIABLES = ['id', 'forge', 'repo_id', 'dir'] as const;
+
+const SEED_TYPES = ['http', 'mock'];
+
+function seedProblems(seed: unknown): string[] {
+  if (!seed || typeof seed !== 'object' || Array.isArray(seed)) return ['`seed` must be an object'];
+  const { type, url, file } = seed as SeedConfig;
+  if (typeof type !== 'string') return ['`seed.type` is required when `seed` is set'];
+  if (!SEED_TYPES.includes(type)) return [`\`seed.type\` must be one of: ${SEED_TYPES.join(', ')}`];
+  if (type === 'mock') return typeof file === 'string' && file ? [] : ['a `mock` seed needs `file`'];
+  if (typeof url !== 'string' || !/^https?:\/\/[^/{}]+/.test(url)) return ['an `http` seed needs an http(s) `url`'];
+  const unknown = [...url.matchAll(/\{([^}]*)\}/g)].map((match) => match[1]!).filter((name) => !(SEED_VARIABLES as readonly string[]).includes(name));
+  if (unknown.length) return [`\`seed.url\` may only use ${SEED_VARIABLES.map((name) => `{${name}}`).join(', ')}, not ${unknown.map((name) => `{${name}}`).join(', ')}`];
+  return [];
+}
+
 export interface PluginManifest {
   name: string;
+  /**
+   * The plugin's own version (semver), written by `ifw plugins pack` from the
+   * plugin's package.json. Every release has one; a bundled plugin, or one on
+   * IFW_PLUGIN_PATH, may leave it out.
+   */
+  version?: string;
+  /** The versions of `ifw` the plugin works with, as a range (`>=0.2.0`). */
+  ifw?: string;
   title?: string;
   homepage?: string;
   description?: string;
@@ -38,6 +84,8 @@ export interface PluginManifest {
   /** A module, relative to the plugin folder, whose default export is a `PluginCheck`. */
   checks?: string;
   publish?: PublishConfig;
+  /** Where the site serves its existing listing, for `ifw init --for`. */
+  seed?: SeedConfig;
 }
 
 export interface PluginCheckContext {
@@ -53,17 +101,68 @@ export interface PluginCheckContext {
 
 export type PluginCheck = (context: PluginCheckContext) => Diagnostic[] | Promise<Diagnostic[]>;
 
+/** Where `ifw plugins add` got an installed plugin, kept next to it as `installed.json`. */
+export interface InstalledFrom {
+  /** The `owner/repo` on github.com whose release it is: ifw-core, unless IFW_PLUGIN_REPO named another. */
+  repo: string;
+  tag: string;
+  version: string;
+  /** When it was installed, as an ISO time. */
+  installed: string;
+  /** Each file of the release, by name, with its SHA-256 (hex). */
+  files: Record<string, string>;
+}
+
+export type PluginSource =
+  | { kind: 'bundled' }
+  | { kind: 'installed'; from: InstalledFrom }
+  | { kind: 'path' };
+
 export interface Plugin extends PluginManifest {
   dir: string;
+  source: PluginSource;
+}
+
+/** The provenance file `ifw plugins add` writes in an installed plugin's folder. */
+export const INSTALLED_FILE = 'installed.json';
+
+/**
+ * Where `ifw` keeps its own state: `IFW_HOME`, else `$XDG_DATA_HOME/ifw`, else
+ * `~/.local/share/ifw`. Installed plugins are in its `plugins/` folder, one
+ * folder per plugin.
+ */
+export function ifwHome(): string {
+  if (process.env.IFW_HOME) return resolve(process.env.IFW_HOME);
+  return join(process.env.XDG_DATA_HOME || join(homedir(), '.local', 'share'), 'ifw');
+}
+
+export function pluginStore(): string {
+  return join(ifwHome(), 'plugins');
 }
 
 const NAMESPACE = /^x-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** A plugin name, which is also the first part of its release tags and its folder in the store. */
+export const PLUGIN_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** major.minor.patch, with an optional pre-release; no build metadata. */
+export const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
+/** Every file a manifest names, relative to its folder: schemas, the checks module and a mock seed. */
+export function manifestFiles(manifest: PluginManifest): string[] {
+  return [
+    ...Object.values(manifest.schemas ?? {}),
+    ...(manifest.checks ? [manifest.checks] : []),
+    ...(manifest.seed?.type === 'mock' && typeof manifest.seed.file === 'string' ? [manifest.seed.file] : []),
+  ];
+}
 
 export function checkManifest(value: unknown, origin: string): PluginManifest {
   const manifest = value as Partial<PluginManifest> | null;
   const problems: string[] = [];
   if (!manifest || typeof manifest !== 'object') throw new Error(`${origin} is not a plugin manifest`);
   if (typeof manifest.name !== 'string' || !manifest.name) problems.push('`name` is required');
+  else if (!PLUGIN_NAME.test(manifest.name)) problems.push('`name` must be lowercase letters, digits and single hyphens');
+  if (manifest.version !== undefined && !SEMVER.test(String(manifest.version))) problems.push('`version` must be a semver version, such as 1.2.0');
+  if (manifest.ifw !== undefined && (typeof manifest.ifw !== 'string' || !parseRange(manifest.ifw))) problems.push('`ifw` must be a version range, such as `>=0.2.0`');
   if (manifest.namespace !== undefined && !NAMESPACE.test(String(manifest.namespace))) {
     problems.push('`namespace` must look like `x-name`');
   }
@@ -71,23 +170,50 @@ export function checkManifest(value: unknown, origin: string): PluginManifest {
   if (manifest.publish !== undefined && typeof manifest.publish?.type !== 'string') {
     problems.push('`publish.type` is required when `publish` is set');
   }
+  if (manifest.seed !== undefined) problems.push(...seedProblems(manifest.seed));
   if (problems.length) throw new Error(`${origin} is not a valid plugin manifest: ${problems.join('; ')}`);
   return manifest as PluginManifest;
 }
 
-/** Plugin folders: each bundled one, then each in `IFW_PLUGIN_PATH` (a plugin folder, or a folder of them). */
-function pluginDirs(): string[] {
-  const expand = (dir: string): string[] => {
-    const base = dir.endsWith('/') ? dir : `${dir}/`;
-    if (existsSync(`${base}plugin.json`)) return [base];
-    if (!existsSync(base)) return [];
-    return readdirSync(base)
-      .sort()
-      .map((name) => `${base}${name}/`)
-      .filter((child) => existsSync(`${child}plugin.json`));
-  };
+/** The plugin folders in `dir`: `dir` itself when it is one, else each child that is. */
+function expand(dir: string): string[] {
+  const base = dir.endsWith('/') ? dir : `${dir}/`;
+  if (existsSync(`${base}plugin.json`)) return [base];
+  if (!existsSync(base)) return [];
+  return readdirSync(base)
+    .sort()
+    .map((name) => `${base}${name}/`)
+    .filter((child) => existsSync(`${child}plugin.json`));
+}
+
+/**
+ * Plugin folders, in the order they are loaded: each bundled one, each
+ * installed one, then each in `IFW_PLUGIN_PATH` (a plugin folder, or a folder
+ * of them).
+ */
+function pluginDirs(): { dir: string; kind: PluginSource['kind'] }[] {
   const extra = (process.env.IFW_PLUGIN_PATH ?? '').split(delimiter).filter(Boolean).map((dir) => resolve(dir));
-  return [...expand(PLUGINS_DIR), ...extra.flatMap(expand)];
+  return [
+    ...expand(PLUGINS_DIR).map((dir) => ({ dir, kind: 'bundled' as const })),
+    ...expand(pluginStore()).map((dir) => ({ dir, kind: 'installed' as const })),
+    ...extra.flatMap(expand).map((dir) => ({ dir, kind: 'path' as const })),
+  ];
+}
+
+/** The provenance of an installed plugin, or undefined when its `installed.json` is missing or unreadable. */
+export function readInstalledFrom(dir: string): InstalledFrom | undefined {
+  try {
+    const from = JSON.parse(readFileSync(join(dir, INSTALLED_FILE), 'utf8')) as Partial<InstalledFrom>;
+    return typeof from.repo === 'string' && typeof from.version === 'string' && typeof from.tag === 'string' ? (from as InstalledFrom) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function sourceOf(dir: string, kind: PluginSource['kind']): PluginSource | undefined {
+  if (kind !== 'installed') return { kind };
+  const from = readInstalledFrom(dir);
+  return from ? { kind, from } : undefined;
 }
 
 let loaded: Plugin[] | undefined;
@@ -96,15 +222,24 @@ export function plugins(): Plugin[] {
   if (!loaded) {
     const seen = new Set<string>();
     loaded = [];
-    for (const dir of pluginDirs()) {
-      const plugin = { ...checkManifest(JSON.parse(readFileSync(`${dir}plugin.json`, 'utf8')), `${dir}plugin.json`), dir };
-      // A later plugin with the same name (a site's own copy) replaces a bundled one.
+    for (const { dir, kind } of pluginDirs()) {
+      // A folder in the store without its provenance is a half-finished install: skip it.
+      const source = sourceOf(dir, kind);
+      if (!source) continue;
+      const plugin: Plugin = { ...checkManifest(JSON.parse(readFileSync(`${dir}plugin.json`, 'utf8')), `${dir}plugin.json`), dir, source };
+      // A later plugin with the same name (an installed release, or a site's working copy) replaces an earlier one.
       if (seen.has(plugin.name)) loaded = loaded.filter((other) => other.name !== plugin.name);
       seen.add(plugin.name);
       loaded.push(plugin);
     }
   }
   return loaded;
+}
+
+/** Forget the loaded plugins, so the next call reads the folders again (after an install). */
+export function reloadPlugins(): void {
+  loaded = undefined;
+  bundled.clear();
 }
 
 const checkModules = new Map<string, Promise<PluginCheck | undefined>>();

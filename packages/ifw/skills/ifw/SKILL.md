@@ -26,7 +26,7 @@ This skill is a pointer. The author guide is the source of truth, and it wins ov
 
 ## The loop
 
-1. No file yet: `ifw init --yes` (add `--for <site>` for a commented site block), then fill in every `TODO` from the repo's README, LICENSE, tags and releases. In a monorepo, run it in the entry's folder: it leaves out what `.ifw.yaml` already sets.
+1. No file yet: `ifw init --yes` (add `--for <site>` for a commented site block, and to start from that site's listing when it offers one), then fill in every `TODO` from the repo's README, LICENSE, tags and releases. A value marked `# from <site>: check` came from the site, not the author: check it against the repo, and ask the user about anything the repo can't confirm, before deleting the mark. In a monorepo, run it in the entry's folder: it leaves out what `.ifw.yaml` already sets.
 2. Run `ifw fix`. It makes the changes with one right answer: pins the `id`, quotes versions, renames fields from earlier drafts.
 3. Run `ifw check --format json`. Each diagnostic has `severity` (`error`, `warning` or `info`), `path`, `line`, `col`, `message`, `source` and, when `ifw fix` can do it, `fixable`. Each file's `resolved` is the entry as consumers see it.
 4. Fix every `error`. Act on each `warning` unless the user says otherwise. An `info` is a suggestion; do not delete a block or invent data to silence one.
