@@ -16,7 +16,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `<<` merge key
 
 **References**
-- a host, a `works_with` device, an `artifacts[].host`, a `requires_stock` key or an `install.requires_hardware` item that is not in the [hardware lists](../registry/), or names a record of the wrong type (a manufacturer as a host, a platform in `requires_hardware`)
+- a host, a `works_with` device, an `artifacts[].host`, a `requires_stock` key or an `install.requires_hardware` item that is not in the [hardware lists](../registry/), or names a record of the wrong type (a manufacturer as a host, a platform in `requires_hardware`). A name that is only in a device's `sold_as` is one of these; the message names that device
 - a `works_with` entry that resolves to nothing
 - a `works_with` item naming both a device and an entry, or neither
 - an `installed_by` that resolves to nothing

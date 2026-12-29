@@ -145,7 +145,7 @@ For now the lists change by pull request to this repo, and every record cites th
 
 **What a host covers**
 
-- A **device** covers itself and its rebadges. A revision or successor is not covered by its original, or the other way round.
+- A **device** covers only itself. A revision, a successor or the same product under another brand is not covered: an entry lists each one it runs on.
 - A **family** covers every device its members cover.
 - A **`design` platform** covers every device built to it, whoever made it.
 - An **SoC, module or board** covers only itself: the bare module you can buy, or anything built for the chip in general. It doesn't cover the products built around it. Firmware for a bare Daisy Seed doesn't run on a Versio or a Pod, whose controls are wired differently: list those devices, or a family.
@@ -154,7 +154,7 @@ This replaces altstrument's `also_devices` lists and its pseudo-devices: `korg-l
 
 **How this departs from the first proposal** (details in [differences item 11](../docs/rfc-0001-differences.md))
 
-- **No `variant` type.** A hardware revision (an MK II) is a device of its own with `variant_of`, so authors name it like any device. A new model that followed another uses `succeeds`; the same hardware sold under another brand uses `rebadge_of`.
+- **No `variant` type.** A hardware revision (an MK II) is a device of its own with `variant_of`, so authors name it like any device. A new model that followed another uses `succeeds`; other brands the same product is sold under are listed in the main device's `sold_as`, which says nothing about compatibility.
 - **No `chipset` type.** A chip is a platform of kind `soc`. Modules and boards point down the stack with `based_on` (`daisy-seed` → `stm32h750`), after Zephyr's board → SoC structure. A platform's `arch` comes from a governed list of cores; memory and other chip specs aren't recorded.
 - **No `dev_hardware` type.** Programmers and debug probes are devices with the category `programmer`.
 - **Families added.** "Runs the same build" is a relation of its own. A shared platform doesn't imply it, and neither does `variant_of`: the NTS-1 and NTS-1 mkII are variants that run different builds.

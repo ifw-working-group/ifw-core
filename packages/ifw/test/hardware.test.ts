@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
-import { checkHardwareRef, devicesCovered, hardwareIndex, hardwareSites, hostScopeProblem, loadRegistry, resolveHardware, suggestHardware } from '../src/lib/hardware.js';
+import { checkHardwareRef, devicesCovered, hardwareIndex, hardwareSites, hostScopeProblem, loadRegistry, mainDeviceOf, resolveHardware, searchHardware, suggestHardware } from '../src/lib/hardware.js';
 import { fixText } from '../src/lib/fix.js';
 import { CORE_URL, check, cli, errors, infos, messages, minimal, warnings, withTempDir, writeTree } from './helpers.js';
 
@@ -304,7 +304,7 @@ describe('relations', () => {
     { type: 'mfr', n: 1, slug: 'parent-co' },
     { type: 'mfr', n: 2, slug: 'partner', kind: 'person' },
     { type: 'dev', n: 5, slug: 'acme-synth-ii', manufacturer: 'acme', succeeds: 'acme-synth', made_with: ['partner'], series: 'Synth Line' },
-    { type: 'dev', n: 6, slug: 'other-brand-synth', manufacturer: 'parent-co', rebadge_of: 'acme-synth' },
+    { type: 'dev', n: 6, slug: 'other-brand-synth', manufacturer: 'parent-co' },
     { type: 'dev', n: 7, slug: 'acme-expander', manufacturer: 'acme', expands: ['acme-synth'], series: 'Synth Line' },
   ];
 
@@ -317,11 +317,10 @@ describe('relations', () => {
       assert.deepEqual(reg.records.find((r) => r.slug === 'acme-expander')!.refs.expands, [id('dev', 1)]);
     }));
 
-  test('a device covers its rebadges, in both directions, but not its successor', () =>
+  test('a device covers only itself, not its successor', () =>
     withRegistry(REL, (reg) => {
       const covered = (slug: string) => devicesCovered(reg.records.find((r) => r.slug === slug && r.type === 'dev')!, reg).map((d) => d.slug);
-      assert.deepEqual(covered('acme-synth'), ['acme-synth', 'other-brand-synth']);
-      assert.deepEqual(covered('other-brand-synth'), ['acme-synth', 'other-brand-synth']);
+      assert.deepEqual(covered('acme-synth'), ['acme-synth']);
       assert.deepEqual(covered('acme-synth-ii'), ['acme-synth-ii']);
     }));
 
@@ -342,6 +341,56 @@ describe('relations', () => {
         assert.match(text, /`parent` loops/);
       },
     ));
+});
+
+describe('sold_as', () => {
+  const source_url = 'https://example.com/same';
+  const OTHER: Rec[] = [
+    { type: 'mfr', n: 1, slug: 'other-brand', name: 'Other Brand' },
+    { type: 'dev', n: 5, slug: 'other-brand-synth', name: 'Other Brand Synth', manufacturer: 'other-brand' },
+  ];
+  /** BASE with `sold_as` on acme-synth, plus `extra` records. */
+  const sold = (sold_as: unknown[], ...extra: Rec[]): Rec[] => [...BASE.map((r) => (r.slug === 'acme-synth' ? { ...r, sold_as } : r)), ...OTHER, ...extra];
+  const recorded = { name: 'Synth', brand: 'Other Brand', device: 'other-brand-synth', source_url };
+  const nameOnly = { name: 'Mini-Synth', brand: 'Third Brand', source_url };
+  const byslug = (reg: ReturnType<typeof loadRegistry>, slug: string) => reg.records.find((r) => r.slug === slug && r.type === 'dev')!;
+
+  test('normalises `device` to an id, and covers nothing in either direction', () =>
+    withRegistry(sold([recorded, nameOnly]), (reg) => {
+      assert.equal(reg.problems.length, 0, problems(reg));
+      const index = hardwareIndex(reg).devices!.find((d) => d.slug === 'acme-synth')!;
+      assert.deepEqual(index.sold_as, [{ ...recorded, device: id('dev', 5) }, nameOnly]);
+      for (const slug of ['acme-synth', 'other-brand-synth']) assert.deepEqual(devicesCovered(byslug(reg, slug), reg).map((d) => d.slug), [slug]);
+      assert.equal(mainDeviceOf(byslug(reg, 'other-brand-synth'), reg)?.slug, 'acme-synth');
+      assert.equal(mainDeviceOf(byslug(reg, 'acme-synth'), reg), undefined);
+    }));
+
+  test('search finds a name with no record, but it never resolves, and `ifw fix` gets no replacement', () =>
+    withRegistry(sold([recorded, nameOnly]), (reg) => {
+      assert.deepEqual(searchHardware('mini-synth', undefined, reg).map((r) => r.slug), ['acme-synth']);
+      assert.equal(resolveHardware('third-brand-mini-synth', undefined, reg).ok, false);
+      const finding = checkHardwareRef('third-brand-mini-synth', undefined, reg)!;
+      assert.equal(finding.severity, 'error');
+      assert.match(finding.message, /the Third Brand Mini-Synth is another name for `acme-synth`/);
+      assert.equal(finding.replacement, undefined);
+      // One with a record is an ordinary host.
+      assert.equal(checkHardwareRef('other-brand-synth', undefined, reg), undefined);
+    }));
+
+  test('a name is listed once, and points at its own record when it has one', async () => {
+    await withRegistry(sold([nameOnly, { ...nameOnly, name: 'mini synth' }]), (reg) => assert.match(problems(reg), /`Third Brand mini synth` is already listed in devices\/acme-synth\.yaml/));
+    await withRegistry(sold([{ ...recorded, device: undefined }]), (reg) => assert.match(problems(reg), /has its own record; set `device: other-brand-synth`/));
+    await withRegistry(sold([{ ...recorded, device: 'nowhere' }]), (reg) => {
+      assert.match(problems(reg), /`sold_as\[0\]\.device`: `nowhere` is not a device/);
+      assert.equal(reg.problems.length, 1, problems(reg));
+    });
+    await withRegistry(sold([{ ...recorded, device: 'acme-synth' }]), (reg) => assert.match(problems(reg), /names the record itself/));
+    await withRegistry(sold([{ ...recorded, device: 'acme-synth-mk2' }]), (reg) => assert.match(problems(reg), /points at `acme-synth-mk2`, which is not by Other Brand/));
+  });
+
+  test('stays on the main device only', () =>
+    withRegistry(sold([recorded]).map((r) => (r.slug === 'other-brand-synth' ? { ...r, sold_as: [nameOnly] } : r)), (reg) =>
+      assert.match(problems(reg), /other-brand-synth\.yaml: has `sold_as`, but devices\/acme-synth\.yaml lists it/)));
 });
 
 describe('hardwareSites', () => {
@@ -470,6 +519,9 @@ describe('ifw hardware', () => {
     assert.match(cli(['hardware', 'digitakt-ii']).stdout, /successor to elektron-digitakt/);
     assert.match(cli(['hardware', 'novation', '--type', 'mfr']).stdout, /part of focusrite/);
     assert.match(cli(['hardware', 'se-02']).stdout, /Boutique series; with studio-electronics/);
+    const cube = cli(['hardware', 'cube-baby']).stdout;
+    assert.match(cube, /also sold as Cuvave Cube Baby/);
+    assert.match(cube, /same product as m-vave-cube-baby/);
   });
 
   test('shows platform options and processors', () => {

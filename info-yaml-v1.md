@@ -530,7 +530,7 @@ A rename changes the slug and moves the old one into `aliases`, so files that us
 
 | Host | Covers |
 |---|---|
-| a device | that device and its rebadges (`rebadge_of`). A revision (`variant_of`) or successor (`succeeds`) is not covered by its original, or the other way round |
+| a device | that device only. A revision (`variant_of`), a successor (`succeeds`) or the same product under another brand (`sold_as`) is not covered: list each one the entry runs on |
 | a family | every device its members cover |
 | a platform of kind `design` | every device built to it, whoever made it (`ornament-and-crime`: mxmxmx's o_C, Plum Audio's OCP X…) |
 | a platform of kind `soc`, `module` or `board` | the platform itself: the bare module or board you can buy (its paired device), or anything built for the chip in general. Not the products built around it: firmware for a bare `daisy-seed` doesn't run on a Versio or a Pod, whose controls are wired differently. List those devices, or a family |
@@ -558,10 +558,24 @@ A foot controller is `form_factor: pedal` with `categories: [controller]`; a rac
 |---|---|---|
 | `variant_of` | a revision or edition of the same product: an MK II, an XL, a rack or keyboard version, a special edition | `korg-nts-1-mk2` of `korg-nts-1` |
 | `succeeds` | a new product that followed another | `elektron-digitakt-ii` succeeds `elektron-digitakt` |
-| `rebadge_of` | the same hardware sold under another name or brand; firmware for one runs on the other | `sinco-smc-mixer` of `m-vave-smc-mixer` |
+| `sold_as` | other names the same product is sold under (below); it says nothing about compatibility | `m-vave-cube-baby`, also sold as the Cuvave Cube Baby |
 | `expands` | devices it adds to and does nothing without | `bela-salt-plus` expands `bela-salt` |
 | `made_with` | other makers it was designed or made with, besides `manufacturer` | `roland-se-02` with `studio-electronics` |
 | `series` | the manufacturer's product line, as text; for browsing only, it says nothing about compatibility | `Boutique`, `volca`, `Pocket Operator` |
+
+**Rebranded devices.** When one product is sold under several brands, the main device (the name most projects use) lists the others in `sold_as`:
+
+```yaml
+sold_as:
+  - name: Cube Baby                 # REQUIRED. The model name, without the brand.
+    brand: Cuvave                   # REQUIRED. The brand on the product, as text.
+    device: cuvave-cube-baby        # OPTIONAL. Its own record, when it has one.
+    source_url: https://www.cuvave.com/product?id=cube-baby   # REQUIRED. The page that says it is the same product.
+```
+
+`sold_as` helps people find a device by the name on theirs. It doesn't say that firmware for one name runs on another: a rebrand may report a different model name, which installers check, or lay out its memory differently. Compatibility is a fact about each entry, so it stays in the entry: `hosts` lists every device it runs on, and `artifacts[].host` says which build is for which. Consumers must not treat an entry for one name as supporting the others. Where several names are known to run the same builds, a family with scope `firmware` says so.
+
+A rebrand gets a device record of its own only when a project builds or tests for it separately, so that `hosts` can name it. A name without a record can't be a host: `ifw check` reports it as an error and names the main device, but `ifw fix` doesn't write that in its place, since only the author knows whether the entry runs on both.
 
 A manufacturer may give its `kind` (`company`, the default; `person`, someone who sells under their own name or handle; or `project`, an open-hardware or community project) and its `parent`, the company that owns it (`novation` is part of `focusrite`). A collaboration is not a manufacturer: its devices belong to the lead maker, with the others in `made_with`.
 
@@ -596,9 +610,10 @@ A platform's `arch` names its CPU or DSP core from a governed list, and is optio
 
 - a file is named after its slug, and ids, slugs and aliases are unique (the one exception above);
 - every reference resolves to a record of the right type, and nothing points at a withdrawn record;
-- `variant_of`, `based_on`, `replaced_by`, `succeeds`, `rebadge_of` and `parent` don't loop;
+- `variant_of`, `based_on`, `replaced_by`, `succeeds` and `parent` don't loop;
 - `based_on` points down the stack: a design to a board, module or SoC, a board to a module or SoC, a module to an SoC;
-- a `variant_of` is the same maker's device (another maker's copy is `rebadge_of`);
+- a `variant_of` is the same maker's device (the same product under another brand goes in `sold_as`);
+- a `sold_as` name is listed once; its `device`, when given, is another device whose manufacturer is that brand, with no `sold_as` of its own, and is given whenever the name has a record;
 - a family has at least two members;
 - no two records of a type, or devices of one maker, share a name (one product added twice);
 - a `series` is spelled one way per maker, and `processors` names a `main` processor only when `platform` can't.

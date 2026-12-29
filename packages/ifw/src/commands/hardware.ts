@@ -6,6 +6,7 @@ import {
   devicesCovered,
   familiesOf,
   hardwareIndex,
+  mainDeviceOf,
   registry,
   registrySeeded,
   searchHardware,
@@ -37,7 +38,7 @@ export default defineCommand({
     description: 'Search the shared hardware lists: the manufacturers, devices, families and platforms `hosts` and `works_with` name.',
   },
   args: {
-    query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids and manufacturers. Omit to list everything.' },
+    query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids, manufacturers and the other names a device is sold under. Omit to list everything.' },
     type: { type: 'string', description: 'Only one type: mfr, dev, fam or plt.' },
     form: { type: 'string', description: 'Only devices of this form factor (eurorack, pedal, rack, keyboard…).' },
     category: { type: 'string', description: 'Only devices in this category (synth, sampler, effects, controller…).' },
@@ -93,7 +94,9 @@ export default defineCommand({
       if (record.refs.made_with) facts.push(`with ${record.refs.made_with.map(slug).join(', ')}`);
       if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
       if (record.refs.succeeds) facts.push(`successor to ${slug(record.refs.succeeds)}`);
-      if (record.refs.rebadge_of) facts.push(`rebadge of ${slug(record.refs.rebadge_of)}`);
+      if (record.refs.sold_as?.length) facts.push(`also sold as ${record.refs.sold_as.map((s) => `${s.brand} ${s.name}`).join(', ')}`);
+      const main = record.type === 'dev' ? mainDeviceOf(record, reg) : undefined;
+      if (main) facts.push(`same product as ${main.slug}`);
       if (record.refs.expands) facts.push(`expands ${record.refs.expands.map(slug).join(', ')}`);
       if (record.refs.platform) facts.push(`on ${slug(record.refs.platform)}`);
       if (record.refs.platform_options) facts.push(`on ${record.refs.platform_options.map(slug).join(' or ')}`);
