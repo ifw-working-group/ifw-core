@@ -60,6 +60,7 @@ export interface SeedOptions {
 /** Fields only the author can state. A site may know them, but they are its word, not the author's. */
 const ATTESTATIONS: Record<string, string> = {
   draft: 'only the author decides whether the entry is ready',
+  listing: 'only the author can ask sites not to list the project',
   project_status: "the author's own word on the project",
   deprecated: 'only the author can declare end of life',
   superseded_by: 'goes with `deprecated`, which only the author can declare',

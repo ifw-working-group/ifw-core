@@ -27,6 +27,53 @@ describe('spdxProblem', () => {
   });
 });
 
+describe('listing: none from .ifw.yaml defaults', () => {
+  test('an entry that inherits it needs nothing but `schema`', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, true, messages(r));
+        assert.equal(r.resolved?.listing, 'none');
+      },
+    ));
+  test('an entry can set `listing: null` to be listed again, and then needs its fields', () =>
+    inRepo(
+      {
+        '.ifw.yaml': stringify({ schema: IFW_URL, defaults: { listing: 'none' } }),
+        'a/info.yaml': stringify({ schema: CORE_URL, id: ID, listing: null }),
+      },
+      {},
+      async (dir) => {
+        const r = await run(dir, 'a/info.yaml');
+        assert.equal(r.valid, false);
+        assert.ok(has(r, 'error', /missing required field `name`/), messages(r));
+      },
+    ));
+  const nothing = /`listing: none` covers nothing here/;
+  const optOutDefaults = stringify({ schema: IFW_URL, defaults: { listing: 'none' } });
+  test('with no entry below, it warns that nothing is covered', () =>
+    inRepo({ '.ifw.yaml': optOutDefaults }, {}, async (dir) => {
+      const r = await run(dir, '.ifw.yaml');
+      assert.ok(has(r, 'warning', nothing), messages(r));
+      assert.equal(r.valid, true);
+    }));
+  test('with an entry below, it does not', () =>
+    inRepo({ '.ifw.yaml': optOutDefaults, 'a/info.yaml': stringify({ schema: CORE_URL, id: ID }) }, {}, async (dir) => {
+      const r = await run(dir, '.ifw.yaml');
+      assert.ok(!has(r, 'warning', nothing), messages(r));
+    }));
+  test('in a subdirectory, only entries below that directory count', () =>
+    inRepo({ 'sub/.ifw.yaml': optOutDefaults, 'sub-b/info.yaml': minimalText({ id: ID }) }, {}, async (dir) => {
+      const [r] = await checkPaths([`${dir}/sub/.ifw.yaml`]);
+      assert.ok(r && has(r, 'warning', nothing), r && messages(r));
+    }));
+});
+
 describe('id by location', () => {
   const noId = minimalText();
   test('a directory that is not a repo: a warning, like a repo with no remote', () =>
@@ -197,6 +244,12 @@ describe('known releases: tags', () => {
       assert.deepEqual(r.releasesFrom, 'tags');
       assert.ok(!has(r, 'warning', /not a known release/), 'no known releases, so nothing to compare');
       assert.ok(has(r, 'warning', /this repo has releases and more than one entry, but this entry has no `release_tags`/));
+    }));
+  test('an entry with listing: none is not asked for release_tags; the others are', () =>
+    inRepo({ 'a/info.yaml': stringify({ schema: CORE_URL, id: ID, listing: 'none' }), 'b/info.yaml': entry({ id: 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C' }) }, { tag: ['v1.0'] }, async (dir) => {
+      const a = await run(dir, 'a/info.yaml');
+      assert.deepEqual(a.diagnostics, [], messages(a));
+      assert.ok(has(await run(dir, 'b/info.yaml'), 'warning', /has no `release_tags`/));
     }));
   test('release_tags picks an entry\'s own tags', () =>
     inRepo(

@@ -58,6 +58,17 @@ A site can read extra fields from its own `x-<site>` block. A block that carries
 
 If a site already lists your project, `ifw init --for <site>` can start from its listing (a seed), when the site offers one. You get only its facts: never its own block, its opinions or anything only you can state, such as `tested`, `project_status` or `deprecated`. What the repo says wins over the site. Each value taken from the site is marked `# from <site>: check`: check it against the project, then delete the mark. The site's own description of the project is a comment next to `summary`, for reference; write the summary yourself.
 
+## Not wanting to be listed
+
+To ask every site not to list a project, put an `info.yaml` in its repo with only this in it:
+
+```yaml
+schema: https://schema.ifw-wg.org/info/v1.json
+listing: none
+```
+
+Nothing else is needed. Sites that follow the spec don't list the project, and take down a listing they already have. In a `.ifw.yaml`'s `defaults`, it covers every entry below, but each project still needs its own `info.yaml` (`schema` is enough): a `.ifw.yaml` alone asks for nothing. It is a request, not a lock: sites that don't follow the spec won't see it, so you may still need to ask some sites directly.
+
 ## Monorepos
 
 Put one `info.yaml` in each project folder; each folder is one entry. A `.ifw.yaml` holds defaults every entry below it inherits (`kind`, `authors`, `license`, `hosts`…), and at the repo root it may list `entries`, the folders to look in. Give each entry a `release_tags` pattern such as `"reverb-v*"`, so it gets only its own releases. `ifw check --resolved` shows each entry as consumers see it, after defaults and `versions` are applied.

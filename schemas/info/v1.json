@@ -27,7 +27,7 @@
       "additionalProperties": { "$ref": "#/$defs/versionOverride" }
     }
   },
-  "required": ["schema", "name"],
+  "required": ["schema"],
   "allOf": [
     { "$ref": "#/$defs/overridable" },
     {
@@ -85,63 +85,71 @@
     "resolved": {
       "description": "An entry after every overlay (spec §2.5). Required fields may come from .ifw.yaml defaults, so they are checked here, not on the file.",
       "$ref": "#",
-      "required": ["schema", "name", "kind", "summary", "authors", "license"],
-      "properties": {
-        "kind": { "$ref": "#/$defs/kind" },
-        "summary": { "type": "string" },
-        "authors": { "type": "array" },
-        "license": { "type": "string" }
-      },
-      "allOf": [
-        {
-          "if": { "properties": { "kind": { "const": "firmware" } } },
-          "then": {
-            "required": ["hosts"],
-            "properties": { "hosts": { "type": "array" } },
-            "errorMessage": "firmware needs `hosts`: the devices, variants or platforms it runs on"
-          }
+      "if": { "$ref": "#/$defs/optedOut" },
+      "then": { "$comment": "listing: none needs only `schema` (spec §4.6)." },
+      "else": {
+        "required": ["schema", "name", "kind", "summary", "authors", "license"],
+        "properties": {
+          "kind": { "$ref": "#/$defs/kind" },
+          "summary": { "type": "string" },
+          "authors": { "type": "array" },
+          "license": { "type": "string" }
         },
-        {
-          "if": { "properties": { "kind": { "const": "tool" } } },
-          "then": {
-            "anyOf": [
-              { "required": ["hosts"], "properties": { "hosts": { "type": "array" } } },
-              { "required": ["works_with"], "properties": { "works_with": { "type": "array" } } }
-            ],
-            "errorMessage": "a tool needs `hosts` (boards it runs on as firmware) or `works_with` (the devices it is for), or both"
-          }
-        },
-        {
-          "if": {
-            "properties": { "source_status": { "enum": ["patcher-only", "binary-only", "closed"] } },
-            "required": ["source_status"]
+        "allOf": [
+          {
+            "if": { "properties": { "kind": { "const": "firmware" } } },
+            "then": {
+              "required": ["hosts"],
+              "properties": { "hosts": { "type": "array" } },
+              "errorMessage": "firmware needs `hosts`: the devices, variants or platforms it runs on"
+            }
           },
-          "then": {
-            "anyOf": [
-              { "required": ["homepage"], "properties": { "homepage": { "type": "string" } } },
-              {
-                "required": ["artifacts"],
-                "properties": {
-                  "artifacts": {
-                    "type": "array",
-                    "contains": {
-                      "required": ["method"],
-                      "properties": { "method": { "const": "purchase" } }
+          {
+            "if": { "properties": { "kind": { "const": "tool" } } },
+            "then": {
+              "anyOf": [
+                { "required": ["hosts"], "properties": { "hosts": { "type": "array" } } },
+                { "required": ["works_with"], "properties": { "works_with": { "type": "array" } } }
+              ],
+              "errorMessage": "a tool needs `hosts` (boards it runs on as firmware) or `works_with` (the devices it is for), or both"
+            }
+          },
+          {
+            "if": {
+              "properties": { "source_status": { "enum": ["patcher-only", "binary-only", "closed"] } },
+              "required": ["source_status"]
+            },
+            "then": {
+              "anyOf": [
+                { "required": ["homepage"], "properties": { "homepage": { "type": "string" } } },
+                {
+                  "required": ["artifacts"],
+                  "properties": {
+                    "artifacts": {
+                      "type": "array",
+                      "contains": {
+                        "required": ["method"],
+                        "properties": { "method": { "const": "purchase" } }
+                      }
                     }
                   }
                 }
-              }
-            ],
-            "errorMessage": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+              ],
+              "errorMessage": "when `source_status` is not `open`, set `homepage` or add a `purchase` artifact"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     "overridable": {
       "description": "Fields that .ifw.yaml defaults and versions overrides may set. 'key: null' removes an inherited value.",
       "type": "object",
       "properties": {
         "draft": { "type": ["boolean", "null"] },
+        "listing": {
+          "description": "none: the author asks every consumer not to list this entry (spec §4.6). Nothing else is required then.",
+          "enum": ["none", null]
+        },
         "summary": {
           "description": "1 to 280 characters, descriptive, no evaluative language.",
           "type": ["string", "null"],
@@ -237,6 +245,10 @@
       "allOf": [{ "$ref": "#/$defs/overridable" }],
       "properties": {
         "version_status": { "type": ["string", "null"], "minLength": 1 },
+        "listing": {
+          "not": {},
+          "errorMessage": "can't vary by version: a project is listed or not, so set `listing` once for the entry"
+        },
         "schema": { "not": {}, "errorMessage": "can't vary by version: set `schema` once for the entry" },
         "id": { "not": {}, "errorMessage": "can't vary by version: set `id` once for the entry" },
         "name": { "not": {}, "errorMessage": "can't vary by version: set `name` once for the entry" },
@@ -252,6 +264,11 @@
         "versions": { "not": {}, "errorMessage": "can't vary by version: set `versions` once for the entry" }
       },
       "unevaluatedProperties": false
+    },
+    "optedOut": {
+      "description": "The entry says `listing: none` (spec §4.6).",
+      "properties": { "listing": { "const": "none" } },
+      "required": ["listing"]
     },
     "kind": { "enum": ["firmware", "tool"] },
     "nullableKind": { "enum": ["firmware", "tool", null] },

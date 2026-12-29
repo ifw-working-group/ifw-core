@@ -33,7 +33,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `release_tags` without exactly one `*`
 - two entries in one repo whose `release_tags` claim the same tag
 - two `versions` range keys that overlap
-- a `versions` key overriding `recommended_version` or `release_tags`
+- a `versions` key overriding `recommended_version`, `release_tags` or `listing`
 
 **Files and defaults**
 - both `info.yaml` and `info.yml` (or `.ifw.yaml` and `.ifw.yml`) in one directory
@@ -58,7 +58,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `recommended_version` that is not a known release
 - a `versions` key that matches no known version
 - a version that doesn't parse (spec §2.6), which no range can match
-- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases)
+- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases), unless it says `listing: none`
 
 **Artifacts and install facts**
 - a `release_asset` off a recognised forge, or on one the validator can't read releases from (use `url` + `sha256`)
@@ -69,6 +69,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 **Files and defaults**
 - an `entries` glob that matches no `info.yaml`
 - a `.ifw.yaml` default that every entry below overrides
+- `listing: none` in a `.ifw.yaml`'s `defaults` with no entry below it, so it covers nothing (spec §4.6)
 
 ## Info
 
@@ -81,6 +82,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 
 Validation is strict for authors; ingestion is tolerant for consumers. Every site does the same, so a file never shows on one site and not another.
 
+- **Honour `listing: none`** (spec §4.6). Don't list the entry, from the file or from anything else the consumer knows about the project, and remove an existing listing the next time the file is read. The required fields don't apply to such an entry, so it is never rejected for missing one.
 - **Reject the file** on a YAML syntax error, or when a required field is missing or invalid after defaults are applied (spec §2.5). A `.ifw.yaml` with a syntax error rejects every entry below it, since none of them can be resolved. A firmware file whose hosts are all invalid counts as missing `hosts`.
 - **Drop and report** any other invalid value, at the smallest unit that contains it: one artifact (a bad part drops its whole artifact), one host, one media item or one field. Use the rest of the file.
 - **Always drop** an artifact with a missing or malformed `sha256` where one is required. Never offer it as a download.

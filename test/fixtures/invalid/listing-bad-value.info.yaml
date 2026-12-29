@@ -1,0 +1,3 @@
+# `listing` takes only `none` (spec §4.6).
+schema: https://schema.ifw-wg.org/info/v1.json
+listing: hidden
