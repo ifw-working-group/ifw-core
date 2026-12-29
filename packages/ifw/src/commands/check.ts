@@ -18,7 +18,7 @@ export default defineCommand({
       description: 'Files or directories. A directory means every entry under it. Default: the current directory.',
     },
     resolved: { type: 'boolean', description: 'Also print each entry as consumers see it, after defaults and `versions` are applied.' },
-    at: { type: 'string', valueHint: 'version', description: 'Resolve entries for this version instead of `recommended_version` or the newest release.' },
+    at: { type: 'string', valueHint: 'version', description: 'Resolve entries for this version instead of `recommended_version` or the newest release that is not a pre-release.' },
     schema: {
       type: 'string',
       valueHint: 'path',

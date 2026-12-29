@@ -53,11 +53,11 @@ describe('resolveEntry', () => {
     assert.equal(resolveEntry({ license: null }, [{ license: 'MIT' }]).entry.license, undefined);
   });
   test('versions is never part of the resolved entry', () => assert.ok(!('versions' in resolveEntry({ versions: { '1.0': {} } }, []).entry)));
-  test('the version is the consumer\'s, else recommended_version, else the newest release', () => {
+  test('the version is the consumer\'s, else recommended_version, else the default release', () => {
     const file = { recommended_version: '1.1', versions: {} };
-    assert.equal(resolveEntry(file, [], { version: '2.0', newestRelease: '3.0' }).version, '2.0');
-    assert.equal(resolveEntry(file, [], { newestRelease: '3.0' }).version, '1.1');
-    assert.equal(resolveEntry({}, [], { newestRelease: '3.0' }).version, '3.0');
+    assert.equal(resolveEntry(file, [], { version: '2.0', defaultRelease: '3.0' }).version, '2.0');
+    assert.equal(resolveEntry(file, [], { defaultRelease: '3.0' }).version, '1.1');
+    assert.equal(resolveEntry({}, [], { defaultRelease: '3.0' }).version, '3.0');
     assert.equal(resolveEntry({}, []).version, undefined);
   });
   test('the matching versions key overlays the entry and is reported', () => {

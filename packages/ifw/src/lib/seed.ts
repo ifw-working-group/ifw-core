@@ -57,11 +57,12 @@ export interface SeedOptions {
   fetch?: typeof fetch;
 }
 
-/** Fields only the author can state. A site may know them, but they are its word, not the author's. */
+/** Fields only the author writes. A site may know them, but they are its word, not the author's. */
 const ATTESTATIONS: Record<string, string> = {
   draft: 'only the author decides whether the entry is ready',
   listing: 'only the author can ask sites not to list the project',
   project_status: "the author's own word on the project",
+  releases: 'consumers read releases from the forge; only the author lists versions it lacks',
   deprecated: 'only the author can declare end of life',
   superseded_by: 'goes with `deprecated`, which only the author can declare',
   version_status: "the author's own word on a version",
@@ -71,7 +72,7 @@ const ATTESTATIONS: Record<string, string> = {
 const OWN = new Set(['schema', 'id']);
 
 /** Fields the core schema defines at the top of the file; the rest are in `$defs/overridable`. */
-const TOP_LEVEL = new Set(['schema', 'id', 'name', 'kind', 'recommended_version', 'release_tags', 'versions']);
+const TOP_LEVEL = new Set(['schema', 'id', 'name', 'kind', 'recommended_version', 'release_tags', 'releases', 'versions']);
 
 const isObject = (value: unknown): value is Json => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 

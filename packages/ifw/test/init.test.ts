@@ -51,6 +51,15 @@ describe('ifw init --yes', () => {
       assert.match(checked.stdout, /kind: must be one of: firmware, tool/);
     }));
 
+  for (const [tag, now] of [['v1.2.0', ' (now 1.2.0)'], ['v2.0.0-beta.1', '']] as const) {
+    test(`says what the recommended version is by default, with the tag ${tag}`, () =>
+      withTempDir(async (dir) => {
+        await makeRepo(dir, { files: { 'README.md': '# Looper\n' }, tag });
+        cli(['init', '--yes'], dir);
+        assert.ok((await read(dir)).includes(`The recommended version is the newest release\n# that isn't a pre-release${now};\n`));
+      }));
+  }
+
   test('a firmware entry lists hosts as a TODO, and filling it in makes it valid', () =>
     withTempDir(async (dir) => {
       cli(['init', '--yes', '--kind', 'firmware'], dir);

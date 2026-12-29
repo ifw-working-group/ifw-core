@@ -20,6 +20,7 @@ import { coreDef, coreSchemaUrl, entryFields, type JsonSchema } from '../lib/sch
 import { loadInfo } from '../lib/document.js';
 import { detectAgents, installSkills } from '../lib/skills.js';
 import { validateDocument } from '../lib/validate.js';
+import { parseVersion } from '../lib/versions.js';
 
 type Json = Record<string, unknown>;
 
@@ -232,7 +233,8 @@ function yamlFile(draft: Draft, schemaUrl: string, stubs: string[][]): string {
   if (draft.inherited.length) out.push(`# From .ifw.yaml defaults, so not repeated here: ${draft.inherited.join(', ')}.`);
   out.push(
     '# Not written here, because consumers read them from the repo and its forge: the repo',
-    `# URL, releases, asset hashes and activity. The newest release is the recommended version${draft.newestTag ? ` (now ${draft.newestTag})` : ''};`,
+    `# URL, releases, asset hashes and activity. The recommended version is the newest release`,
+    `# that isn't a pre-release${draft.newestTag && !parseVersion(draft.newestTag)?.prerelease.length ? ` (now ${draft.newestTag})` : ''};`,
     '# set `recommended_version` only when it should be another one.',
   );
   if (!draft.hasRemote && draft.extra.source === undefined) {

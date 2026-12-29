@@ -173,6 +173,12 @@ describe('cleanSeed: what ifw keeps, whatever the site sends', () => {
     assert.deepEqual(droppedOf(seed), { listing: why, 'versions["1.0"].listing': why });
   });
 
+  test('never `releases`: a site’s list would be a copy of the forge’s (spec §2.4)', () => {
+    const seed = cleanSeed(fieldsOf({ name: 'Looper', releases: [{ version: '1.0', date: '2024-01-01' }] }), 'testsite');
+    assert.deepEqual(seed.fields, { name: 'Looper' });
+    assert.deepEqual(droppedOf(seed), { releases: 'consumers read releases from the forge; only the author lists versions it lacks' });
+  });
+
   test('ifw writes schema and id itself', () => {
     const seed = cleanSeed(fieldsOf({ schema: 'https://x.example', id: 'ent_0123456789ABCDEFGHJKMNPQRS' }), 'testsite');
     assert.deepEqual(seed.fields, {});
