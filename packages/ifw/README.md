@@ -19,7 +19,7 @@ npm install -g instrument-firmware
 ifw check
 ```
 
-The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md) once there is one. How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
+The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md). How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
 
 ### From a pull request
 

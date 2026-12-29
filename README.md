@@ -55,14 +55,7 @@ You write one `info.yaml` in your repo, and every site that reads the format pic
 npm install -g instrument-firmware    # or run any command with `npx instrument-firmware`
 ```
 
-Until the first release is on npm, build it from a checkout of this repo instead (Node 22 and pnpm 10):
-
-```sh
-git clone https://github.com/ifw-working-group/ifw-core.git
-cd ifw-core/packages/ifw
-corepack enable && pnpm install && pnpm build
-alias ifw="node $PWD/bin/ifw.js"
-```
+It needs Node 22 or later. To try an unreleased change, run it [from a pull request or a checkout](packages/ifw/README.md#try-it).
 
 **Then, in your project's repo:**
 
