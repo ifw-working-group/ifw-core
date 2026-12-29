@@ -45,6 +45,12 @@ describe('matchVersionKey', () => {
 });
 
 describe('resolveEntry', () => {
+  test('a versions key cannot set what is set once for the entry, such as listing or name', () => {
+    const file = { name: 'N', listing: 'none', versions: { '1.0': { name: 'Other', listing: null, summary: 'S.' } } };
+    const { entry, versionKey } = resolveEntry(file, [], { version: '1.0' });
+    assert.equal(versionKey, '1.0');
+    assert.deepEqual(entry, { name: 'N', listing: 'none', summary: 'S.' });
+  });
   test('defaults apply root first, then each deeper one, then the file', () => {
     const { entry } = resolveEntry({ name: 'n', license: 'GPL-3.0-only' }, [{ license: 'MIT', kind: 'firmware' }, { kind: 'tool', hosts: ['a'] }]);
     assert.deepEqual(entry, { license: 'GPL-3.0-only', kind: 'tool', hosts: ['a'], name: 'n' });

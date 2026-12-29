@@ -1,0 +1,3 @@
+{
+  "description": "A required field that is invalid after defaults rejects the file: a licence that is not SPDX, a summary over 280 characters."
+}

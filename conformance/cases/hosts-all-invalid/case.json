@@ -1,0 +1,3 @@
+{
+  "description": "A firmware file whose hosts are all invalid counts as missing `hosts`, so it is rejected."
+}

@@ -1,0 +1,4 @@
+{
+  "description": "`listing: none` in a `.ifw.yaml`'s `defaults` opts out every entry below it.",
+  "entry": "cards/looper"
+}

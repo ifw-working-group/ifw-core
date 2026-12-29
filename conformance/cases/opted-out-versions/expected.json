@@ -1,0 +1,13 @@
+{
+  "optedOut": {},
+  "rejected": [],
+  "dropped": [
+    {
+      "file": "info.yaml",
+      "pointer": "/versions/1.0/listing",
+      "reason": "`listing` can't vary by version; it is set once for the entry"
+    }
+  ],
+  "releases": [],
+  "warnings": []
+}

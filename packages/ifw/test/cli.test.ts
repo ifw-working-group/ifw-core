@@ -176,10 +176,45 @@ describe('ifw check --resolved and --at', () => {
       assert.equal(file.releasesFrom, 'tags');
     }));
 
+  test('--resolved says nothing more about an entry consumers keep whole', () =>
+    inRepo(files, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.doesNotMatch(r.stdout, /Consumers/);
+    }));
+
+  test('--resolved lists what consumers drop, and why they reject a file', () =>
+    inRepo({ 'info.yaml': entry({ hosts: ['korg-nts-1', 'not-a-real-device'], media: [{ type: 'image', file: 'missing.png' }] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers drop:\n.*hosts\[1\].*: `not-a-real-device` is not in the shared hardware lists/);
+      assert.match(r.stdout, /media\[0\].*\(media\[0\]\.file\): no file at `missing\.png`/);
+      assert.doesNotMatch(r.stdout, /reject/);
+    }));
+
+  test('--resolved says when consumers reject the file', () =>
+    inRepo({ 'info.yaml': entry({ hosts: ['not-a-real-device'] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers reject this file:\n.*the entry.*: firmware needs `hosts`/);
+      assert.match(r.stdout, /Before rejecting it, consumers drop:\n.*hosts\[0\]/);
+    }));
+
   test('--resolved with --format json adds nothing to the JSON (resolved is already in it)', () =>
     inRepo(files, {}, async (dir) => {
       const r = cli(['check', '--resolved', '--format', 'json'], dir);
-      assert.doesNotThrow(() => JSON.parse(r.stdout));
+      const file = JSON.parse(r.stdout).files.find((f: { kind: string }) => f.kind === 'entry');
+      assert.equal(file.release, undefined);
+    }));
+
+  test('--resolved says when the author opted out of listings', () =>
+    inRepo({ 'info.yaml': entry({ listing: 'none' }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers don't list this entry:.* it says `listing: none`/);
+      assert.doesNotMatch(r.stdout, /reject|Consumers drop/);
+    }));
+
+  test('--resolved drops a release_asset for a hand-written version', () =>
+    inRepo({ 'info.yaml': entry({ releases: [{ version: '1.0' }], artifacts: [{ release_asset: 'x-*.bin' }] }) }, {}, async (dir) => {
+      const r = cli(['check', '--resolved'], dir);
+      assert.match(r.stdout, /Consumers drop:\n.*artifacts\[0\].*has no release to match: `1\.0` is hand-written/);
     }));
 });
 

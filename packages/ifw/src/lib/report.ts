@@ -74,7 +74,7 @@ function pretty(results: ValidationResult[]): string {
 }
 
 function json(results: ValidationResult[]): string {
-  return JSON.stringify({ valid: results.every((result) => result.valid), files: results }, null, 2);
+  return JSON.stringify({ valid: results.every((result) => result.valid), files: results.map(({ release: _release, ...result }) => result) }, null, 2);
 }
 
 /** GitHub Actions workflow commands, so findings show as annotations on the PR. */

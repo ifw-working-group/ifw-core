@@ -12,6 +12,7 @@ import {
   findDefaultsFile,
   findInfoFile,
   loadInfo,
+  defaultsBlock,
   type InfoDocument,
 } from './document.js';
 import { createForgeClient, type ForgeClient, type ForgeRelease } from './forge.js';
@@ -19,20 +20,10 @@ import { listTags, remoteUrl, repoRoot, submodulePaths } from './git.js';
 import { parseForge, recogniseForge, type Forge, type ForgeKind } from './identity.js';
 import { isMap, resolveEntry, type FieldMap, type Resolution } from './resolve.js';
 import { isSpecUrl } from './schema.js';
-import { compareVersions, globToRegExp, parseVersion, sameVersion, sortReleasesNewestFirst, versionFromTag } from './versions.js';
+import { authoredReleases, claimReleases, combineReleases, defaultRelease, type Release } from './releases.js';
+import { globToRegExp } from './versions.js';
 
-export interface Release {
-  version: string;
-  /** The tag: releases from the forge or from tags only. */
-  tag?: string;
-  date?: string;
-  /** Names of the assets uploaded to it: forge releases only. */
-  assets?: string[];
-  /** Flagged as a pre-release on the forge. */
-  prerelease?: boolean;
-  /** Hand-written in `releases`, and not on the forge. */
-  authored?: boolean;
-}
+export type { Release } from './releases.js';
 
 export interface Entry {
   /** Absolute path of the entry's `info.yaml`. */
@@ -203,7 +194,7 @@ export function defaultsChain(repo: Repo, dir: string): string[] {
 
 /** The `defaults` block of a `.ifw.yaml`, when it parses. */
 export function defaultsOf(doc: InfoDocument): FieldMap {
-  return isMap(doc.data) && isMap(doc.data.defaults) ? doc.data.defaults : {};
+  return defaultsBlock(doc);
 }
 
 export interface KnownReleases {
@@ -253,81 +244,13 @@ export function forgeReleases(repo: Repo, options: ReleaseOptions): Promise<{ re
   return pending;
 }
 
-/**
- * The versions an author wrote in `releases`, in the order written (newest
- * first). An unquoted number still counts (a warning asks to quote it).
- */
-export function authoredReleases(data: FieldMap): Release[] {
-  if (!Array.isArray(data.releases)) return [];
-  const out: Release[] = [];
-  for (const item of data.releases) {
-    if (!isMap(item)) continue;
-    const version = typeof item.version === 'string' || typeof item.version === 'number' ? String(item.version) : '';
-    if (!version || out.some((release) => sameVersion(release.version, version))) continue;
-    out.push({ version, ...(typeof item.date === 'string' ? { date: item.date } : {}), authored: true });
-  }
-  return out;
-}
-
-/** A hand-written version is older than a release: by version when both parse, else by date when both have one. */
-function olderThan(authored: Release, release: Release): boolean {
-  const order = compareVersions(authored.version, release.version);
-  if (order !== undefined) return order < 0;
-  return Boolean(authored.date && release.date && authored.date < release.date);
-}
-
-/**
- * Combine the derived release list with the hand-written one (spec §4.3). With
- * no derived releases, the hand-written list is the release list. Otherwise the
- * forge wins for every version it has; a hand-written version it doesn't have
- * is kept as history when it is older than the oldest derived release, and is
- * pending (not released yet) when it isn't.
- */
-export function combineReleases(derived: Release[], authored: Release[]): { releases: Release[]; pending: Release[] } {
-  if (!authored.length) return { releases: derived, pending: [] };
-  if (!derived.length) return { releases: authored, pending: [] };
-  const oldest = derived[derived.length - 1]!;
-  const history: Release[] = [];
-  const pending: Release[] = [];
-  for (const release of authored) {
-    if (derived.some(({ version }) => sameVersion(version, release.version))) continue;
-    (olderThan(release, oldest) ? history : pending).push(release);
-  }
-  return { releases: [...derived, ...history], pending };
-}
-
-/** A pre-release (spec §2.6): flagged as one on the forge, or a version with a SemVer `-prerelease` part. */
-export function isPrerelease(release: Release): boolean {
-  return release.prerelease === true || (parseVersion(release.version)?.prerelease.length ?? 0) > 0;
-}
-
-/** The default `recommended_version` (spec §4.3): the newest release that isn't a pre-release, else the newest. */
-export function defaultRelease(releases: Release[]): string | undefined {
-  return (releases.find((release) => !isPrerelease(release)) ?? releases[0])?.version;
-}
-
 /** The forge's releases, or the repo's tags when it has none, claimed by this entry (spec §2.6, §4.3). */
 function derivedReleases(repo: Repo, data: FieldMap, fromForge?: ForgeRelease[]): Omit<KnownReleases, 'pending'> | undefined {
   const releaseTags = typeof data.release_tags === 'string' ? data.release_tags : undefined;
-  const claims = Boolean(releaseTags) || repo.entries.length <= 1;
-  if (fromForge?.length) {
-    const byVersion = new Map<string, Release>();
-    for (const { tag, date, assets, prerelease } of claims ? fromForge : []) {
-      const version = versionFromTag(tag, releaseTags);
-      if (version !== undefined && !byVersion.has(version)) {
-        byVersion.set(version, { version, tag, date, assets: assets.map((asset) => asset.name), ...(prerelease ? { prerelease } : {}) });
-      }
-    }
-    return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'forge' };
-  }
+  const claim = { releaseTags, entries: repo.entries.length };
+  if (fromForge?.length) return { releases: claimReleases(fromForge, claim), from: 'forge' };
   if (!repo.isGit) return undefined;
-  if (!claims) return { releases: [], from: 'tags' };
-  const byVersion = new Map<string, Release>();
-  for (const { tag, date } of listTags(repo.root)) {
-    const version = versionFromTag(tag, releaseTags);
-    if (version !== undefined && !byVersion.has(version)) byVersion.set(version, { version, tag, date });
-  }
-  return { releases: sortReleasesNewestFirst([...byVersion.values()]), from: 'tags' };
+  return { releases: claimReleases(listTags(repo.root), claim), from: 'tags' };
 }
 
 /**

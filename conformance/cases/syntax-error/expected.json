@@ -1,0 +1,12 @@
+{
+  "rejected": [
+    {
+      "file": "info.yaml",
+      "pointer": "",
+      "reason": "line 9: Flow sequence in block collection must be sufficiently indented and end with a ]"
+    }
+  ],
+  "dropped": [],
+  "releases": [],
+  "warnings": []
+}

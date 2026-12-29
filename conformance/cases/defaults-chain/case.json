@@ -1,0 +1,4 @@
+{
+  "description": "Defaults from each .ifw.yaml, root first, then the file (spec \u00a72.5): a top-level key replaces whole, `install` and `built_with` overlay per key, `null` removes. A default a .ifw.yaml may not set (`name`) is left out and reported.",
+  "entry": "synths/wave"
+}

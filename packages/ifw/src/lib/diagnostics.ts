@@ -1,5 +1,5 @@
 /** The shape of a finding, and helpers for placing one in the file. */
-import type { InfoDocument } from './document.js';
+import type { InfoDocument } from './parse.js';
 
 export type Severity = 'error' | 'warning' | 'info';
 

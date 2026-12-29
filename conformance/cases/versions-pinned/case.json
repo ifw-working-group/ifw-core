@@ -1,0 +1,4 @@
+{
+  "description": "A consumer asking for a version resolves for it: here 1.0.0, so the `<2.0` key applies.",
+  "version": "1.0.0"
+}

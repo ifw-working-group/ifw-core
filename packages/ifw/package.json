@@ -25,6 +25,13 @@
   "bin": {
     "ifw": "./bin/ifw.js"
   },
+  "exports": {
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "bin",
     "dist",

@@ -1,0 +1,11 @@
+[
+  {
+    "tag": "v1.0",
+    "date": "2025-01-01",
+    "assets": [
+      "example-1.0.bin",
+      "example-1.0-mk2.bin",
+      "example-1.0-full.uf2"
+    ]
+  }
+]

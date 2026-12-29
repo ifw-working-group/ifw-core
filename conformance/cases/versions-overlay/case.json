@@ -1,0 +1,3 @@
+{
+  "description": "With no `recommended_version`, the entry resolves for the newest release; the matching `versions` range replaces `artifacts` whole. Drafts never count."
+}

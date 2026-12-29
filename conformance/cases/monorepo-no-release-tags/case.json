@@ -1,0 +1,5 @@
+{
+  "description": "In a repo with two entries, an entry with no `release_tags` gets no releases, so no version is resolved and `versions` is not applied.",
+  "entry": "a",
+  "entries": 2
+}

@@ -87,9 +87,11 @@ Validation is strict for authors; ingestion is tolerant for consumers. Every sit
 
 - **Honour `listing: none`** (spec §4.6). Don't list the entry, from the file or from anything else the consumer knows about the project, and remove an existing listing the next time the file is read. The required fields don't apply to such an entry, so it is never rejected for missing one.
 - **Reject the file** on a YAML syntax error, or when a required field is missing or invalid after defaults are applied (spec §2.5). A `.ifw.yaml` with a syntax error rejects every entry below it, since none of them can be resolved. A firmware file whose hosts are all invalid counts as missing `hosts`.
-- **Drop and report** any other invalid value, at the smallest unit that contains it: one artifact (a bad part drops its whole artifact), one host, one media item or one field. Use the rest of the file.
+- **Drop and report** any other invalid value, at the smallest unit that contains it: one artifact (a bad part drops its whole artifact), one host, one `works_with` item, one media item, one `releases` item or one field. Use the rest of the file. A field a `versions` key or a `.ifw.yaml`'s `defaults` may not set is dropped from there, so a `versions` key can't undo `listing: none`.
 - **Always drop** an artifact with a missing or malformed `sha256` where one is required. Never offer it as a download.
 - **Never offer** a release asset whose hash differs from the one recorded the first time that asset was seen in that release (spec §2.4). Report it as possible tampering, and hold it until reviewed.
 - **Keep and ignore** unknown keys (a warning).
 - **Parse safely:** as YAML 1.2, so a `<<` merge key is an ordinary unknown key and every consumer gets the same data, and with a limit on alias expansion (e.g. `maxAliasCount` in the `yaml` npm library), so a small file can't expand into a huge one. A file over the limit is rejected like a syntax error.
-- **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does.
+- **Report dropped values** to the author; how is up to each site (spec §3.4). `ifw check` and the GitHub Action fail on any error, so authors catch problems before a crawler does, and `ifw check --resolved` lists what consumers drop.
+
+These rules are functions in `instrument-firmware/core` (`ingest`, `prune`; see [the library](../packages/ifw/README.md#the-library-instrument-firmwarecore)), and the [conformance fixtures](../conformance/) pin their results for consumers in other languages.

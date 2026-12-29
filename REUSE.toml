@@ -15,7 +15,7 @@ SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and 
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["schemas/**", "registry/**", "vocabulary/**"]
+path = ["schemas/**", "registry/**", "vocabulary/**", "conformance/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 the instrument-firmware Schema Working Group and contributors"
 SPDX-License-Identifier = "CC0-1.0"

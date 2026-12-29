@@ -8,7 +8,8 @@ import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
 import { fixText } from '../src/lib/fix.js';
 import { forgejoRelease, githubRelease, gitlabRelease, type ForgeRelease } from '../src/lib/forge.js';
-import { authoredReleases, combineReleases, defaultRelease, isPrerelease, knownReleases, loadEntry, loadRepo, type Release } from '../src/lib/repo.js';
+import { authoredReleases, combineReleases, defaultRelease, isPrerelease, type Release } from '../src/lib/releases.js';
+import { knownReleases, loadEntry, loadRepo } from '../src/lib/repo.js';
 import { checkPaths } from '../src/lib/validate.js';
 import { GITHUB_REMOTE, IFW_URL, inRepo, messages, minimalText, withTempDir, writeTree } from './helpers.js';
 
@@ -35,6 +36,10 @@ describe('authoredReleases', () => {
     assert.deepEqual(authoredReleases(data), [authored('1.2', '2025-03-01'), authored('1.1')]);
   });
   test('an unquoted number still counts', () => assert.deepEqual(versions(authoredReleases({ releases: [{ version: 2 }] })), ['2']));
+  test('an item whose date is not a real YYYY-MM-DD date is left out, as consumers drop it', () => {
+    const data = { releases: [{ version: '1.2', date: 'March 2024' }, { version: '1.1', date: '2024-02-30' }, { version: '1.0', date: '2024-02-29' }] };
+    assert.deepEqual(authoredReleases(data), [authored('1.0', '2024-02-29')]);
+  });
   test('none without a list', () => assert.deepEqual(authoredReleases({}), []));
 });
 

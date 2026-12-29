@@ -1,0 +1,12 @@
+{
+  "rejected": [
+    {
+      "file": "info.yaml",
+      "pointer": "",
+      "reason": "line 1: Excessive alias count indicates a resource exhaustion attack (aliases expand to more than 100 nodes)"
+    }
+  ],
+  "dropped": [],
+  "releases": [],
+  "warnings": []
+}

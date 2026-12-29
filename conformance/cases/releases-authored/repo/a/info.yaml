@@ -1,0 +1,15 @@
+schema: https://schema.ifw-wg.org/info/v1.json
+name: Example Firmware
+kind: firmware
+summary: Replaces the NTS-1 stock OS with a four-voice wavetable engine.
+authors:
+  - name: Jane Doe
+license: GPL-3.0-only
+hosts: [korg-nts-1]
+releases:
+  - { version: "1.2", date: "2025-03-01" }
+  - { version: "1.1", date: "March 2024" }
+  - version: "1.0"
+artifacts:
+  - release_asset: "example-*.bin"
+  - file: build/app.bin

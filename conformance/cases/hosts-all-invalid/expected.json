@@ -1,0 +1,20 @@
+{
+  "rejected": [
+    {
+      "pointer": "",
+      "reason": "firmware needs `hosts`: the devices, variants or platforms it runs on"
+    }
+  ],
+  "dropped": [
+    {
+      "pointer": "/hosts/0",
+      "reason": "`not-a-real-device` is not in the shared hardware lists. `ifw hardware <name>` searches them; to add hardware, open an issue on the spec repo"
+    },
+    {
+      "pointer": "/hosts/1",
+      "reason": "must be a kebab-case slug or alias such as `korg-nts-1`, or a `dev_`, `fam_` or `plt_` id"
+    }
+  ],
+  "releases": [],
+  "warnings": []
+}

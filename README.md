@@ -93,6 +93,7 @@ Anything that reads `info.yaml` is a consumer. To read the format the way every 
 | What each field means | [info-yaml-v1.md](info-yaml-v1.md) |
 | Machine-readable structure | [JSON Schemas](schemas/) (draft 2020-12) for `info.yaml`, `.ifw.yaml`, hardware records and the vocabulary |
 | What to do with invalid files | [Validation](docs/validation.md): which problems are errors, and the [consumer rules](docs/validation.md#consumer-behaviour-on-errors) for dropping, rejecting and reporting, so a file never shows on one site and not another |
+| Those rules as code | `instrument-firmware/core`, [the library](packages/ifw/README.md#the-library-instrument-firmwarecore) in the npm package: parsing, resolution, releases and tolerant ingestion. In another language, the [conformance fixtures](conformance/) show whether yours match |
 | The devices `hosts` refers to | [registry/](registry/): manufacturers, devices, families and platforms with permanent ids. `ifw hardware --json` prints them all with references normalised to ids |
 | The `features` terms | [vocabulary/features.json](vocabulary/features.json), with a [changelog](vocabulary/CHANGELOG.md) |
 | Finding repos | the GitHub topic `instrument-firmware` (spec §4.5), or a repo URL submitted to your site |
@@ -109,9 +110,10 @@ If you run a site, an installer or a tool that reads this format, the Working Gr
 | [info-yaml-v1.md](info-yaml-v1.md) | The `info.yaml` v1 spec: fields, value lists, extensions, files, identity and the hardware lists |
 | [schemas/](schemas/) | JSON Schemas, tested against [test/fixtures/](test/fixtures/) |
 | [docs/validation.md](docs/validation.md) | Errors, warnings and how consumers handle them |
+| [conformance/](conformance/) | Input repos and release lists, with what every consumer must make of them |
 | [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) |
 | [vocabulary/](vocabulary/) | The governed `features` vocabulary: each term with a definition and former names |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill; and `instrument-firmware/core`, the consumer rules as a library |
 | [plugins/](plugins/) | Site plugins: each site's extension schema, and optionally its publish automation, seed and checks, released as `ifw-plugin-<name>@<version>` |
 | [rfcs/](rfcs/) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why |
@@ -128,6 +130,6 @@ Adding a missing device, proposing a `features` term, fixing a bug in `ifw` and 
 | Code, and the site plugins: `packages/`, `plugins/`, `scripts/`, `test/`, `.github/` | [MIT](LICENSE) |
 | The spec and documentation: `info-yaml-v1.md`, `rfcs/`, `docs/` and the Markdown files at the root | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | The logo: `logo/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| Schemas and data: `schemas/`, `registry/`, `vocabulary/` | [CC0 1.0](LICENSES/CC0-1.0.txt), so any consumer can embed them without attribution |
+| Schemas and data: `schemas/`, `registry/`, `vocabulary/`, `conformance/` | [CC0 1.0](LICENSES/CC0-1.0.txt), so any consumer can embed them without attribution |
 
 [REUSE.toml](REUSE.toml) records the same, per path. Contributions are accepted under the licence of the part of the repo they change.

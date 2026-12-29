@@ -1,0 +1,3 @@
+{
+  "description": "A `listing` other than `none` is an invalid field: it is dropped, and the entry is listed."
+}

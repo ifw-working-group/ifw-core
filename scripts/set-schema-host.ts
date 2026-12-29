@@ -50,8 +50,8 @@ if (!current) {
 /** Only catching up data files on a former host: the schemas are already at `host`. */
 const catchUp = current === host;
 
-/** History (what a release or a pending bump said at the time), and this script. */
-const skip = (file: string): boolean => /(^|\/)CHANGELOG\.md$/.test(file) || file.startsWith('.bumpy/') || file === 'scripts/set-schema-host.ts';
+/** History (what a release or a pending bump said at the time), this script, and the conformance case that names a former host on purpose. */
+const skip = (file: string): boolean => /(^|\/)CHANGELOG\.md$/.test(file) || file.startsWith('.bumpy/') || file === 'scripts/set-schema-host.ts' || file === 'conformance/cases/former-schema-host/repo/info.yaml';
 
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 const to = `https://${host}/`;
