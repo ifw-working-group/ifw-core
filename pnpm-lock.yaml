@@ -70,6 +70,8 @@ importers:
         specifier: ^5.9.0
         version: 5.9.3
 
+  plugins/altstrument: {}
+
 packages:
 
   '@clack/core@1.6.0':
