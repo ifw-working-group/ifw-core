@@ -58,7 +58,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 - a `recommended_version` that is not a known release
 - a `versions` key that matches no known version
 - a version that doesn't parse (spec §2.6), which no range can match
-- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases)
+- a repo with releases and more than one entry, where an entry has no `release_tags` (it gets no releases), unless it says `listing: none`
 
 **Artifacts and install facts**
 - a `release_asset` off a recognised forge, or on one the validator can't read releases from (use `url` + `sha256`)
@@ -69,6 +69,7 @@ The file is invalid (or, for consumers, the affected part is dropped; see [Consu
 **Files and defaults**
 - an `entries` glob that matches no `info.yaml`
 - a `.ifw.yaml` default that every entry below overrides
+- `listing: none` in a `.ifw.yaml`'s `defaults` with no entry below it, so it covers nothing (spec §4.6)
 
 ## Info
 

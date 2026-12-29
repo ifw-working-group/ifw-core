@@ -65,7 +65,7 @@ schema: https://schema.ifw-wg.org/info/v1.json
 listing: none
 ```
 
-Nothing else is needed. Sites that follow the spec don't list the project, and take down a listing they already have. In a `.ifw.yaml`'s `defaults`, it covers every entry below. It is a request, not a lock: sites that don't follow the spec won't see it, so you may still need to ask some sites directly.
+Nothing else is needed. Sites that follow the spec don't list the project, and take down a listing they already have. In a `.ifw.yaml`'s `defaults`, it covers every entry below, but each project still needs its own `info.yaml` (`schema` is enough): a `.ifw.yaml` alone asks for nothing. It is a request, not a lock: sites that don't follow the spec won't see it, so you may still need to ask some sites directly.
 
 ## Monorepos
 
