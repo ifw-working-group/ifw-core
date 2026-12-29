@@ -7,6 +7,15 @@ form_factor: keyboard
 categories:
   - synth
 platform: jieli-ac791n
+sold_as:
+  - name: MKE-P37
+    brand: EROK
+    device: erok-mke-p37
+    source_url: https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/01-hardware.md
+  - name: Starrykey-37 Play
+    brand: Donner
+    device: donner-starrykey-37-play
+    source_url: https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/01-hardware.md
 links:
   homepage: https://www.cuvave.com/product?id=smk-37-elite
 refs:

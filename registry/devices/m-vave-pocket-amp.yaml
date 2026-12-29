@@ -7,6 +7,16 @@ form_factor: pedal
 categories:
   - effects
 platform: jieli-ac791n
+sold_as:
+  - name: Pocket AMP
+    brand: Donner
+    source_url: https://github.com/vitoramaral10/pocket-amp-tools#the-pocket-amp-under-other-brands
+  - name: PIXIE1
+    brand: Coolmusic
+    source_url: https://github.com/vitoramaral10/pocket-amp-tools#the-pocket-amp-under-other-brands
+  - name: SK17
+    brand: New Bee
+    source_url: https://github.com/vitoramaral10/pocket-amp-tools#the-pocket-amp-under-other-brands
 links:
   homepage: https://www.m-vave.com/product.html?id=pocket-amp
 sources:
