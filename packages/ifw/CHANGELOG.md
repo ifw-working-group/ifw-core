@@ -2,6 +2,13 @@
 
 
 
+
+## 0.2.1
+<sub>2026-12-29</sub>
+
+- [#40](https://github.com/ifw-working-group/ifw-core/pull/40)  *(patch)*
+  Records other names that devices are sold under (`sold_as`): rebrands of the M-VAVE FM-1, SMK-37 Pro, Tank-G, Tank-B, Blackbox, Pocket AMP and SMC-PAD Pocket, the Casio SK-1, VZ-1 and VZ-10M, and the Atari 2600. Adds the EROK MKE-P37 and Donner Starrykey-37 Play.
+
 ## 0.2.0
 <sub>2026-12-29</sub>
 
