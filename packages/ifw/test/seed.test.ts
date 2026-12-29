@@ -166,6 +166,13 @@ describe('cleanSeed: what ifw keeps, whatever the site sends', () => {
     ]);
   });
 
+  test('never `listing`: opting out of listings is the author’s request (spec §4.6)', () => {
+    const seed = cleanSeed(fieldsOf({ name: 'Looper', listing: 'none', versions: { '1.0': { listing: 'none' } } }), 'testsite');
+    assert.deepEqual(seed.fields, { name: 'Looper' });
+    const why = 'only the author can ask sites not to list the project';
+    assert.deepEqual(droppedOf(seed), { listing: why, 'versions["1.0"].listing': why });
+  });
+
   test('ifw writes schema and id itself', () => {
     const seed = cleanSeed(fieldsOf({ schema: 'https://x.example', id: 'ent_0123456789ABCDEFGHJKMNPQRS' }), 'testsite');
     assert.deepEqual(seed.fields, {});

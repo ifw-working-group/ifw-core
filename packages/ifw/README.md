@@ -155,7 +155,7 @@ The URL may use `{id}` (the entry id `init` computed) and the parts that id is c
 Only `ifw init --for <site>` asks, and only once the id is computed: a newly minted id is listed nowhere. Plain `ifw init` never contacts a site, and `--offline` asks none. A 404 means the site doesn't list the project: `init` says so in one line and carries on. A seed is the site's view, not the author's, so `ifw` enforces these rules itself, whatever the site sends:
 
 - **Core fields only.** Anything that isn't a core field is dropped and listed, and so is every `x-<site>` block, the sending site's own included: only the author writes one. So are values the core schema rejects, and `schema` and `id`, which `ifw` writes itself.
-- **Never the author's own statements.** `hosts[].tested`, `project_status`, `deprecated` (with `superseded_by`), `version_status` and `draft` are dropped, at any depth.
+- **Never the author's own statements.** `hosts[].tested`, `project_status`, `deprecated` (with `superseded_by`), `version_status`, `draft` and `listing` are dropped, at any depth.
 - **The site's prose is a reference.** `references.description` is shown, and written as a comment next to `summary`; it is never used as a value.
 - **The repo wins.** What `init` detects (the remote, the license file, package files, the README) is kept; seeded values only fill gaps. A name guessed from the directory name is a gap.
 - **Marked until checked.** Each seeded value is written with `# from <site>: check`, and the prompts say where each default came from. A value the author was asked about loses its mark; with `--yes` every seeded value keeps it.
