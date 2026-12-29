@@ -54,7 +54,6 @@ const REFERENCE_FIELDS: Record<string, HardwareType[] | 'same'> = {
   platform_options: ['plt'],
   succeeds: ['dev'],
   expands: ['dev'],
-  rebadge_of: ['dev'],
   made_with: ['mfr'],
   parent: ['mfr'],
   replaced_by: 'same',
@@ -85,7 +84,7 @@ export interface HardwareRecord {
     members?: string[];
     succeeds?: string;
     expands?: string[];
-    rebadge_of?: string;
+    sold_as?: SoldAs[];
     made_with?: string[];
     parent?: string;
   };
@@ -97,6 +96,14 @@ export interface Processor {
   platform?: string;
   name?: string;
   count?: number;
+}
+
+/** Another name a device is sold under; `device` is an id once normalised. */
+export interface SoldAs {
+  name: string;
+  manufacturer: string;
+  device?: string;
+  source_url?: string;
 }
 
 /** Fields that hold a list of references. */
@@ -220,6 +227,7 @@ export function loadRegistry(dir = REGISTRY_DIR): Registry {
   checkChains(registry, problem);
   checkSeries(registry, problem);
   checkConsistency(registry, problem);
+  checkSoldAs(registry, problem);
   return registry;
 }
 
@@ -240,10 +248,10 @@ function checkConsistency(registry: Registry, problem: (file: string, message: s
         problem(record.file, `\`based_on\`: a ${record.data.kind} can't be built on a ${base.data.kind} (\`${base.slug}\`); \`based_on\` points to a lower layer`);
       }
     }
-    // A variant is the same maker's product; another maker's copy is a rebadge.
+    // A variant is the same maker's product; the same product under another brand goes in `sold_as`.
     const original = get(record.refs.variant_of);
     if (original && original.refs.manufacturer !== record.refs.manufacturer) {
-      problem(record.file, `\`variant_of\`: \`${original.slug}\` is another maker's device; use \`rebadge_of\` for the same hardware under another brand, or \`made_with\``);
+      problem(record.file, `\`variant_of\`: \`${original.slug}\` is another maker's device; if it is the same product under another brand, list it in \`sold_as\` on the main device`);
     }
     // Two records of a type (devices: of one maker) with the same name are almost always one product twice.
     const key = `${record.type}|${record.type === 'dev' ? record.refs.manufacturer : ''}|${record.name.toLowerCase()}`;
@@ -254,13 +262,66 @@ function checkConsistency(registry: Registry, problem: (file: string, message: s
     // Nothing points at a withdrawn record.
     const refs = [
       record.refs.manufacturer, record.refs.variant_of, record.refs.platform, record.refs.based_on, record.refs.succeeds,
-      record.refs.rebadge_of, record.refs.parent, ...(record.refs.members ?? []), ...(record.refs.platform_options ?? []),
+      record.refs.parent, ...(record.refs.sold_as ?? []).map((s) => s.device), ...(record.refs.members ?? []), ...(record.refs.platform_options ?? []),
       ...(record.refs.expands ?? []), ...(record.refs.made_with ?? []), ...(record.refs.processors ?? []).map((p) => p.platform),
     ];
     for (const target of refs.map(get)) {
       if (target?.status === 'withdrawn') problem(record.file, `names \`${target.slug}\`, which is withdrawn`);
     }
   }
+}
+
+/** Lowercase letters and digits only, to compare names however they are punctuated. */
+const squash = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const soldAsLabel = (s: SoldAs): string => `${s.manufacturer} ${s.name}`;
+
+/** `sold_as`: each name is listed once, on one main device, and points at its own record when it has one. */
+function checkSoldAs(registry: Registry, problem: (file: string, message: string) => void): void {
+  const makerOf = (r: HardwareRecord) => (r.refs.manufacturer ? registry.byId.get(r.refs.manufacturer) : undefined);
+  const isMaker = (r: HardwareRecord, brand: string) => {
+    const maker = makerOf(r);
+    return !!maker && [maker.name, maker.slug, ...maker.aliases].some((n) => squash(n) === squash(brand));
+  };
+  // The devices a `sold_as` name could have as its own record. Merged and withdrawn records don't count.
+  const devices = registry.records.filter((r) => r.type === 'dev' && r.status !== 'withdrawn' && !r.refs.replaced_by);
+  const listed = new Map<string, string>();
+  for (const record of registry.records) {
+    for (const s of record.refs.sold_as ?? []) {
+      const label = soldAsLabel(s);
+      const first = listed.get(squash(label));
+      if (first) problem(record.file, `\`sold_as\`: \`${label}\` is already listed in ${first}`);
+      else listed.set(squash(label), record.file);
+      const target = s.device ? registry.byId.get(s.device) : undefined;
+      if (target) {
+        if (target === record) problem(record.file, `\`sold_as\`: \`${label}\` names the record itself`);
+        else if (!isMaker(target, s.manufacturer)) problem(record.file, `\`sold_as\`: \`${label}\` points at \`${target.slug}\`, which is not by ${s.manufacturer}`);
+        if (target !== record && target.refs.sold_as) problem(target.file, `has \`sold_as\`, but ${record.file} lists it as another name; keep \`sold_as\` on the main device only`);
+        continue;
+      }
+      const own = devices.find((d) => squash(d.name) === squash(label) || (squash(d.name) === squash(s.name) && isMaker(d, s.manufacturer)));
+      if (own) problem(record.file, `\`sold_as\`: \`${label}\` has its own record; set \`device: ${own.slug}\``);
+    }
+  }
+}
+
+/** The device that lists `record` in its `sold_as`, when there is one. */
+export function mainDeviceOf(record: HardwareRecord, reg = registry()): HardwareRecord | undefined {
+  return reg.records.find((r) => r.refs.sold_as?.some((s) => s.device === record.id));
+}
+
+/**
+ * The device sold under the name `ref` spells (`other-brand-synth`), when that
+ * name has no record of its own. For messages only: it never resolves, since
+ * an entry for the main device may not run on the rebrand.
+ */
+export function soldUnder(ref: string, reg = registry()): { record: HardwareRecord; label: string } | undefined {
+  for (const record of reg.records) {
+    if (record.status === 'withdrawn' || record.refs.replaced_by) continue;
+    const match = record.refs.sold_as?.find((s) => !s.device && squash(soldAsLabel(s)) === squash(ref));
+    if (match) return { record, label: soldAsLabel(match) };
+  }
+  return undefined;
 }
 
 /** A manufacturer's devices spell each `series` one way: `Pocket Operator`, not also `pocket operator` or `Pocket-Operator`. */
@@ -352,6 +413,29 @@ function normaliseRefs(registry: Registry, record: HardwareRecord, problem: (fil
     }
   }
   normaliseProcessors(registry, record, problem);
+  normaliseSoldAs(registry, record, problem);
+}
+
+/** `sold_as`: brand and model as text, with `device` only when that name has a record. */
+function normaliseSoldAs(registry: Registry, record: HardwareRecord, problem: (file: string, message: string) => void): void {
+  if (record.type !== 'dev' || !Array.isArray(record.data.sold_as)) return;
+  const out: SoldAs[] = [];
+  record.data.sold_as.forEach((item: unknown, i: number) => {
+    if (!isMap(item) || typeof item.name !== 'string' || typeof item.manufacturer !== 'string') return;
+    const { device, ...rest } = item;
+    const soldAs = { ...rest } as unknown as SoldAs;
+    if (typeof device === 'string') {
+      const found = find(registry, device, ['dev']);
+      if (!found.record) {
+        // Left out, so the entry isn't also reported as missing its `device`.
+        problem(record.file, `\`sold_as[${i}].device\`: \`${device}\` is not a device in the registry`);
+        return;
+      }
+      soldAs.device = found.record.id;
+    }
+    out.push(soldAs);
+  });
+  record.refs.sold_as = out;
 }
 
 /** `processors`: each names a platform record or a chip by text; `main` only when the device has no platform. */
@@ -377,9 +461,9 @@ function normaliseProcessors(registry: Registry, record: HardwareRecord, problem
   record.refs.processors = out;
 }
 
-/** `variant_of`, `based_on`, `replaced_by`, `succeeds`, `rebadge_of` and `parent` must not loop. */
+/** `variant_of`, `based_on`, `replaced_by`, `succeeds` and `parent` must not loop. */
 function checkChains(registry: Registry, problem: (file: string, message: string) => void): void {
-  for (const field of ['variant_of', 'based_on', 'replaced_by', 'succeeds', 'rebadge_of', 'parent'] as const) {
+  for (const field of ['variant_of', 'based_on', 'replaced_by', 'succeeds', 'parent'] as const) {
     const reported = new Set<string>();
     for (const start of registry.records) {
       const seen: HardwareRecord[] = [];
@@ -466,7 +550,6 @@ function distance(a: string, b: string): number {
 /** Up to three slugs close to `ref`: near misses first, then names that contain it or that it contains. */
 export function suggestHardware(ref: string, types: HardwareType[] = HOST_TYPES, reg = registry()): string[] {
   const query = ref.toLowerCase();
-  const squash = (s: string) => s.replace(/[^a-z0-9]/g, '');
   const scored: { slug: string; score: number }[] = [];
   for (const record of reg.records) {
     if (!types.includes(record.type) || record.status === 'withdrawn' || record.refs.replaced_by) continue;
@@ -482,11 +565,11 @@ export function suggestHardware(ref: string, types: HardwareType[] = HOST_TYPES,
   return scored.sort((a, b) => a.score - b.score || a.slug.localeCompare(b.slug)).slice(0, 3).map((s) => s.slug);
 }
 
-/** Records whose slug, alias, name or id contains `query`, or whose manufacturer's or platform's does. */
+/** Records whose slug, alias, name, id or `sold_as` name contains `query`, or whose manufacturer's or platform's does. */
 export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPES, reg = registry()): HardwareRecord[] {
   const q = query.toLowerCase();
   const matches = (record: HardwareRecord | undefined): boolean =>
-    !!record && [record.slug, record.name, record.id, ...record.aliases].some((s) => s.toLowerCase().includes(q));
+    !!record && [record.slug, record.name, record.id, ...record.aliases, ...(record.refs.sold_as ?? []).map(soldAsLabel)].some((s) => s.toLowerCase().includes(q));
   return reg.records.filter(
     (record) =>
       types.includes(record.type) &&
@@ -498,9 +581,8 @@ export function searchHardware(query = '', types: HardwareType[] = HARDWARE_TYPE
 }
 
 /**
- * The devices a host reference covers (spec §5): a device covers itself and
- * its rebadges; a
- * family covers what its members cover; a platform of kind `design` covers
+ * The devices a host reference covers (spec §5): a device covers only
+ * itself, not the same product under another brand (`sold_as`); a family covers what its members cover; a platform of kind `design` covers
  * every device built to it; any other platform covers only the device that
  * is the platform itself (the Daisy Seed you buy), not the products built
  * around it. Sorted by slug.
@@ -510,13 +592,7 @@ export function devicesCovered(record: HardwareRecord, reg = registry()): Hardwa
   const visit = (r: HardwareRecord | undefined, seen: Set<string>) => {
     if (!r || seen.has(r.id)) return;
     seen.add(r.id);
-    if (r.type === 'dev') {
-      out.add(r);
-      // A rebadge is the same hardware under another name, so it runs the same firmware.
-      const original = r.refs.rebadge_of ? reg.byId.get(r.refs.rebadge_of) : undefined;
-      if (original) out.add(original);
-      for (const d of reg.records) if (d.type === 'dev' && (d.refs.rebadge_of === r.id || (original && d.refs.rebadge_of === original.id))) out.add(d);
-    }
+    if (r.type === 'dev') out.add(r);
     else if (r.type === 'fam') for (const id of r.refs.members ?? []) visit(reg.byId.get(id), seen);
     else if (r.type === 'plt') {
       const design = r.data.kind === 'design';
@@ -679,6 +755,13 @@ export function checkHardwareRef(ref: string, types: HardwareType[] = HOST_TYPES
       return { severity: 'error', message: `\`${ref}\` is a ${what} (${result.record!.name}), not a ${wantedText}` };
     }
     if (result.reason === 'loop') return { severity: 'error', message: `\`${ref}\` can't be resolved: its \`replaced_by\` chain loops in the shared hardware lists` };
+    const brand = types.includes('dev') ? soldUnder(ref, reg) : undefined;
+    if (brand) {
+      return {
+        severity: 'error',
+        message: `\`${ref}\` has no record of its own: the ${brand.label} is another name for \`${brand.record.slug}\` (${brand.record.name}). Name \`${brand.record.slug}\` if that is what you built and tested for; if you support the ${brand.label} separately, open an issue on the spec repo to add it`,
+      };
+    }
     const near = result.suggestions.length ? ` Did you mean ${list(result.suggestions)}?` : '';
     return {
       severity: 'error',

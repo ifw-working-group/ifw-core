@@ -1,0 +1,7 @@
+schema: https://schema.ifw-wg.org/dev/v1.json
+id: dev_01JDXK8Q2V7N3R5T6Y8Z9A0B1C
+slug: lonely
+name: Lonely
+manufacturer: acme
+sources: ["https://example.com/"]
+sold_as: [{ name: Digibox, manufacturer: Other Brand }]

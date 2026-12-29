@@ -6,6 +6,8 @@ manufacturer: elektron
 made_with: [someone-else]
 series: Digitakt
 succeeds: elektron-digitakt
-rebadge_of: other-brand-digitakt
+sold_as:
+  - { name: Digibox, manufacturer: Other Brand, source_url: "https://example.com/digibox" }
+  - { name: Digibox Pro, manufacturer: Other Brand, device: other-brand-digibox-pro, source_url: "https://example.com/pro" }
 expands: [elektron-digitakt]
 sources: ["https://example.com/"]

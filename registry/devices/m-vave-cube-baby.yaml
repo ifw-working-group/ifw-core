@@ -7,6 +7,11 @@ form_factor: pedal
 categories:
   - effects
   - amp-modeler
+sold_as:
+  - name: Cube Baby
+    manufacturer: Cuvave
+    device: cuvave-cube-baby
+    source_url: https://www.cuvave.com/product?id=cube-baby
 links:
   homepage: https://www.cuvave.com/product?id=cube-baby
 sources:
