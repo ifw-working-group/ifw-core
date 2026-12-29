@@ -115,7 +115,7 @@ describe('pnpm site:build', () => {
       assert.match(headers, /^\/registry\/devices\.json\n {2}Content-Type: application\/json/m);
       assert.match(headers, /^\/vocabulary\/features\.json\n {2}Content-Type: application\/json/m);
       assert.match(headers, /Access-Control-Allow-Origin: \*/);
-      assert.match(await readFile(join(dir, 'site/_redirects'), 'utf8'), /^\/ https:\/\/github\.com\/.+ 302$/m);
+      assert.match(await readFile(join(dir, 'site/_redirects'), 'utf8'), /^\/ https:\/\/ifw-wg\.org\/reference\/schemas\/ 302$/m);
     }));
 
   test('serves the vocabulary as written, and each hardware list as an array of its records', () =>

@@ -2,3 +2,5 @@ packages:
   - 'packages/*'
   # Site plugins, each its own private package (`ifw-plugin-<name>`), released by bumpy. See plugins/README.md.
   - 'plugins/*'
+  # The docs site, https://ifw-wg.org/. Never published. See CONTRIBUTING.md.
+  - 'site'

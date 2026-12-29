@@ -1,0 +1,218 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { TYPES, records, reportUrl, searchText, typeName } from '../../lib/hardware';
+
+const order = TYPES.map(({ type }) => type);
+const sorted = [...records].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || a.name.localeCompare(b.name));
+const count = (type: string) => records.filter((record) => record.type === type).length;
+const options = (values: (string | undefined)[]) => [...new Set(values.filter((v): v is string => Boolean(v)))].sort();
+const forms = options(records.map((record) => record.form));
+const categories = options(records.flatMap((record) => record.categories));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Hardware lists',
+    description: 'Every manufacturer, device, family and platform that info.yaml files can name, with the slug to write.',
+    tableOfContents: false,
+    editUrl: false,
+  }}
+>
+  <p>
+    These are the names <code>info.yaml</code> uses for hardware. Search for a device to get the slug to write in <code>hosts</code>, or for a
+    maker to see everything listed for it.
+  </p>
+
+  <hardware-browser>
+    <form class="filters not-content" role="search" aria-label="Hardware lists">
+      <label class="query">
+        <span>Search</span>
+        <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="NTS-1, Cube Baby, rp2040…" />
+      </label>
+      <label>
+        <span>Type</span>
+        <select name="type">
+          <option value="">All</option>
+          {TYPES.map(({ type, many }) => <option value={type}>{`${many} (${count(type)})`}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Form factor</span>
+        <select name="form">
+          <option value="">Any</option>
+          {forms.map((form) => <option value={form}>{form}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Category</span>
+        <select name="category">
+          <option value="">Any</option>
+          {categories.map((category) => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+    </form>
+    <p class="count" role="status">{records.length} records</p>
+    <ul class="records not-content" data-pagefind-ignore>
+      {
+        sorted.map((record) => (
+          <li data-type={record.type} data-form={record.form} data-categories={record.categories.join(' ')} data-search={searchText(record)}>
+            <a href={record.path}>{record.name}</a>
+            <code>{record.slug}</code>
+            <span class="kind">{typeName(record)}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="none" hidden>
+      Nothing matches. If the hardware is missing, <a href={reportUrl()}>ask for it to be added</a>.
+    </p>
+  </hardware-browser>
+
+  <h2 id="about-the-lists">About the lists</h2>
+  <p>
+    The records are data in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Each cites the pages that
+    back its facts. A listing doesn't mean that the maker takes part in this project or endorses it. Tools can read the same records as JSON
+    from <a href="/reference/schemas/#where-theyre-published">the schema host</a> or with <a href="/reference/cli/hardware/"
+      ><code>ifw hardware --json</code></a
+    >.
+  </p>
+  <p>
+    Make one of these products? See <a href="/guides/brands/">the guide for brands and device makers</a>.
+  </p>
+</StarlightPage>
+
+<script>
+  import { fold } from '../../lib/fold';
+
+  class HardwareBrowser extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const status = this.querySelector('.count')!;
+      const none = this.querySelector<HTMLElement>('.none')!;
+      const rows = [...this.querySelectorAll<HTMLElement>('.records > li')];
+      const fields = ['q', 'type', 'form', 'category'] as const;
+      const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+
+      const apply = () => {
+        const words = fold(field('q').value).split(/\s+/).filter(Boolean);
+        const [type, shape, category] = [field('type').value, field('form').value, field('category').value];
+        let shown = 0;
+        for (const row of rows) {
+          const { dataset } = row;
+          const match =
+            (!type || dataset.type === type) &&
+            (!shape || dataset.form === shape) &&
+            (!category || dataset.categories!.split(' ').includes(category)) &&
+            words.every((word) => dataset.search!.includes(word));
+          row.hidden = !match;
+          if (match) shown += 1;
+        }
+        status.textContent = `${shown} ${shown === 1 ? 'record' : 'records'}`;
+        none.hidden = shown > 0;
+      };
+
+      // The filters live in the URL, so a filtered list can be linked to.
+      const params = new URLSearchParams(location.search);
+      for (const name of fields) if (params.has(name)) field(name).value = params.get(name)!;
+      const changed = () => {
+        const next = new URLSearchParams();
+        for (const name of fields) if (field(name).value) next.set(name, field(name).value);
+        history.replaceState(null, '', `${location.pathname}${next.size ? `?${next}` : ''}`);
+        apply();
+      };
+      form.addEventListener('input', changed);
+      form.addEventListener('submit', (event) => event.preventDefault());
+      apply();
+    }
+  }
+  customElements.define('hardware-browser', HardwareBrowser);
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .query {
+    grid-column: 1 / -1;
+  }
+  label span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  input,
+  select {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    font: inherit;
+  }
+  .count {
+    margin: 1rem 0 0.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .records {
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .records li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 7rem;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2.75rem;
+  }
+  .records li[hidden] {
+    display: none;
+  }
+  .records a {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .records code {
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-sm);
+    overflow-wrap: anywhere;
+  }
+  .kind {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    text-align: end;
+  }
+  @media (max-width: 40rem) {
+    .filters {
+      grid-template-columns: 1fr 1fr;
+    }
+    .filters label:nth-child(2) {
+      grid-column: 1 / -1;
+    }
+    .records li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 1rem;
+    }
+    .records a {
+      grid-column: 1;
+    }
+    .records code {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .kind {
+      grid-row: 1;
+      grid-column: 2;
+    }
+  }
+</style>

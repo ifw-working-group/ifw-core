@@ -1,0 +1,31 @@
+{
+  "name": "ifw-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The public docs site, https://ifw-wg.org/.",
+  "license": "MIT AND CC-BY-4.0",
+  "scripts": {
+    "generate": "tsx scripts/generate.ts",
+    "dev": "tsx scripts/generate.ts && astro dev",
+    "build": "tsx scripts/generate.ts && astro check && astro build",
+    "preview": "astro preview",
+    "test": "tsx --test test/*.test.ts",
+    "deploy": "cf deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource/barlow": "^6.0.1",
+    "astro": "^7.5.4",
+    "starlight-links-validator": "^0.27.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22",
+    "cf": "1.1.0",
+    "citty": "^0.2.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "yaml": "^2.8.0"
+  }
+}

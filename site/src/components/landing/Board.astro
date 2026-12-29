@@ -1,0 +1,322 @@
+---
+/**
+ * One info.yaml and three things that read it. Each fact has a trace, like the
+ * ones in the logo, from its line in the file to where a reader shows it. The
+ * script draws the traces, since they depend on where the lines wrap; without
+ * it, and on narrow screens, each fact names its field instead.
+ */
+import example from '../../../examples/info.yaml?raw';
+import { records } from '../../lib/hardware';
+
+/** Each line with its field's path (`install.writes`), its key and its value. */
+const stack: { indent: number; key: string }[] = [];
+const lines = example.trimEnd().split('\n').map((line) => {
+  const [, space = '', dash = '', key = '', value = ''] = /^(\s*)(- )?([\w-]+):\s*(.*)$/.exec(line) ?? [];
+  const indent = space.length + dash.length;
+  while (stack.length && stack.at(-1)!.indent >= indent) stack.pop();
+  stack.push({ indent, key });
+  return { path: stack.map((item) => item.key).join('.'), lead: `${space}${dash}`, key, value };
+});
+const value = (path: string): string => lines.find((line) => line.path === path)!.value;
+const [host] = value('hosts').slice(1, -1).split(', ');
+const device = records.find((record) => record.type === 'dev' && record.slug === host)!;
+
+const readers = [
+  {
+    title: 'A catalog lists it',
+    facts: [
+      { path: 'name', text: value('name'), strong: true },
+      { path: 'summary', text: value('summary') },
+      { path: 'authors.name', text: `By ${value('authors.name')}` },
+      { path: 'license', text: `Licence: ${value('license')}` },
+    ],
+  },
+  {
+    title: 'A search finds it',
+    facts: [
+      { path: 'hosts', text: `Runs on: ${device.name}` },
+      { path: 'features', text: 'Feature: polyphonic' },
+    ],
+  },
+  {
+    title: 'An installer explains it',
+    facts: [
+      { path: 'install.mechanism', text: 'Connect over USB, in DFU mode' },
+      { path: 'install.writes', text: 'This replaces the firmware' },
+      { path: 'install.preserves', text: 'Your user data stays' },
+      { path: 'artifacts.release_asset', text: 'Install example-1.3.0.bin', strong: true },
+    ],
+  },
+];
+const traced = new Set(readers.flatMap((reader) => reader.facts.map((fact) => fact.path)));
+---
+
+<fact-board>
+  <figure class="file">
+    <figcaption>info.yaml</figcaption>
+    <pre><code>{lines.map(({ path, lead, key, value }) => (
+      <span class="line" data-fact={traced.has(path) ? path : undefined}><span class="lead">{lead}</span><span class="field"><b>{key}:</b>{value && ` ${value}`}</span></span>
+    ))}</code></pre>
+  </figure>
+
+  <div class="readers">
+    {
+      readers.map(({ title, facts }) => (
+        <section>
+          <h2>{title}</h2>
+          <ul>
+            {facts.map(({ path, text, strong }) => (
+              <li data-fact={path} class:list={{ strong }}>
+                <span>{text}</span>
+                <code>{path}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <svg aria-hidden="true"></svg>
+</fact-board>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+  const REST = 'hosts';
+
+  class FactBoard extends HTMLElement {
+    connectedCallback() {
+      const svg = this.querySelector('svg')!;
+      const from = [...this.querySelectorAll<HTMLElement>('.line[data-fact]')];
+      const to = new Map([...this.querySelectorAll<HTMLElement>('li[data-fact]')].map((item) => [item.dataset.fact!, item]));
+      const file = this.querySelector<HTMLElement>('.file')!;
+      const readers = this.querySelector<HTMLElement>('.readers')!;
+
+      const traces = from.map((line, i) => {
+        const group = document.createElementNS(NS, 'g');
+        group.style.setProperty('--i', String(i));
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('pathLength', '1');
+        const pads = [0, 1].map(() => document.createElementNS(NS, 'circle'));
+        for (const pad of pads) pad.setAttribute('r', '4');
+        group.append(path, ...pads);
+        svg.append(group);
+        return { line, item: to.get(line.dataset.fact!)!, group, path, pads };
+      });
+
+      const draw = () => {
+        const board = this.getBoundingClientRect();
+        const left = file.getBoundingClientRect().right - board.left;
+        const right = readers.getBoundingClientRect().left - board.left;
+        if (right - left < 60) return; // stacked: nothing to connect
+        // The middle of the first row of text, even when it wraps.
+        const middle = (element: Element) => {
+          const box = element.getClientRects()[0]!;
+          return box.top + box.height / 2 - board.top;
+        };
+        const ends = traces.map(({ line, item }) => ({ a: middle(line.querySelector('b')!), b: middle(item.querySelector('span')!) }));
+
+        // Neighbours that turn the same way form a bus. Within one, each turns
+        // a step later than the one it would otherwise cross.
+        const step = Math.min(13, (right - left - 48) / traces.length);
+        let start = 0;
+        while (start < ends.length) {
+          const down = ends[start]!.b >= ends[start]!.a;
+          let end = start;
+          while (end + 1 < ends.length && ends[end + 1]!.b >= ends[end + 1]!.a === down) end += 1;
+          const width = (end - start) * step;
+          for (let i = start; i <= end; i += 1) {
+            const { a, b } = ends[i]!;
+            const turn = (left + right) / 2 - width / 2 + (down ? end - i : i - start) * step;
+            const cut = Math.min(9, Math.abs(b - a) / 2);
+            const way = Math.sign(b - a);
+            const { path, pads } = traces[i]!;
+            path.setAttribute('d', `M${left} ${a}H${turn - cut}L${turn} ${a + way * cut}V${b - way * cut}L${turn + cut} ${b}H${right}`);
+            pads[0]!.setAttribute('cx', String(left));
+            pads[0]!.setAttribute('cy', String(a));
+            pads[1]!.setAttribute('cx', String(right));
+            pads[1]!.setAttribute('cy', String(b));
+          }
+          start = end + 1;
+        }
+        this.dataset.drawn = '';
+        light(lit);
+      };
+
+      // The lit trace is a gold copy on top. A new copy each time runs its animation again.
+      let lit = REST;
+      const light = (fact: string) => {
+        lit = fact;
+        for (const element of this.querySelectorAll<HTMLElement>('[data-fact]')) element.toggleAttribute('data-lit', element.dataset.fact === fact);
+        svg.querySelector('.signal')?.remove();
+        const signal = traces.find(({ line }) => line.dataset.fact === fact)!.group.cloneNode(true) as SVGGElement;
+        signal.classList.add('signal');
+        svg.append(signal);
+      };
+      this.addEventListener('pointerover', (event) => {
+        const fact = (event.target as Element).closest<HTMLElement>('[data-fact]')?.dataset.fact;
+        if (fact && fact !== lit) light(fact);
+      });
+      this.addEventListener('pointerleave', () => light(REST));
+
+      new ResizeObserver(draw).observe(this);
+      document.fonts.ready.then(draw);
+    }
+  }
+  customElements.define('fact-board', FactBoard);
+</script>
+
+<style>
+  fact-board {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .file {
+    margin: 0;
+    align-self: start;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+  }
+  figcaption {
+    padding: 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  pre {
+    margin: 0;
+    padding: 0.75rem 0;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    line-height: 1.85;
+  }
+  code {
+    font: inherit;
+  }
+  .line {
+    display: flex;
+    padding-inline: 1.25rem;
+    color: var(--sl-color-gray-3);
+  }
+  .lead {
+    white-space: pre;
+  }
+  .field {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .line b {
+    font-weight: 400;
+    color: var(--sl-color-white);
+  }
+  .readers {
+    display: grid;
+    gap: 1.5rem;
+    align-content: space-between;
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+    font-family: var(--display);
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sl-color-white);
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+  }
+  li {
+    padding: 0.45rem 1.25rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+    color: var(--sl-color-gray-2);
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  li.strong {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  li code {
+    display: block;
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-2xs);
+    font-weight: 400;
+    color: var(--sl-color-gray-3);
+  }
+  svg {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    fact-board {
+      grid-template-columns: minmax(0, 29rem) minmax(9rem, 1fr) minmax(0, 24rem);
+      gap: 0;
+    }
+    .readers {
+      grid-column: 3;
+    }
+    fact-board[data-drawn] li code {
+      display: none;
+    }
+    svg {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .line,
+    li {
+      transition: background-color 0.12s;
+    }
+    [data-lit]:is(.line, li) {
+      background: var(--gold-wash);
+    }
+    .line[data-lit],
+    li[data-lit] {
+      color: var(--sl-color-white);
+    }
+    svg :global(path) {
+      fill: none;
+      stroke: var(--trace);
+      stroke-width: 1.5;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: route 0.9s calc(var(--i) * 45ms) cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    }
+    svg :global(circle) {
+      fill: var(--sl-color-bg);
+      stroke: var(--trace);
+      stroke-width: 2.5;
+    }
+    svg :global(.signal path) {
+      stroke: var(--gold);
+      stroke-width: 3;
+      animation: route 0.45s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    }
+    svg :global(.signal circle) {
+      stroke: var(--gold);
+      stroke-width: 3.5;
+    }
+  }
+  /* Global, because the script's elements carry no scope. */
+  @keyframes -global-route {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg :global(g path) {
+      animation: none;
+    }
+  }
+</style>

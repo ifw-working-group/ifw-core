@@ -1,0 +1,64 @@
+/* Black and white, like the logo. Starlight's own colours are blue-tinted greys. */
+:root {
+  --sl-color-gray-1: hsl(0, 0%, 93%);
+  --sl-color-gray-2: hsl(0, 0%, 78%);
+  --sl-color-gray-3: hsl(0, 0%, 62%);
+  --sl-color-gray-4: hsl(0, 0%, 40%);
+  --sl-color-gray-5: hsl(0, 0%, 22%);
+  --sl-color-gray-6: hsl(0, 0%, 12%);
+  --sl-color-black: hsl(0, 0%, 6%);
+  --sl-color-accent-low: hsl(0, 0%, 18%);
+  --sl-color-accent: hsl(0, 0%, 100%);
+  --sl-color-accent-high: hsl(0, 0%, 100%);
+  --sl-color-text-invert: hsl(0, 0%, 6%);
+  /* Notes. Tips, cautions and dangers keep their colours, which mean something. */
+  --sl-color-blue-low: hsl(0, 0%, 14%);
+  --sl-color-blue: hsl(0, 0%, 62%);
+  --sl-color-blue-high: hsl(0, 0%, 93%);
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: hsl(0, 0%, 6%);
+  --sl-color-gray-1: hsl(0, 0%, 14%);
+  --sl-color-gray-2: hsl(0, 0%, 22%);
+  --sl-color-gray-3: hsl(0, 0%, 36%);
+  --sl-color-gray-4: hsl(0, 0%, 54%);
+  --sl-color-gray-5: hsl(0, 0%, 80%);
+  --sl-color-gray-6: hsl(0, 0%, 94%);
+  --sl-color-gray-7: hsl(0, 0%, 97%);
+  --sl-color-black: hsl(0, 0%, 100%);
+  --sl-color-accent-low: hsl(0, 0%, 90%);
+  --sl-color-accent: hsl(0, 0%, 6%);
+  --sl-color-accent-high: hsl(0, 0%, 6%);
+  --sl-color-text-invert: hsl(0, 0%, 100%);
+  --sl-color-blue-low: hsl(0, 0%, 94%);
+  --sl-color-blue: hsl(0, 0%, 36%);
+  --sl-color-blue-high: hsl(0, 0%, 14%);
+}
+
+/* With no accent colour, links need their underline to stand out. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-title img {
+  height: 1.75rem;
+  width: auto;
+}
+
+/* With no sidebar, the header's contents keep to the page's container, like everything below it. */
+@media (min-width: 50rem) {
+  :root:not([data-has-sidebar]) {
+    --sl-content-pad-x: var(--sl-nav-pad-x);
+  }
+  :root:not([data-has-sidebar]) header.header > .header {
+    max-width: var(--sl-content-width);
+    margin-inline: auto;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+  }
+}

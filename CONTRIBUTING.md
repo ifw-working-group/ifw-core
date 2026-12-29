@@ -61,6 +61,29 @@ Bug reports and fixes are welcome without discussion. For a new command or optio
 
 A site's plugin lives in [plugins/](plugins/), one folder per site: its extension schema, and optionally how `ifw publish` asks the site for a listing, a seed and checks. A pull request adding one is what makes a site's extension public knowledge. Start with a [site plugin issue](https://github.com/ifw-working-group/ifw-core/issues/new?template=site-plugin.yml), so the Working Group knows the site is asking for it ([GOVERNANCE.md](GOVERNANCE.md#site-plugins)). [plugins/README.md](plugins/README.md) is the guide: what belongs in a block, the manifest, examples, and how to try a plugin before it is released. Each plugin is its own package, `ifw-plugin-<name>`, with its own bump files and releases.
 
+## Changing the docs site
+
+[ifw-wg.org](https://ifw-wg.org/) is an [Astro](https://astro.build/) site in [site/](site/), built with [Starlight](https://starlight.astro.build/).
+
+```sh
+pnpm docs:dev      # http://localhost:4321/, after generating the pages below
+pnpm docs:test
+pnpm docs:build    # what CI runs: also checks types and every internal link
+```
+
+Much of it is generated from the rest of the repo by [site/scripts/generate.ts](site/scripts/generate.ts), so edit the source, not the page. Run `pnpm docs:dev` again to see a change to one of these:
+
+| Pages | Edit |
+|---|---|
+| The spec, validation, schemas, features, "Writing an info.yaml" and "Site plugins" | the Markdown files listed in [site/scripts/pages.ts](site/scripts/pages.ts) |
+| A command's arguments and options | the command in [packages/ifw/src/commands/](packages/ifw/src/commands/) |
+| A command's explanation and examples | [site/src/cli/](site/src/cli/). A new command needs a file here, or the build fails |
+| Hardware pages | [registry/](registry/) |
+| The landing page | [site/src/components/landing/](site/src/components/landing/) and [site/examples/info.yaml](site/examples/info.yaml) |
+| Everything else | [site/src/content/docs/](site/src/content/docs/), and the code examples in [site/examples/](site/examples/) |
+
+Each pull request from a branch of this repo gets a preview of the site, linked from its "View deployment" button. Merging to `main` deploys the site ([.github/workflows/site.yml](.github/workflows/site.yml)). It needs no bump file.
+
 ## Bump files
 
 `ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas, hardware lists and vocabulary, which the package carries a copy of. A change to a site plugin carries one for `ifw-plugin-<name>`. CI checks for it and comments the release plan on the pull request.

@@ -1,0 +1,17 @@
+---
+import type { Ref } from '../lib/hardware';
+
+interface Props {
+  title: string;
+  note?: string;
+  refs: Ref[];
+}
+
+const { title, note, refs } = Astro.props;
+---
+
+<h2 id={title.toLowerCase().replace(/ /g, '-')}>{title}{refs.length > 5 && ` (${refs.length})`}</h2>
+{note && <p set:html={note.replace(/`([^`]+)`/g, '<code>$1</code>')} />}
+<ul>
+  {refs.map((ref) => <li><a href={ref.path}>{ref.name}</a> <code>{ref.slug}</code></li>)}
+</ul>

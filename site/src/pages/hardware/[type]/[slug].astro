@@ -1,0 +1,134 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import RefList from '../../../components/RefList.astro';
+import { editUrl, mailUrl, records, reportUrl, typeName, type SiteRecord } from '../../../lib/hardware';
+
+export function getStaticPaths() {
+  return records.map((record) => {
+    const [, , type, slug] = record.path.split('/');
+    return { params: { type, slug }, props: { record } };
+  });
+}
+
+interface Props {
+  record: SiteRecord;
+}
+
+const { record } = Astro.props;
+const kind = typeName(record);
+const isHost = record.type !== 'mfr';
+/** A programmer is something an install needs, not something firmware is written for. */
+const isProgrammer = record.categories.length > 0 && record.categories.every((category) => category === 'programmer');
+const use = isProgrammer ? `install:\n  requires_hardware: [${record.slug}]` : `hosts: [${record.slug}]`;
+const description = `${record.name}: the ${kind.toLowerCase()} record that info.yaml files refer to as ${record.slug}.`;
+const headings = [
+  isHost && { slug: 'in-an-infoyaml', text: 'In an info.yaml' },
+  record.soldAs.length > 0 && { slug: 'also-sold-as', text: 'Also sold as' },
+  ...record.lists.map(({ title }) => ({ slug: title.toLowerCase().replace(/ /g, '-'), text: title })),
+  { slug: 'sources', text: 'Sources' },
+  { slug: 'something-wrong', text: 'Something wrong?' },
+].flatMap((heading) => (heading ? [{ ...heading, depth: 2 }] : []));
+---
+
+<StarlightPage frontmatter={{ title: record.name, description, pagefind: false, editUrl: editUrl(record) }} headings={headings}>
+  <p class="crumb"><a href="/hardware/">Hardware lists</a> / <a href={`/hardware/?type=${record.type}`}>{kind}</a></p>
+  {record.description && <p>{record.description}</p>}
+
+  <dl class="facts not-content">
+    <div><dt>Slug</dt><dd><code>{record.slug}</code></dd></div>
+    {
+      record.facts.map(({ label, value, refs }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{refs ? refs.map((ref, i) => <>{i > 0 && ', '}<a href={ref.path}>{ref.name}</a></>) : value}</dd>
+        </div>
+      ))
+    }
+    {record.aliases.length > 0 && <div><dt>Aliases</dt><dd>{record.aliases.map((alias, i) => <>{i > 0 && ', '}<code>{alias}</code></>)}</dd></div>}
+    {record.ids.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    {record.links.map(({ label, url }) => <div><dt>{label}</dt><dd><a href={url}>{url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></div>)}
+    <div><dt>Permanent id</dt><dd><code>{record.id}</code></dd></div>
+  </dl>
+  {record.notes && <p>{record.notes}</p>}
+
+  {
+    isHost && (
+      <>
+        <h2 id="in-an-infoyaml">In an info.yaml</h2>
+        <Code code={use} lang="yaml" />
+      </>
+    )
+  }
+
+  {
+    record.soldAs.length > 0 && (
+      <>
+        <h2 id="also-sold-as">Also sold as</h2>
+        <p>The same product under other brands. This says nothing about compatibility: firmware for one name may not run on another.</p>
+        <ul>
+          {record.soldAs.map(({ name, brand, url, ref }) => (
+            <li>
+              {ref ? <a href={ref.path}>{`${brand} ${name}`}</a> : `${brand} ${name}`}
+              {url && <> (<a href={url}>source</a>)</>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {record.lists.map((list) => <RefList {...list} />)}
+
+  <h2 id="sources">Sources</h2>
+  <ul class="sources">
+    {record.sources.map((source) => <li><a href={source}>{source}</a></li>)}
+  </ul>
+
+  <h2 id="something-wrong">Something wrong?</h2>
+  <p>
+    <a href={reportUrl(record)}>Report a mistake</a>, <a href={editUrl(record)}>edit the record on GitHub</a>, or{' '}
+    <a href={mailUrl(record)}>email us</a>. If you make this product, say so: you are the best source there is.
+  </p>
+</StarlightPage>
+
+<style>
+  .crumb {
+    font-size: var(--sl-text-sm);
+  }
+  .facts {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  dt {
+    color: var(--sl-color-gray-3);
+  }
+  dd {
+    margin: 0;
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  dd a {
+    color: inherit;
+  }
+  dd code {
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .sources li {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

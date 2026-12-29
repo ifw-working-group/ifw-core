@@ -1,0 +1,102 @@
+---
+title: For sites, installers and tools
+description: Find info.yaml files, read them the way every other consumer does, and add your own fields.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import readEntry from '../../../../examples/read-entry.ts?raw';
+import resolveHosts from '../../../../examples/resolve-hosts.ts?raw';
+
+Anything that reads `info.yaml` is a consumer: a catalog site, an installer, a crawler, a hardware maker's directory. This page is the path from finding a file to showing a project. [altstrument](https://altstrument.org), a directory of firmware and tools for music hardware, reads the format today and is the example used below.
+
+One idea runs through it: **a file means the same thing everywhere.** The rules for reading are shared, and what you do with the result is yours.
+
+## 1. Find projects
+
+- **By topic.** Search GitHub for repos with the topic `instrument-firmware`.
+- **By URL.** Let people submit a repo. Projects on GitLab, Codeberg and elsewhere arrive this way for now.
+
+Then walk the repo's tree and take every `info.yaml` or `info.yml` whose `schema` is `https://schema.ifw-wg.org/info/v1.json`. Other projects use the same filename, so skip any other file without a warning. A repo can hold several entries. A `.ifw.yaml` at its root may narrow where to look. The details are in [the spec](/reference/spec/#41-infoyaml-and-finding-entries).
+
+Crawl politely: follow `robots.txt` and any exclusion list you keep, even for repos that carry the topic.
+
+## 2. Read the file
+
+In JavaScript or TypeScript, use the library that `ifw` itself uses. It applies defaults, matches releases, and removes what is invalid:
+
+```sh
+npm install instrument-firmware
+```
+
+<Code code={readEntry} lang="ts" title="read-entry.ts" />
+
+The library never fetches anything: tokens, caching and rate limits stay with you. See [the library](/reference/library/) for the rest of it.
+
+**In another language,** implement the [validation rules](/reference/validation/#consumer-behaviour-on-errors), then run your code over the [conformance fixtures](https://github.com/ifw-working-group/ifw-core/tree/main/conformance). Each one is a small repo with the result every consumer should get.
+
+## 3. Follow the shared rules
+
+A few rules hold for everyone, so that a project never appears on one site and not another by accident:
+
+- **Honour `listing: none`.** Don't list the project, even if you know it from somewhere else, and take down a listing you have.
+- **Drop the smallest part that is wrong.** One bad artifact doesn't cost a project its listing.
+- **Check hashes.** Record each release asset's `sha256` the first time you see it. If the file changes later, stop offering it and report it.
+- **Never offer a download without its hash** where the spec requires one.
+- **Tell the author** what you dropped, in whatever way suits your site.
+
+## 4. Resolve the hardware
+
+`hosts` and `works_with` name records in the [hardware lists](/hardware/), by slug, alias or id. Store the id, because slugs can change:
+
+<Code code={resolveHosts} lang="ts" title="resolve-hosts.ts" />
+
+Without the library, read the lists as JSON, one file per type, from `https://schema.ifw-wg.org/registry/`:
+
+```text
+manufacturers.json
+devices.json
+families.json
+platforms.json
+```
+
+They are CC0, so you can embed them without attribution. A family or an open design covers several devices, while a chip or a module covers only itself: [the spec](/reference/spec/#5-hardware-lists) says what each host covers. If your catalog uses other names, [ask for them as aliases](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
+
+## 5. Add your own judgment
+
+The file holds no opinions. Your labels are your own, worked out from the facts by your own rules:
+
+| Label | Typical facts to build it from |
+|---|---|
+| activity | dates of the last commit and release, the repo's archived flag, `deprecated` |
+| install risk | `install.writes`, `install.preserves`, `install.mechanism`, `install.requires_hardware` |
+| suits newcomers | `runtime`, `artifacts[].method`, whether it has to be built from source |
+
+A few fields are the author's own word, such as `hosts[].tested` and `project_status`. Show them as the author's statement, not as yours. If your curators change a value, show it as edited by your site.
+
+How you review a project, and whether you list it, is your policy.
+
+## 6. Add your own fields
+
+When you want something from authors that only your site uses, read it from an `x-<site>` block. altstrument's lets an author state how mature the project is, which video to feature, and the page's address:
+
+```yaml
+x-altstrument:
+  schema: https://altstrument.org/schema/x-altstrument/v1.json
+  maturity: beta
+  featured_video: 0
+  slug: example-firmware
+```
+
+You don't need permission or a registry. Publish a JSON Schema at the URL in `schema`, and `ifw check --online` checks blocks against it.
+
+**To make it easier for authors,** add a site plugin to `ifw`. Authors run `ifw plugins add altstrument`, and then:
+
+- `ifw check` checks the block offline
+- `ifw init --for altstrument` adds a stub of the block, and can start from the site's existing listing
+- `ifw publish altstrument` asks the site to list the project
+
+[Site plugins](/guides/site-plugins/) explains how to write one, and altstrument's [is on GitHub](https://github.com/ifw-working-group/ifw-core/tree/main/plugins/altstrument) to copy from.
+
+## 7. Take part
+
+If you read the format, the Working Group wants to hear from you, especially when a rule doesn't fit your site. Join a [discussion](https://github.com/ifw-working-group/ifw-core/discussions), or email [hello@ifw-wg.org](mailto:hello@ifw-wg.org).

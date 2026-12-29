@@ -1,0 +1,53 @@
+`ifw` writes, checks, fixes and publishes `info.yaml` files. It is the npm package `instrument-firmware`, and needs Node 22 or later.
+
+## Install
+
+```sh
+npm install -g instrument-firmware
+ifw --version
+```
+
+Or run any command without installing it:
+
+```sh
+npx instrument-firmware check
+```
+
+The package carries its own copy of the schemas, the hardware lists and the `features` vocabulary, as they were when it was released. Update it to get hardware added since.
+
+## Commands
+
+<!-- commands -->
+
+Every command prints its options with `--help`. <!-- version -->
+
+## Exit codes
+
+| Code | Means |
+|---|---|
+| `0` | It worked. For `ifw check`, there are no errors: warnings and infos alone still give `0`, unless you pass `--strict`. |
+| `1` | A check found errors, or the command couldn't do what you asked. The message says why. |
+
+## Network access
+
+`ifw check`, `ifw hardware`, `ifw vocabulary`, `ifw schema` and `ifw guide` work offline. These contact something:
+
+- `ifw init` and `ifw fix` ask the repo's forge for its numeric id, to compute the entry id. `--offline` stops them.
+- `ifw init --for <site>` asks that site for its listing of the project, if it offers one.
+- `ifw check --online` downloads extension schemas and reads the forge's releases.
+- `ifw publish` changes your GitHub repo's topics or opens an issue, through the `gh` CLI. It shows what it will do and asks first.
+- `ifw plugins available`, `add` and `update` read releases from GitHub.
+
+## Environment variables
+
+| Variable | What it does |
+|---|---|
+| `IFW_OFFLINE` | `1` is the same as `--offline` on `ifw init` and `ifw fix`. |
+| `IFW_HOME` | Where installed plugins go. Default: `$XDG_DATA_HOME/ifw`, or `~/.local/share/ifw`. |
+| `IFW_PLUGIN_PATH` | A plugin folder, or a folder of them, to use without installing. For trying a plugin before it is released. |
+| `IFW_PLUGIN_REPO` | `owner/repo` to read plugin releases from, instead of `ifw-working-group/ifw-core`. |
+| `IFW_GITHUB_REPO` | `owner/repo` that `ifw publish <site>` opens its issue on, instead of the site's. For testing. |
+| `IFW_REGISTRY` | A directory of hardware lists to use instead of the bundled ones. |
+| `IFW_VOCABULARY` | A `features` vocabulary file to use instead of the bundled one. |
+| `IFW_SCHEMAS` | A directory of the spec's schemas to use instead of the bundled ones. |
+| `GITHUB_TOKEN` | Used when reading releases from GitHub. Optional: it raises the rate limit. |
