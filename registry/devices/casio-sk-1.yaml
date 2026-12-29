@@ -8,6 +8,10 @@ categories:
   - sampler
 platform: msm6283
 released: 1985
+sold_as:
+  - name: Realistic Concertmate-500
+    brand: Radio Shack
+    source_url: https://github.com/yuyoi/Casio-Sk1-Rosetta-OS
 sources:
   - https://github.com/mamedev/mame/blob/master/src/mame/casio/sk1.cpp
   - https://en.wikipedia.org/wiki/Casio_SK-1

@@ -7,6 +7,16 @@ form_factor: pedal
 categories:
   - effects
   - amp-modeler
+sold_as:
+  - name: Tank-G
+    brand: Lekato
+    source_url: https://github.com/manuaguirre9/ultrarig/issues/63
+  - name: Tank-G
+    brand: Playwell
+    source_url: https://github.com/manuaguirre9/ultrarig/issues/450
+  - name: Station G
+    brand: Ziron
+    source_url: https://github.com/manuaguirre9/ultrarig/issues/183
 links:
   homepage: https://www.m-vave.com/product.html?id=tank-g
 sources:

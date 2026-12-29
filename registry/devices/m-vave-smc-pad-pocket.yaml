@@ -5,6 +5,10 @@ name: M-VAVE SMC-PAD Pocket
 manufacturer: m-vave
 categories:
   - controller
+sold_as:
+  - name: Starrypad Mini
+    brand: Donner
+    source_url: https://github.com/substatica/pocket-pad-fm1
 links:
   homepage: https://www.m-vave.com/product?id=smc-pad-pocket
 sources:

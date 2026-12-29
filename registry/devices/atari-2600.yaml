@@ -8,6 +8,10 @@ categories:
   - game-console
 platform: mos-6507
 released: 1977
+sold_as:
+  - name: Tele-Games Video Arcade
+    brand: Sears
+    source_url: https://en.wikipedia.org/wiki/Atari_2600
 links:
   homepage: https://en.wikipedia.org/wiki/Atari_2600
 sources:

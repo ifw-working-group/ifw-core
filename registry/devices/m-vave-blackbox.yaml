@@ -8,6 +8,10 @@ categories:
   - effects
   - amp-modeler
 platform: jieli-ac791n
+sold_as:
+  - name: ME-01
+    brand: Lekato
+    source_url: https://github.com/manuaguirre9/ultrarig/releases/tag/alpha14.1-blackbox
 links:
   homepage: https://www.m-vave.com/product.html?id=annblack-box
 refs:
