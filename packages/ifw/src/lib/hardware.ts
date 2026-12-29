@@ -101,7 +101,7 @@ export interface Processor {
 /** Another name a device is sold under; `device` is an id once normalised. */
 export interface SoldAs {
   name: string;
-  manufacturer: string;
+  brand: string;
   device?: string;
   source_url?: string;
 }
@@ -274,7 +274,7 @@ function checkConsistency(registry: Registry, problem: (file: string, message: s
 /** Lowercase letters and digits only, to compare names however they are punctuated. */
 const squash = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const soldAsLabel = (s: SoldAs): string => `${s.manufacturer} ${s.name}`;
+const soldAsLabel = (s: SoldAs): string => `${s.brand} ${s.name}`;
 
 /** `sold_as`: each name is listed once, on one main device, and points at its own record when it has one. */
 function checkSoldAs(registry: Registry, problem: (file: string, message: string) => void): void {
@@ -295,11 +295,11 @@ function checkSoldAs(registry: Registry, problem: (file: string, message: string
       const target = s.device ? registry.byId.get(s.device) : undefined;
       if (target) {
         if (target === record) problem(record.file, `\`sold_as\`: \`${label}\` names the record itself`);
-        else if (!isMaker(target, s.manufacturer)) problem(record.file, `\`sold_as\`: \`${label}\` points at \`${target.slug}\`, which is not by ${s.manufacturer}`);
+        else if (!isMaker(target, s.brand)) problem(record.file, `\`sold_as\`: \`${label}\` points at \`${target.slug}\`, which is not by ${s.brand}`);
         if (target !== record && target.refs.sold_as) problem(target.file, `has \`sold_as\`, but ${record.file} lists it as another name; keep \`sold_as\` on the main device only`);
         continue;
       }
-      const own = devices.find((d) => squash(d.name) === squash(label) || (squash(d.name) === squash(s.name) && isMaker(d, s.manufacturer)));
+      const own = devices.find((d) => squash(d.name) === squash(label) || (squash(d.name) === squash(s.name) && isMaker(d, s.brand)));
       if (own) problem(record.file, `\`sold_as\`: \`${label}\` has its own record; set \`device: ${own.slug}\``);
     }
   }
@@ -421,7 +421,7 @@ function normaliseSoldAs(registry: Registry, record: HardwareRecord, problem: (f
   if (record.type !== 'dev' || !Array.isArray(record.data.sold_as)) return;
   const out: SoldAs[] = [];
   record.data.sold_as.forEach((item: unknown, i: number) => {
-    if (!isMap(item) || typeof item.name !== 'string' || typeof item.manufacturer !== 'string') return;
+    if (!isMap(item) || typeof item.name !== 'string' || typeof item.brand !== 'string') return;
     const { device, ...rest } = item;
     const soldAs = { ...rest } as unknown as SoldAs;
     if (typeof device === 'string') {

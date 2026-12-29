@@ -568,7 +568,7 @@ A foot controller is `form_factor: pedal` with `categories: [controller]`; a rac
 ```yaml
 sold_as:
   - name: Cube Baby                 # REQUIRED. The model name, without the brand.
-    manufacturer: Cuvave            # REQUIRED. The brand on the product, as text.
+    brand: Cuvave                   # REQUIRED. The brand on the product, as text.
     device: cuvave-cube-baby        # OPTIONAL. Its own record, when it has one.
     source_url: https://www.cuvave.com/product?id=cube-baby   # REQUIRED. The page that says it is the same product.
 ```
@@ -613,7 +613,7 @@ A platform's `arch` names its CPU or DSP core from a governed list, and is optio
 - `variant_of`, `based_on`, `replaced_by`, `succeeds` and `parent` don't loop;
 - `based_on` points down the stack: a design to a board, module or SoC, a board to a module or SoC, a module to an SoC;
 - a `variant_of` is the same maker's device (the same product under another brand goes in `sold_as`);
-- a `sold_as` name is listed once; its `device`, when given, is another device by that maker with no `sold_as` of its own, and is given whenever the name has a record;
+- a `sold_as` name is listed once; its `device`, when given, is another device whose manufacturer is that brand, with no `sold_as` of its own, and is given whenever the name has a record;
 - a family has at least two members;
 - no two records of a type, or devices of one maker, share a name (one product added twice);
 - a `series` is spelled one way per maker, and `processors` names a `main` processor only when `platform` can't.

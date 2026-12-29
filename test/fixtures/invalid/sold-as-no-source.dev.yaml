@@ -4,4 +4,4 @@ slug: lonely
 name: Lonely
 manufacturer: acme
 sources: ["https://example.com/"]
-sold_as: [{ name: Digibox, manufacturer: Other Brand }]
+sold_as: [{ name: Digibox, brand: Other Brand }]

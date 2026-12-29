@@ -351,8 +351,8 @@ describe('sold_as', () => {
   ];
   /** BASE with `sold_as` on acme-synth, plus `extra` records. */
   const sold = (sold_as: unknown[], ...extra: Rec[]): Rec[] => [...BASE.map((r) => (r.slug === 'acme-synth' ? { ...r, sold_as } : r)), ...OTHER, ...extra];
-  const recorded = { name: 'Synth', manufacturer: 'Other Brand', device: 'other-brand-synth', source_url };
-  const nameOnly = { name: 'Mini-Synth', manufacturer: 'Third Brand', source_url };
+  const recorded = { name: 'Synth', brand: 'Other Brand', device: 'other-brand-synth', source_url };
+  const nameOnly = { name: 'Mini-Synth', brand: 'Third Brand', source_url };
   const byslug = (reg: ReturnType<typeof loadRegistry>, slug: string) => reg.records.find((r) => r.slug === slug && r.type === 'dev')!;
 
   test('normalises `device` to an id, and covers nothing in either direction', () =>

@@ -94,7 +94,7 @@ export default defineCommand({
       if (record.refs.made_with) facts.push(`with ${record.refs.made_with.map(slug).join(', ')}`);
       if (record.refs.variant_of) facts.push(`variant of ${slug(record.refs.variant_of)}`);
       if (record.refs.succeeds) facts.push(`successor to ${slug(record.refs.succeeds)}`);
-      if (record.refs.sold_as?.length) facts.push(`also sold as ${record.refs.sold_as.map((s) => `${s.manufacturer} ${s.name}`).join(', ')}`);
+      if (record.refs.sold_as?.length) facts.push(`also sold as ${record.refs.sold_as.map((s) => `${s.brand} ${s.name}`).join(', ')}`);
       const main = record.type === 'dev' ? mainDeviceOf(record, reg) : undefined;
       if (main) facts.push(`same product as ${main.slug}`);
       if (record.refs.expands) facts.push(`expands ${record.refs.expands.map(slug).join(', ')}`);

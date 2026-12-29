@@ -39,7 +39,7 @@
         "type": "object",
         "properties": {
           "name": { "description": "The model name, without the brand.", "type": "string", "minLength": 1 },
-          "manufacturer": { "description": "The brand on the product, as text. It needs no manufacturer record.", "type": "string", "minLength": 1 },
+          "brand": { "description": "The brand on the product, as text. It needs no manufacturer record, and may not be who makes it.", "type": "string", "minLength": 1 },
           "device": {
             "description": "Its own device record, when it has one. A rebrand gets a record when a project builds or tests for it separately, so that `hosts` can name it.",
             "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/devRef"
@@ -49,7 +49,7 @@
             "$ref": "https://schema.ifw-wg.org/hardware/v1.json#/$defs/url"
           }
         },
-        "required": ["name", "manufacturer", "source_url"],
+        "required": ["name", "brand", "source_url"],
         "additionalProperties": false
       }
     },

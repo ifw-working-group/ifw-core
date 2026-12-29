@@ -5,4 +5,4 @@ name: Lonely
 manufacturer: acme
 sources: ["https://example.com/"]
 # Compatibility belongs to each entry, not to the device.
-sold_as: [{ name: Digibox, manufacturer: Other Brand, source_url: "https://example.com/", install: Takes the Lonely package. }]
+sold_as: [{ name: Digibox, brand: Other Brand, source_url: "https://example.com/", install: Takes the Lonely package. }]
