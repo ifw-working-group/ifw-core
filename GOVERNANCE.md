@@ -21,3 +21,15 @@ The manufacturer, device, family and platform records in [registry/](registry/) 
 ## `features` vocabulary
 
 Each term has a one-sentence definition and a list of aliases: its former names, kept permanently after a rename or merge so existing files still resolve. There are no synonyms: `ifw check` suggests the nearest term by spelling, and nothing rewrites to it. The vocabulary is built into the published JSON Schema, and each new term is a minor release. The terms, the rules a new term must meet, and where the seed came from are in [vocabulary/](vocabulary/README.md); changes are recorded in its [changelog](vocabulary/CHANGELOG.md).
+
+## Site plugins
+
+> **Proposed.** This section is a proposal for the Working Group to accept or change; until then, maintainers follow it as written.
+
+A site needs nothing from this repo to use its own `x-<site>` block (spec §3.1). A plugin in [plugins/](plugins/) is what makes a site's extension public knowledge, and it claims a name and a namespace, so adding one follows these rules:
+
+- **The site asks for it.** A plugin is proposed in a [site plugin issue](https://github.com/ifw-working-group/ifw-core/issues/new?template=site-plugin.yml) and added by a pull request that someone who speaks for the site opens or approves. Anyone may draft one, but it isn't merged until the site agrees. Who speaks for a site is shown the way the site would show it publicly: its maintainers on its own repo, its domain, or its own published pages.
+- **One name, one namespace.** The plugin's name is the site's short name, its namespace is `x-<name>`, and a name is taken first come, first served by the site it names. A name that could be mistaken for another site's, or that no site uses, is declined.
+- **Review checks the extension, not the site.** Reviewers check that the block holds only author statements for that site (spec §1.1 and §3.2), that it restates no core field and widens none, that the schema is a valid public extension (`ifw plugins check`), and that the plugin packs and passes CI. A fact that every site could use is sent to a spec change instead. Reviewers don't judge the site's own policy, its listing or its curation (spec §3.3, §3.4).
+- **The site keeps it.** Later changes come from the site the same way, each with a bump file. A schema's meaning changes only at a new major URL. A plugin whose site has gone away, or no longer answers, can be removed from `plugins/`. Its releases stay, so files that name its schema keep checking for authors who have it installed, and its name isn't reused for another site.
+

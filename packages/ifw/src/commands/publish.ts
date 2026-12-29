@@ -67,7 +67,7 @@ export default defineCommand({
       plugin = findPlugin(String(args.site));
       if (!plugin) {
         const names = plugins().filter((candidate) => candidate.publish).map((candidate) => candidate.name).join(', ');
-        return fail(`unknown site \`${String(args.site)}\`. Sites ifw can ask: ${names}. See \`ifw plugins\`.`);
+        return fail(`unknown site \`${String(args.site)}\`. Sites ifw can ask: ${names}. \`ifw plugins available\` lists the plugins you can install.`);
       }
       if (!plugin.publish) return fail(`${plugin.name} does not say how to ask it for a listing.`);
       const found = PUBLISHERS[plugin.publish.type];
