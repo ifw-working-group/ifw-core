@@ -202,6 +202,8 @@ With several `--for` sites, the first to give a field wins.
 
 The spec has no push step. Sites find a repo by its topic or are given its URL, read the files themselves, and decide how to review them. So `publish` only makes a project findable: it adds the topic, or sends a site a pointer (repo, path, commit, id), never the file.
 
+A site gets one request per entry. `publish <site>` looks for an open issue with the entry's id, or naming the same repo and file, and doesn't open a second; other entries in the repo don't count. When the file pins no id, it sends the computed one.
+
 Both real paths act under the author's GitHub account through `gh`, so they show what they'll do and ask first. Without a terminal they refuse unless `--yes` is passed. `publish` stops when a file has errors, when an entry is a `draft`, or when the file isn't committed and pushed. `IFW_GITHUB_REPO=owner/repo` sends a site's issue to another repo, for testing.
 
 ## Entry ids

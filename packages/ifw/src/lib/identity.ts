@@ -78,7 +78,8 @@ async function getJson(url: string): Promise<{ id?: unknown }> {
 /**
  * The forge's permanent numeric id for a repository. It survives renames and
  * transfers, which is why the fallback id is built on it and not on the URL.
- * Asks the forge, so `ifw` only calls this from `init` and `fix`.
+ * Asks the forge, so `ifw` only calls this from `init`, `fix` and
+ * when `publish <site>` sends a request.
  */
 export async function fetchRepoId(forge: Forge & { kind: ForgeKind }): Promise<string> {
   let id: unknown;

@@ -37,6 +37,8 @@ export interface PublishContext {
   doc: InfoDocument;
   data: Record<string, unknown>;
   provenance: Provenance;
+  /** The fallback id (spec §4.4), when the file pins none and the forge was asked for the repository's. */
+  computedId?: string;
   /** Show what would be sent. Must not touch the network. */
   dryRun: boolean;
   /** Skip the confirmation prompt. */
@@ -70,7 +72,7 @@ export function buildPointer(context: PublishContext): Pointer {
     repo: provenance.repo ?? '',
     path: provenance.path,
     ref: provenance.ref ?? null,
-    id: typeof data.id === 'string' ? data.id : null,
+    id: typeof data.id === 'string' ? data.id : (context.computedId ?? null),
   };
 }
 
