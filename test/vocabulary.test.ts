@@ -15,6 +15,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 import { parse } from 'yaml';
 import { readVocabulary, renderTerms, TERMS_MD } from '../scripts/vocabulary-md.js';
+import { releaseFiles } from '../scripts/vocabulary-pack.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string): unknown => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -32,7 +33,7 @@ interface Term {
   aliases: string[];
   requires_one_of?: string[];
 }
-const vocabulary = read('vocabulary/features.json') as { version: string; terms: Term[] };
+const vocabulary = read('vocabulary/features.json') as { version?: string; terms: Term[] };
 
 /** Every string in an `enum` anywhere in a schema. */
 function enumValues(node: unknown, out = new Set<string>()): Set<string> {
@@ -47,10 +48,15 @@ function enumValues(node: unknown, out = new Set<string>()): Set<string> {
 }
 
 describe('features vocabulary', () => {
-  test('matches its schema', () => {
+  test('as released, with the version from package.json, matches its schema', () => {
     const validate = ajv.compile(read('schemas/vocabulary/v1.json') as object);
-    assert.ok(validate(vocabulary), JSON.stringify(validate.errors, null, 2));
+    const released = JSON.parse(releaseFiles(join(root, 'vocabulary'))['features.json']!) as typeof vocabulary;
+    assert.ok(validate(released), JSON.stringify(validate.errors, null, 2));
+    assert.equal(released.version, (read('vocabulary/package.json') as { version: string }).version);
+    assert.deepEqual(released.terms, vocabulary.terms);
   });
+
+  test('leaves its version to package.json, which bumpy bumps', () => assert.equal(vocabulary.version, undefined));
 
   test('each term and former name names one term', () => {
     const owner = new Map<string, string>();

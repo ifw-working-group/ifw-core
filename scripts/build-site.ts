@@ -8,7 +8,8 @@
  * - every schema in schemas/, at the path of its `$id` (`/info/v1.json`…),
  *   so a validator or editor that fetches a `schema` URL gets the file `ifw`
  *   bundles
- * - the `features` vocabulary, as written: `/vocabulary/features.json`
+ * - the `features` vocabulary, as its release has it, with its version:
+ *   `/vocabulary/features.json`
  * - the hardware lists, one JSON array per type, of the records as written
  *   (each keeps its `schema`), sorted by slug: `/registry/manufacturers.json`,
  *   `/registry/devices.json`, `/registry/families.json`, `/registry/platforms.json`
@@ -24,7 +25,7 @@
  * README). Deploying the output is left to the release workflow, once the
  * domain and the Cloudflare project exist.
  *
- * `--schemas`, `--registry` and `--vocabulary` read other copies (tests).
+ * `--schemas`, `--registry` and `--vocabulary` name other directories (tests).
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -32,6 +33,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { TYPE_DIRS, loadRegistry } from '../packages/ifw/src/lib/hardware.js';
 import { HARDWARE_TYPES } from '../packages/ifw/src/lib/schema.js';
+import { releaseFiles } from './vocabulary-pack.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
@@ -42,7 +44,7 @@ const option = (name: string, fallback: string): string => {
 const out = option('--out', join(root, 'dist/site'));
 const schemasDir = option('--schemas', join(root, 'schemas'));
 const registryDir = option('--registry', join(root, 'registry'));
-const vocabularyFile = option('--vocabulary', join(root, 'vocabulary/features.json'));
+const vocabularyDir = option('--vocabulary', join(root, 'vocabulary'));
 
 const README = 'https://github.com/ifw-working-group/ifw-core/blob/main/schemas/README.md';
 const SCHEMA_TYPE = 'application/schema+json; charset=utf-8';
@@ -95,9 +97,9 @@ for (const file of schemas) {
   for (const ref of file.refs) if (ref.startsWith(`https://${host}/`) && !served.has(ref)) problems.push(`${file.path}: \`$ref\` ${ref} is not a schema this site serves`);
 }
 
-// ---- the vocabulary, as written ----
+// ---- the vocabulary, as released ----
 const data: SiteFile[] = [];
-const vocabularyText = readFileSync(vocabularyFile, 'utf8');
+const vocabularyText = releaseFiles(vocabularyDir)['features.json']!;
 const vocabularySchema = (JSON.parse(vocabularyText) as { $schema?: unknown }).$schema;
 if (!served.has(String(vocabularySchema))) problems.push(`vocabulary/features.json: \`$schema\` ${String(vocabularySchema)} is not a schema this site serves`);
 data.push({ path: '/vocabulary/features.json', text: vocabularyText, type: DATA_TYPE });

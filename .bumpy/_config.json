@@ -12,8 +12,9 @@
   // Site plugins (plugins/<name>/) are private packages named
   // `ifw-plugin-<name>`. Bumpy versions them and creates their GitHub
   // releases, tagged `ifw-plugin-<name>@<version>`, apart from the CLI's. The
-  // hardware lists (registry/) are released the same way, as `ifw-registry`.
-  "include": ["ifw-plugin-*", "ifw-registry"],
+  // hardware lists (registry/) are released the same way, as `ifw-registry`,
+  // and the `features` vocabulary (vocabulary/) as `ifw-vocabulary`.
+  "include": ["ifw-plugin-*", "ifw-registry", "ifw-vocabulary"],
   "packages": {
     // A plugin's release is its files, not an npm package. Bumpy has made the
     // draft release when this runs (in the plugin's folder), and publishes it
@@ -44,6 +45,18 @@
         "gh release upload {{name}}@{{version}} .release/* --clobber"
       ]
     },
+    // The vocabulary's release is `features.json`, with the version written in,
+    // which `ifw vocabulary update` installs, and a small `manifest.json`.
+    "ifw-vocabulary": {
+      "changedFilePatterns": ["features.json", "package.json"],
+      // Without this, a pull request with a bump file for another package only
+      // gets a warning, and its terms would be merged but not released.
+      "requireBumpFile": true,
+      "publishCommand": [
+        "pnpm --dir .. vocabulary:pack --out \"$PWD/.release\"",
+        "gh release upload {{name}}@{{version}} .release/* --clobber"
+      ]
+    },
     "instrument-firmware": {
       "buildCommand": "pnpm build",
       // Tests, examples and the README don't change what users install.
@@ -58,13 +71,12 @@
         "tsconfig.json"
       ],
       // `prepack` copies these into the package, so a change to them reaches
-      // users only through a release. It copies registry/ in too, but that has
-      // releases of its own (`ifw-registry`), so it doesn't need one here.
+      // users only through a release. It copies registry/ and vocabulary/ in
+      // too, but those have releases of their own (`ifw-registry`,
+      // `ifw-vocabulary`), so they don't need one here.
       "sourcePaths": [
         "../../schemas/**",
-        "../../vocabulary/**",
-        "!../../schemas/**/*.md",
-        "!../../vocabulary/**/*.md"
+        "!../../schemas/**/*.md"
       ]
     }
   }

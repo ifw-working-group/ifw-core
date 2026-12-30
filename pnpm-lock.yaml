@@ -74,6 +74,8 @@ importers:
 
   registry: {}
 
+  vocabulary: {}
+
 packages:
 
   '@clack/core@1.6.0':

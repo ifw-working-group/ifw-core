@@ -7,3 +7,5 @@ node_modules/
 plugins/*/.release/
 # `pnpm registry:pack` output, uploaded the same way.
 registry/.release/
+# `pnpm vocabulary:pack` output, too.
+vocabulary/.release/

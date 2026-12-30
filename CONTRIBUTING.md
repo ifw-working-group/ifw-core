@@ -39,7 +39,7 @@ If you make the hardware, a pull request about your own products is the stronges
 
 ## Proposing a `features` term
 
-New terms start as an issue, not a pull request: [propose a term](https://github.com/ifw-working-group/ifw-core/issues/new?template=vocabulary-term.yml). A term has to pass the rules in [vocabulary/README.md](vocabulary/README.md#what-makes-a-term), and the proposal needs evidence that projects use it. Once it is agreed, the pull request changes [vocabulary/features.json](vocabulary/features.json), regenerates [TERMS.md](vocabulary/TERMS.md) with `pnpm vocabulary:md`, and adds a line to the [changelog](vocabulary/CHANGELOG.md).
+New terms start as an issue, not a pull request: [propose a term](https://github.com/ifw-working-group/ifw-core/issues/new?template=vocabulary-term.yml). A term has to pass the rules in [vocabulary/README.md](vocabulary/README.md#what-makes-a-term), and the proposal needs evidence that projects use it. Once it is agreed, the pull request changes [vocabulary/features.json](vocabulary/features.json), regenerates [TERMS.md](vocabulary/TERMS.md) with `pnpm vocabulary:md`, and adds a [bump file](#bump-files): `pnpm bumpy add --packages "ifw-vocabulary:minor" --message "Adds \`<term>\`."`. The vocabulary has [releases of its own](vocabulary/README.md#releases), so a new term doesn't need a release of `ifw`, and bumpy writes the [changelog](vocabulary/CHANGELOG.md) from the bump file.
 
 ## Changing the spec or schemas
 
@@ -63,18 +63,18 @@ A site's plugin lives in [plugins/](plugins/), one folder per site: its extensio
 
 ## Bump files
 
-`ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas and vocabulary, which the package carries a copy of. A change to the hardware lists carries one for `ifw-registry`, and a change to a site plugin one for `ifw-plugin-<name>`. CI checks for it and comments the release plan on the pull request.
+`ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas, which the package carries a copy of. A change to the hardware lists carries one for `ifw-registry`, a change to the vocabulary one for `ifw-vocabulary`, and a change to a site plugin one for `ifw-plugin-<name>`. CI checks for it and comments the release plan on the pull request.
 
 ```sh
 pnpm bumpy add                                  # asks which bump and what to say
 pnpm bumpy add --packages "instrument-firmware:patch" --message "<what changed, for people who use ifw>"
 ```
 
-While the package is below 1.0, a change that could make existing files fail `ifw check`, or change a command's behaviour, is `minor`; anything else, including new features terms, is `patch`. For the hardware lists, new and corrected records are `patch`, and a change to what records can say is `minor`. Write the message for people who use `ifw`, not for reviewers. If the scope of the pull request changes, update its bump file.
+While the package is below 1.0, a change that could make existing files fail `ifw check`, or change a command's behaviour, is `minor`; anything else is `patch`. For the hardware lists, new and corrected records are `patch`, and a change to what records can say is `minor`. For the vocabulary, a new term is `minor`, a rename or removal is `major`, and a clearer definition is `patch`. Write the message for people who use `ifw`, not for reviewers. If the scope of the pull request changes, update its bump file.
 
 ## Releases
 
-Maintainers don't publish by hand. When pull requests with bump files are merged, the release workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) opens or updates a "Versioned release" pull request with the new version and changelog. Merging it stages the package on npm with provenance, and creates the git tag and the GitHub release; a maintainer then approves the staged release on npmjs.com with 2FA. A site plugin's release is a GitHub release only, tagged `ifw-plugin-<name>@<version>`, with the plugin's files attached; the hardware lists' is the same, tagged `ifw-registry@<version>`. The CLI's release stays the repo's Latest. The workflow publishes through npm trusted publishing, with no token. That trust is configured with [fledgling](https://github.com/dmno-dev/fledgling) from the `fledgling` block in the root `package.json`: if the workflow or environment name changes, update it there and run `npx fledgling sync`.
+Maintainers don't publish by hand. When pull requests with bump files are merged, the release workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) opens or updates a "Versioned release" pull request with the new version and changelog. Merging it stages the package on npm with provenance, and creates the git tag and the GitHub release; a maintainer then approves the staged release on npmjs.com with 2FA. A site plugin's release is a GitHub release only, tagged `ifw-plugin-<name>@<version>`, with the plugin's files attached; the hardware lists' and the vocabulary's are the same, tagged `ifw-registry@<version>` and `ifw-vocabulary@<version>`. The CLI's release stays the repo's Latest. The workflow publishes through npm trusted publishing, with no token. That trust is configured with [fledgling](https://github.com/dmno-dev/fledgling) from the `fledgling` block in the root `package.json`: if the workflow or environment name changes, update it there and run `npx fledgling sync`.
 
 ## Writing
 
