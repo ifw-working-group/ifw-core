@@ -14,7 +14,6 @@ interface Term {
   requires_one_of?: string[];
 }
 interface Vocabulary {
-  version: string;
   terms: Term[];
 }
 
@@ -32,9 +31,9 @@ export function renderTerms(vocabulary: Vocabulary): string {
     '',
     '# `features` terms',
     '',
-    `Version ${vocabulary.version}: ${vocabulary.terms.length} terms in ${groups.length} groups. ` +
+    `${vocabulary.terms.length} terms in ${groups.length} groups. ` +
       'An entry lists the terms that are true of it under `features`; anything else goes in `tags`. ' +
-      'Groups are for browsing only. The rules for terms, where they came from, and how to migrate existing tags are in [README.md](README.md).',
+      'Groups are for browsing only. Versions are in [CHANGELOG.md](CHANGELOG.md). The rules for terms, where they came from, and how to migrate existing tags are in [README.md](README.md).',
     '',
     `**Groups:** ${groups.map((g) => `[${title(g)}](#${title(g).toLowerCase().replace(/ /g, '-')})`).join(' · ')}`,
   ];

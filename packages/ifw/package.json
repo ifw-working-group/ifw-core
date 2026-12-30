@@ -49,7 +49,7 @@
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "IFW_VOCABULARY= IFW_HOME=test/.no-ifw-home tsx --test test/*.test.ts",
-    "prepack": "rm -rf schemas registry vocabulary LICENSES && cp -R ../../schemas schemas && cp -R ../../registry registry && rm -rf registry/.release && cp -R ../../vocabulary vocabulary && mkdir LICENSES && cp ../../LICENSES/CC0-1.0.txt LICENSES/",
+    "prepack": "rm -rf schemas registry vocabulary LICENSES && cp -R ../../schemas schemas && cp -R ../../registry registry && rm -rf registry/.release && cp -R ../../vocabulary vocabulary && rm -rf vocabulary/.release && mkdir LICENSES && cp ../../LICENSES/CC0-1.0.txt LICENSES/",
     "postpack": "rm -rf schemas registry vocabulary LICENSES"
   },
   "dependencies": {

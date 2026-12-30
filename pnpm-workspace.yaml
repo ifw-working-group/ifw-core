@@ -4,3 +4,5 @@ packages:
   - 'plugins/*'
   # The hardware lists, a private package (`ifw-registry`) with releases of its own. See registry/README.md.
   - 'registry'
+  # The `features` vocabulary, the same (`ifw-vocabulary`). See vocabulary/README.md.
+  - 'vocabulary'
