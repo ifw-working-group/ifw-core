@@ -31,7 +31,7 @@ Each schema is published at its `$id`. The same site serves the data the schemas
 | URL | What |
 |---|---|
 | `https://schema.ifw-wg.org/<name>/v1.json` | each schema above |
-| `https://schema.ifw-wg.org/vocabulary/features.json` | the `features` vocabulary, as in [vocabulary/features.json](../vocabulary/features.json) |
+| `https://schema.ifw-wg.org/vocabulary/features.json` | the `features` vocabulary, [vocabulary/features.json](../vocabulary/features.json) with its version written in. Each version is also a [GitHub release](../vocabulary/README.md#releases) |
 | `https://schema.ifw-wg.org/registry/manufacturers.json`, `devices.json`, `families.json`, `platforms.json` | the [hardware lists](../registry/): one JSON array per type, of the records as written, sorted by slug. Each version is also a [GitHub release](../registry/README.md#releases) |
 
 `pnpm site:build` writes the site to `dist/site/`, with a `_headers` file (media types, CORS) and a `_redirects` file. It fails when an `$id` doesn't match where its file sits, when the hardware lists have errors, or when a data file names a schema the site doesn't serve. The site is an assets-only Cloudflare Worker, `ifw-schema-site` ([cloudflare.config.ts](../cloudflare.config.ts)); `pnpm site:deploy` builds and deploys it, and the release workflow runs that after each publish.

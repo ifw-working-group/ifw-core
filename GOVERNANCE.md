@@ -20,7 +20,7 @@ The manufacturer, device, family and platform records in [registry/](registry/) 
 
 ## `features` vocabulary
 
-Each term has a one-sentence definition and a list of aliases: its former names, kept permanently after a rename or merge so existing files still resolve. There are no synonyms: `ifw check` suggests the nearest term by spelling, and nothing rewrites to it. The vocabulary is built into the published JSON Schema, and each new term is a minor release. The terms, the rules a new term must meet, and where the seed came from are in [vocabulary/](vocabulary/README.md); changes are recorded in its [changelog](vocabulary/CHANGELOG.md).
+Each term has a one-sentence definition and a list of aliases: its former names, kept permanently after a rename or merge so existing files still resolve. There are no synonyms: `ifw check` suggests the nearest term by spelling, and nothing rewrites to it. The vocabulary is built into the published JSON Schema, and each new term is a minor release. The terms, the rules a new term must meet, and where the seed came from are in [vocabulary/](vocabulary/README.md); it has [releases of its own](vocabulary/README.md#releases), and changes are recorded in its [changelog](vocabulary/CHANGELOG.md).
 
 ## Site plugins
 

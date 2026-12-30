@@ -4,6 +4,14 @@ The governed terms an entry may list under `features` in `info.yaml` (spec §2.3
 
 Governance is in [GOVERNANCE.md](../GOVERNANCE.md#features-vocabulary): proposals and decisions are public issues, a new term is a minor release and a rename or removal a major one, recorded in [CHANGELOG.md](CHANGELOG.md).
 
+## Releases
+
+The vocabulary is released apart from `ifw`, so a new term doesn't need a new version of the CLI. This folder is a private package, `ifw-vocabulary`. Its version is in [package.json](package.json), and bumpy bumps it from [bump files](../CONTRIBUTING.md#bump-files); `features.json` here has no `version`. When the "Versioned release" pull request is merged, a version of the vocabulary becomes a GitHub release of this repo, tagged `ifw-vocabulary@<version>`, with two assets that `pnpm vocabulary:pack` writes: `features.json`, with the version written in (the schema site serves the same file), and `manifest.json`, the version and `ifw` range alone.
+
+`ifw vocabulary update` installs the newest release. `ifw` also carries the vocabulary as it was when it was released, and uses whichever copy is newer ([how](../packages/ifw/README.md#vocabulary)).
+
+An older `ifw` reads a newer vocabulary: a field it doesn't know is ignored. If a change would make an older `ifw` misread the terms, give the range of versions that can read them as `ifw` in [package.json](package.json) (`"ifw": ">=0.5.0"`). An `ifw` outside it takes the newest release it can read.
+
 This vocabulary is the reference for the sites and tools that read it. Where a catalog's own tags or categories differ, the catalog maps them to these terms, not the other way round. The catalogs counted for the seed (below) were evidence of how projects are described, not authorities: their counts are a snapshot from 2026-12-15 and carry no weight in later decisions.
 
 ## What makes a term

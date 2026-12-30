@@ -42,11 +42,10 @@ jobs:
           pnpm test
           pnpm build
 
-  # Checks that a pull request which changes the ifw package (or the schemas or
-  # vocabulary it ships), the hardware lists or a site plugin carries a bump
-  # file in .bumpy/, and
-  # comments the release plan on the pull request. A separate job, so a missing
-  # bump file doesn't hide the test results. See .bumpy/README.md.
+  # Checks that a pull request which changes the ifw package (or the schemas
+  # it ships), the hardware lists, the vocabulary or a site plugin carries a
+  # bump file in .bumpy/, and comments the release plan on the pull request. A
+  # separate job, so a missing bump file doesn't hide the test results. See .bumpy/README.md.
   #
   # A pull request from a fork gets a read-only token, so this job can't comment
   # there. It also writes the comment to an artifact, and bumpy-comment.yml posts

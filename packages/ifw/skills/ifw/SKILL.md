@@ -11,7 +11,7 @@ This skill is a pointer. The author guide is the source of truth, and it wins ov
 
 - `ifw guide` prints the author guide. Read it before writing or editing the file.
 - `ifw schema` prints the JSON Schema for `info.yaml`; `ifw schema ifw` prints the one for `.ifw.yaml`.
-- `ifw vocabulary` lists the `features` terms, with their definitions and former names.
+- `ifw vocabulary` lists the `features` terms, with their definitions and former names. `ifw vocabulary update` gets the newest.
 
 `ifw` is the npm package `instrument-firmware`. Use `ifw` if it is on PATH; if it is not, run `npx instrument-firmware <command>`, or ask the user how they run it.
 
