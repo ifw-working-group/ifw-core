@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import * as core from '../../packages/ifw/src/core.js';
 import check from '../../packages/ifw/src/commands/check.js';
+import initCommand from '../../packages/ifw/src/commands/init.js';
 import plugins from '../../packages/ifw/src/commands/plugins.js';
 import { loadRegistry } from '../../packages/ifw/src/lib/hardware.js';
 import { commandReference, flag, readCommand } from '../scripts/cli.js';
@@ -48,6 +49,9 @@ test('a command page has every argument and option the command has', async () =>
   for (const [name] of command.args) assert.ok(text.includes(name), name);
   assert.ok(text.includes('`--format <pretty\\|json\\|github>`'));
   assert.equal(flag('yes', { type: 'boolean', alias: 'y' }), '`-y`, `--yes`');
+  const init = commandReference(await readCommand(initCommand as never));
+  assert.ok(init.includes('(`--no-skills` to skip it)'), 'bare flags in descriptions are code');
+  assert.doesNotMatch(init.replace(/`[^`]*`/g, ''), /--[a-z]/);
 });
 
 test('subcommands are read too', async () => {

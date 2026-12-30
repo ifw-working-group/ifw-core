@@ -38,6 +38,9 @@ export function flag(name: string, def: ArgDef): string {
   return names.map((n, i) => `\`${n}${i === names.length - 1 ? hint : ''}\``).join(', ');
 }
 
+/** Puts bare flags in code, so that Markdown doesn't turn their two hyphens into a dash. */
+const flags = (text: string): string => text.replace(/(`[^`]*`)|(?<![\w-])--[a-z][\w-]*(?: <[^>]+>)?/g, (match, code?: string) => code ?? `\`${match}\``);
+
 /** A command's usage line, arguments and options, then its subcommands'. */
 export function commandReference(command: Command, level = 2): string {
   const positional = command.args.filter(([, def]) => def.type === 'positional');
@@ -51,11 +54,11 @@ export function commandReference(command: Command, level = 2): string {
   }
   const usage = [command.name, ...(options.length ? ['[options]'] : []), ...positional.map(([name, def]) => (def.required ? `<${name}>` : `[${name}]`))];
   out.push(`\`\`\`sh\n${usage.join(' ')}\n\`\`\``);
-  if (positional.length) out.push(['| Argument | |', '|---|---|', ...positional.map(([name, def]) => `| \`${name}\` | ${cell(def.description!)} |`)].join('\n'));
+  if (positional.length) out.push(['| Argument | |', '|---|---|', ...positional.map(([name, def]) => `| \`${name}\` | ${cell(flags(def.description!))} |`)].join('\n'));
   if (options.length) {
     const rows = options.map(([name, def]) => {
       const fallback = def.default === undefined || def.default === false ? '' : ` Default: \`${String(def.default)}\`.`;
-      return `| ${cell(flag(name, def))} | ${cell(def.description!)}${fallback} |`;
+      return `| ${cell(flag(name, def))} | ${cell(flags(def.description!))}${fallback} |`;
     });
     out.push(['| Option | |', '|---|---|', ...rows].join('\n'));
   }
