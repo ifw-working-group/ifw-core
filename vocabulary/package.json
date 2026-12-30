@@ -1,6 +1,6 @@
 {
   "name": "ifw-vocabulary",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "The governed `features` vocabulary: each term, its definition and its former names.",
   "license": "CC0-1.0"
