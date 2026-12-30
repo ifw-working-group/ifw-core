@@ -10,9 +10,17 @@
  * the package by `prepack`), or the file `IFW_VOCABULARY` names. With no file,
  * `features` takes any kebab-case term, as the schema says, and the checks
  * that need the vocabulary do nothing.
+ *
+ * It is released apart from `ifw` (vocabulary-install.ts). Its version is in
+ * the package.json next to it; a release also writes it into `features.json`.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { DATA_DIR, VOCABULARY_FILE } from './paths.js';
+import { dirname, join } from 'node:path';
+import { currentVocabularyFile, DATA_DIR, VERSION, VOCABULARY_ASSET, VOCABULARY_MANIFEST } from './paths.js';
+import { worksWith } from './versions.js';
+
+/** The vocabulary's package; a release's tag is this, `@` and the version. */
+export const VOCABULARY_PACKAGE = 'ifw-vocabulary';
 
 export interface FeatureTerm {
   term: string;
@@ -30,20 +38,53 @@ export interface FeatureMatch {
   via: 'term' | 'former';
 }
 
-interface FeaturesFile {
+export interface Vocabulary {
+  /** Its own version. Absent when the copy gives none, or was never released. */
+  version?: string;
   terms: FeatureTerm[];
 }
 
-let features: FeatureTerm[] | undefined;
-
-export function featureTerms(): FeatureTerm[] {
-  if (!features) {
-    features = existsSync(VOCABULARY_FILE)
-      ? (JSON.parse(readFileSync(VOCABULARY_FILE, 'utf8')) as FeaturesFile).terms
-      : [];
+/** The JSON file `name` next to a `features.json`, when it is about the vocabulary. */
+function beside(file: string, name: string): { version?: unknown; ifw?: unknown } {
+  try {
+    const about = JSON.parse(readFileSync(join(dirname(file), name), 'utf8')) as { name?: unknown; version?: unknown; ifw?: unknown };
+    return about.name === VOCABULARY_PACKAGE ? about : {};
+  } catch {
+    return {};
   }
-  return features;
 }
+
+function readVocabulary(file: string): Vocabulary {
+  const { version: own, terms } = JSON.parse(readFileSync(file, 'utf8')) as { version?: unknown; terms: FeatureTerm[] };
+  const version = own ?? beside(file, 'package.json').version;
+  return typeof version === 'string' && version !== '0.0.0' ? { version, terms } : { terms };
+}
+
+/**
+ * Read a release of the vocabulary from a folder holding its `features.json`
+ * and `manifest.json`, for `prune(entry, { vocabulary })`. Throws when there is
+ * none, or when this version of the package is outside its `ifw` range.
+ */
+export function loadVocabulary(dir: string, ifwVersion = VERSION): Vocabulary {
+  const file = join(dir, VOCABULARY_ASSET);
+  const vocabulary = readVocabulary(file);
+  if (!Array.isArray(vocabulary.terms)) throw new Error(`${file} has no \`terms\`.`);
+  const { ifw } = beside(file, VOCABULARY_MANIFEST);
+  if (ifw !== undefined && !worksWith(String(ifw), ifwVersion)) {
+    throw new Error(`The vocabulary in ${dir} needs instrument-firmware ${String(ifw)}, and this is ${ifwVersion}.`);
+  }
+  return vocabulary;
+}
+
+let cached: Vocabulary | undefined;
+
+/** The vocabulary `ifw` checks against (paths.ts, `currentVocabularyFile`). */
+export function vocabulary(): Vocabulary {
+  cached ??= existsSync(currentVocabularyFile()) ? readVocabulary(currentVocabularyFile()) : { terms: [] };
+  return cached;
+}
+
+export const featureTerms = (): FeatureTerm[] => vocabulary().terms;
 
 export const vocabularySeeded = (): boolean => featureTerms().length > 0;
 
@@ -62,9 +103,8 @@ export function kebab(value: string): string {
  * The vocabulary term a value stands for, and how: the term itself or a former
  * name of it, after kebab-casing. Undefined when it is not in the vocabulary.
  */
-export function matchFeature(value: string): FeatureMatch | undefined {
+export function matchFeature(value: string, terms = featureTerms()): FeatureMatch | undefined {
   const key = kebab(value);
-  const terms = featureTerms();
   for (const entry of terms) if (entry.term === key) return { term: entry.term, via: 'term' };
   for (const entry of terms) if (entry.aliases.includes(key)) return { term: entry.term, via: 'former' };
   return undefined;

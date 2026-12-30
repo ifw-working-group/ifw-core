@@ -2,7 +2,7 @@
 
 # `features` terms
 
-Version 0.1.0: 84 terms in 11 groups. An entry lists the terms that are true of it under `features`; anything else goes in `tags`. Groups are for browsing only. The rules for terms, where they came from, and how to migrate existing tags are in [README.md](README.md).
+84 terms in 11 groups. An entry lists the terms that are true of it under `features`; anything else goes in `tags`. Groups are for browsing only. Versions are in [CHANGELOG.md](CHANGELOG.md). The rules for terms, where they came from, and how to migrate existing tags are in [README.md](README.md).
 
 **Groups:** [Synthesis](#synthesis) · [Voices](#voices) · [Sampling](#sampling) · [Sequencing](#sequencing) · [Effects](#effects) · [Modulation](#modulation) · [Control voltage](#control-voltage) · [MIDI](#midi) · [Connectivity](#connectivity) · [Data](#data) · [System](#system)
 

@@ -236,7 +236,7 @@ export async function entryChecks(loaded: LoadedEntry, repo: Repo | undefined, c
           : `\`${feature}\` should be written \`${match.term}\``
         : suggestion
           ? `\`${feature}\` is not in the \`features\` vocabulary; did you mean \`${suggestion}\`? Otherwise put it in \`tags\``
-          : `\`${feature}\` is not in the \`features\` vocabulary (see \`ifw vocabulary\`); put it in \`tags\``;
+          : `\`${feature}\` is not in the \`features\` vocabulary (see \`ifw vocabulary\`); put it in \`tags\`. If it was added lately, \`ifw vocabulary update\` gets the newest terms`;
       out.push(at(doc, 'error', `/features/${i}`, message, 'core', { fixable: true }));
     });
     const listed = list(data.features).filter((f): f is string => typeof f === 'string');

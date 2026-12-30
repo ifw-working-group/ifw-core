@@ -22,6 +22,20 @@ export const SCHEMAS_DIR = process.env.IFW_SCHEMAS ? `${process.env.IFW_SCHEMAS.
 /** The governed `features` vocabulary; `IFW_VOCABULARY` names another file (an empty value: none). */
 export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${BUNDLED_SCHEMAS}../vocabulary/features.json`;
 
+/** The files a release of the vocabulary is: its terms, and its version and `ifw` range. */
+export const VOCABULARY_ASSET = 'features.json';
+export const VOCABULARY_MANIFEST = 'manifest.json';
+
+let vocabularyFile = VOCABULARY_FILE;
+
+/** Where the vocabulary is read from: VOCABULARY_FILE, unless `useVocabularyFile` named another. */
+export const currentVocabularyFile = (): string => vocabularyFile;
+
+/** Read the vocabulary from another file; call it before it is first read. For the CLI only, like `useRegistryDir`. */
+export function useVocabularyFile(file: string): void {
+  vocabularyFile = file;
+}
+
 /** Whether this is a packed copy of the package, which carries its own `registry/` (copied in by `prepack`), or a checkout. */
 export const PACKED = existsSync(`${PKG_ROOT}registry/`);
 

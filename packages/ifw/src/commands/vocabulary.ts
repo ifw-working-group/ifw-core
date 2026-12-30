@@ -1,15 +1,17 @@
 import { defineCommand } from 'citty';
-import { VOCABULARY_FILE } from '../lib/paths.js';
+import { currentVocabularyFile } from '../lib/paths.js';
 import { paint } from '../lib/report.js';
-import { featureTerms, vocabularySeeded } from '../lib/vocabulary.js';
+import { vocabulary, vocabularySeeded } from '../lib/vocabulary.js';
 
 export default defineCommand({
-  meta: { name: 'vocabulary', description: 'List the `features` vocabulary: each term, its definition and its former names.' },
+  meta: { name: 'vocabulary', description: 'List the `features` vocabulary: each term, its definition and its former names. `ifw vocabulary update` installs its newest release.' },
   args: { json: { type: 'boolean', description: 'Print the terms as JSON.' } },
-  run({ args }) {
-    const terms = featureTerms();
+  async run({ args }) {
+    // Dispatched here, as in `ifw hardware`, so the two commands work the same way.
+    if (args._.length === 1 && args._[0] === 'update') return (await import('./vocabulary-update.js')).updateVocabulary();
+    const { version, terms } = vocabulary();
     if (args.json) {
-      console.log(JSON.stringify({ seeded: vocabularySeeded(), terms }, null, 2));
+      console.log(JSON.stringify({ seeded: vocabularySeeded(), version, terms }, null, 2));
       return;
     }
     if (!vocabularySeeded()) {
@@ -17,7 +19,7 @@ export default defineCommand({
         [
           'No `features` vocabulary was found, so `features` takes any kebab-case term, and nothing',
           'checks or moves terms between `features` and `tags`.',
-          paint('dim', `ifw reads it from ${VOCABULARY_FILE || 'nowhere: IFW_VOCABULARY is empty'} (or from the file IFW_VOCABULARY names).`),
+          paint('dim', `ifw reads it from ${currentVocabularyFile() || 'nowhere: IFW_VOCABULARY is empty'} (or from the file IFW_VOCABULARY names).`),
         ].join('\n'),
       );
       return;
@@ -28,6 +30,6 @@ export default defineCommand({
       const needs = entry.requires_one_of?.length ? paint('dim', `  (list with one of: ${entry.requires_one_of.join(', ')})`) : '';
       console.log(`${paint('bold', entry.term.padEnd(width))}  ${entry.definition}${aliases}${needs}`);
     }
-    console.log(paint('dim', '\nAnything that is not a term here goes in `tags`.'));
+    console.log(paint('dim', `\n${version ? `Version ${version}. ` : ''}Anything that is not a term here goes in \`tags\`.`));
   },
 });

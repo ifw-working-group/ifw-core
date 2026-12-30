@@ -1,6 +1,5 @@
 {
   "$schema": "https://schema.ifw-wg.org/vocabulary/v1.json",
-  "version": "0.1.0",
   "terms": [
     { "term": "subtractive", "group": "synthesis", "definition": "Shapes harmonically rich oscillators with filters to make its sound.", "aliases": [] },
     { "term": "virtual-analog", "group": "synthesis", "definition": "Models analog synthesizer oscillators and filters in software.", "aliases": [] },

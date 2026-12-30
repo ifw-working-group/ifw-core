@@ -118,10 +118,12 @@ describe('pnpm site:build', () => {
       assert.match(await readFile(join(dir, 'site/_redirects'), 'utf8'), /^\/ https:\/\/github\.com\/.+ 302$/m);
     }));
 
-  test('serves the vocabulary as written, and each hardware list as an array of its records', () =>
+  test('serves the vocabulary with its version, and each hardware list as an array of its records', () =>
     withDir(async (dir) => {
       assert.equal(run('build-site.ts', ['--out', join(dir, 'site')]).status, 0);
-      assert.equal(await readFile(join(dir, 'site/vocabulary/features.json'), 'utf8'), await readFile(join(root, 'vocabulary/features.json'), 'utf8'));
+      const json = async (path: string) => JSON.parse(await readFile(path, 'utf8'));
+      const { version } = await json(join(root, 'vocabulary/package.json'));
+      assert.deepEqual(await json(join(dir, 'site/vocabulary/features.json')), { ...(await json(join(root, 'vocabulary/features.json'))), version });
       for (const [list, type] of [['manufacturers', 'mfr'], ['devices', 'dev'], ['families', 'fam'], ['platforms', 'plt']] as const) {
         const records = JSON.parse(await readFile(join(dir, 'site/registry', `${list}.json`), 'utf8'));
         const names = (await readdir(join(root, 'registry', list))).filter((f) => f.endsWith('.yaml')).sort();
