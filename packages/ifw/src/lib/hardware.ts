@@ -14,14 +14,17 @@
  * slug, and aliases with it (a Daisy Seed is both): the name then names the
  * device. A design never shares its slug with a device.
  * Manufacturers have a namespace of their own, since they are never hosts.
+ *
+ * The lists are released apart from `ifw`, as one `registry.json` holding every
+ * record (registry-install.ts). The loader reads either form.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import type { ErrorObject } from 'ajv';
 import { parse } from 'yaml';
 import { isMap, type FieldMap } from './diagnostics.js';
 import { idPattern } from './id.js';
-import { REGISTRY_DIR } from './paths.js';
+import { currentRegistryDir, REGISTRY_ASSET, REGISTRY_DIR } from './paths.js';
 import { HARDWARE_TYPES, movedSchemaUrl, schemaUrl, specValidator, type HardwareType } from './schema.js';
 
 export type { HardwareType } from './schema.js';
@@ -118,6 +121,8 @@ export interface RegistryProblem {
 
 export interface Registry {
   dir: string;
+  /** The lists' own version, when the directory gives one (`registry.json` or package.json). */
+  version?: string;
   records: HardwareRecord[];
   byId: Map<string, HardwareRecord>;
   /** Slugs and aliases of devices, families and platforms. */
@@ -165,61 +170,110 @@ function addName(map: Map<string, HardwareRecord[]>, name: string, record: Hardw
   map.set(name, list);
 }
 
-/** Read a registry directory. Problems are collected, never thrown. */
+/** A record as found: its data, or why it can't be read. */
+interface RecordSource {
+  type: HardwareType;
+  /** Path relative to the registry directory; for a release, where the record's file is in ifw-core. */
+  file: string;
+  read(): unknown;
+}
+
+function readJson(path: string): FieldMap {
+  const value: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (!isMap(value)) throw new Error('not a JSON object');
+  return value;
+}
+
+/** Every record in a release's `registry.json`. */
+function releasedRecords(lists: FieldMap): RecordSource[] {
+  return HARDWARE_TYPES.flatMap((type) => {
+    const records = lists[TYPE_DIRS[type]];
+    return (Array.isArray(records) ? records : []).map((data: unknown, i) => ({
+      type,
+      file: `${TYPE_DIRS[type]}/${isMap(data) && typeof data.slug === 'string' ? data.slug : i}.yaml`,
+      read: () => data,
+    }));
+  });
+}
+
+/** Every record file in a registry directory. */
+function recordFiles(dir: string): RecordSource[] {
+  return HARDWARE_TYPES.flatMap((type) => {
+    const typeDir = join(dir, TYPE_DIRS[type]);
+    if (!existsSync(typeDir)) return [];
+    return readdirSync(typeDir)
+      .filter((name) => /\.ya?ml$/.test(name))
+      .sort()
+      .map((name) => ({
+        type,
+        file: `${TYPE_DIRS[type]}/${name}`,
+        read: () => parse(readFileSync(join(typeDir, name), 'utf8'), { version: '1.2', maxAliasCount: 100 }) as unknown,
+      }));
+  });
+}
+
+/**
+ * Read a registry directory: a `registry.json` (a release of the lists), or
+ * one YAML file per record. Problems are collected, never thrown.
+ */
 export function loadRegistry(dir = REGISTRY_DIR): Registry {
   const registry: Registry = { dir, records: [], byId: new Map(), hostNames: new Map(), mfrNames: new Map(), problems: [] };
   const problem = (file: string, message: string, severity: RegistryProblem['severity'] = 'error') =>
     registry.problems.push({ severity, file, message });
   if (!existsSync(dir)) return registry;
 
-  for (const type of HARDWARE_TYPES) {
-    const typeDir = join(dir, TYPE_DIRS[type]);
-    if (!existsSync(typeDir)) continue;
-    for (const name of readdirSync(typeDir).sort()) {
-      if (!/\.ya?ml$/.test(name)) continue;
-      const file = `${TYPE_DIRS[type]}/${name}`;
-      let data: unknown;
-      try {
-        data = parse(readFileSync(join(typeDir, name), 'utf8'), { version: '1.2', maxAliasCount: 100 });
-      } catch (error) {
-        problem(file, `does not parse as YAML: ${(error as Error).message}`);
-        continue;
-      }
-      if (!isMap(data)) {
-        problem(file, 'is not a YAML mapping');
-        continue;
-      }
-      // A record copied from a release that used a former schema host still counts.
-      const moved = movedSchemaUrl(data.schema);
-      if (moved) data.schema = moved;
-      if (data.schema !== schemaUrl(type)) {
-        problem(file, `\`schema\` must be \`${schemaUrl(type)}\`: files in ${TYPE_DIRS[type]}/ are ${TYPE_NAMES[type]} records`);
-      }
-      registry.problems.push(...schemaProblems(type, file, data));
-      if (typeof data.id !== 'string' || !idPattern(type).test(data.id) || typeof data.slug !== 'string') continue;
-      if (name.replace(/\.ya?ml$/, '') !== data.slug) problem(file, `the file name must be the slug: \`${data.slug}.yaml\``);
-      const status = data.status === 'discontinued' || data.status === 'withdrawn' ? data.status : 'active';
-      const record: HardwareRecord = {
-        type,
-        id: data.id,
-        slug: data.slug,
-        name: typeof data.name === 'string' ? data.name : data.slug,
-        aliases: strings(data.aliases),
-        status,
-        file,
-        data,
-        refs: {},
-      };
-      const other = registry.byId.get(record.id);
-      if (other) {
-        problem(file, `the id \`${record.id}\` is already used by ${other.file}; ids are never shared or reused`);
-        continue;
-      }
-      registry.byId.set(record.id, record);
-      registry.records.push(record);
-      const names = type === 'mfr' ? registry.mfrNames : registry.hostNames;
-      for (const key of [record.slug, ...record.aliases]) addName(names, key, record);
+  const released = existsSync(join(dir, REGISTRY_ASSET));
+  const about = released ? REGISTRY_ASSET : 'package.json';
+  let info: FieldMap = {};
+  try {
+    if (existsSync(join(dir, about))) info = readJson(join(dir, about));
+  } catch (error) {
+    problem(about, `does not parse as JSON: ${(error as Error).message}`);
+  }
+  if (typeof info.version === 'string') registry.version = info.version;
+
+  for (const { type, file, read } of released ? releasedRecords(info) : recordFiles(dir)) {
+    let data: unknown;
+    try {
+      data = read();
+    } catch (error) {
+      problem(file, `does not parse as YAML: ${(error as Error).message}`);
+      continue;
     }
+    if (!isMap(data)) {
+      problem(file, 'is not a YAML mapping');
+      continue;
+    }
+    // A record copied from a release that used a former schema host still counts.
+    const moved = movedSchemaUrl(data.schema);
+    if (moved) data.schema = moved;
+    if (data.schema !== schemaUrl(type)) {
+      problem(file, `\`schema\` must be \`${schemaUrl(type)}\`: files in ${TYPE_DIRS[type]}/ are ${TYPE_NAMES[type]} records`);
+    }
+    registry.problems.push(...schemaProblems(type, file, data));
+    if (typeof data.id !== 'string' || !idPattern(type).test(data.id) || typeof data.slug !== 'string') continue;
+    if (basename(file).replace(/\.ya?ml$/, '') !== data.slug) problem(file, `the file name must be the slug: \`${data.slug}.yaml\``);
+    const status = data.status === 'discontinued' || data.status === 'withdrawn' ? data.status : 'active';
+    const record: HardwareRecord = {
+      type,
+      id: data.id,
+      slug: data.slug,
+      name: typeof data.name === 'string' ? data.name : data.slug,
+      aliases: strings(data.aliases),
+      status,
+      file,
+      data,
+      refs: {},
+    };
+    const other = registry.byId.get(record.id);
+    if (other) {
+      problem(file, `the id \`${record.id}\` is already used by ${other.file}; ids are never shared or reused`);
+      continue;
+    }
+    registry.byId.set(record.id, record);
+    registry.records.push(record);
+    const names = type === 'mfr' ? registry.mfrNames : registry.hostNames;
+    for (const key of [record.slug, ...record.aliases]) addName(names, key, record);
   }
 
   checkNames(registry, problem);
@@ -488,9 +542,9 @@ function checkChains(registry: Registry, problem: (file: string, message: string
 
 let cached: Registry | undefined;
 
-/** The registry `ifw` checks against: `registry/` at the repo root, or the directory IFW_REGISTRY names. */
+/** The registry `ifw` checks against (paths.ts, `currentRegistryDir`). */
 export function registry(): Registry {
-  cached ??= loadRegistry();
+  cached ??= loadRegistry(currentRegistryDir());
   return cached;
 }
 
@@ -740,6 +794,8 @@ export interface HardwareFinding {
   message: string;
   /** The reference `ifw fix` writes instead, when there is one right answer. */
   replacement?: string;
+  /** True when nothing in the lists has this name, so newer lists might. */
+  unknown?: true;
 }
 
 const list = (refs: string[]): string => refs.map((r) => `\`${r}\``).join(', ');
@@ -766,6 +822,7 @@ export function checkHardwareRef(ref: string, types: HardwareType[] = HOST_TYPES
     return {
       severity: 'error',
       message: `\`${ref}\` is not in the shared hardware lists.${near} \`ifw hardware <name>\` searches them; to add hardware, open an issue on the spec repo`,
+      unknown: true,
     };
   }
   const written = ANY_ID.test(ref) ? (r: HardwareRecord) => r.id : (r: HardwareRecord) => r.slug;

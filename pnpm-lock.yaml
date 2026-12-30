@@ -72,6 +72,8 @@ importers:
 
   plugins/altstrument: {}
 
+  registry: {}
+
 packages:
 
   '@clack/core@1.6.0':

@@ -13,7 +13,6 @@ import {
   type HardwareRecord,
   type HardwareType,
 } from '../lib/hardware.js';
-import { REGISTRY_DIR } from '../lib/paths.js';
 import { paint } from '../lib/report.js';
 import { HARDWARE_TYPES } from '../lib/schema.js';
 
@@ -35,16 +34,18 @@ const TYPE_ALIASES: Record<string, HardwareType> = {
 export default defineCommand({
   meta: {
     name: 'hardware',
-    description: 'Search the shared hardware lists: the manufacturers, devices, families and platforms `hosts` and `works_with` name.',
+    description: 'Search the shared hardware lists: the manufacturers, devices, families and platforms `hosts` and `works_with` name. `ifw hardware update` installs their newest release.',
   },
   args: {
-    query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids, manufacturers and the other names a device is sold under. Omit to list everything.' },
+    query: { type: 'positional', required: false, description: 'Text to look for in slugs, aliases, names, ids, manufacturers and the other names a device is sold under. Omit to list everything. `update` instead gets the newest lists.' },
     type: { type: 'string', description: 'Only one type: mfr, dev, fam or plt.' },
     form: { type: 'string', description: 'Only devices of this form factor (eurorack, pedal, rack, keyboard…).' },
     category: { type: 'string', description: 'Only devices in this category (synth, sampler, effects, controller…).' },
     json: { type: 'boolean', description: 'Print the matching records as JSON, references normalised to ids (with no query: the whole index).' },
   },
-  run({ args }) {
+  async run({ args }) {
+    // Not a citty subcommand: a command with those takes no free text, and this one takes a search.
+    if (args._.length === 1 && args._[0] === 'update') return (await import('./hardware-update.js')).updateHardware();
     let types: HardwareType[] = HARDWARE_TYPES;
     if (args.type) {
       const type = TYPE_ALIASES[String(args.type).toLowerCase()];
@@ -53,9 +54,10 @@ export default defineCommand({
     }
     const reg = registry();
     if (!registrySeeded(reg)) {
-      console.log(paint('dim', `No hardware lists found at ${REGISTRY_DIR} (or the directory IFW_REGISTRY names).`));
+      console.log(paint('dim', `No hardware lists found at ${reg.dir} (or the directory IFW_REGISTRY names).`));
       return;
     }
+    const about = reg.version && reg.version !== '0.0.0' ? ` (version ${reg.version})` : '';
     const query = args.query ? String(args.query) : '';
     if (args.form || args.category) types = ['dev'];
     const found = searchHardware(query, types, reg).filter(
@@ -78,7 +80,7 @@ export default defineCommand({
     }
 
     if (!found.length) {
-      console.log(`Nothing in the shared hardware lists matches \`${query}\`. To add hardware, open an issue on the spec repo.`);
+      console.log(`Nothing in the shared hardware lists matches \`${query}\`${about}. \`ifw hardware update\` gets the newest; to add hardware, open an issue on the spec repo.`);
       return;
     }
     const slug = (id: string | undefined) => (id ? reg.byId.get(id)?.slug : undefined);

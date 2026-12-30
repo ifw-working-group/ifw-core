@@ -22,14 +22,34 @@ export const SCHEMAS_DIR = process.env.IFW_SCHEMAS ? `${process.env.IFW_SCHEMAS.
 /** The governed `features` vocabulary; `IFW_VOCABULARY` names another file (an empty value: none). */
 export const VOCABULARY_FILE = process.env.IFW_VOCABULARY ?? `${BUNDLED_SCHEMAS}../vocabulary/features.json`;
 
+/** Whether this is a packed copy of the package, which carries its own `registry/` (copied in by `prepack`), or a checkout. */
+export const PACKED = existsSync(`${PKG_ROOT}registry/`);
+
 /**
  * The shared hardware lists (manufacturers, devices, families, platforms), one
- * YAML file per record. They live at the root of this repo; a packed copy of
- * the package carries its own `registry/` (copied in by `prepack`).
+ * YAML file per record: a packed copy's own, or those at the root of this
+ * repo. `IFW_REGISTRY` names another directory.
  */
 export const REGISTRY_DIR =
-  process.env.IFW_REGISTRY ??
-  (existsSync(`${PKG_ROOT}registry/`) ? `${PKG_ROOT}registry/` : fileURLToPath(new URL('../../../../registry/', import.meta.url)));
+  process.env.IFW_REGISTRY ?? (PACKED ? `${PKG_ROOT}registry/` : fileURLToPath(new URL('../../../../registry/', import.meta.url)));
+
+/** The file a release of the hardware lists is: their version, and every record. */
+export const REGISTRY_ASSET = 'registry.json';
+
+let registryDir = REGISTRY_DIR;
+
+/** Where the hardware lists are read from: REGISTRY_DIR, unless `useRegistryDir` named another. */
+export const currentRegistryDir = (): string => registryDir;
+
+/**
+ * Read the hardware lists from another directory; call it before they are
+ * first read. The CLI does at startup, with an installed release that is newer
+ * than its own copy (registry-store.ts). The library never does, so what it
+ * returns doesn't depend on the machine it runs on.
+ */
+export function useRegistryDir(dir: string): void {
+  registryDir = dir;
+}
 
 export const DATA_DIR = `${PKG_ROOT}data/`;
 export const PLUGINS_DIR = `${PKG_ROOT}plugins/`;

@@ -5,3 +5,5 @@ node_modules/
 /.cloudflare/
 # `ifw plugins pack` output, uploaded by the release workflow.
 plugins/*/.release/
+# `pnpm registry:pack` output, uploaded the same way.
+registry/.release/
