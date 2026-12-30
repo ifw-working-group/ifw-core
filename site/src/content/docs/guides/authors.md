@@ -1,23 +1,23 @@
 ---
 title: For firmware and tool authors
-description: Add an info.yaml to your repo, check it, and make your project findable.
+description: Add an info.yaml to your repo, check it, and help sites find your project.
 ---
 
-You add one file, `info.yaml`, to your repo. Sites and tools that read the format pick up your project from it, so you don't fill in a form for each one.
+To describe your project, you add a file called `info.yaml` to its repo. Sites and tools that read the format pick up the project from there, so you don't have to fill in a form for each one.
 
-You need [Node](https://nodejs.org/) 22 or later. Your project can be in any language.
+You need [Node](https://nodejs.org/) 22 or later to run the commands on this page, but your project can be in any language.
 
 ## 1. Create the file
 
-In your project's repo:
+In your project's repo, run:
 
 ```sh
 npx instrument-firmware init
 ```
 
-It reads your README, licence and git remote, asks about the rest, and writes `info.yaml`.
+It reads your README, license and git remote, asks you a few questions with what it found already filled in, and writes `info.yaml`.
 
-The commands below use the short name, `ifw`. To get it, install the package:
+The rest of this page uses the short name, `ifw`. To get it, install the package:
 
 ```sh
 npm install -g instrument-firmware
@@ -25,7 +25,7 @@ npm install -g instrument-firmware
 
 ## 2. Say what it runs on
 
-Firmware needs `hosts`: the devices it runs on, by their slug. Find a slug on the [hardware pages](/hardware/), or in the terminal:
+Firmware needs `hosts`, a list of the devices it runs on. You name each device by its slug, which is its short name in the hardware lists. You can find it on the [hardware pages](/hardware/) or in the terminal:
 
 ```sh
 ifw hardware nts-1
@@ -35,9 +35,9 @@ ifw hardware nts-1
 hosts: [korg-nts-1-mk2, korg-nts-1]
 ```
 
-List each revision your firmware runs on. If your device is missing, run `ifw hardware update` to get the newest lists. If it still isn't there, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
+List every revision your firmware runs on. If your device is missing, run `ifw hardware update` to get the newest lists, and if it still isn't there, [ask for it to be added](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
 
-A tool, such as an editor or a flasher, uses `works_with` instead:
+If your project is a tool, such as an editor or a flasher, use `works_with` instead:
 
 ```yaml
 kind: tool
@@ -48,7 +48,7 @@ works_with:
 
 ## 3. Say how to get it and what it writes
 
-This part is optional, but it is what installers need and what people want to know before they flash something:
+This part is optional, but installers need it, and it tells people what they want to know before they flash something:
 
 ```yaml
 install:
@@ -60,7 +60,7 @@ artifacts:
     format: bin
 ```
 
-State only what your documentation supports. If you don't know what an install writes, leave it out.
+Only include what your documentation supports. If you don't know what an install writes, leave it out.
 
 ## 4. Check it
 
@@ -68,34 +68,34 @@ State only what your documentation supports. If you don't know what an install w
 ifw check
 ```
 
-Each problem comes with its line and what to do about it. `ifw fix` makes the changes that have one right answer. Repeat until there are no errors.
+This lists each problem with its line number and what to do about it. If a problem has only one possible fix, `ifw fix` can make it for you. Keep going until there are no errors.
 
 :::tip[Keep it to facts]
-Write what the project does, not how good it is. "Four-voice wavetable engine" is a fact; "the best wavetable engine" is not. `ifw check` points out wording like that.
+Write what the project does and leave out how good it is. "Four-voice wavetable engine" is fine, but `ifw check` will point out wording like "the best wavetable engine".
 :::
 
 ## 5. Publish it
 
-Commit and push the file. Then:
+Commit and push the file, then run:
 
 ```sh
 ifw publish
 ```
 
-This adds the `instrument-firmware` topic to your GitHub repo, which is how sites find it. It asks before it changes anything. You can also add the topic by hand on the repo's page.
+This adds the `instrument-firmware` topic to your GitHub repo, which is how sites find it. `ifw` asks before it changes anything, and you can also add the topic by hand on the repo's page.
 
-To ask one site directly, install its plugin first:
+To ask a particular site to list your project, install its plugin first:
 
 ```sh
 ifw plugins add altstrument
 ifw publish altstrument
 ```
 
-Whether and how a site lists your project is up to that site.
+Each site decides for itself whether to list a project and how to show it.
 
 ## Add a badge
 
-A badge in your README tells people that your repo has an `info.yaml`, and what one is:
+You can add a badge to your README to show that your repo has an `info.yaml`. It links to this site, where people can find out what that is:
 
 ![IFW: info.yaml](/badge.svg)
 
@@ -103,19 +103,19 @@ A badge in your README tells people that your repo has an `info.yaml`, and what 
 [![IFW: info.yaml](https://ifw-wg.org/badge.svg)](https://ifw-wg.org/)
 ```
 
-It's optional, and has no effect on how sites find your project. If your other [shields.io](https://shields.io/badges/endpoint-badge) badges use another style, ask shields.io for this one and name the style:
+The badge is optional and has no effect on how sites find your project. If your other badges use a different [shields.io](https://shields.io/badges/endpoint-badge) style, you can get this one from shields.io too and name the style in the URL:
 
 ```md
 [![IFW: info.yaml](https://img.shields.io/endpoint?url=https://ifw-wg.org/badge.json&style=flat-square)](https://ifw-wg.org/)
 ```
 
-The badge doesn't say that the file is valid. If you [check it on every pull request](#keeping-it-up-to-date), GitHub has a [badge for that workflow](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge).
+The badge doesn't mean that the file is valid. If you want to show that too, [check the file on every pull request](#keeping-it-up-to-date) and add GitHub's [badge for that workflow](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge).
 
 ## Keeping it up to date
 
-There is little to maintain. Sites read versions, dates and downloads from your releases, so don't copy those into the file. Edit it when a fact changes, such as a new device or a new way to install.
+There isn't much to maintain. Sites read versions, dates and downloads from your releases, so don't copy those into the file. You only need to edit it when a fact changes, for example when you support a new device or add a new way to install.
 
-To catch mistakes on every pull request, add this to a GitHub Actions job:
+To catch mistakes on every pull request, add this step to a GitHub Actions job:
 
 ```yaml
 - run: npx instrument-firmware check --format github
@@ -123,8 +123,8 @@ To catch mistakes on every pull request, add this to a GitHub Actions job:
 
 ## Next
 
-- [Writing an info.yaml](/guides/writing-info-yaml/): the rules, the fields people get wrong, and repos that hold several projects.
-- [The spec](/reference/spec/#22-all-core-fields): every field.
-- [Features vocabulary](/reference/features/): the terms for `features`.
-- Using a coding agent? [`ifw skills install`](/reference/cli/skills/) teaches it the format.
-- Don't want to be listed? [Say so once](/guides/writing-info-yaml/#not-wanting-to-be-listed), for every site.
+- [Writing an info.yaml](/guides/writing-info-yaml/) covers the rules, the fields people get wrong, and repos that hold several projects.
+- [The spec](/reference/spec/#22-all-core-fields) describes every field.
+- The [features vocabulary](/reference/features/) lists the terms you can use in `features`.
+- If you use a coding agent, [`ifw skills install`](/reference/cli/skills/) teaches it the format.
+- If you don't want your project listed, you can [ask every site at once](/guides/writing-info-yaml/#not-wanting-to-be-listed).

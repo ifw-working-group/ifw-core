@@ -16,7 +16,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'IFW',
-      description: 'info.yaml describes firmware and tools for music hardware, once, in the project’s own repo, for every site and tool to read.',
+      description: 'IFW is an open format for describing custom firmware and tools for music hardware, in an info.yaml file that sites, installers and other tools can read.',
       logo: { light: './src/assets/ifw-mark-black.svg', dark: './src/assets/ifw-mark-white.svg', alt: 'IFW', replacesTitle: true },
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: GITHUB }],

@@ -1,4 +1,4 @@
-Prints one of the spec's JSON Schemas, or the extension schema of a site whose plugin you have.
+Prints one of the spec's JSON Schemas, or the extension schema of a site whose plugin is installed.
 
 <!-- reference -->
 
@@ -11,4 +11,4 @@ ifw schema dev              # a device record
 ifw schema x-examplesite    # a site's block
 ```
 
-The same schemas are published at `https://schema.ifw-wg.org/`: see [JSON Schemas](/reference/schemas/). Editors that use the YAML language server read the URL from the comment `ifw init` writes on the first line, and complete field names as you type.
+The same schemas are published at `https://schema.ifw-wg.org/`, as described in [JSON Schemas](/reference/schemas/). `ifw init` puts the schema's URL in a comment on the first line of the file. Editors that use the YAML language server read it and complete field names as you type.

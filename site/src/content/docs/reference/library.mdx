@@ -1,6 +1,6 @@
 ---
 title: Core library
-description: instrument-firmware/core, the functions that turn info.yaml files and releases into the entry every consumer keeps.
+description: Reference for instrument-firmware/core, the functions that turn info.yaml files and a repo's releases into an entry you can list.
 ---
 
 import { Code } from '@astrojs/starlight/components';
@@ -10,21 +10,23 @@ import resolveHosts from '../../../../examples/resolve-hosts.ts?raw';
 import newerData from '../../../../examples/newer-data.ts?raw';
 import entryId from '../../../../examples/entry-id.ts?raw';
 
-`instrument-firmware/core` is the library inside the `ifw` package. It holds the rules every consumer applies the same way, so `ifw check --resolved` shows authors exactly what your site will keep.
+`instrument-firmware/core` is the library inside the `ifw` package. It applies the rules that every consumer (any site or tool that reads `info.yaml`) has to follow. `ifw check --resolved` uses the same rules, so it shows authors exactly what your site will keep.
 
 ```sh
 npm install instrument-firmware
 ```
 
-It needs Node 22 or later, is an ES module, and includes TypeScript types. It never fetches, caches or stores anything. The only files it reads are its own copies of the schemas, the vocabulary and the hardware lists, unless you [give it newer ones](#newer-hardware-and-terms).
+Needs Node 22 or later. It is an ES module and includes TypeScript types.
+
+The library never fetches, caches or stores anything. The only files it reads are its own copies of the schemas, the vocabulary and the hardware lists, unless you [give it newer ones](#newer-hardware-and-terms).
 
 ## `ingest`
 
-Takes parsed files and a release list, and returns what to keep. This is the function most consumers need.
+Takes parsed files and a list of releases, and returns what to keep. Most consumers need only this function.
 
 <Code code={readEntry} lang="ts" title="read-entry.ts" />
 
-**What you pass**
+It takes an object with these fields:
 
 | Field | |
 |---|---|
@@ -34,19 +36,19 @@ Takes parsed files and a release list, and returns what to keep. This is the fun
 | `entries` | How many entries the repo has. Default 1. |
 | `version` | Resolve for this version instead of the recommended one. |
 
-A second argument takes options. `files: (path) => boolean` says whether a path exists in the repo, so that artifacts pointing at missing files are dropped.
+The second argument is for options. `files: (path) => boolean` says whether a path exists in the repo, so that artifacts pointing at missing files are dropped.
 
-**What you get back**
+It returns an object with these fields:
 
 | Field | |
 |---|---|
 | `entry` | What to list. Missing when the file is rejected or the author opted out. |
-| `optedOut` | Set when the author says `listing: none`. It holds the entry's `id`, if there is one. With the repo's URL, that is all you may keep. |
+| `optedOut` | Set when the author says `listing: none`. It holds the entry's `id`, if there is one. That and the repo's URL are all you may keep. |
 | `rejected` | Why the file can't be used. |
 | `dropped` | Parts that were removed, each with a JSON pointer and a reason. |
 | `warnings` | Parts that were kept but look wrong. |
 | `releases` | The entry's releases, newest first. |
-| `pending` | Versions the author wrote down that aren't released yet. |
+| `pending` | Versions listed in the file that aren't released yet. |
 | `version`, `release` | The version the entry was resolved for, and its release. |
 
 ## Repos with several entries
@@ -61,21 +63,21 @@ A second argument takes options. `files: (path) => boolean` says whether a path 
 
 ## Newer hardware and terms
 
-The hardware lists and the `features` vocabulary have [releases of their own](https://github.com/ifw-working-group/ifw-core/releases), tagged `ifw-registry@<version>` and `ifw-vocabulary@<version>`, so new devices and terms don't wait for a new version of the package. To use them, download a release's files into a folder and pass what they hold along:
+The hardware lists and the `features` vocabulary have [releases of their own](https://github.com/ifw-working-group/ifw-core/releases), tagged `ifw-registry@<version>` and `ifw-vocabulary@<version>`, so new devices and terms are available before the next version of the package. To use them, download a release's files into a folder, load them and pass the result to `ingest`:
 
 <Code code={newerData} lang="ts" title="newer-data.ts" />
 
-The library doesn't look at what `ifw hardware update` and `ifw vocabulary update` installed, so your results don't depend on the machine.
+The library ignores anything installed by `ifw hardware update` and `ifw vocabulary update`, so results are the same on every machine.
 
 ## Entry ids
 
-An `info.yaml` with no `id` still has one, which every consumer computes the same way:
+If an `info.yaml` has no `id`, every consumer computes the same one for it:
 
 <Code code={entryId} lang="ts" title="entry-id.ts" />
 
 ## Everything else
 
-`ingest` is built from these, and you can call them yourself:
+These are the functions and constants that `ingest` is built from. You can also use them directly:
 
 | Exports | For |
 |---|---|
@@ -87,6 +89,6 @@ An `info.yaml` with no `id` still has one, which every consumer computes the sam
 | `computeId`, `idKey`, `idPattern`, `normalizeDir`, `parseForge`, `ID_PATTERN`, `KNOWN_FORGES` | entry ids ([spec §4.4](/reference/spec/#44-identity)) |
 | `registry`, `loadRegistry`, `resolveHardware` | the hardware lists |
 | `loadVocabulary` | a newer `features` vocabulary |
-| `spdxProblem` | checking a licence expression |
+| `spdxProblem` | checking a license expression |
 
-The package is below 1.0, so a minor release may change these. The [changelog](https://github.com/ifw-working-group/ifw-core/blob/main/packages/ifw/CHANGELOG.md) says what did.
+The package is below 1.0, so a minor release may change any of these. Changes are listed in the [changelog](https://github.com/ifw-working-group/ifw-core/blob/main/packages/ifw/CHANGELOG.md).

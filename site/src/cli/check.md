@@ -1,4 +1,4 @@
-Checks `info.yaml` and `.ifw.yaml` files against the spec, and reports each problem with the line it is on. `ifw validate` is the same command.
+Checks `info.yaml` and `.ifw.yaml` files against the spec and reports each problem with its line number. `ifw validate` is the same command.
 
 <!-- reference -->
 
@@ -23,7 +23,7 @@ info.yaml
 | warning | The value is kept, but is probably not what you meant. |
 | info | A suggestion. |
 
-Every rule is on the [validation](/reference/validation/) page.
+The [validation](/reference/validation/) page lists every rule.
 
 ## Seeing what sites see
 
@@ -31,7 +31,7 @@ Every rule is on the [validation](/reference/validation/) page.
 ifw check --resolved
 ```
 
-`--resolved` also prints the entry after `.ifw.yaml` defaults and `versions` overrides are applied, and lists what consumers would drop from it. `--at 1.2.0` resolves it for that version.
+`--resolved` also prints the entry with `.ifw.yaml` defaults and `versions` overrides applied, and lists the parts that sites would drop. Add `--at 1.2.0` to resolve it for that version.
 
 ## In CI
 

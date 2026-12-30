@@ -15,7 +15,7 @@ if (result.optedOut) {
   // The entry to list, with invalid parts already removed.
   console.log(result.entry.name, result.version);
 } else {
-  // The file is no use. Say why.
+  // The file can't be used. Say why.
   for (const { pointer, reason } of result.rejected) console.error(pointer, reason);
 }
 

@@ -2,6 +2,7 @@
 import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
 import { LinkButton } from '@astrojs/starlight/components';
+import mark from '../../assets/ifw-mark-white.svg?url&no-inline';
 import { records } from '../../lib/hardware';
 import Board from './Board.astro';
 
@@ -9,16 +10,16 @@ const { title } = Astro.locals.starlightRoute.entry.data;
 const count = (type: string) => records.filter((record) => record.type === type).length.toLocaleString('en-GB');
 
 const commands = [
-  { run: 'ifw init', text: 'Writes <code>info.yaml</code> from what your repo already says: the README, the licence, git. It asks about the rest.', out: 'Wrote info.yaml' },
-  { run: 'ifw check', text: 'Reports each problem with the line it is on. <code>ifw fix</code> makes the changes that have one right answer.', out: '✔ info.yaml is valid (info v1)' },
-  { run: 'ifw publish', text: 'Adds a topic to your GitHub repo, so that sites and tools can find it. It asks you first.', out: '✔ Added the topic `instrument-firmware` to janedoe/example-firmware.' },
+  { run: 'ifw init', text: 'Reads your README, license and git remote, asks you a few questions, and writes <code>info.yaml</code>.', out: 'Wrote info.yaml' },
+  { run: 'ifw check', text: 'Tells you what’s wrong and on which line. If a problem has only one possible fix, <code>ifw fix</code> makes it for you.', out: '✔ info.yaml is valid (info v1)' },
+  { run: 'ifw publish', text: 'Asks you first, then adds a topic to your GitHub repo so that sites and tools can find it.', out: '✔ Added the topic `instrument-firmware` to janedoe/example-firmware.' },
 ];
 
 const paths = [
   {
     title: 'You write firmware or tools',
     href: '/guides/authors/',
-    text: 'Add a file to your repo and make the project findable.',
+    text: 'Add the file to your repo and help sites find your project.',
     links: [
       { href: '/guides/writing-info-yaml/', text: 'Fields people get wrong' },
       { href: '/reference/features/', text: 'Features vocabulary' },
@@ -28,7 +29,7 @@ const paths = [
   {
     title: 'You make the hardware',
     href: '/guides/brands/',
-    text: 'Check how your products are named, and help the people who build for them.',
+    text: 'Check that your products are named correctly, and help the people who write firmware for them.',
     links: [
       { href: '/hardware/?type=mfr', text: 'Find your company' },
       { href: '/guides/brands/#2-describe-your-own-firmware', text: 'Describe official firmware' },
@@ -38,7 +39,7 @@ const paths = [
   {
     title: 'You run a site or an installer',
     href: '/guides/consumers/',
-    text: 'Read the files the way every other site does, and add your own fields.',
+    text: 'Read the files the same way every other site does, and add fields of your own.',
     links: [
       { href: '/reference/library/', text: 'JavaScript library' },
       { href: '/reference/schemas/', text: 'JSON Schemas and data' },
@@ -51,11 +52,13 @@ const paths = [
 <div class="landing not-content">
   <div class="hero">
     <header>
-      <h1 id="_top" data-page-title>{title}</h1>
+      <img class="mark" src={mark} alt="IFW" width="420" height="192" />
       <div class="pitch">
+        <h1 id="_top" data-page-title>{title}</h1>
         <p>
-          Put one <code>info.yaml</code> in your repo. It says what the project is, what it runs on and how it installs. Every site and tool that
-          reads it gets the same facts.
+          IFW is a shared format for describing custom firmware and tools. You put an <code>info.yaml</code> next to your code that says what the
+          project is, what it runs on and how to install it. Catalog sites and installers can read it from there, so you don’t have to fill in the
+          same form for each of them.
         </p>
         <div class="actions">
           <LinkButton href="/guides/authors/" icon="right-arrow">Write your first file</LinkButton>
@@ -69,13 +72,14 @@ const paths = [
 
   <section class="what">
     <p>
-      <strong>IFW stands for instrument firmware:</strong> custom firmware, and the tools around it, for synths, pedals, modules and other music
-      hardware. It is an open format, shared lists for files to refer to, and a command-line tool.
+      <strong>IFW stands for instrument firmware,</strong> the custom kind that people write for synths, pedals, modules and other music hardware,
+      along with the tools that go with it. Besides the file format, there are shared lists of hardware and features for the files to refer to, and a
+      command-line tool that writes and checks them.
     </p>
   </section>
 
   <section>
-    <h2>Three commands to get there</h2>
+    <h2>Get started with three commands</h2>
     <ol class="commands">
       {
         commands.map(({ run, text, out }) => (
@@ -88,7 +92,7 @@ const paths = [
       }
     </ol>
     <p class="aside">
-      <code>npm install -g instrument-firmware</code> installs <code>ifw</code>. It needs Node 22 or later.
+      To get <code>ifw</code>, run <code>npm install -g instrument-firmware</code>. You need Node 22 or later.
     </p>
   </section>
 
@@ -96,8 +100,8 @@ const paths = [
     <div>
       <h2><label for="lookup">Is your hardware on the list?</label></h2>
       <p>
-        {count('dev')} devices from {count('mfr')} makers, with the chips and boards inside them. Files name hardware from this list, so every site
-        means the same thing by it.
+        Probably. There are {count('dev')} devices from {count('mfr')} makers, along with the chips and boards inside them. Files use the names on
+        this list, so every site knows which mk2 you mean.
       </p>
     </div>
     <div>
@@ -131,17 +135,17 @@ const paths = [
 
   <section class="state">
     <div>
-      <h2>Draft, ready to try</h2>
+      <h2>Project status</h2>
       <p>
-        The format, its schemas and <code>ifw</code> work today. Field names may still change before v1 is final, and <code>ifw fix</code> renames
-        fields from earlier drafts for you.
+        IFW is a draft, but it’s ready to try: the format, its schemas and <code>ifw</code> all work today. Field names may still change before v1
+        is final, and <code>ifw fix</code> can rename the ones from earlier drafts for you.
       </p>
     </div>
     <div>
-      <h2>Decided in the open</h2>
+      <h2>Join the group</h2>
       <p>
         The <a href="/about/#the-working-group">Working Group</a> is for everyone who builds on the format. <a
-          href="https://github.com/ifw-working-group/ifw-core/discussions">Join a discussion</a
+          href="https://github.com/ifw-working-group/ifw-core/discussions">Join a discussion on GitHub</a
         >, or write to <a href="mailto:hello@ifw-wg.org">hello@ifw-wg.org</a>.
       </p>
     </div>
@@ -192,14 +196,19 @@ const paths = [
   }
   header {
     display: grid;
-    gap: 1.5rem;
+    gap: 2.5rem;
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
+  .mark {
+    width: min(100%, 22rem);
+    height: auto;
+  }
   h1 {
+    margin-bottom: 1.25rem;
     font-family: var(--display);
-    font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
     font-weight: 600;
-    line-height: 0.98;
+    line-height: 1.04;
     letter-spacing: -0.02em;
     color: var(--sl-color-white);
     text-wrap: balance;
@@ -389,9 +398,12 @@ const paths = [
   }
   @media (min-width: 60rem) {
     header {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-      gap: 3rem;
-      align-items: end;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .mark {
+      width: 100%;
     }
   }
 </style>

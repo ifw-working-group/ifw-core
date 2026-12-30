@@ -1,3 +1,3 @@
-Prints the author guide, so it is at hand in a terminal or for a coding agent. The same text is at [Writing an info.yaml](/guides/writing-info-yaml/).
+Prints the author guide, to read in a terminal or give to a coding agent. The text is the same as [Writing an info.yaml](/guides/writing-info-yaml/).
 
 <!-- reference -->

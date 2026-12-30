@@ -1,14 +1,15 @@
-Writes an `info.yaml`, prefilled from what the repo already says: the README, the licence file, `package.json` and git. It asks about the rest.
+Writes an `info.yaml`, prefilled from the repo's README, license file, `package.json` and git. Asks a few questions first, with what it found as the default answers.
 
 <!-- reference -->
 
 ## What it fills in
 
-- **Detected facts:** name, summary, licence and author. It prints where each came from.
-- **`id`:** computed from the repository, so it is the id every site would compute. With `--offline`, or with no recognised forge, it mints one instead. Never edit it.
-- **Defaults:** fields that a `.ifw.yaml` higher up already sets are left out.
+- Name, summary, license and author, as detected in the repo. It prints where each one came from.
+- `id`, computed from the repository, so that it matches the id every site would compute. With `--offline`, or with no recognized forge, `init` mints a new one instead. Never edit it.
 
-With `--yes` it asks nothing and marks what is missing with `TODO`. In a repo with a README and a licence, that looks like this:
+Fields that a `.ifw.yaml` higher up already sets are left out.
+
+With `--yes`, `init` asks nothing and marks what is missing with `TODO`. In a repo with a README and a license, the result looks like this:
 
 ```yaml
 # yaml-language-server: $schema=https://schema.ifw-wg.org/info/v1.json
@@ -24,7 +25,7 @@ license: MIT
 hosts: []  # TODO: device, variant or platform slugs in kebab-case, for example korg-nts-1; the one you first wrote for goes first
 ```
 
-The file it writes may still have errors. That is expected: fill in the `TODO` lines, then run [`ifw check`](/reference/cli/check/).
+The new file may still have errors. Fill in the `TODO` lines, then run [`ifw check`](/reference/cli/check/).
 
 ## Starting from a site's listing
 
@@ -33,4 +34,4 @@ ifw plugins add altstrument
 ifw init --for altstrument
 ```
 
-`--for` adds a commented stub of that site's `x-<site>` block. If the site already lists your project and offers its listing as a starting point, `init` fills gaps from it. It takes facts only, what your repo says wins, and each value taken is marked `# from <site>: check`.
+`--for` adds a commented stub of that site's `x-<site>` block. If the site already lists your project and offers its listing as a starting point, `init` also uses the listing to fill in what it couldn't find in the repo. It takes only facts, keeps what's in your repo if the two disagree, and marks each value it takes with `# from <site>: check`.

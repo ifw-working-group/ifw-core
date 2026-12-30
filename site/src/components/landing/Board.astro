@@ -23,23 +23,23 @@ const device = records.find((record) => record.type === 'dev' && record.slug ===
 
 const readers = [
   {
-    title: 'A catalog lists it',
+    title: 'On a catalog site',
     facts: [
       { path: 'name', text: value('name'), strong: true },
       { path: 'summary', text: value('summary') },
       { path: 'authors.name', text: `By ${value('authors.name')}` },
-      { path: 'license', text: `Licence: ${value('license')}` },
+      { path: 'license', text: `License: ${value('license')}` },
     ],
   },
   {
-    title: 'A search finds it',
+    title: 'In search results',
     facts: [
       { path: 'hosts', text: `Runs on: ${device.name}` },
       { path: 'features', text: 'Feature: polyphonic' },
     ],
   },
   {
-    title: 'An installer explains it',
+    title: 'When someone installs it',
     facts: [
       { path: 'install.mechanism', text: 'Connect over USB, in DFU mode' },
       { path: 'install.writes', text: 'This replaces the firmware' },

@@ -1,4 +1,4 @@
-Manages site plugins. A plugin teaches `ifw` about one site: the schema of its `x-<site>` block and, optionally, how to ask it for a listing.
+Manages site plugins. A plugin gives `ifw` the schema of one site's `x-<site>` block and, optionally, a way to ask that site for a listing.
 
 <!-- reference -->
 
@@ -13,4 +13,4 @@ ifw plugins update            # every installed plugin
 
 Plugins are released from ifw-core on GitHub. `add` checks each file against the SHA-256 that GitHub reports for it. A plugin may include a `checks` module, which is JavaScript that `ifw check` runs.
 
-`pack` and `check` are for people writing a plugin: see [site plugins](/guides/site-plugins/).
+`pack` and `check` are for people writing a plugin, as described in [site plugins](/guides/site-plugins/).

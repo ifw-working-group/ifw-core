@@ -1,4 +1,4 @@
-Makes the changes that have one right answer, keeps your comments, then runs [`ifw check`](/reference/cli/check/) on the result.
+Fixes problems that have a single possible correction, then runs [`ifw check`](/reference/cli/check/) on the result. Preserves comments.
 
 <!-- reference -->
 
@@ -7,10 +7,10 @@ Makes the changes that have one right answer, keeps your comments, then runs [`i
 - Adds `schema` and pins an `id`.
 - Quotes versions that YAML would read as numbers, so `1.50` stays `"1.50"`.
 - Renames fields from earlier drafts, such as `targets` to `hosts`.
-- Normalises tags, and moves terms between `features` and `tags`.
+- Normalizes tags, and moves terms between `features` and `tags`.
 - Writes the current slug for a hardware alias or a merged record.
 
-It never guesses. Anything that needs your judgment stays as an error or a warning.
+Problems without a single correction are reported as errors or warnings and left unchanged.
 
 ## Example
 

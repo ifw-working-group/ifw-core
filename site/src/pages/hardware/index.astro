@@ -19,8 +19,8 @@ const categories = options(records.flatMap((record) => record.categories));
   }}
 >
   <p>
-    These are the names <code>info.yaml</code> uses for hardware. Search for a device to get the slug to write in <code>hosts</code>, or for a
-    maker to see everything listed for it.
+    An <code>info.yaml</code> file refers to hardware by its slug, a short name from these lists. Search for a device to get the slug to write in
+    <code>hosts</code>, or for a maker to see everything listed for it.
   </p>
 
   <hardware-browser>
@@ -70,14 +70,14 @@ const categories = options(records.flatMap((record) => record.categories));
 
   <h2 id="about-the-lists">About the lists</h2>
   <p>
-    The records are data in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Each cites the pages that
-    back its facts. A listing doesn't mean that the maker takes part in this project or endorses it. Tools can read the same records as JSON
+    The records are in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>), and each one cites the pages that
+    back its facts. A listing doesn't mean that the maker takes part in IFW or endorses it. Tools can read the same records as JSON
     from <a href="/reference/schemas/#where-theyre-published">the schema host</a> or with <a href="/reference/cli/hardware/"
       ><code>ifw hardware --json</code></a
     >.
   </p>
   <p>
-    Make one of these products? See <a href="/guides/brands/">the guide for brands and device makers</a>.
+    If you make one of these products, see <a href="/guides/brands/">the guide for brands and device makers</a>.
   </p>
 </StarlightPage>
 

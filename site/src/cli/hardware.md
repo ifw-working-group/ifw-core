@@ -1,4 +1,4 @@
-Searches the shared hardware lists. Use it to find the slug to write in `hosts` or `works_with`. The same records are on the [hardware pages](/hardware/).
+Searches the shared hardware lists for the slug to write in `hosts` or `works_with`. The same records are on the [hardware pages](/hardware/).
 
 <!-- reference -->
 
@@ -24,9 +24,9 @@ The first column is the slug. `hosts` and `works_with` take a device, a family o
 ifw hardware update
 ```
 
-The lists have [releases of their own](https://github.com/ifw-working-group/ifw-core/blob/main/registry/README.md#releases), so a new device doesn't wait for a new version of `ifw`. This downloads the newest release from GitHub, checks it against the SHA-256 that GitHub reports, and installs it in `~/.local/share/ifw/registry/`, or under `IFW_HOME`.
+The lists have [releases of their own](https://github.com/ifw-working-group/ifw-core/blob/main/registry/README.md#releases), so new devices are available before the next version of `ifw`. This command downloads the newest release from GitHub, checks it against the SHA-256 that GitHub reports, and installs it in `~/.local/share/ifw/registry/`, or under `IFW_HOME`.
 
-`ifw` also carries the lists as they were when it was released, and uses whichever copy is newer. Only `update` downloads anything. If the newest lists need a newer `ifw`, it installs the newest ones yours can read and says so.
+`ifw` also includes a copy of the lists from when it was released, and uses whichever copy is newer. Only `update` downloads anything. If the newest lists need a newer `ifw`, `update` installs the newest ones that your version can read and tells you.
 
 In CI, run it before `ifw check` to accept devices added since the last release of `ifw`.
 
@@ -43,6 +43,6 @@ ifw hardware korg --type dev
 ifw hardware --json
 ```
 
-With no search text this prints every record, with references normalised to ids, and lists what each family and platform covers.
+With no search text, this prints every record, including what each family and platform covers. References between records are normalized to ids.
 
-If your hardware isn't there after an `ifw hardware update`, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml). Don't invent a slug: `ifw check` reports it as an error.
+If your hardware isn't there after an `ifw hardware update`, [ask for it to be added](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml). `ifw check` reports a made-up slug as an error.

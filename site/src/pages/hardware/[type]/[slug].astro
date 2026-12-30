@@ -65,7 +65,7 @@ const headings = [
     record.soldAs.length > 0 && (
       <>
         <h2 id="also-sold-as">Also sold as</h2>
-        <p>The same product under other brands. This says nothing about compatibility: firmware for one name may not run on another.</p>
+        <p>The same product is sold under these brands too. That doesn’t mean it’s compatible: firmware for one may not run on another.</p>
         <ul>
           {record.soldAs.map(({ name, brand, url, ref }) => (
             <li>
@@ -88,7 +88,7 @@ const headings = [
   <h2 id="something-wrong">Something wrong?</h2>
   <p>
     <a href={reportUrl(record)}>Report a mistake</a>, <a href={editUrl(record)}>edit the record on GitHub</a>, or{' '}
-    <a href={mailUrl(record)}>email us</a>. If you make this product, say so: you are the best source there is.
+    email <a href={mailUrl(record)}>hello@ifw-wg.org</a>. If you make this product, please say so, because a maker’s own word is the strongest source.
   </p>
 </StarlightPage>
 

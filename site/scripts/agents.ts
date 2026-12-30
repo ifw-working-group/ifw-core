@@ -32,7 +32,7 @@ import { find, hasClass, pageMarkdown, type PageMarkdown } from './page-markdown
 const SITE = 'https://ifw-wg.org';
 const DATA = 'https://schema.ifw-wg.org';
 const SUMMARY =
-  'IFW ("instrument firmware") is an open format for describing custom firmware and tools for music hardware. An author puts one `info.yaml` in the project\'s own repo, and every site, installer and tool that reads the format gets the same facts. The Instrument Firmware Working Group looks after it. The spec is a draft that is ready to try: names may still change before v1 is final.';
+  'IFW ("instrument firmware") is an open format for describing custom firmware and tools for music hardware. An author puts one `info.yaml` in the project\'s own repo, and every site, installer and tool that reads the format gets the same facts. It is maintained by the Instrument Firmware Working Group. The spec is a draft: it is ready to try, but names may still change before v1 is final.';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = join(root, 'site/dist');

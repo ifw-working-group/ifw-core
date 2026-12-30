@@ -1,4 +1,4 @@
-Installs instructions that teach a coding agent to write and update `info.yaml`. The skill follows the [author guide](/guides/writing-info-yaml/).
+Installs a skill (instructions for a coding agent) for writing and updating `info.yaml`. It follows the [author guide](/guides/writing-info-yaml/).
 
 <!-- reference -->
 
@@ -14,4 +14,4 @@ ifw skills install                      # for the agents detected in the project
 ifw skills install --agent agents-md    # for one of them
 ```
 
-A file you have edited is left alone unless you pass `--force`.
+Files you have edited are left unchanged unless you pass `--force`.
