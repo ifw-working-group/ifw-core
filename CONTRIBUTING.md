@@ -103,7 +103,7 @@ Maintainers don't publish by hand. When pull requests with bump files are merged
 
 ## Writing
 
-The spec, the docs and `ifw`'s messages follow the same rules the spec sets for authors: facts, plainly said. Short sentences, concrete examples, no marketing words. British spelling (`licence`, `behaviour`) in prose; field names stay as they are.
+[docs/style-guide.md](docs/style-guide.md) says how the docs, the site and `ifw`'s messages should read: plain facts, in full sentences that a person would say, with American spelling. Most of it is before-and-after examples. If you use a coding agent, the [`ifw-copy` skill](.claude/skills/ifw-copy/SKILL.md) applies the guide to the pages you name and checks that commands, links and numbers survived. Claude Code finds it by itself; tell other agents to read the file.
 
 ## Pull requests
 

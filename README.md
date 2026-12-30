@@ -124,7 +124,7 @@ Adding a missing device, proposing a `features` term, fixing a bug in `ifw` and 
 
 | What | Licence |
 |---|---|
-| Code, and the site plugins: `packages/`, `plugins/`, `scripts/`, `test/`, `site/` (except its pages), `.github/` | [MIT](LICENSE) |
+| Code, and the site plugins: `packages/`, `plugins/`, `scripts/`, `test/`, `site/` (except its pages), `.github/`, `.claude/` | [MIT](LICENSE) |
 | The spec and documentation: `info-yaml-v1.md`, `rfcs/`, `docs/`, the docs site's pages (`site/src/content/`, `site/src/cli/`) and the Markdown files at the root | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | The logo: `logo/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | Schemas and data: `schemas/`, `registry/`, `vocabulary/`, `conformance/` | [CC0 1.0](LICENSES/CC0-1.0.txt), so any consumer can embed them without attribution |
