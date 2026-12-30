@@ -3,6 +3,17 @@
 
 
 
+
+## 0.3.0
+<sub>2026-12-30</sub>
+
+- [#44](https://github.com/ifw-working-group/ifw-core/pull/44)  *(minor)*
+  `ifw publish <site>` checks for an open request for the same entry, not the same repository, so each project in a monorepo can be sent. The issue now gives the entry id even when the file doesn't pin one.
+- [#49](https://github.com/ifw-working-group/ifw-core/pull/49)  *(minor)*
+  New `features` terms no longer wait for a release of `ifw`. The vocabulary has releases of its own, and `ifw vocabulary update` installs the newest one this `ifw` can read, checked against GitHub's SHA-256. The package still carries a copy, and whichever is newer is used. `ifw vocabulary` says which version it lists. `instrument-firmware/core` always reads the package's own copy, unless given another: `prune(entry, { vocabulary: loadVocabulary(folder) })`.
+- [#47](https://github.com/ifw-working-group/ifw-core/pull/47)  *(minor)*
+  New devices and corrections to the hardware lists no longer wait for a release of `ifw`. The lists have releases of their own, and `ifw hardware update` installs the newest into `~/.local/share/ifw/registry/` (`IFW_HOME` moves it), checked against GitHub's SHA-256. The package still carries a copy, so `ifw` works offline and with nothing installed; whichever copy is newer is used. `instrument-firmware/core` always reads the package's own copy, unless given another: `loadRegistry` also reads a folder holding a release's `registry.json`.
+
 ## 0.2.1
 <sub>2026-12-29</sub>
 

@@ -7,6 +7,8 @@ node_modules/
 plugins/*/.release/
 # `pnpm registry:pack` output, uploaded the same way.
 registry/.release/
+# `pnpm vocabulary:pack` output, too.
+vocabulary/.release/
 # The docs site's build, and the pages and data site/scripts/generate.ts writes.
 /site/dist/
 /site/.astro/

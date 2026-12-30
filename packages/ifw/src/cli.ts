@@ -1,6 +1,7 @@
 import { defineCommand, runMain } from 'citty';
-import { useRegistryDir, VERSION } from './lib/paths.js';
+import { useRegistryDir, useVocabularyFile, VERSION } from './lib/paths.js';
 import { activeRegistryDir } from './lib/registry-store.js';
+import { activeVocabularyFile } from './lib/vocabulary-store.js';
 
 const check = () => import('./commands/check.js').then((module) => module.default);
 
@@ -35,7 +36,9 @@ for (const stream of [process.stdout, process.stderr]) {
   });
 }
 
-// Newer hardware lists installed with `ifw hardware update` stand in for the package's own.
+// Newer hardware lists installed with `ifw hardware update`, and a newer vocabulary installed
+// with `ifw vocabulary update`, stand in for the package's own.
 useRegistryDir(activeRegistryDir());
+useVocabularyFile(activeVocabularyFile());
 
 runMain(main);

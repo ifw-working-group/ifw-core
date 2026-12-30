@@ -79,3 +79,6 @@ export { FORBIDDEN_DEFAULTS, ingest, resolveFiles, type EntryFiles, type Ingeste
 // Licences, and the hardware lists `prune` resolves references against.
 export { spdxProblem } from './lib/spdx.js';
 export { loadRegistry, registry, resolveHardware, type HardwareRecord, type Registry } from './lib/hardware.js';
+
+// The `features` vocabulary: a release of it newer than the bundled one, for `prune`.
+export { loadVocabulary, type FeatureTerm, type Vocabulary } from './lib/vocabulary.js';

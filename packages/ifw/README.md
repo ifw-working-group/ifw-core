@@ -19,7 +19,7 @@ npm install -g instrument-firmware
 ifw check
 ```
 
-The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md). The hardware lists also have releases of their own, which [`ifw hardware update`](#hardware-lists) installs. How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
+The package carries its own copy of the schemas, the hardware lists and the vocabulary, as they were when it was released. Releases are listed on [GitHub](https://github.com/ifw-working-group/ifw-core/releases) and in [CHANGELOG.md](CHANGELOG.md). The hardware lists also have releases of their own, which [`ifw hardware update`](#hardware-lists) installs, and so does the vocabulary ([`ifw vocabulary update`](#vocabulary)). How releases are made is in [CONTRIBUTING.md](../../CONTRIBUTING.md#releases).
 
 ### From a pull request
 
@@ -85,7 +85,7 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | `ifw publish <site>` | Asks one site to list one entry, by sending a pointer to it. In a monorepo, run it in the entry's folder or pass `--file`. `--dry-run` prints what would happen. `--yes` skips the confirmation. |
 | `ifw schema [info, ifw, mfr, dev, fam, plt or a site]` | Prints one of the spec's JSON Schemas, or a bundled extension schema. |
 | `ifw hardware [name]` | Searches the shared hardware lists (manufacturers, devices, families, platforms) by slug, alias, name, id or manufacturer. `--type mfr|dev|fam|plt` limits it to one type. `--json` prints the records with references normalised to ids; with no name, the whole index. `ifw hardware update` installs the newest lists (see below). |
-| `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. |
+| `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. `ifw vocabulary update` installs the newest (see below). |
 | `ifw plugins` | Lists site plugins and where each came from, with how each is asked for a listing and whether it offers a seed. `available` lists the plugins released from ifw-core, `add <name>[@<version>]` installs one, `update` moves installed ones to their newest release, and `remove` takes one out. `pack` lays a plugin folder out as its release. `check <file>` checks an extension schema. |
 | `ifw guide` | Prints the author guide. |
 | `ifw skills install` | Installs the agent skill as `.claude/skills/ifw/SKILL.md`, a marked block in `AGENTS.md`, or both. |
@@ -123,6 +123,18 @@ The package also carries the lists as they were when it was released, so nothing
 
 A checkout always uses its own `registry/`, and `IFW_REGISTRY` names another directory: one YAML file per record, or a release's `registry.json`.
 
+## Vocabulary
+
+The [`features` vocabulary](../../vocabulary/) is released apart from `ifw` too, and works the same way:
+
+```sh
+ifw vocabulary update            # the newest terms
+```
+
+Each version is a GitHub release tagged `ifw-vocabulary@<version>`, whose terms are one file, `features.json`. `update` checks it against the SHA-256 GitHub reports and puts it in `$IFW_HOME/vocabulary/`. If the newest release needs a newer `ifw`, it says so and installs the newest one this `ifw` can read.
+
+`ifw` uses the installed copy only when it is newer than its own and it still matches its hash. Update before `ifw fix`, not only before `ifw check`: `fix` moves a term it doesn't know from `features` to `tags`. A checkout always uses its own `vocabulary/`, and `IFW_VOCABULARY` names another file.
+
 ## The library: `instrument-firmware/core`
 
 The rules that decide what an author's file means, as functions, so every consumer applies them the same way and `ifw check --resolved` shows what consumers see:
@@ -154,7 +166,7 @@ if (result.optedOut) {
 | `resolveFiles`, `ingest` | The whole path from parsed files and a release list to what a consumer keeps |
 | versions, ranges and globs | `parseVersion`, `compareVersions`, `satisfies`, `globMatch`… (spec §2.6) |
 
-The library never fetches, caches or stores: tokens, rate limits, ETags, robots.txt, crawl schedules, storage and the asset-hash ledger (spec §2.4) stay with the consumer. It reads only this package's own files: the JSON Schemas, the `features` vocabulary and the hardware lists, never lists `ifw hardware update` installed. To use newer lists than the package carries, download a release's `registry.json` into a folder and pass it: `prune(entry, { hardware: loadRegistry(folder) })`. Check the result's `problems`: it has an error when the lists need a newer version of the package. Hooks cover what needs the repo: `prune(entry, { files })` checks repo paths with the caller's function.
+The library never fetches, caches or stores: tokens, rate limits, ETags, robots.txt, crawl schedules, storage and the asset-hash ledger (spec §2.4) stay with the consumer. It reads only this package's own files: the JSON Schemas, the `features` vocabulary and the hardware lists, never the lists or vocabulary `ifw hardware update` and `ifw vocabulary update` installed. To use newer lists than the package carries, download a release's `registry.json` into a folder and pass it: `prune(entry, { hardware: loadRegistry(folder) })`. Check the result's `problems`: it has an error when the lists need a newer version of the package. For a newer vocabulary, download a release's `features.json` and `manifest.json` into a folder and pass `{ vocabulary: loadVocabulary(folder) }`; it throws when that release needs a newer version of the package. Hooks cover what needs the repo: `prune(entry, { files })` checks repo paths with the caller's function.
 
 The [conformance fixtures](../../conformance/) pin what `ingest` returns, so consumers in other languages can prove they match.
 
@@ -227,7 +239,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 ## Where this goes beyond or falls short of the spec
 
 - **The hardware lists** are read from `registry/` at the repo root (or the directory `IFW_REGISTRY` names); a packed copy of the package carries its own, and newer ones can be [installed](#hardware-lists). Without them, hardware references aren't resolved.
-- **The vocabulary** is read from `vocabulary/features.json` at the repo root (or the file `IFW_VOCABULARY` names); a packed copy of the package carries its own. Without it, `features` takes any kebab-case term, as the schema says.
+- **The vocabulary** is read from `vocabulary/features.json` at the repo root (or the file `IFW_VOCABULARY` names); a packed copy of the package carries its own, and a newer one can be [installed](#vocabulary). Without it, `features` takes any kebab-case term, as the schema says.
 - **The schemas** are read from `schemas/` at the repo root (or the directory `IFW_SCHEMAS` names); a packed copy of the package carries its own. `schema` URLs on the placeholder host `instrument-firmware.example`, which `ifw` 0.1.x wrote, are read as the same schema at the current host, with an info; `ifw fix` moves them, and the `yaml-language-server` comment with them.
 - **The evaluative-word list** in `data/evaluative.json` is `ifw`'s own heuristic, not part of the spec.
 - **Skipped files:** in a directory walk, an `info.yaml` with another project's `schema` is skipped silently, as the spec says. One with no `schema` at all is reported as skipped (info), so an author who forgot the line finds out.
@@ -255,6 +267,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
   - `id.ts`: ids and forge URLs (pure); `identity.ts`: asking git and the forge
   - `plugins.ts`: loading plugins; `plugin-install.ts`: their releases, `pack` and the store
   - `hardware.ts`: the hardware lists; `registry-install.ts`: their releases; `registry-store.ts`: which copy the CLI reads
+  - `vocabulary.ts`, `vocabulary-install.ts`, `vocabulary-store.ts`: the same for the `features` vocabulary
   - `seed.ts`, `git.ts`, `report.ts` and the rest
 - `src/publishers/`: the topic, the site issue and the mock.
 - `plugins/examplesite/`: the bundled example site, with a mock seed.

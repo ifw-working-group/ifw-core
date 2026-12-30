@@ -35,7 +35,7 @@ import { isMap, type FieldMap } from './resolve.js';
 import { schemaFindings } from './schema-errors.js';
 import { movedSchemaUrl, specValidator } from './schema.js';
 import { spdxProblem } from './spdx.js';
-import { matchFeature, vocabularySeeded } from './vocabulary.js';
+import { matchFeature, vocabulary, type Vocabulary } from './vocabulary.js';
 
 /** Something reported about a value: where, and why. */
 export interface Problem {
@@ -56,8 +56,8 @@ export interface Dropped extends Problem {
 export interface PruneOptions {
   /** The hardware lists to resolve references against. Default: the bundled lists. `false`: don't check references. */
   hardware?: Registry | false;
-  /** Check `features` against the governed vocabulary (the bundled one). Default true. */
-  vocabulary?: boolean;
+  /** The governed vocabulary to check `features` against. Default, and `true`: the bundled one. `false`: don't check them. */
+  vocabulary?: Vocabulary | boolean;
   /** Whether a repo path exists, relative to the entry's directory. Omitted: paths are not checked. */
   files?: (path: string) => boolean;
   /** The release the entry was resolved for, with its asset names, or `authored` for a hand-written one. Omitted: `release_asset` matches are not checked. */
@@ -129,9 +129,11 @@ function ruleFindings(entry: FieldMap, options: PruneOptions): Finding[] {
     }
   });
 
-  if ((options.vocabulary ?? true) && vocabularySeeded()) {
+  const given = options.vocabulary ?? true;
+  const terms = given === false ? [] : (given === true ? vocabulary() : given).terms;
+  if (terms.length) {
     list(entry.features).forEach((feature, i) => {
-      if (typeof feature === 'string' && !matchFeature(feature)) error(`/features/${i}`, `\`${feature}\` is not in the \`features\` vocabulary`);
+      if (typeof feature === 'string' && !matchFeature(feature, terms)) error(`/features/${i}`, `\`${feature}\` is not in the \`features\` vocabulary`);
     });
   }
 

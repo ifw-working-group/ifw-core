@@ -7,7 +7,7 @@ import { Code } from '@astrojs/starlight/components';
 import readEntry from '../../../../examples/read-entry.ts?raw';
 import monorepo from '../../../../examples/monorepo.ts?raw';
 import resolveHosts from '../../../../examples/resolve-hosts.ts?raw';
-import newerHardware from '../../../../examples/newer-hardware.ts?raw';
+import newerData from '../../../../examples/newer-data.ts?raw';
 import entryId from '../../../../examples/entry-id.ts?raw';
 
 `instrument-firmware/core` is the library inside the `ifw` package. It holds the rules every consumer applies the same way, so `ifw check --resolved` shows authors exactly what your site will keep.
@@ -16,7 +16,7 @@ import entryId from '../../../../examples/entry-id.ts?raw';
 npm install instrument-firmware
 ```
 
-It needs Node 22 or later, is an ES module, and includes TypeScript types. It never fetches, caches or stores anything. The only files it reads are its own copies of the schemas, the vocabulary and the hardware lists, unless you [give it newer lists](#newer-hardware-lists).
+It needs Node 22 or later, is an ES module, and includes TypeScript types. It never fetches, caches or stores anything. The only files it reads are its own copies of the schemas, the vocabulary and the hardware lists, unless you [give it newer ones](#newer-hardware-and-terms).
 
 ## `ingest`
 
@@ -59,13 +59,13 @@ A second argument takes options. `files: (path) => boolean` says whether a path 
 
 `resolveHardware` follows records that were merged into another. When nothing matches, `suggestions` lists the nearest slugs.
 
-### Newer hardware lists
+## Newer hardware and terms
 
-The lists have [releases of their own](https://github.com/ifw-working-group/ifw-core/releases), tagged `ifw-registry@<version>`, so new devices don't wait for a new version of the package. To use one, download its `registry.json` into a folder and pass the lists along:
+The hardware lists and the `features` vocabulary have [releases of their own](https://github.com/ifw-working-group/ifw-core/releases), tagged `ifw-registry@<version>` and `ifw-vocabulary@<version>`, so new devices and terms don't wait for a new version of the package. To use them, download a release's files into a folder and pass what they hold along:
 
-<Code code={newerHardware} lang="ts" title="newer-hardware.ts" />
+<Code code={newerData} lang="ts" title="newer-data.ts" />
 
-The library doesn't look at lists that `ifw hardware update` installed, so your results don't depend on the machine.
+The library doesn't look at what `ifw hardware update` and `ifw vocabulary update` installed, so your results don't depend on the machine.
 
 ## Entry ids
 
@@ -86,6 +86,7 @@ An `info.yaml` with no `id` still has one, which every consumer computes the sam
 | `parseVersion`, `compareVersions`, `sameVersion`, `parseRange`, `isRangeKey`, `rangesOverlap`, `satisfies`, `sortNewestFirst`, `sortReleasesNewestFirst`, `versionFromTag`, `globMatch`, `globToRegExp` | versions, ranges and patterns ([spec §2.6](/reference/spec/#26-releases-versions-and-patterns)) |
 | `computeId`, `idKey`, `idPattern`, `normalizeDir`, `parseForge`, `ID_PATTERN`, `KNOWN_FORGES` | entry ids ([spec §4.4](/reference/spec/#44-identity)) |
 | `registry`, `loadRegistry`, `resolveHardware` | the hardware lists |
+| `loadVocabulary` | a newer `features` vocabulary |
 | `spdxProblem` | checking a licence expression |
 
 The package is below 1.0, so a minor release may change these. The [changelog](https://github.com/ifw-working-group/ifw-core/blob/main/packages/ifw/CHANGELOG.md) says what did.
