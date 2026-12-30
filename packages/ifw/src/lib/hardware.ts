@@ -24,8 +24,9 @@ import type { ErrorObject } from 'ajv';
 import { parse } from 'yaml';
 import { isMap, type FieldMap } from './diagnostics.js';
 import { idPattern } from './id.js';
-import { currentRegistryDir, REGISTRY_ASSET, REGISTRY_DIR } from './paths.js';
+import { currentRegistryDir, REGISTRY_ASSET, REGISTRY_DIR, VERSION } from './paths.js';
 import { HARDWARE_TYPES, movedSchemaUrl, schemaUrl, specValidator, type HardwareType } from './schema.js';
+import { worksWith } from './versions.js';
 
 export type { HardwareType } from './schema.js';
 
@@ -216,7 +217,7 @@ function recordFiles(dir: string): RecordSource[] {
  * Read a registry directory: a `registry.json` (a release of the lists), or
  * one YAML file per record. Problems are collected, never thrown.
  */
-export function loadRegistry(dir = REGISTRY_DIR): Registry {
+export function loadRegistry(dir = REGISTRY_DIR, ifwVersion = VERSION): Registry {
   const registry: Registry = { dir, records: [], byId: new Map(), hostNames: new Map(), mfrNames: new Map(), problems: [] };
   const problem = (file: string, message: string, severity: RegistryProblem['severity'] = 'error') =>
     registry.problems.push({ severity, file, message });
@@ -231,6 +232,10 @@ export function loadRegistry(dir = REGISTRY_DIR): Registry {
     problem(about, `does not parse as JSON: ${(error as Error).message}`);
   }
   if (typeof info.version === 'string') registry.version = info.version;
+  // Only for a release: in a checkout, the range may name the `ifw` version about to be released.
+  if (released && info.ifw !== undefined && !worksWith(String(info.ifw), ifwVersion)) {
+    problem(about, `these lists need ifw ${String(info.ifw)}, and this is ifw ${ifwVersion}, which may misread them`);
+  }
 
   for (const { type, file, read } of released ? releasedRecords(info) : recordFiles(dir)) {
     let data: unknown;

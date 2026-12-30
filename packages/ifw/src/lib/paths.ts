@@ -36,6 +36,9 @@ export const REGISTRY_DIR =
 /** The file a release of the hardware lists is: their version, and every record. */
 export const REGISTRY_ASSET = 'registry.json';
 
+/** The small file next to it: the version and `ifw` range alone, so finding a release this `ifw` can read is cheap. */
+export const REGISTRY_MANIFEST = 'manifest.json';
+
 let registryDir = REGISTRY_DIR;
 
 /** Where the hardware lists are read from: REGISTRY_DIR, unless `useRegistryDir` named another. */

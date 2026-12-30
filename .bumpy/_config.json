@@ -25,9 +25,13 @@
         "gh release upload {{name}}@{{version}} .release/* --clobber"
       ]
     },
-    // The hardware lists' release is one file, `registry.json`, which
-    // `ifw hardware update` installs.
+    // The hardware lists' release is `registry.json`, which
+    // `ifw hardware update` installs, and a small `manifest.json`.
     "ifw-registry": {
+      // Without this, a pull request that changes records and has a bump file
+      // for another package only gets a warning, and the records wait for the
+      // next change to be released.
+      "requireBumpFile": true,
       "changedFilePatterns": [
         "manufacturers/**",
         "devices/**",

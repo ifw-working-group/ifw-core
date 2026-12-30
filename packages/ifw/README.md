@@ -117,9 +117,9 @@ New devices are added more often than `ifw` changes, so the [hardware lists](../
 ifw hardware update              # the newest lists
 ```
 
-Each version is a GitHub release of ifw-core, tagged `ifw-registry@<version>`, whose asset is one file, `registry.json`. `update` checks it against the SHA-256 GitHub reports and puts it in `$IFW_HOME/registry/` (by default `~/.local/share/ifw`, or `$XDG_DATA_HOME/ifw`), with an `installed.json` recording the tag and hash. It never takes a draft or a pre-release, and refuses lists whose `ifw` range this version isn't in. It signs in as [`ifw plugins add`](#installing-a-plugin) does, and `IFW_PLUGIN_REPO` points it at another repo too.
+Each version is a GitHub release of ifw-core, tagged `ifw-registry@<version>`, whose lists are one file, `registry.json`. `update` checks it against the SHA-256 GitHub reports and puts it in `$IFW_HOME/registry/` (by default `~/.local/share/ifw`, or `$XDG_DATA_HOME/ifw`), with an `installed.json` recording the tag and hash. It never takes a draft or a pre-release. When the newest lists need a newer `ifw`, it installs the newest ones this version can read, and says so; that isn't an error, so a CI job that runs it keeps working. It signs in as [`ifw plugins add`](#installing-a-plugin) does, and `IFW_PLUGIN_REPO` points it at another repo too.
 
-The package also carries the lists as they were when it was released, so nothing has to be installed and `ifw check` works offline. `ifw` uses whichever copy is newer: updating `ifw` never leaves it on older lists. Nothing is downloaded except by `update`; when `ifw check` meets a name it doesn't know, it says to try that. In CI, run `update` before `check` to accept devices added since the last release of `ifw`.
+The package also carries the lists as they were when it was released, so nothing has to be installed and `ifw check` works offline. `ifw` uses whichever copy is newer: updating `ifw` never leaves it on older lists. Installed lists that no longer match their hash are ignored until the next `update` replaces them. Nothing is downloaded except by `update`; when `ifw check` meets a name it doesn't know, it says to try that. In CI, run `update` before `check` to accept devices added since the last release of `ifw`.
 
 A checkout always uses its own `registry/`, and `IFW_REGISTRY` names another directory: one YAML file per record, or a release's `registry.json`.
 
@@ -154,7 +154,7 @@ if (result.optedOut) {
 | `resolveFiles`, `ingest` | The whole path from parsed files and a release list to what a consumer keeps |
 | versions, ranges and globs | `parseVersion`, `compareVersions`, `satisfies`, `globMatch`… (spec §2.6) |
 
-The library never fetches, caches or stores: tokens, rate limits, ETags, robots.txt, crawl schedules, storage and the asset-hash ledger (spec §2.4) stay with the consumer. It reads only this package's own files: the JSON Schemas, the `features` vocabulary and the hardware lists, never lists `ifw hardware update` installed. To use newer lists than the package carries, download a release's `registry.json` into a folder and pass it: `prune(entry, { hardware: loadRegistry(folder) })`. Hooks cover what needs the repo: `prune(entry, { files })` checks repo paths with the caller's function.
+The library never fetches, caches or stores: tokens, rate limits, ETags, robots.txt, crawl schedules, storage and the asset-hash ledger (spec §2.4) stay with the consumer. It reads only this package's own files: the JSON Schemas, the `features` vocabulary and the hardware lists, never lists `ifw hardware update` installed. To use newer lists than the package carries, download a release's `registry.json` into a folder and pass it: `prune(entry, { hardware: loadRegistry(folder) })`. Check the result's `problems`: it has an error when the lists need a newer version of the package. Hooks cover what needs the repo: `prune(entry, { files })` checks repo paths with the caller's function.
 
 The [conformance fixtures](../../conformance/) pin what `ingest` returns, so consumers in other languages can prove they match.
 

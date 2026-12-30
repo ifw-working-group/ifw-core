@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, test } from 'node:test';
 import { updateHardware } from '../src/commands/hardware-update.js';
 import { loadRegistry, resolveHardware } from '../src/lib/hardware.js';
 import { CORE_REPO, type PluginRelease, type ReleaseClient } from '../src/lib/plugin-install.js';
-import { checkRegistryFile, installRegistry, newestRegistry } from '../src/lib/registry-install.js';
+import { checkRegistryFile, installRegistry, newestCompatible, registryReleases } from '../src/lib/registry-install.js';
 import { chooseRegistryDir, installedRegistry, registryStore } from '../src/lib/registry-store.js';
 import { PKG, REPO, cli, minimalText, withTempDir, writeTree } from './helpers.js';
 
@@ -33,26 +33,32 @@ const lists = (version: string, devices = ['acme-one'], extra: Record<string, un
     ...extra,
   });
 
-type FakeRelease = PluginRelease & { text: string };
+type FakeRelease = PluginRelease & { files: Record<string, string> };
+const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 
-const release = (version: string, text = lists(version), extra: Partial<PluginRelease> = {}): FakeRelease => ({
-  tag: `ifw-registry@${version}`,
-  draft: false,
-  prerelease: false,
-  assets: [{ name: 'registry.json', url: `${version}/registry.json`, digest: `sha256:${createHash('sha256').update(text).digest('hex')}` }],
-  text,
-  ...extra,
-});
+const release = (version: string, text = lists(version), extra: Partial<PluginRelease> = {}, ifw?: string): FakeRelease => {
+  const files: Record<string, string> = { 'registry.json': text, 'manifest.json': JSON.stringify({ name: 'ifw-registry', version, ifw }) };
+  return {
+    tag: `ifw-registry@${version}`,
+    draft: false,
+    prerelease: false,
+    assets: Object.keys(files).map((name) => ({ name, url: `${version}/${name}`, digest: `sha256:${sha(files[name]!)}` })),
+    files,
+    ...extra,
+  };
+};
+/** A release only some versions of ifw can read. */
+const ranged = (version: string, ifw: string) => release(version, lists(version, undefined, { ifw }), {}, ifw);
 
 const fakeClient = (releases: FakeRelease[], downloads: string[] = []): ReleaseClient => ({
   releases: async () => releases,
   async download(asset) {
     downloads.push(asset.url);
-    return new TextEncoder().encode(releases.find((r) => r.assets.includes(asset))!.text);
+    return new TextEncoder().encode(releases.find((r) => r.assets.includes(asset))!.files[asset.name]);
   },
 });
 
-const install = (r: FakeRelease, ifwVersion?: string) => installRegistry(fakeClient([r]), CORE_REPO, newestRegistry([r])!, ifwVersion);
+const install = (r: FakeRelease, ifwVersion?: string) => installRegistry(fakeClient([r]), CORE_REPO, registryReleases([r])[0]!, ifwVersion);
 
 /** A package's own copy of the lists, at a version. */
 async function bundled(dir: string, version: string): Promise<string> {
@@ -83,10 +89,14 @@ const withHome = (fn: (dir: string) => Promise<void>) =>
 describe('pnpm registry:pack', () => {
   test('the packed lists load the same as the files they came from', () =>
     withTempDir(async (dir) => {
+      await writeTree(dir, { 'mine/notes.txt': 'keep' });
       const r = spawnSync(process.execPath, [`${PKG}node_modules/tsx/dist/cli.mjs`, join(REPO, 'scripts/registry-pack.ts'), '--out', dir], { encoding: 'utf8' });
       assert.equal(r.status, 0, r.stderr);
-      assert.deepEqual(await readdir(dir), ['registry.json']);
-      checkRegistryFile(JSON.parse(await readFile(join(dir, 'registry.json'), 'utf8')), 'packed');
+      // The folder is the caller's: nothing else in it is touched.
+      assert.deepEqual((await readdir(dir)).sort(), ['manifest.json', 'mine', 'registry.json']);
+      assert.equal(await readFile(join(dir, 'mine/notes.txt'), 'utf8'), 'keep');
+      const { name, version } = checkRegistryFile(JSON.parse(await readFile(join(dir, 'registry.json'), 'utf8')), 'packed');
+      assert.deepEqual(JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')), { name, version });
       const [packed, files] = [loadRegistry(dir), loadRegistry(join(REPO, 'registry'))];
       assert.deepEqual(packed.problems, files.problems);
       assert.equal(packed.version, files.version);
@@ -104,8 +114,8 @@ describe('pnpm registry:pack', () => {
     }));
 });
 
-describe('newestRegistry', () => {
-  test('takes the highest version, never a draft, a pre-release or another package', () => {
+describe('registryReleases', () => {
+  test('newest first, without drafts, pre-releases, half-uploaded ones or other packages', () => {
     const releases = [
       release('0.9.0'),
       release('0.10.0'),
@@ -116,8 +126,24 @@ describe('newestRegistry', () => {
       release('0.15.0', undefined, { tag: 'instrument-firmware@0.15.0' }),
       release('0.16.0', undefined, { tag: 'ifw-plugin-registry@0.16.0' }),
     ];
-    assert.equal(newestRegistry(releases)?.version, '0.10.0');
-    assert.equal(newestRegistry([]), undefined);
+    releases.push(release('0.17.0'));
+    releases.at(-1)!.assets.pop();
+    assert.deepEqual(registryReleases(releases).map((r) => r.version), ['0.10.0', '0.9.0']);
+  });
+});
+
+describe('newestCompatible', () => {
+  test('passes over releases that need a newer ifw, reading only manifests', async () => {
+    const releases = [release('0.2.0'), ranged('0.3.0', '>=0.5.0'), ranged('0.4.0', '>=0.6.0')];
+    const downloads: string[] = [];
+    const find = (ifwVersion: string) => newestCompatible(fakeClient(releases, downloads), CORE_REPO, registryReleases(releases), ifwVersion);
+    const old = await find('0.4.0');
+    assert.equal(old.candidate?.version, '0.2.0');
+    assert.deepEqual([old.tooNew?.version, old.tooNew?.ifw], ['0.4.0', '>=0.6.0']);
+    assert.deepEqual(downloads, ['0.4.0/manifest.json', '0.3.0/manifest.json', '0.2.0/manifest.json']);
+    assert.equal((await find('0.5.0')).candidate?.version, '0.3.0');
+    const current = await find('0.6.0');
+    assert.deepEqual([current.candidate?.version, current.tooNew], ['0.4.0', undefined]);
   });
 });
 
@@ -138,7 +164,7 @@ describe('installRegistry', () => {
     withHome(async () => {
       await install(release('0.1.0'));
       const bad: [FakeRelease, RegExp][] = [
-        [{ ...release('0.2.0'), text: lists('0.2.0', ['tampered']) }, /does not match the SHA-256/],
+        [{ ...release('0.2.0'), files: { 'registry.json': lists('0.2.0', ['tampered']) } }, /does not match the SHA-256/],
         [release('0.2.0', lists('0.3.0')), /says version 0\.3\.0, not 0\.2\.0/],
         [release('0.2.0', 'nope'), /is not JSON/],
         [release('0.2.0', lists('0.2.0', [])), /`devices` must be a list of records/],
@@ -151,10 +177,22 @@ describe('installRegistry', () => {
   test('lists that need a newer ifw are refused', () =>
     withHome(async () => {
       const r = release('0.2.0', lists('0.2.0', undefined, { ifw: '>=0.5.0' }));
-      await assert.rejects(install(r, '0.4.0'), /Hardware lists 0\.2\.0 need ifw >=0\.5\.0, and this is ifw 0\.4\.0\. Update ifw/);
+      await assert.rejects(install(r, '0.4.0'), /Hardware lists 0\.2\.0 need ifw >=0\.5\.0, and this is ifw 0\.4\.0/);
       assert.equal(installedRegistry(), undefined);
       await install(r, '0.5.0');
       assert.equal(installedRegistry()?.ifw, '>=0.5.0');
+    }));
+});
+
+describe('loadRegistry on a release', () => {
+  test('lists that need a newer ifw are reported in `problems`', () =>
+    withTempDir(async (dir) => {
+      await writeTree(dir, { 'registry.json': lists('0.2.0', ['acme-one', 'acme-two'], { ifw: '>=0.5.0' }) });
+      assert.deepEqual(loadRegistry(dir, '0.5.0').problems, []);
+      const [problem, ...rest] = loadRegistry(dir, '0.4.0').problems;
+      assert.deepEqual(rest, []);
+      assert.deepEqual([problem?.severity, problem?.file], ['error', 'registry.json']);
+      assert.match(problem!.message, /need ifw >=0\.5\.0, and this is ifw 0\.4\.0/);
     }));
 });
 
@@ -175,6 +213,25 @@ describe('chooseRegistryDir', () => {
       await install(release('0.2.0', lists('0.2.0', undefined, { ifw: '>=0.5.0' })), '0.5.0');
       assert.equal(chooseRegistryDir(own, '0.5.0'), registryStore());
       assert.equal(chooseRegistryDir(own, '0.4.0'), own);
+    }));
+
+  test('damaged lists are not used, and update installs them again', () =>
+    withHome(async (dir) => {
+      const own = await bundled(dir, '0.1.0');
+      const r = release('0.2.0');
+      for (const damaged of ['', lists('0.2.0').slice(0, 50), '{}']) {
+        await install(r);
+        await writeTree(registryStore(), { 'registry.json': damaged });
+        assert.equal(chooseRegistryDir(own), own);
+        const { log } = console;
+        console.log = () => {};
+        try {
+          await updateHardware(fakeClient([r]), { bundledDir: own, replaces: true });
+        } finally {
+          console.log = log;
+        }
+        assert.equal(chooseRegistryDir(own), registryStore());
+      }
     }));
 
   test('a half-finished install is not used', () =>
@@ -218,7 +275,20 @@ describe('ifw hardware update', () => {
       releases.push(release('0.2.0'));
       assert.match(await run(client, options), /✔ hardware lists 0\.2\.0 \(was 0\.1\.0\)\n +1 manufacturers, 1 devices, 1 families, 1 platforms/);
       assert.match(await run(client, options), /hardware lists 0\.2\.0 are the newest release/);
-      assert.deepEqual(downloads, ['0.2.0/registry.json']);
+      assert.deepEqual(downloads, ['0.2.0/manifest.json', '0.2.0/registry.json']);
+    }));
+
+  test('an ifw outside the newest range gets the newest lists it can read, and never fails for it', () =>
+    withHome(async (dir) => {
+      const options = { bundledDir: await bundled(dir, '0.1.0'), replaces: true, ifwVersion: '0.4.0' };
+      const client = fakeClient([release('0.1.0'), release('0.2.0'), ranged('0.3.0', '>=0.5.0')]);
+      const first = await run(client, options);
+      assert.match(first, /✔ hardware lists 0\.2\.0 \(was 0\.1\.0\)/);
+      assert.match(first, /Newer hardware lists 0\.3\.0 need ifw >=0\.5\.0, and this is ifw 0\.4\.0\. Update ifw/);
+      assert.match(await run(client, options), /nothing newer for this version: hardware lists 0\.3\.0 need ifw >=0\.5\.0/);
+      assert.equal(installedRegistry()?.version, '0.2.0');
+      assert.deepEqual([errors, process.exitCode], [[], undefined]);
+      assert.match(await run(client, { ...options, ifwVersion: '0.5.0' }), /✔ hardware lists 0\.3\.0 \(was 0\.2\.0\)/);
     }));
 
   test('lists installed from another repo are replaced, whatever their version', () =>

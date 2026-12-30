@@ -9,25 +9,30 @@
  * `cli.ts` loads this for every command, so it stays free of the YAML parser
  * and Ajv.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACKED, REGISTRY_ASSET, REGISTRY_DIR, VERSION } from './paths.js';
 import { ifwHome, readInstalledFrom, type InstalledFrom } from './plugins.js';
-import { compareVersions, parseRange, satisfies } from './versions.js';
+import { compareVersions, worksWith } from './versions.js';
 
 /** Where `ifw hardware update` installs the lists. */
 export const registryStore = (): string => join(ifwHome(), 'registry');
 
-/** Whether an `ifw` range, if there is one, takes this version. */
-export function worksWith(range: string | undefined, ifwVersion = VERSION): boolean {
-  if (!range) return true;
-  const parsed = parseRange(range);
-  return !!parsed && satisfies(ifwVersion, parsed);
-}
-
-/** The installed lists, when there are any. */
+/**
+ * The installed lists, when there are any and they are as they were installed.
+ * Damaged ones count as not installed: loaded, they could have no records, and
+ * `ifw check` would skip its hardware checks. So `ifw` falls back to its own
+ * copy, and `ifw hardware update` installs them again.
+ */
 export function installedRegistry(): InstalledFrom | undefined {
-  return existsSync(join(registryStore(), REGISTRY_ASSET)) ? readInstalledFrom(registryStore()) : undefined;
+  const from = readInstalledFrom(registryStore());
+  try {
+    const bytes = readFileSync(join(registryStore(), REGISTRY_ASSET));
+    return from?.files?.[REGISTRY_ASSET] === createHash('sha256').update(bytes).digest('hex') ? from : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** The version of a copy of `registry/`, from its package.json. */

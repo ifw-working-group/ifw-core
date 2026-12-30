@@ -9,11 +9,11 @@ The manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`
 
 ## Releases
 
-The lists are released apart from `ifw`, so a new device doesn't need a new version of the CLI. This folder is a private package, `ifw-registry`, whose version bumpy bumps from bump files. When the "Versioned release" pull request is merged, a version of the lists becomes a GitHub release of this repo, tagged `ifw-registry@<version>`. Its one asset, `registry.json`, is written by `pnpm registry:pack`: the version, and one array per type of the records as written.
+The lists are released apart from `ifw`, so a new device doesn't need a new version of the CLI. This folder is a private package, `ifw-registry`, whose version bumpy bumps from bump files. When the "Versioned release" pull request is merged, a version of the lists becomes a GitHub release of this repo, tagged `ifw-registry@<version>`. Its assets are written by `pnpm registry:pack`: `registry.json`, the version and one array per type of the records as written, and `manifest.json`, the version and `ifw` range alone.
 
 `ifw hardware update` installs the newest release. `ifw` also carries the lists as they were when it was released, and uses whichever copy is newer ([how](../packages/ifw/README.md#hardware-lists)).
 
-An older `ifw` reads newer lists: a field it doesn't know is ignored. If a change would make an older `ifw` misread the records, give the range of versions that can read them as `ifw` in [package.json](package.json) (`"ifw": ">=0.5.0"`), and an `ifw` outside it keeps the lists it has.
+An older `ifw` reads newer lists: a field it doesn't know is ignored. If a change would make an older `ifw` misread the records, give the range of versions that can read them as `ifw` in [package.json](package.json) (`"ifw": ">=0.5.0"`), and an `ifw` outside it gets the newest release it can read instead.
 
 ## Sources
 
