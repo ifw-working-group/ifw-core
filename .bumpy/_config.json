@@ -11,8 +11,9 @@
   },
   // Site plugins (plugins/<name>/) are private packages named
   // `ifw-plugin-<name>`. Bumpy versions them and creates their GitHub
-  // releases, tagged `ifw-plugin-<name>@<version>`, apart from the CLI's.
-  "include": ["ifw-plugin-*"],
+  // releases, tagged `ifw-plugin-<name>@<version>`, apart from the CLI's. The
+  // hardware lists (registry/) are released the same way, as `ifw-registry`.
+  "include": ["ifw-plugin-*", "ifw-registry"],
   "packages": {
     // A plugin's release is its files, not an npm package. Bumpy has made the
     // draft release when this runs (in the plugin's folder), and publishes it
@@ -21,6 +22,25 @@
     "ifw-plugin-*": {
       "publishCommand": [
         "pnpm --dir ../.. ifw plugins pack \"$PWD\" --out \"$PWD/.release\"",
+        "gh release upload {{name}}@{{version}} .release/* --clobber"
+      ]
+    },
+    // The hardware lists' release is `registry.json`, which
+    // `ifw hardware update` installs, and a small `manifest.json`.
+    "ifw-registry": {
+      // Without this, a pull request that changes records and has a bump file
+      // for another package only gets a warning, and the records wait for the
+      // next change to be released.
+      "requireBumpFile": true,
+      "changedFilePatterns": [
+        "manufacturers/**",
+        "devices/**",
+        "families/**",
+        "platforms/**",
+        "package.json"
+      ],
+      "publishCommand": [
+        "pnpm --dir .. registry:pack --out \"$PWD/.release\"",
         "gh release upload {{name}}@{{version}} .release/* --clobber"
       ]
     },
@@ -38,13 +58,12 @@
         "tsconfig.json"
       ],
       // `prepack` copies these into the package, so a change to them reaches
-      // users only through a release.
+      // users only through a release. It copies registry/ in too, but that has
+      // releases of its own (`ifw-registry`), so it doesn't need one here.
       "sourcePaths": [
         "../../schemas/**",
-        "../../registry/**",
         "../../vocabulary/**",
         "!../../schemas/**/*.md",
-        "!../../registry/**/*.md",
         "!../../vocabulary/**/*.md"
       ]
     }

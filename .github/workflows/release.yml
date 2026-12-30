@@ -1,5 +1,6 @@
-# Releases the ifw CLI (npm package `instrument-firmware`) and the site plugins
-# (plugins/<name>/, packages `ifw-plugin-<name>`) with bumpy:
+# Releases the ifw CLI (npm package `instrument-firmware`), the hardware lists
+# (registry/, package `ifw-registry`) and the site plugins (plugins/<name>/,
+# packages `ifw-plugin-<name>`), each on its own version line, with bumpy:
 # https://github.com/dmno-dev/bumpy/blob/main/docs/github-actions.md
 #
 # On each push to main, `plan` works out what to do:
@@ -10,7 +11,8 @@
 #   npm when a maintainer approves it there with 2FA. A plugin's release is a
 #   GitHub release only, tagged `ifw-plugin-<name>@<version>`, whose assets are
 #   the plugin's files (see `publishCommand` in .bumpy/_config.json); that is
-#   where `ifw plugins add` installs it from.
+#   where `ifw plugins add` installs it from. The hardware lists' is the same,
+#   tagged `ifw-registry@<version>`, for `ifw hardware update`.
 #
 # Only `publish` can publish. It authenticates with OIDC (npm trusted
 # publishing, no token), and npm trusts only this workflow in the `publish`
@@ -125,7 +127,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUMPY_GH_TOKEN: ${{ secrets.BUMPY_GH_TOKEN }}
       # GitHub marks a newly published release Latest, so a plugin's release
-      # (ifw-plugin-<name>@<version>) would take that from the CLI's. Give it
+      # (ifw-plugin-<name>@<version>), or the hardware lists', would take that
+      # from the CLI's. Give it
       # back to the newest instrument-firmware release.
       - name: Keep the CLI's release marked Latest
         if: always()

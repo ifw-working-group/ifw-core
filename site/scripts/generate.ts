@@ -44,7 +44,10 @@ const commandsDir = join(root, 'packages/ifw/src/commands');
 const commands = new Map<string, Command>();
 for (const file of readdirSync(commandsDir).sort()) {
   const name = file.replace(/\.ts$/, '');
-  const command = await readCommand(((await import(join(commandsDir, file))) as { default: CommandDef }).default);
+  const { default: definition } = (await import(join(commandsDir, file))) as { default?: CommandDef };
+  // Part of another command, such as hardware-update.ts, which hardware.ts runs.
+  if (!definition) continue;
+  const command = await readCommand(definition);
   if (command.name !== `ifw ${name}`) throw new Error(`packages/ifw/src/commands/${file} defines \`${command.name}\``);
   commands.set(name, command);
 }

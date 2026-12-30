@@ -72,6 +72,8 @@ importers:
 
   plugins/altstrument: {}
 
+  registry: {}
+
   site:
     dependencies:
       '@astrojs/starlight':

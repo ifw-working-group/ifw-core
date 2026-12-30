@@ -5,6 +5,8 @@ node_modules/
 /.cloudflare/
 # `ifw plugins pack` output, uploaded by the release workflow.
 plugins/*/.release/
+# `pnpm registry:pack` output, uploaded the same way.
+registry/.release/
 # The docs site's build, and the pages and data site/scripts/generate.ts writes.
 /site/dist/
 /site/.astro/

@@ -75,7 +75,7 @@ ifw fix       # makes the changes that have one right answer
 
 - [Author guide](packages/ifw/guide/author-guide.md): the steps, the facts-only rule, and the fields people get wrong. `ifw guide` prints it.
 - [The spec](info-yaml-v1.md): every field and value list.
-- `ifw hardware <name>` finds the slug to write in `hosts`. If your device isn't in the [hardware lists](registry/), [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
+- `ifw hardware <name>` finds the slug to write in `hosts`. If your device isn't there, `ifw hardware update` gets the newest [lists](registry/); if it is still missing, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
 - `ifw vocabulary` lists the `features` terms ([readable list](vocabulary/TERMS.md)).
 - Using a coding agent? `ifw skills install` adds an [agent skill](packages/ifw/skills/ifw/SKILL.md) that follows the author guide.
 

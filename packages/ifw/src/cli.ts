@@ -1,5 +1,6 @@
 import { defineCommand, runMain } from 'citty';
-import { VERSION } from './lib/paths.js';
+import { useRegistryDir, VERSION } from './lib/paths.js';
+import { activeRegistryDir } from './lib/registry-store.js';
 
 const check = () => import('./commands/check.js').then((module) => module.default);
 
@@ -33,5 +34,8 @@ for (const stream of [process.stdout, process.stderr]) {
     throw error;
   });
 }
+
+// Newer hardware lists installed with `ifw hardware update` stand in for the package's own.
+useRegistryDir(activeRegistryDir());
 
 runMain(main);

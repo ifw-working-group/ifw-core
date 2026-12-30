@@ -17,7 +17,9 @@ ifw publish                 # add the topic
 ifw publish altstrument     # ask one site, after `ifw plugins add altstrument`
 ```
 
-A request to a site is a pointer: the repository, the path of the file, the commit and the entry id. The site reads the file itself, and decides whether to list the project.
+A request to a site is a pointer: the repository, the path of the file, the commit and the entry id. The site reads the file itself, and decides whether to list the project. If the file has no `id`, `ifw` works one out from the repo and folder and sends that.
+
+A site gets one request per entry, so each project in a monorepo can be sent. If an open issue already asks for the same entry, `ifw` links to it and sends nothing.
 
 ## Projects that aren't on GitHub
 

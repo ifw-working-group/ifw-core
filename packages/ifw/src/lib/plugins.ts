@@ -101,12 +101,14 @@ export interface PluginCheckContext {
 
 export type PluginCheck = (context: PluginCheckContext) => Diagnostic[] | Promise<Diagnostic[]>;
 
-/** Where `ifw plugins add` got an installed plugin, kept next to it as `installed.json`. */
+/** Where `ifw plugins add` got an installed plugin (or `ifw hardware update` the hardware lists), kept next to it as `installed.json`. */
 export interface InstalledFrom {
   /** The `owner/repo` on github.com whose release it is: ifw-core, unless IFW_PLUGIN_REPO named another. */
   repo: string;
   tag: string;
   version: string;
+  /** The range of `ifw` versions it works with. Only the hardware lists record it here; a plugin's manifest says. */
+  ifw?: string;
   /** When it was installed, as an ISO time. */
   installed: string;
   /** Each file of the release, by name, with its SHA-256 (hex). */
@@ -129,7 +131,7 @@ export const INSTALLED_FILE = 'installed.json';
 /**
  * Where `ifw` keeps its own state: `IFW_HOME`, else `$XDG_DATA_HOME/ifw`, else
  * `~/.local/share/ifw`. Installed plugins are in its `plugins/` folder, one
- * folder per plugin.
+ * folder per plugin, and installed hardware lists in `registry/`.
  */
 export function ifwHome(): string {
   if (process.env.IFW_HOME) return resolve(process.env.IFW_HOME);

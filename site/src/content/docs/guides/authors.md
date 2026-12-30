@@ -35,7 +35,7 @@ ifw hardware nts-1
 hosts: [korg-nts-1-mk2, korg-nts-1]
 ```
 
-List each revision your firmware runs on. If your device is missing, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
+List each revision your firmware runs on. If your device is missing, run `ifw hardware update` to get the newest lists. If it still isn't there, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
 
 A tool, such as an editor or a flasher, uses `works_with` instead:
 
