@@ -21,6 +21,10 @@ A request to a site is a pointer: the repository, the path of the file, the comm
 
 A site gets one request per entry, so each project in a monorepo can be sent. If an open issue already asks for the same entry, `ifw` links to it and sends nothing.
 
+## Telling people
+
+You can also [add a badge](/guides/authors/#add-a-badge) to your README.
+
 ## Projects that aren't on GitHub
 
 Crawlers only search GitHub topics for now. Give a site your repo's URL instead, through its own request form.

@@ -92,6 +92,7 @@ export function pageMarkdown(html: string, path: string, site: string): PageMark
     if (hasClass(element, 'sl-link-button')) element.children = [{ type: 'text', value: toString(element).trim() }];
     // Absolute, so that a link works wherever the text ends up.
     if (typeof element.properties.href === 'string') element.properties.href = new URL(element.properties.href, url).href;
+    if (typeof element.properties.src === 'string') element.properties.src = new URL(element.properties.src, url).href;
     return undefined;
   });
 

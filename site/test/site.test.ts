@@ -111,7 +111,7 @@ test('a built page becomes Markdown, without the parts that are only for the scr
   const page = pageMarkdown(
     `<head><meta name="description" content="D"></head><body><nav>Menu</nav><main><h1>T</h1>
     <h2 id="a">A</h2><a class="sl-anchor-link" href="#a"><span class="sr-only">Section titled A</span></a>
-    <p>See <a href="/x/?a=1&amp;b=2">x</a>.</p><p hidden>Hidden</p>
+    <p>See <a href="/x/?a=1&amp;b=2">x</a> <img src="/i.svg" alt="i">.</p><p hidden>Hidden</p>
     <dl><div><dt>Slug</dt><dd><code>s</code></dd></div><div><dt>Maker</dt><dd>M</dd></div></dl>
     <pre data-language="yaml"><code><div class="ec-line"><div>a:</div></div><div class="ec-line"><div>
 </div></div><div class="ec-line"><div>  b: 1</div></div></code></pre>
@@ -120,8 +120,15 @@ test('a built page becomes Markdown, without the parts that are only for the scr
     'https://example.org',
   );
   assert.deepEqual([page.title, page.description, page.url], ['T', 'D', 'https://example.org/p/']);
-  assert.equal(page.body, '# T\n\n## A\n\nSee [x](https://example.org/x/?a=1&b=2).\n\n- Slug: `s`\n- Maker: M\n\n```yaml\na:\n\n  b: 1\n```\n');
+  assert.equal(page.body, '# T\n\n## A\n\nSee [x](https://example.org/x/?a=1&b=2) ![i](https://example.org/i.svg).\n\n- Slug: `s`\n- Maker: M\n\n```yaml\na:\n\n  b: 1\n```\n');
   assert.throws(() => pageMarkdown('<main><h1>T</h1></main>', '/p/', 'https://example.org'), /expected/);
+});
+
+test('the badge is the same picture from us and from shields.io', () => {
+  const badge = JSON.parse(readFileSync(join(root, 'site/public/badge.json'), 'utf8')) as Record<string, unknown>;
+  const svg = readFileSync(join(root, 'site/public/badge.svg'), 'utf8');
+  assert.equal(badge.schemaVersion, 1);
+  for (const part of [`aria-label="${badge.label}: ${badge.message}"`, `fill="#${badge.color}"`, Buffer.from(String(badge.logoSvg)).toString('base64')]) assert.ok(svg.includes(part), part);
 });
 
 test('only a client that asks for Markdown gets it', () => {

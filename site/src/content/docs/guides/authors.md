@@ -93,6 +93,24 @@ ifw publish altstrument
 
 Whether and how a site lists your project is up to that site.
 
+## Add a badge
+
+A badge in your README tells people that your repo has an `info.yaml`, and what one is:
+
+![IFW: info.yaml](/badge.svg)
+
+```md
+[![IFW: info.yaml](https://ifw-wg.org/badge.svg)](https://ifw-wg.org/)
+```
+
+It's optional, and has no effect on how sites find your project. If your other [shields.io](https://shields.io/badges/endpoint-badge) badges use another style, ask shields.io for this one and name the style:
+
+```md
+[![IFW: info.yaml](https://img.shields.io/endpoint?url=https://ifw-wg.org/badge.json&style=flat-square)](https://ifw-wg.org/)
+```
+
+The badge doesn't say that the file is valid. If you [check it on every pull request](#keeping-it-up-to-date), GitHub has a [badge for that workflow](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge).
+
 ## Keeping it up to date
 
 There is little to maintain. Sites read versions, dates and downloads from your releases, so don't copy those into the file. Edit it when a fact changes, such as a new device or a new way to install.

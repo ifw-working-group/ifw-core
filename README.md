@@ -70,6 +70,7 @@ ifw fix       # makes the changes that have one right answer
 1. Fill in the `TODO` lines, and repeat `ifw check` until there are no errors.
 2. Commit and push `info.yaml`.
 3. `ifw publish` adds the `instrument-firmware` topic to your GitHub repo, so crawlers find it.
+4. If you like, [add a badge](https://ifw-wg.org/guides/authors/#add-a-badge) to your README.
 
 **Read next:**
 
