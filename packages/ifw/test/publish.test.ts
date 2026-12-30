@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { appendFile, mkdir, writeFile } from 'node:fs/promises';
+import { appendFile, chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { stringify } from 'yaml';
 import { collectProvenance, fetchProblems } from '../src/commands/publish.js';
 import { parseInfo } from '../src/lib/document.js';
-import { parseForge } from '../src/lib/identity.js';
+import { computeId, parseForge } from '../src/lib/identity.js';
 import { buildPointer, PUBLISHERS, type Provenance, type PublishContext } from '../src/publishers/index.js';
-import { buildIssue } from '../src/publishers/github-issue.js';
+import { asksFor, buildIssue } from '../src/publishers/github-issue.js';
 import { mockPublisher } from '../src/publishers/mock.js';
 import { CORE_URL, GITHUB_REMOTE, cli, makeRepo, minimal, withTempDir, writeTree } from './helpers.js';
 
@@ -84,6 +84,9 @@ describe('buildIssue', () => {
 
   test('says when the id is not pinned', () =>
     assert.match(buildIssue(context({ name: 'E' }), config).body, /Not pinned in the file/));
+
+  test('gives the computed id of a file that pins none, and says so', () =>
+    assert.match(buildIssue(context({ name: 'E' }, { computedId: ID }), config).body, new RegExp(`\`${ID}\` \\(not pinned in the file`)));
 
   test('falls back to Untitled and an unset kind', () => {
     const issue = buildIssue(context({}), { repo: 'a/b' });
@@ -389,6 +392,90 @@ describe('ifw publish <site> by GitHub issue (a plugin on IFW_PLUGIN_PATH)', () 
       const r = cli(['publish', 'issuesite', '--dry-run', '--file', 'releases/one/info.yaml'], dir, env(dir));
       assert.equal(r.status, 0, r.stdout + r.stderr);
       assert.match(r.stdout, /`releases\/one\/info\.yaml` at commit/);
+    }));
+});
+
+describe('asksFor', () => {
+  const issueFor = (path: string, id?: string) => buildIssue(context({ name: 'E', id }, { provenance: provenance({ path }) }), { repo: 'a/b' }).body;
+  const pointer = { id: ID, repo: 'https://github.com/example-owner/example-repo', path: 'a/info.yaml' };
+
+  test('the same id, wherever the file is now', () => assert.ok(asksFor(issueFor('old/info.yaml', ID), pointer)));
+  test('the same file, in an issue without an id', () => assert.ok(asksFor(issueFor('a/info.yaml'), pointer)));
+  test('the same file, pasted with CRLF', () => assert.ok(asksFor(issueFor('a/info.yaml').replace(/\n/g, '\r\n'), pointer)));
+  test('not another file in the repository', () => assert.ok(!asksFor(issueFor('b/info.yaml'), pointer)));
+  test('not the same path in another repository', () =>
+    assert.ok(!asksFor(issueFor('a/info.yaml'), { ...pointer, repo: 'https://github.com/example-owner/example-repo-2' })));
+  test('not an issue that only mentions the repository', () => assert.ok(!asksFor(`Please list ${pointer.repo}`, pointer)));
+});
+
+/**
+ * Sends for real, to a stand-in `gh` first on PATH: it answers from issues.json, gives
+ * the repository id 4242, and adds what `issue create` sends to created.jsonl.
+ */
+describe('ifw publish <site> --yes, one request per entry', () => {
+  const FAKE_GH = `#!/usr/bin/env node
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+const at = (name) => args[args.indexOf(name) + 1];
+if (args[0] === 'api') console.log('4242');
+else if (args[1] === 'list') {
+  const term = at('--search').split('"')[1];
+  console.log(JSON.stringify(JSON.parse(fs.readFileSync(process.env.FAKE_GH_DIR + '/issues.json', 'utf8')).filter((i) => i.body.includes(term))));
+} else if (args[1] === 'create') {
+  fs.appendFileSync(process.env.FAKE_GH_DIR + '/created.jsonl', JSON.stringify({ title: at('--title'), body: fs.readFileSync(0, 'utf8') }) + '\\n');
+  console.log('https://github.com/example-org/issue-site/issues/2');
+}
+`;
+  const A = 'ent_01JDXK8Q2V7N3R5T6Y8Z9A0B1C';
+
+  /** Publishes b/info.yaml from a repo that also holds a/info.yaml, with these issues open. */
+  async function publishB(dir: string, idB: string | undefined, open: { title: string; body: string }[]) {
+    await makeRepo(dir, { remote: REMOTE, pushed: true, files: { 'a/info.yaml': entry({ id: A }), 'b/info.yaml': entry({ name: 'Second', id: idB }) } });
+    await writeTree(dir, { ...ISSUE_PLUGIN, 'fake/gh': FAKE_GH, 'fake/issues.json': JSON.stringify(open.map((i) => ({ url: 'https://github.com/example-org/issue-site/issues/1', ...i }))) });
+    await chmod(join(dir, 'fake/gh'), 0o755);
+    const r = cli(['publish', 'issuesite', '--yes', '--file', 'b/info.yaml'], dir, {
+      IFW_PLUGIN_PATH: `${dir}/plugin`,
+      FAKE_GH_DIR: `${dir}/fake`,
+      PATH: `${dir}/fake:${process.env.PATH}`,
+    });
+    const created = await readFile(join(dir, 'fake/created.jsonl'), 'utf8').catch(() => '');
+    return { ...r, created: created.split('\n').filter(Boolean).map((line) => JSON.parse(line) as { title: string; body: string }) };
+  }
+  const request = (path: string, id?: string, computedId?: string) => ({
+    title: `[New]: ${path}`,
+    body: buildIssue(context({ name: 'E', id }, { computedId, provenance: provenance({ path }) }), { repo: 'a/b' }).body,
+  });
+
+  test('is sent while another entry of the same repository has an open issue', () =>
+    withTempDir(async (dir) => {
+      const r = await publishB(dir, ID, [request('a/info.yaml', A)]);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.equal(r.created.length, 1);
+      assert.equal(r.created[0]!.title, '[New]: Second');
+    }));
+
+  test('is not sent twice for the same entry', () =>
+    withTempDir(async (dir) => {
+      const r = await publishB(dir, ID, [request('a/info.yaml', A), request('b/info.yaml', ID)]);
+      assert.equal(r.status, 1);
+      assert.match(r.stdout, /already asks for b\/info\.yaml in .*"\[New\]: b\/info\.yaml"/);
+      assert.equal(r.created.length, 0);
+    }));
+
+  test('an unpinned id is computed from the repository and folder, sent, and found again', () =>
+    withTempDir(async (dir) => {
+      const computed = computeId('github.com', '4242', 'b');
+      const r = await publishB(dir, undefined, [request('a/info.yaml', A)]);
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.ok(r.created[0]!.body.includes(`\`${computed}\``));
+      assert.ok(asksFor(r.created[0]!.body, { id: computed, repo: '', path: '' }));
+    }));
+
+  test('an issue from an older ifw, with no id in it, still counts', () =>
+    withTempDir(async (dir) => {
+      const r = await publishB(dir, undefined, [request('b/info.yaml')]);
+      assert.equal(r.status, 1);
+      assert.equal(r.created.length, 0);
     }));
 });
 
