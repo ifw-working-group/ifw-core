@@ -24,7 +24,7 @@ import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync } from 'node:fs';
 import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { basename, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { VERSION } from './paths.js';
 import {
@@ -150,6 +150,44 @@ export function chooseRelease(candidates: Candidate[], repo: string, spec: Plugi
 
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
+/** Download an asset and check it against the SHA-256 the forge reports. `origin` names its release in errors. */
+export async function downloadAsset(client: ReleaseClient, asset: ReleaseAsset, origin: string): Promise<Uint8Array> {
+  const bytes = await client.download(asset);
+  const expected = asset.digest?.startsWith('sha256:') ? asset.digest.slice(7) : undefined;
+  if (expected && expected.toLowerCase() !== sha256(bytes)) {
+    throw new Error(`${origin}: ${asset.name} does not match the SHA-256 GitHub reports for it. Nothing was installed.`);
+  }
+  return bytes;
+}
+
+/**
+ * Write a release's files to the folder `target`, with their provenance
+ * (`installed.json`), replacing what was there. It is written next to the
+ * folder and then moved into place, so a failed install leaves the old version
+ * as it was.
+ */
+export async function writeInstall(target: string, files: Map<string, Uint8Array>, origin: Omit<InstalledFrom, 'installed' | 'files'>, now = new Date()): Promise<InstalledFrom> {
+  const staging = join(dirname(target), `.${basename(target)}.${process.pid}.tmp`);
+  const old = join(dirname(target), `.${basename(target)}.${process.pid}.old`);
+  const from: InstalledFrom = {
+    ...origin,
+    installed: now.toISOString(),
+    files: Object.fromEntries([...files].map(([name, bytes]) => [name, sha256(bytes)])),
+  };
+  await rm(staging, { recursive: true, force: true });
+  await mkdir(staging, { recursive: true });
+  try {
+    for (const [name, bytes] of files) await writeFile(join(staging, name), bytes);
+    await writeFile(join(staging, INSTALLED_FILE), `${JSON.stringify(from, null, 2)}\n`);
+    if (existsSync(target)) await rename(target, old);
+    await rename(staging, target);
+    await rm(old, { recursive: true, force: true });
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+  return from;
+}
+
 /** A file a released manifest names must be a sibling asset: `./<name>` or `<name>`. */
 function assetName(file: string): string | undefined {
   const name = file.replace(/^\.\//, '');
@@ -179,14 +217,7 @@ export interface FetchedPlugin {
 export async function fetchPluginRelease(client: ReleaseClient, repo: string, candidate: Candidate, ifwVersion = VERSION): Promise<FetchedPlugin> {
   const { release } = candidate;
   const origin = `${repo} ${release.tag}`;
-  const download = async (asset: ReleaseAsset): Promise<Uint8Array> => {
-    const bytes = await client.download(asset);
-    const expected = asset.digest?.startsWith('sha256:') ? asset.digest.slice(7) : undefined;
-    if (expected && expected.toLowerCase() !== sha256(bytes)) {
-      throw new Error(`${origin}: ${asset.name} does not match the SHA-256 GitHub reports for it. Nothing was installed.`);
-    }
-    return bytes;
-  };
+  const download = (asset: ReleaseAsset): Promise<Uint8Array> => downloadAsset(client, asset, origin);
   const byName = new Map(release.assets.map((asset) => [asset.name, asset]));
   const files = new Map<string, Uint8Array>();
   const manifestBytes = await download(byName.get('plugin.json')!);
@@ -236,35 +267,10 @@ export function installedPlugins(): { name: string; from: InstalledFrom }[] {
     });
 }
 
-/**
- * Write a fetched release into the store, replacing what was there. It is
- * written next to its folder and then moved into place, so a failed install
- * leaves the old version as it was.
- */
-export async function installFetched(repo: string, fetched: FetchedPlugin, now = new Date()): Promise<InstalledFrom> {
-  const store = pluginStore();
-  const target = join(store, fetched.manifest.name);
-  const staging = join(store, `.${fetched.manifest.name}.${process.pid}.tmp`);
-  const old = join(store, `.${fetched.manifest.name}.${process.pid}.old`);
-  const from: InstalledFrom = {
-    repo,
-    tag: fetched.candidate.release.tag,
-    version: fetched.candidate.version,
-    installed: now.toISOString(),
-    files: Object.fromEntries([...fetched.files].map(([name, bytes]) => [name, sha256(bytes)])),
-  };
-  await rm(staging, { recursive: true, force: true });
-  await mkdir(staging, { recursive: true });
-  try {
-    for (const [name, bytes] of fetched.files) await writeFile(join(staging, name), bytes);
-    await writeFile(join(staging, INSTALLED_FILE), `${JSON.stringify(from, null, 2)}\n`);
-    if (existsSync(target)) await rename(target, old);
-    await rename(staging, target);
-    await rm(old, { recursive: true, force: true });
-  } finally {
-    await rm(staging, { recursive: true, force: true });
-  }
-  return from;
+/** Write a fetched release into the store, replacing what was there. */
+export function installFetched(repo: string, fetched: FetchedPlugin, now = new Date()): Promise<InstalledFrom> {
+  const { release, version } = fetched.candidate;
+  return writeInstall(join(pluginStore(), fetched.manifest.name), fetched.files, { repo, tag: release.tag, version }, now);
 }
 
 /** Remove an installed plugin. False when none of that name is installed. */

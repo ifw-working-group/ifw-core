@@ -154,7 +154,9 @@ function hardwareChecks(doc: InfoDocument, layer: FieldMap, base: string, firmwa
     if (scope) out.push(at(doc, 'warning', site.pointer, scope, 'core'));
     const finding = checkHardwareRef(site.ref, site.types);
     if (!finding) continue;
-    const message = site.key !== undefined ? `key \`${site.key}\`: ${finding.message}` : finding.message;
+    // Said here, not in the finding: that is also what consumers report, and they don't run `ifw`'s copy of the lists.
+    const text = finding.unknown ? `${finding.message}. If it was added lately, \`ifw hardware update\` gets the newest lists` : finding.message;
+    const message = site.key !== undefined ? `key \`${site.key}\`: ${text}` : text;
     out.push(at(doc, finding.severity, site.pointer, message, 'core', { key: site.key, fixable: finding.replacement !== undefined }));
   }
   if (Array.isArray(layer.hosts)) {

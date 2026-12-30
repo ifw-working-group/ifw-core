@@ -218,3 +218,10 @@ export function sortReleasesNewestFirst<T extends { version: string; date?: stri
     })
     .map(({ release }) => release);
 }
+
+/** Whether a version of `ifw` is in an `ifw` range, if there is one. A range that doesn't parse takes none. */
+export function worksWith(range: string | undefined, ifwVersion: string): boolean {
+  if (!range) return true;
+  const parsed = parseRange(range);
+  return !!parsed && satisfies(ifwVersion, parsed);
+}
