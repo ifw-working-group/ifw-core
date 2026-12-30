@@ -10,7 +10,9 @@ import { loadRegistry } from '../../packages/ifw/src/lib/hardware.js';
 import { commandReference, flag, readCommand } from '../scripts/cli.js';
 import { pathOf, siteRecords } from '../scripts/hardware.js';
 import { rewriteLinks, rewriteTarget, toPage } from '../scripts/markdown.js';
+import { pageMarkdown } from '../scripts/page-markdown.js';
 import { PAGES, ROUTES } from '../scripts/pages.js';
+import worker, { wantsMarkdown } from '../src/worker.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = join(root, 'site/src/content/docs');
@@ -103,4 +105,46 @@ test('the whole info.yaml examples on the site are valid', () => {
   assert.equal(found, 1);
   const home = core.ingest({ entry: core.parseInfo('info.yaml', readFileSync(join(root, 'site/examples/info.yaml'), 'utf8')) });
   assert.deepEqual([home.rejected, home.dropped, home.warnings], [[], [], []]);
+});
+
+test('a built page becomes Markdown, without the parts that are only for the screen', () => {
+  const page = pageMarkdown(
+    `<head><meta name="description" content="D"></head><body><nav>Menu</nav><main><h1>T</h1>
+    <h2 id="a">A</h2><a class="sl-anchor-link" href="#a"><span class="sr-only">Section titled A</span></a>
+    <p>See <a href="/x/?a=1&amp;b=2">x</a>.</p><p hidden>Hidden</p>
+    <dl><div><dt>Slug</dt><dd><code>s</code></dd></div><div><dt>Maker</dt><dd>M</dd></div></dl>
+    <pre data-language="yaml"><code><div class="ec-line"><div>a:</div></div><div class="ec-line"><div>
+</div></div><div class="ec-line"><div>  b: 1</div></div></code></pre>
+    <button>Copy</button><footer>Edit page</footer></main></body>`,
+    '/p/',
+    'https://example.org',
+  );
+  assert.deepEqual([page.title, page.description, page.url], ['T', 'D', 'https://example.org/p/']);
+  assert.equal(page.body, '# T\n\n## A\n\nSee [x](https://example.org/x/?a=1&b=2).\n\n- Slug: `s`\n- Maker: M\n\n```yaml\na:\n\n  b: 1\n```\n');
+  assert.throws(() => pageMarkdown('<main><h1>T</h1></main>', '/p/', 'https://example.org'), /expected/);
+});
+
+test('only a client that asks for Markdown gets it', () => {
+  for (const accept of ['text/markdown', 'text/markdown, */*', 'text/markdown;q=0.9, text/html;q=0.8', 'text/html, Text/Markdown']) assert.ok(wantsMarkdown(accept), accept);
+  for (const accept of [null, '', '*/*', 'text/*', 'text/html,application/xhtml+xml,*/*;q=0.8', 'text/html, text/markdown;q=0.5', 'text/markdown;q=0']) assert.ok(!wantsMarkdown(accept), String(accept));
+});
+
+test('the Worker serves the Markdown beside a page, and the static file for anything else', async () => {
+  const files: Record<string, string> = { '/a/': 'html', '/a/index.md': 'markdown' };
+  const ASSETS = {
+    fetch: async (request: Request) => {
+      const body = files[new URL(request.url).pathname];
+      return new Response(body ?? 'not found', { status: body ? 200 : 404 });
+    },
+  };
+  const get = async (path: string, accept: string, method = 'GET') => {
+    const response = await worker.fetch(new Request(`https://example.org${path}`, { method, headers: { accept } }), { ASSETS });
+    assert.equal(response.headers.get('vary'), 'Accept');
+    return `${response.status} ${await response.text()}`;
+  };
+  assert.equal(await get('/a/', 'text/markdown'), '200 markdown');
+  assert.equal(await get('/a/?q=1', 'text/markdown'), '200 markdown');
+  assert.equal(await get('/a/', 'text/html'), '200 html');
+  assert.equal(await get('/a/', 'text/markdown', 'POST'), '200 html');
+  assert.equal(await get('/none/', 'text/markdown'), '404 not found');
 });

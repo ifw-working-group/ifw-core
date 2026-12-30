@@ -70,7 +70,8 @@ jobs:
       - id: preview
         working-directory: site
         run: |
-          pnpm exec cf previews deploy dist --preview-name "$NAME" > preview.json
+          pnpm exec tsx scripts/output.ts --preview
+          pnpm exec cf previews deploy --prebuilt --preview-name "$NAME" > preview.json
           url=$(jq -er '.preview_urls[0]' preview.json)
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"

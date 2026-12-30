@@ -54,7 +54,7 @@ const traced = new Set(readers.flatMap((reader) => reader.facts.map((fact) => fa
 <fact-board>
   <figure class="file">
     <figcaption>info.yaml</figcaption>
-    <pre><code>{lines.map(({ path, lead, key, value }) => (
+    <pre data-language="yaml"><code>{lines.map(({ path, lead, key, value }) => (
       <span class="line" data-fact={traced.has(path) ? path : undefined}><span class="lead">{lead}</span><span class="field"><b>{key}:</b>{value && ` ${value}`}</span></span>
     ))}</code></pre>
   </figure>

@@ -82,6 +82,8 @@ Much of it is generated from the rest of the repo by [site/scripts/generate.ts](
 | The landing page | [site/src/components/landing/](site/src/components/landing/) and [site/examples/info.yaml](site/examples/info.yaml) |
 | Everything else | [site/src/content/docs/](site/src/content/docs/), and the code examples in [site/examples/](site/examples/) |
 
+For tools and coding agents, the build also writes each page as Markdown, `llms.txt`, and files under `.well-known/` that point to the `ifw` skill and the published data ([site/scripts/agents.ts](site/scripts/agents.ts)). A new page in the sidebar is picked up by itself. [site/src/worker.ts](site/src/worker.ts) serves the Markdown at a page's own address when a client asks for `text/markdown`. [site/public/robots.txt](site/public/robots.txt) says what crawlers may do.
+
 Each pull request from a branch of this repo gets a preview of the site, linked from its "View deployment" button. Merging to `main` deploys the site ([.github/workflows/site.yml](.github/workflows/site.yml)). It needs no bump file.
 
 ## Bump files

@@ -24,6 +24,8 @@ export default defineConfig({
       components: { Hero: './src/components/Hero.astro', SocialIcons: './src/components/SocialIcons.astro' },
       customCss: ['./src/styles/theme.css'],
       head: [
+        // Written by scripts/agents.ts, one beside each page.
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: './index.md' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://ifw-wg.org/social.png' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://ifw-wg.org/social.png' } },
       ],
