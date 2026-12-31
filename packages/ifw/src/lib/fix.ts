@@ -20,13 +20,14 @@
  *   `requires_stock` keys, `install.requires_hardware`) given by an alias, or
  *   naming a record merged into another, rewritten to the current slug (or id,
  *   when an id was written)
+ * - a `works_with` item that is only a hardware reference, written as `device: …`
  * - `schema` added to a block whose public schema `ifw` knows
  *
  * In a `.ifw.yaml`, `schema` moved or added the same way, and the rest inside `defaults`.
  */
 import { Scalar, isMap, isScalar, isSeq, parseDocument, type Document, type Pair, type YAMLMap, type YAMLSeq } from 'yaml';
 import { kindFromName, type FileKind } from './document.js';
-import { checkHardwareRef, HOST_TYPES, registrySeeded, type HardwareType } from './hardware.js';
+import { checkHardwareRef, HOST_TYPES, registrySeeded, resolveHardware, type HardwareType } from './hardware.js';
 import { pinId } from './identity.js';
 import { currentSchemaUrl, pluginForNamespace } from './plugins.js';
 import { coreSchemaUrl, entryFields, movedSchemaUrl, schemaUrl } from './schema.js';
@@ -243,9 +244,28 @@ function fixHardwareRefs(map: YAMLMap, changes: string[], where: string): void {
   }
 }
 
+/** `works_with: [korg-nts-1]` -> `works_with: [{ device: korg-nts-1 }]`, when the text names known hardware. */
+function fixWorksWith(doc: Document, map: YAMLMap, changes: string[], where: string): void {
+  const list = findPair(map, 'works_with')?.value;
+  if (!isSeq(list)) return;
+  list.items.forEach((item, i) => {
+    if (!isScalar(item) || typeof item.value !== 'string' || !resolveHardware(item.value).ok) return;
+    const wrapped = doc.createNode({}) as YAMLMap;
+    // A comment above the item stays above it; one beside it stays beside the value.
+    wrapped.commentBefore = item.commentBefore;
+    wrapped.spaceBefore = item.spaceBefore;
+    item.commentBefore = undefined;
+    item.spaceBefore = false;
+    wrapped.items.push(doc.createPair('device', item));
+    list.items[i] = wrapped;
+    changes.push(`${where}works_with: \`${item.value}\` -> \`device: ${item.value}\``);
+  });
+}
+
 function fixLayer(doc: Document, map: YAMLMap, changes: string[], where: string): void {
   quoteVersions(map, changes, where);
   fixVocabulary(doc, map, changes, where);
+  fixWorksWith(doc, map, changes, where);
   fixHardwareRefs(map, changes, where);
 
   // Public extensions say so.

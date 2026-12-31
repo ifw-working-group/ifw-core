@@ -51,33 +51,84 @@ function readJson(file: string): Record<string, unknown> | undefined {
   }
 }
 
-/** Recognise a licence by its text. Order matters: the longer names come first. */
-export function recogniseLicense(text: string): string | undefined {
-  const t = text.replace(/\s+/g, ' ').trim();
-  const has = (re: RegExp) => re.test(t);
-  if (has(/GNU AFFERO GENERAL PUBLIC LICENSE/i)) return has(/Version 3/i) ? 'AGPL-3.0-only' : undefined;
-  if (has(/GNU LESSER GENERAL PUBLIC LICENSE/i)) {
-    if (has(/Version 3/i)) return 'LGPL-3.0-only';
-    if (has(/Version 2\.1/i)) return 'LGPL-2.1-only';
-    return undefined;
+/** A licence as named in text: its name as a regex, and the SPDX id of each version. */
+interface NamedLicense {
+  name: string;
+  versions: Record<string, string>;
+}
+
+const NAMED_LICENSES: NamedLicense[] = [
+  { name: 'GNU Affero General Public Licen[cs]e', versions: { 3: 'AGPL-3.0-only' } },
+  { name: 'GNU (?:Lesser|Library) General Public Licen[cs]e', versions: { 2: 'LGPL-2.0-only', 2.1: 'LGPL-2.1-only', 3: 'LGPL-3.0-only' } },
+  { name: 'GNU General Public Licen[cs]e', versions: { 2: 'GPL-2.0-only', 3: 'GPL-3.0-only' } },
+  { name: 'Mozilla Public Licen[cs]e', versions: { 2: 'MPL-2.0' } },
+  { name: 'Apache Licen[cs]e', versions: { 2: 'Apache-2.0' } },
+];
+
+/** Licences known by a sentence of their own, which other licences don't quote. */
+const LICENSE_SENTENCES: { sentence: string; id: (text: string) => string }[] = [
+  { sentence: 'This is free and unencumbered software released into the public domain', id: () => 'Unlicense' },
+  { sentence: 'Permission is hereby granted, free of charge', id: () => 'MIT' },
+  { sentence: 'Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee', id: () => 'ISC' },
+  {
+    sentence: 'Redistribution and use in source and binary forms',
+    id: (text) => (/Neither\s+the\s+name\s+of/i.test(text) ? 'BSD-3-Clause' : 'BSD-2-Clause'),
+  },
+];
+
+const VERSION = String.raw`\bv(?:ersion|\.)? ?(\d+(?:\.\d+)?)`;
+
+/** What Markdown and centring put around a title. */
+const MARKUP = String.raw`[#*_\t\x20]*`;
+
+/** A name alone on its line, or with a version and date: `## GNU General Public License v3.0`. */
+const titleLine = (name: string) => String.raw`^${MARKUP}(?:The )?${name}(?:,? \(?${VERSION}\)?(?:, (?:\d+ )?[a-z]+ \d{4})?)?${MARKUP}$`;
+
+/** Longer than any notice ("licensed under the …"): the text is a licence, and one it only mentions is not its own. */
+const NOTICE_LIMIT = 3000;
+
+/** A pattern from the tables above, where a space matches any run of whitespace. */
+const spaced = (pattern: string, flags = 'i') => new RegExp(pattern.replace(/ /g, '\\s+'), flags);
+
+const licenseOf = (license: NamedLicense, version: string | undefined): string | undefined =>
+  version === undefined ? undefined : license.versions[version.replace(/\.0$/, '')];
+
+/** The licence a short notice names first, such as "licensed under the GNU General Public License, version 3". */
+function licenseInNotice(text: string): string | undefined {
+  if (text.length > NOTICE_LIMIT) return undefined;
+  const first = NAMED_LICENSES.flatMap((license) => {
+    const match = spaced(`(?:${VERSION} of (?:the )?)?${license.name}`).exec(text);
+    return match ? [{ license, match }] : [];
+  }).sort((a, b) => a.match.index - b.match.index)[0];
+  if (!first) return /CC0\s+1\.0\s+Universal/i.test(text) ? 'CC0-1.0' : undefined;
+  const after = text.slice(first.match.index + first.match[0].length);
+  return licenseOf(first.license, first.match[1] ?? spaced(VERSION).exec(after)?.[1]);
+}
+
+/**
+ * Recognise a licence by its text: the first title or sentence that belongs to
+ * a licence, wherever it is in the file. Licences name each other (GPL-3.0
+ * names the Affero GPL, MPL-2.0 all three GNU licences), so a name in running
+ * text counts only in a short notice, or ahead of a bundled permissive licence.
+ */
+export function recogniseLicense(input: string): string | undefined {
+  const text = input.replace(/\r\n?/g, '\n').trim();
+  const found: { index: number; id: () => string | undefined }[] = [];
+  for (const license of NAMED_LICENSES) {
+    const title = spaced(titleLine(license.name), 'im').exec(text);
+    if (!title) continue;
+    // The version is in the title, or the first one given after it.
+    const rest = text.slice(title.index);
+    found.push({ index: title.index, id: () => licenseOf(license, spaced(VERSION).exec(rest)?.[1]) });
   }
-  if (has(/GNU GENERAL PUBLIC LICENSE/i)) {
-    if (has(/Version 3, 29 June 2007/i) || has(/Version 3/i)) return 'GPL-3.0-only';
-    if (has(/Version 2, June 1991/i) || has(/Version 2/i)) return 'GPL-2.0-only';
-    return undefined;
+  const cc0 = spaced(String.raw`^${MARKUP}(?:Creative Commons )?CC0 1\.0 Universal`, 'im').exec(text);
+  if (cc0) found.push({ index: cc0.index, id: () => 'CC0-1.0' });
+  for (const { sentence, id } of LICENSE_SENTENCES) {
+    const match = spaced(sentence).exec(text);
+    if (match) found.push({ index: match.index, id: () => licenseInNotice(text.slice(0, match.index)) ?? id(text) });
   }
-  if (has(/Mozilla Public License,? (?:Version|v\.?) ?2\.0/i)) return 'MPL-2.0';
-  if (has(/Apache License,? Version 2\.0/i)) return 'Apache-2.0';
-  if (has(/CC0 1\.0 Universal/i)) return 'CC0-1.0';
-  if (has(/This is free and unencumbered software released into the public domain/i)) return 'Unlicense';
-  if (has(/Permission is hereby granted, free of charge/i)) return 'MIT';
-  if (has(/Permission to use, copy, modify, and\/or distribute this software for any purpose with or without fee/i)) {
-    return 'ISC';
-  }
-  if (has(/Redistribution and use in source and binary forms/i)) {
-    return has(/Neither the name of/i) ? 'BSD-3-Clause' : 'BSD-2-Clause';
-  }
-  return undefined;
+  const first = found.sort((a, b) => a.index - b.index)[0];
+  return first ? first.id() : licenseInNotice(text);
 }
 
 const LICENSE_FILES = [

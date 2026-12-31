@@ -67,6 +67,42 @@ describe('required fields', () => {
     assert.deepEqual(errors(await check({ ...tool, works_with: [{ device: 'korg-nts-1' }] })), []);
     assert.deepEqual(errors(await check({ ...tool, hosts: ['raspberry-pi-pico'] })), []);
   });
+  describe('a works_with item that is not a mapping', () => {
+    const tool = (works_with: unknown[]): Record<string, unknown> => {
+      const { hosts: _hosts, firmware_type: _type, ...rest } = minimal();
+      return { ...rest, kind: 'tool', tool_role: ['editor'], works_with };
+    };
+    const said = async (item: unknown) => errors(await check(tool([item]))).map((d) => `${d.path}: ${d.message}`);
+
+    test('gets one error, with the value written the right way', async () => {
+      const r = await check(tool(['m-vave-fm-1']));
+      assert.deepEqual(errors(r).map((d) => `${d.path}: ${d.message}`), [
+        'works_with[0]: must say whether it is a device or an entry: write `- device: m-vave-fm-1`',
+      ]);
+      assert.ok(errors(r)[0]!.fixable);
+    });
+    test('an entry id is written as an entry', async () =>
+      assert.deepEqual(await said('ent_5VRP0NJCM9QH9P6XS69T92HEC4'), [
+        'works_with[0]: must say whether it is a device or an entry: write `- entry: ent_5VRP0NJCM9QH9P6XS69T92HEC4`',
+      ]));
+    test('a value that is neither gets the two forms, and `ifw fix` is not offered', async () => {
+      for (const item of ['M-VAVE FM-1', 303]) {
+        assert.deepEqual(await said(item), ['works_with[0]: must say whether it is a device or an entry: write `- device: <slug>` or `- entry: <ent_ id>`']);
+      }
+      for (const item of ['M-VAVE FM-1', 'not-a-real-device']) assert.ok(!errors(await check(tool([item])))[0]!.fixable);
+    });
+    test('the same in a versions override and in defaults', async () => {
+      const override = await check({ ...tool([{ device: 'korg-nts-1' }]), versions: { '1.0': { works_with: ['m-vave-fm-1'] } } });
+      assert.deepEqual(errors(override).map((d) => d.message), ['must say whether it is a device or an entry: write `- device: m-vave-fm-1`']);
+      const defaults = await check({ schema: IFW_URL, defaults: { works_with: ['m-vave-fm-1'] } }, {}, 'defaults');
+      assert.deepEqual(errors(defaults).map((d) => d.message), ['must say whether it is a device or an entry: write `- device: m-vave-fm-1`']);
+    });
+    test('a mapping with both or neither keeps its own message', async () => {
+      const message = 'works_with[0]: set exactly one of `device` or `entry`';
+      assert.deepEqual(await said({ role: ['controller'] }), [message]);
+      assert.deepEqual(await said({ device: 'korg-nts-1', entry: 'ent_5VRP0NJCM9QH9P6XS69T92HEC4' }), [message]);
+    });
+  });
   test('without kind only the missing kind is reported, not the firmware and tool rules', async () => {
     const data = minimal();
     delete data.kind;

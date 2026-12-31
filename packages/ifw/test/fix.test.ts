@@ -137,6 +137,24 @@ describe('former fields', () => {
   });
 });
 
+describe('works_with', () => {
+  test('a plain hardware slug becomes { device }, keeping comments', async () => {
+    const r = await fix(`${CLEAN}works_with:\n  # the controller\n  - korg-nts-1 # mine\n  - device: korg-nts-1-mk2\n`);
+    assert.match(r.text, /works_with:\n {2}# the controller\n {2}- device: korg-nts-1 # mine\n {2}- device: korg-nts-1-mk2\n/);
+    assert.deepEqual(r.changes, ['works_with: `korg-nts-1` -> `device: korg-nts-1`']);
+    assert.deepEqual(errors(await checkText(r.text)), []);
+    assert.deepEqual((await fix(r.text)).changes, []);
+  });
+  test('a list in brackets stays in brackets', async () =>
+    assert.match((await fix(`${CLEAN}works_with: [korg-nts-1]\n`)).text, /works_with: \[\{device: korg-nts-1\}\]/));
+  test('an alias also gets the current slug', async () =>
+    assert.deepEqual(parse((await fix(`${CLEAN}works_with: [nts-1]\n`)).text).works_with, [{ device: 'korg-nts-1' }]));
+  test('text that names no known hardware is left alone', async () => {
+    const r = await fix(`${CLEAN}works_with: [not-a-real-device, ent_5VRP0NJCM9QH9P6XS69T92HEC4]\n`);
+    assert.deepEqual(r.changes, []);
+  });
+});
+
 describe('versions', () => {
   test('quotes a numeric version and keeps the source text', async () => {
     const r = await fix(`${CLEAN}recommended_version: 1.50\nsuperseded_by: 2.0\n`);

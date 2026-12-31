@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { describe, test } from 'node:test';
 import { detectProject, fitSummary, githubOwner, recogniseLicense } from '../src/lib/detect.js';
 import { withTempDir } from './helpers.js';
+import { LICENSE_TEXTS } from './license-texts.js';
 
 const MIT = `MIT License
 
@@ -29,6 +30,66 @@ describe('recogniseLicense', () => {
     assert.equal(recogniseLicense('GNU GENERAL PUBLIC LICENSE\n Version 2, June 1991\n'), 'GPL-2.0-only'));
   test('LGPL is not mistaken for GPL', () =>
     assert.equal(recogniseLicense('GNU LESSER GENERAL PUBLIC LICENSE\n Version 3, 29 June 2007\n'), 'LGPL-3.0-only'));
+
+  for (const [name, expected] of [
+    ['GPL-3.0', 'GPL-3.0-only'],
+    ['GPL-2.0', 'GPL-2.0-only'],
+    ['AGPL-3.0', 'AGPL-3.0-only'],
+    ['LGPL-3.0', 'LGPL-3.0-only'],
+    ['LGPL-2.1', 'LGPL-2.1-only'],
+    ['MPL-2.0', 'MPL-2.0'],
+    ['Apache-2.0', 'Apache-2.0'],
+  ] as const) {
+    test(`${name} is known by its title, whatever other licences it names`, () => {
+      assert.equal(recogniseLicense(LICENSE_TEXTS[name]), expected);
+      assert.equal(recogniseLicense(LICENSE_TEXTS[name].replace(/\n/g, '\r\n')), expected, 'with CRLF line ends');
+    });
+  }
+
+  test('the licence text may follow a preamble that names licences', () => {
+    const preamble = `# FM1 APP license
+
+Company-owned APP sources are licensed under GNU GPL version 3 only, with the linking permission below.
+The bundled strings library stays under the GNU Lesser General Public License, version 2.1.
+
+## Additional permission under GNU GPL version 3 section 7
+
+If you modify this Program, the licensors grant you additional permission to convey the resulting work.
+`;
+    const text = `${preamble}\n## GNU General Public License version 3\n\n~~~text\n${LICENSE_TEXTS['GPL-3.0']}~~~\n`;
+    assert.equal(recogniseLicense(text), 'GPL-3.0-only');
+    assert.equal(recogniseLicense(`${preamble}\n${LICENSE_TEXTS['GPL-3.0']}`), 'GPL-3.0-only', 'with no heading of its own');
+  });
+
+  test('a line of prose that starts with a licence name is not a title', () =>
+    assert.equal(
+      recogniseLicense(`Plugins may be combined with work under the\nGNU Affero General Public License, version 3, as published by the FSF.\n\n${LICENSE_TEXTS['GPL-3.0']}`),
+      'GPL-3.0-only',
+    ));
+
+  test('a short notice counts, by the licence it names first', () => {
+    const notice = (name: string, version: string) =>
+      `This program is free software: you can redistribute it under the terms of the ${name} as published by\nthe Free Software Foundation, either version ${version} of the License.\n`;
+    assert.equal(recogniseLicense(notice('GNU General Public License', '3')), 'GPL-3.0-only');
+    assert.equal(recogniseLicense(notice('GNU Lesser General Public License', '2.1')), 'LGPL-2.1-only');
+    assert.equal(recogniseLicense('Released under version 2 of the GNU General Public License.'), 'GPL-2.0-only');
+    assert.equal(recogniseLicense('Licensed under the Apache License, Version 2.0 (the "License");'), 'Apache-2.0');
+    assert.equal(recogniseLicense('Subject to the terms of the Mozilla Public License, v. 2.0.'), 'MPL-2.0');
+  });
+
+  test('a long text that only mentions a licence is not that licence', () => {
+    const secondary = '"Secondary License" means either the GNU General Public License, Version 2.0, or any later versions of that license.\n';
+    assert.equal(recogniseLicense(`Eclipse Public License - v 2.0\n\n${'Terms and conditions. '.repeat(200)}\n${secondary}`), undefined);
+  });
+
+  test('a permissive licence, with another licence named before or after it', () => {
+    assert.equal(recogniseLicense(`${MIT}\nThe manual is under the GNU General Public License, version 3.\n`), 'MIT');
+    assert.equal(recogniseLicense(`This firmware is under the GNU General Public License, version 3. It includes:\n\n${MIT}`), 'GPL-3.0-only');
+  });
+
+  test('a title with an unknown version is not guessed', () =>
+    assert.equal(recogniseLicense('GNU GENERAL PUBLIC LICENSE\nVersion 1, February 1989\n'), undefined));
+
   test('unrecognised text', () => assert.equal(recogniseLicense('All rights reserved.'), undefined));
 });
 
