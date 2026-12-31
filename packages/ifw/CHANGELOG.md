@@ -4,6 +4,13 @@
 
 
 
+
+## 0.4.0
+<sub>2026-12-31</sub>
+
+- [#50](https://github.com/ifw-working-group/ifw-core/pull/50)  *(minor)*
+  Removes `ifw guide`. The author guide is no longer part of the package: read it at https://ifw-wg.org/guides/writing-info-yaml/. The skill that `ifw skills install` adds now sends coding agents there. If you have it installed, run `ifw skills install --force` to update it.
+
 ## 0.3.0
 <sub>2026-12-30</sub>
 
