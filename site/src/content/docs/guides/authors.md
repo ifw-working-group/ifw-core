@@ -127,4 +127,4 @@ To catch mistakes on every pull request, add this step to a GitHub Actions job:
 - [The spec](/reference/spec/#22-all-core-fields) describes every field.
 - The [features vocabulary](/reference/features/) lists the terms you can use in `features`.
 - If you use a coding agent, [`ifw skills install`](/reference/cli/skills/) teaches it the format.
-- If you don't want your project listed, you can [ask every site at once](/guides/writing-info-yaml/#not-wanting-to-be-listed).
+- If you don't want your project listed, you can [ask every site at once](/guides/writing-info-yaml/#opt-out-of-listings).

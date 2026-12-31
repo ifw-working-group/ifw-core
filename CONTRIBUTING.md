@@ -51,7 +51,7 @@ A pull request that changes the spec keeps these in step:
 - the [JSON Schemas](schemas/), with a fixture in [test/fixtures/](test/fixtures/) for each new rule, under `valid/`, `warning/` or `invalid/`;
 - [docs/validation.md](docs/validation.md), if an error or warning changes;
 - `ifw` and its tests, if the CLI checks or fixes the rule;
-- the [author guide](packages/ifw/guide/author-guide.md), if authors need to know.
+- the [author guide](docs/author-guide.md), if authors need to know.
 
 ## Changing `ifw`
 

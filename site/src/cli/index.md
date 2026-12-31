@@ -30,7 +30,7 @@ Every command prints its options with `--help`. <!-- version -->
 
 ## Network access
 
-`ifw check`, `ifw hardware`, `ifw vocabulary`, `ifw schema` and `ifw guide` work offline. These use the network:
+`ifw check`, `ifw hardware`, `ifw vocabulary` and `ifw schema` work offline. These use the network:
 
 - `ifw init` and `ifw fix` ask the repo's forge (GitHub, for example) for its numeric id, to compute the entry id. `--offline` stops them.
 - `ifw init --for <site>` asks that site for its listing of the project, if it offers one.

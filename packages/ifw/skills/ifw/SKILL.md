@@ -9,7 +9,7 @@ description: Create, edit and check info.yaml metadata (and .ifw.yaml defaults) 
 
 This skill is a pointer. The author guide is the source of truth, and it wins over anything written here:
 
-- `ifw guide` prints the author guide. Read it before writing or editing the file.
+- The author guide is at https://ifw-wg.org/guides/writing-info-yaml/index.md, as Markdown. Read it before writing or editing the file. If you can't reach it, follow the rules below and `ifw schema`, and tell the user.
 - `ifw schema` prints the JSON Schema for `info.yaml`; `ifw schema ifw` prints the one for `.ifw.yaml`.
 - `ifw vocabulary` lists the `features` terms, with their definitions and former names. `ifw vocabulary update` gets the newest.
 

@@ -71,7 +71,6 @@ export function useRegistryDir(dir: string): void {
 export const DATA_DIR = `${PKG_ROOT}data/`;
 export const PLUGINS_DIR = `${PKG_ROOT}plugins/`;
 export const SKILLS_DIR = `${PKG_ROOT}skills/`;
-export const GUIDE_FILE = `${PKG_ROOT}guide/author-guide.md`;
 
 /** The GitHub topic crawlers search for (spec §4.5). */
 export const DISCOVERY_TOPIC = 'instrument-firmware';

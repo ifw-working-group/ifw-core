@@ -87,7 +87,6 @@ pnpm exec tsx src/cli.ts fix --offline /tmp/info.yaml
 | `ifw hardware [name]` | Searches the shared hardware lists (manufacturers, devices, families, platforms) by slug, alias, name, id or manufacturer. `--type mfr|dev|fam|plt` limits it to one type. `--json` prints the records with references normalised to ids; with no name, the whole index. `ifw hardware update` installs the newest lists (see below). |
 | `ifw vocabulary` | Lists the `features` terms, with their definitions and former names. `ifw vocabulary update` installs the newest (see below). |
 | `ifw plugins` | Lists site plugins and where each came from, with how each is asked for a listing and whether it offers a seed. `available` lists the plugins released from ifw-core, `add <name>[@<version>]` installs one, `update` moves installed ones to their newest release, and `remove` takes one out. `pack` lays a plugin folder out as its release. `check <file>` checks an extension schema. |
-| `ifw guide` | Prints the author guide. |
 | `ifw skills install` | Installs the agent skill as `.claude/skills/ifw/SKILL.md`, a marked block in `AGENTS.md`, or both. |
 
 ## How checking works
@@ -272,7 +271,7 @@ Both real paths act under the author's GitHub account through `gh`, so they show
 - `src/publishers/`: the topic, the site issue and the mock.
 - `plugins/examplesite/`: the bundled example site, with a mock seed.
 - `data/evaluative.json`: the word list.
-- `guide/author-guide.md`: the author guide. `skills/ifw/SKILL.md`: the agent skill.
+- `skills/ifw/SKILL.md`: the agent skill.
 - `examples/`: `firmware/`, `tool/` and `monorepo/` are valid. `invalid/` has deliberate problems.
 - `test/`: `pnpm test` runs the tests, and `pnpm typecheck` type-checks source and tests.
 - The schemas, hardware lists and vocabulary are read from the repo root. `pnpm pack` copies them in, with the CC0 licence text.

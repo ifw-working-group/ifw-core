@@ -23,7 +23,6 @@ const main = defineCommand({
     vocabulary: () => import('./commands/vocabulary.js').then((module) => module.default),
     hardware: () => import('./commands/hardware.js').then((module) => module.default),
     plugins: () => import('./commands/plugins.js').then((module) => module.default),
-    guide: () => import('./commands/guide.js').then((module) => module.default),
     skills: () => import('./commands/skills.js').then((module) => module.default),
   },
 });
