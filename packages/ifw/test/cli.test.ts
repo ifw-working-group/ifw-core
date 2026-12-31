@@ -250,15 +250,6 @@ describe('ifw schema', () => {
   });
 });
 
-describe('ifw guide', () => {
-  test('prints the author guide', () => {
-    const r = cli(['guide']);
-    assert.equal(r.status, 0, r.stderr);
-    assert.equal(r.stdout.trimEnd(), readFileSync(`${PKG}guide/author-guide.md`, 'utf8').trimEnd());
-    assert.match(r.stdout, /^# Writing an info\.yaml/);
-  });
-});
-
 describe('ifw itself', () => {
   test('--version prints the package version', () => {
     const r = cli(['--version']);
@@ -267,7 +258,7 @@ describe('ifw itself', () => {
   });
   test('--help lists the commands', () => {
     const out = cli(['--help']).stdout;
-    for (const command of ['init', 'check', 'validate', 'fix', 'publish', 'schema', 'vocabulary', 'plugins', 'guide', 'skills']) {
+    for (const command of ['init', 'check', 'validate', 'fix', 'publish', 'schema', 'vocabulary', 'plugins', 'skills']) {
       assert.match(out, new RegExp(`\\b${command}\\b`), command);
     }
   });

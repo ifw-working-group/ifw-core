@@ -64,7 +64,6 @@
         "bin/**",
         "src/**",
         "data/**",
-        "guide/**",
         "skills/**",
         "plugins/**",
         "package.json",

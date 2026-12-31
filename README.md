@@ -74,7 +74,7 @@ ifw fix       # makes the changes that have one right answer
 
 **Read next:**
 
-- [Author guide](packages/ifw/guide/author-guide.md): the steps, the facts-only rule, and the fields people get wrong. `ifw guide` prints it.
+- [Author guide](https://ifw-wg.org/guides/writing-info-yaml/): the steps, the facts-only rule, and the fields people get wrong.
 - [The spec](info-yaml-v1.md): every field and value list.
 - `ifw hardware <name>` finds the slug to write in `hosts`. If your device isn't there, `ifw hardware update` gets the newest [lists](registry/); if it is still missing, [ask for it](https://github.com/ifw-working-group/ifw-core/issues/new?template=hardware-record.yml).
 - `ifw vocabulary` lists the `features` terms ([readable list](vocabulary/TERMS.md)); `ifw vocabulary update` gets the newest.
@@ -109,7 +109,7 @@ If you run a site, an installer or a tool that reads this format, the Working Gr
 | [conformance/](conformance/) | Input repos and release lists, with what every consumer must make of them |
 | [registry/](registry/) | The shared hardware lists: manufacturers (`mfr_`), devices (`dev_`), families (`fam_`) and platforms (`plt_`) |
 | [vocabulary/](vocabulary/) | The governed `features` vocabulary: each term with a definition and former names |
-| [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill; and `instrument-firmware/core`, the consumer rules as a library |
+| [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with an agent skill; and `instrument-firmware/core`, the consumer rules as a library |
 | [plugins/](plugins/) | Site plugins: each site's extension schema, and optionally its publish automation, seed and checks, released as `ifw-plugin-<name>@<version>` |
 | [site/](site/) | The docs site, [ifw-wg.org](https://ifw-wg.org/). Its reference pages are generated from the files above |
 | [rfcs/](rfcs/) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open |

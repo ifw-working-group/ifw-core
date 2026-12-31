@@ -61,6 +61,13 @@ test('subcommands are read too', async () => {
   assert.match(commandReference(command), /## `ifw plugins add`[\s\S]*ifw plugins add <plugin>/);
 });
 
+test('the agent skill sends agents to the author guide on this site', () => {
+  const { route } = PAGES.find((page) => page.source === 'docs/author-guide.md')!;
+  for (const file of ['skills/ifw/SKILL.md', 'src/lib/skills.ts']) {
+    assert.ok(readFileSync(join(root, 'packages/ifw', file), 'utf8').includes(`https://ifw-wg.org${route}index.md`), file);
+  }
+});
+
 test('the library page names every function and constant the library exports', () => {
   const page = readFileSync(join(docs, 'reference/library.mdx'), 'utf8');
   assert.deepEqual(Object.keys(core).filter((name) => !page.includes(`\`${name}\``)), []);

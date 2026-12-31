@@ -2,7 +2,7 @@
 
 `info.yaml` is a file in a firmware or tool repo that says what the project is. Catalog sites, installers and other tools read it from there, so you only have to describe the project once. Each file describes one project, which the spec calls an entry.
 
-This guide is for authors and for coding agents. It follows the draft spec in this repo ([info-yaml-v1.md](../../../info-yaml-v1.md)), which is still changing. If the two differ, follow the spec. Field names and allowed values aren't repeated here, so read them from `ifw schema`.
+This guide is for authors and for coding agents. It follows the draft spec in this repo ([info-yaml-v1.md](../info-yaml-v1.md)), which is still changing. If the two differ, follow the spec. Field names and allowed values aren't repeated here, so read them from `ifw schema`.
 
 ## The steps
 

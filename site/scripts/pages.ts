@@ -3,7 +3,7 @@ import type { Page, Routes } from './markdown.js';
 
 export const PAGES: Page[] = [
   {
-    source: 'packages/ifw/guide/author-guide.md',
+    source: 'docs/author-guide.md',
     route: '/guides/writing-info-yaml/',
     description: 'The author guide: the facts-only rule, the fields people get wrong, opting out of listings, and monorepos.',
   },
