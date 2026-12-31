@@ -61,6 +61,31 @@ Bug reports and fixes are welcome without discussion. For a new command or optio
 
 A site's plugin lives in [plugins/](plugins/), one folder per site: its extension schema, and optionally how `ifw publish` asks the site for a listing, a seed and checks. A pull request adding one is what makes a site's extension public knowledge. Start with a [site plugin issue](https://github.com/ifw-working-group/ifw-core/issues/new?template=site-plugin.yml), so the Working Group knows the site is asking for it ([GOVERNANCE.md](GOVERNANCE.md#site-plugins)). [plugins/README.md](plugins/README.md) is the guide: what belongs in a block, the manifest, examples, and how to try a plugin before it is released. Each plugin is its own package, `ifw-plugin-<name>`, with its own bump files and releases.
 
+## Changing the docs site
+
+[ifw-wg.org](https://ifw-wg.org/) is an [Astro](https://astro.build/) site in [site/](site/), built with [Starlight](https://starlight.astro.build/).
+
+```sh
+pnpm docs:dev      # http://localhost:4321/, after generating the pages below
+pnpm docs:test
+pnpm docs:build    # what CI runs: also checks types and every internal link
+```
+
+Much of it is generated from the rest of the repo by [site/scripts/generate.ts](site/scripts/generate.ts), so edit the source, not the page. Run `pnpm docs:dev` again to see a change to one of these:
+
+| Pages | Edit |
+|---|---|
+| The spec, validation, schemas, features, "Writing an info.yaml" and "Site plugins" | the Markdown files listed in [site/scripts/pages.ts](site/scripts/pages.ts) |
+| A command's arguments and options | the command in [packages/ifw/src/commands/](packages/ifw/src/commands/) |
+| A command's explanation and examples | [site/src/cli/](site/src/cli/). A new command needs a file here, or the build fails |
+| Hardware pages | [registry/](registry/) |
+| The landing page | [site/src/components/landing/](site/src/components/landing/) and [site/examples/info.yaml](site/examples/info.yaml) |
+| Everything else | [site/src/content/docs/](site/src/content/docs/), and the code examples in [site/examples/](site/examples/) |
+
+For tools and coding agents, the build also writes each page as Markdown, `llms.txt`, and files under `.well-known/` that point to the `ifw` skill and the published data ([site/scripts/agents.ts](site/scripts/agents.ts)). A new page in the sidebar is picked up by itself. [site/src/worker.ts](site/src/worker.ts) serves the Markdown at a page's own address when a client asks for `text/markdown`. [site/public/robots.txt](site/public/robots.txt) says what crawlers may do.
+
+Each pull request from a branch of this repo gets a preview of the site, linked from its "View deployment" button. Merging to `main` deploys the site ([.github/workflows/site.yml](.github/workflows/site.yml)). It needs no bump file.
+
 ## Bump files
 
 `ifw` is released to npm as `instrument-firmware` with [bumpy](https://github.com/dmno-dev/bumpy). A pull request that changes what the package ships carries a bump file: a short Markdown file in [.bumpy/](.bumpy/) that names the bump level and says what changed, for the changelog. That means changes to `packages/ifw` (except its tests, examples and README) and to the schemas, which the package carries a copy of. A change to the hardware lists carries one for `ifw-registry`, a change to the vocabulary one for `ifw-vocabulary`, and a change to a site plugin one for `ifw-plugin-<name>`. CI checks for it and comments the release plan on the pull request.
@@ -78,7 +103,7 @@ Maintainers don't publish by hand. When pull requests with bump files are merged
 
 ## Writing
 
-The spec, the docs and `ifw`'s messages follow the same rules the spec sets for authors: facts, plainly said. Short sentences, concrete examples, no marketing words. British spelling (`licence`, `behaviour`) in prose; field names stay as they are.
+[docs/style-guide.md](docs/style-guide.md) says how the docs, the site and `ifw`'s messages should read: plain facts, in full sentences that a person would say, with American spelling. Most of it is before-and-after examples. If you use a coding agent, the [`ifw-copy` skill](.claude/skills/ifw-copy/SKILL.md) applies the guide to the pages you name and checks that commands, links and numbers survived. Claude Code finds it by itself; tell other agents to read the file.
 
 ## Pull requests
 

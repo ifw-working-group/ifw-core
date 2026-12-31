@@ -17,6 +17,8 @@
 
 **`info.yaml` is a small metadata file that custom firmware and tool projects for music hardware keep in their own repos.** It states facts about the project (what it runs on, how it installs, what it writes to the device, where the files are), so catalog sites, installers and other tools can read them instead of scraping the README.
 
+**The docs are at [ifw-wg.org](https://ifw-wg.org/)**, with guides for [firmware and tool authors](https://ifw-wg.org/guides/authors/), [brands and device makers](https://ifw-wg.org/guides/brands/), and [sites, installers and tools](https://ifw-wg.org/guides/consumers/).
+
 This repo is the shared home of that format: the spec, its JSON Schemas, the shared hardware lists and `features` vocabulary that files refer to, and `ifw`, the CLI that writes and checks them. It belongs to the [Schema Working Group](GOVERNANCE.md), not to any one site.
 
 > **Status: draft.** The spec, schemas and CLI work end to end, but field names and shapes may still change before v1 is final. Discussion of the overall design is in [RFC 0001](rfcs/0001-shared-schema.md) and [Discussion #15](https://github.com/ifw-working-group/ifw-core/discussions/15).
@@ -68,6 +70,7 @@ ifw fix       # makes the changes that have one right answer
 1. Fill in the `TODO` lines, and repeat `ifw check` until there are no errors.
 2. Commit and push `info.yaml`.
 3. `ifw publish` adds the `instrument-firmware` topic to your GitHub repo, so crawlers find it.
+4. If you like, [add a badge](https://ifw-wg.org/guides/authors/#add-a-badge) to your README.
 
 **Read next:**
 
@@ -108,6 +111,7 @@ If you run a site, an installer or a tool that reads this format, the Working Gr
 | [vocabulary/](vocabulary/) | The governed `features` vocabulary: each term with a definition and former names |
 | [packages/ifw/](packages/ifw/) | `ifw`, the CLI (npm package `instrument-firmware`): `init`, `check`, `fix`, `publish`, `hardware`, with the author guide and agent skill; and `instrument-firmware/core`, the consumer rules as a library |
 | [plugins/](plugins/) | Site plugins: each site's extension schema, and optionally its publish automation, seed and checks, released as `ifw-plugin-<name>@<version>` |
+| [site/](site/) | The docs site, [ifw-wg.org](https://ifw-wg.org/). Its reference pages are generated from the files above |
 | [rfcs/](rfcs/) | RFC 0001, the umbrella for the shared schema: what is settled and what is still open |
 | [docs/rfc-0001-differences.md](docs/rfc-0001-differences.md) | Where v1 differs from the RFC 0001 strawman, and why |
 | [docs/roadmap.md](docs/roadmap.md) | What is planned but not built yet |
@@ -120,8 +124,8 @@ Adding a missing device, proposing a `features` term, fixing a bug in `ifw` and 
 
 | What | Licence |
 |---|---|
-| Code, and the site plugins: `packages/`, `plugins/`, `scripts/`, `test/`, `.github/` | [MIT](LICENSE) |
-| The spec and documentation: `info-yaml-v1.md`, `rfcs/`, `docs/` and the Markdown files at the root | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Code, and the site plugins: `packages/`, `plugins/`, `scripts/`, `test/`, `site/` (except its pages), `.github/`, `.claude/` | [MIT](LICENSE) |
+| The spec and documentation: `info-yaml-v1.md`, `rfcs/`, `docs/`, the docs site's pages (`site/src/content/`, `site/src/cli/`) and the Markdown files at the root | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | The logo: `logo/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | Schemas and data: `schemas/`, `registry/`, `vocabulary/`, `conformance/` | [CC0 1.0](LICENSES/CC0-1.0.txt), so any consumer can embed them without attribution |
 

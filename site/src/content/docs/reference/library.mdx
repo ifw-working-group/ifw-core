@@ -1,0 +1,94 @@
+---
+title: Core library
+description: Reference for instrument-firmware/core, the functions that turn info.yaml files and a repo's releases into an entry you can list.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import readEntry from '../../../../examples/read-entry.ts?raw';
+import monorepo from '../../../../examples/monorepo.ts?raw';
+import resolveHosts from '../../../../examples/resolve-hosts.ts?raw';
+import newerData from '../../../../examples/newer-data.ts?raw';
+import entryId from '../../../../examples/entry-id.ts?raw';
+
+`instrument-firmware/core` is the library inside the `ifw` package. It applies the rules that every consumer (any site or tool that reads `info.yaml`) has to follow. `ifw check --resolved` uses the same rules, so it shows authors exactly what your site will keep.
+
+```sh
+npm install instrument-firmware
+```
+
+Needs Node 22 or later. It is an ES module and includes TypeScript types.
+
+The library never fetches, caches or stores anything. The only files it reads are its own copies of the schemas, the vocabulary and the hardware lists, unless you [give it newer ones](#newer-hardware-and-terms).
+
+## `ingest`
+
+Takes parsed files and a list of releases, and returns what to keep. Most consumers need only this function.
+
+<Code code={readEntry} lang="ts" title="read-entry.ts" />
+
+It takes an object with these fields:
+
+| Field | |
+|---|---|
+| `entry` | The `info.yaml`, parsed with `parseInfo`. |
+| `defaults` | The `.ifw.yaml` files above it, root first, each parsed with `parseInfo`. |
+| `releases` | The repo's releases, or its tags if it has no releases: `{ tag, date?, draft?, prerelease?, assets? }`. |
+| `entries` | How many entries the repo has. Default 1. |
+| `version` | Resolve for this version instead of the recommended one. |
+
+The second argument is for options. `files: (path) => boolean` says whether a path exists in the repo, so that artifacts pointing at missing files are dropped.
+
+It returns an object with these fields:
+
+| Field | |
+|---|---|
+| `entry` | What to list. Missing when the file is rejected or the author opted out. |
+| `optedOut` | Set when the author says `listing: none`. It holds the entry's `id`, if there is one. That and the repo's URL are all you may keep. |
+| `rejected` | Why the file can't be used. |
+| `dropped` | Parts that were removed, each with a JSON pointer and a reason. |
+| `warnings` | Parts that were kept but look wrong. |
+| `releases` | The entry's releases, newest first. |
+| `pending` | Versions listed in the file that aren't released yet. |
+| `version`, `release` | The version the entry was resolved for, and its release. |
+
+## Repos with several entries
+
+<Code code={monorepo} lang="ts" title="monorepo.ts" />
+
+## Hardware
+
+<Code code={resolveHosts} lang="ts" title="resolve-hosts.ts" />
+
+`resolveHardware` follows records that were merged into another. When nothing matches, `suggestions` lists the nearest slugs.
+
+## Newer hardware and terms
+
+The hardware lists and the `features` vocabulary have [releases of their own](https://github.com/ifw-working-group/ifw-core/releases), tagged `ifw-registry@<version>` and `ifw-vocabulary@<version>`, so new devices and terms are available before the next version of the package. To use them, download a release's files into a folder, load them and pass the result to `ingest`:
+
+<Code code={newerData} lang="ts" title="newer-data.ts" />
+
+The library ignores anything installed by `ifw hardware update` and `ifw vocabulary update`, so results are the same on every machine.
+
+## Entry ids
+
+If an `info.yaml` has no `id`, every consumer computes the same one for it:
+
+<Code code={entryId} lang="ts" title="entry-id.ts" />
+
+## Everything else
+
+These are the functions and constants that `ingest` is built from. You can also use them directly:
+
+| Exports | For |
+|---|---|
+| `parseInfo`, `kindFromName`, `defaultsBlock`, `pointerOf`, `pointerSegments`, `ENTRY_FILENAMES`, `DEFAULTS_FILENAMES`, `MAX_ALIAS_COUNT` | parsing files safely, as YAML 1.2 |
+| `resolveFiles`, `resolveEntry`, `resolveInstall`, `overlay`, `matchVersionKey`, `isMap`, `DEEP_KEYS`, `FORBIDDEN_DEFAULTS`, `FORBIDDEN_OVERRIDES` | combining defaults, the file and its `versions` ([spec §2.5](/reference/spec/#25-resolution)) |
+| `prune`, `unitOf`, `comparePointers`, `ITEM_LISTS`, `REQUIRED_FIELDS` | removing what is invalid ([validation](/reference/validation/#consumer-behaviour-on-errors)) |
+| `claimReleases`, `authoredReleases`, `combineReleases`, `defaultRelease`, `isPrerelease`, `matchReleaseAsset`, `matchReleaseAssets` | working out an entry's releases ([spec §4.3](/reference/spec/#43-deriving-facts)) |
+| `parseVersion`, `compareVersions`, `sameVersion`, `parseRange`, `isRangeKey`, `rangesOverlap`, `satisfies`, `sortNewestFirst`, `sortReleasesNewestFirst`, `versionFromTag`, `globMatch`, `globToRegExp` | versions, ranges and patterns ([spec §2.6](/reference/spec/#26-releases-versions-and-patterns)) |
+| `computeId`, `idKey`, `idPattern`, `normalizeDir`, `parseForge`, `ID_PATTERN`, `KNOWN_FORGES` | entry ids ([spec §4.4](/reference/spec/#44-identity)) |
+| `registry`, `loadRegistry`, `resolveHardware` | the hardware lists |
+| `loadVocabulary` | a newer `features` vocabulary |
+| `spdxProblem` | checking a license expression |
+
+The package is below 1.0, so a minor release may change any of these. Changes are listed in the [changelog](https://github.com/ifw-working-group/ifw-core/blob/main/packages/ifw/CHANGELOG.md).

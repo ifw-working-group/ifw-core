@@ -21,8 +21,8 @@
  * doesn't serve.
  *
  * Next to them it writes `_headers` (media types, CORS for browser
- * validators, caching) and `_redirects` (the bare host to the schemas'
- * README). Deploying the output is left to the release workflow, once the
+ * validators, caching) and `_redirects` (the bare host to the docs
+ * site's page about the schemas). Deploying the output is left to the release workflow, once the
  * domain and the Cloudflare project exist.
  *
  * `--schemas`, `--registry` and `--vocabulary` name other directories (tests).
@@ -46,7 +46,7 @@ const schemasDir = option('--schemas', join(root, 'schemas'));
 const registryDir = option('--registry', join(root, 'registry'));
 const vocabularyDir = option('--vocabulary', join(root, 'vocabulary'));
 
-const README = 'https://github.com/ifw-working-group/ifw-core/blob/main/schemas/README.md';
+const DOCS = 'https://ifw-wg.org/reference/schemas/';
 const SCHEMA_TYPE = 'application/schema+json; charset=utf-8';
 const DATA_TYPE = 'application/json; charset=utf-8';
 
@@ -145,6 +145,6 @@ const headers = files
     ].join('\n'),
   );
 writeFileSync(join(out, '_headers'), `${headers.join('\n')}\n`);
-writeFileSync(join(out, '_redirects'), `/ ${README} 302\n`);
+writeFileSync(join(out, '_redirects'), `/ ${DOCS} 302\n`);
 
 console.log(`built ${schemas.length} schemas, the vocabulary and ${HARDWARE_TYPES.length} hardware lists for https://${host}/ in ${out}`);

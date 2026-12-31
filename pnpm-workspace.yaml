@@ -6,3 +6,5 @@ packages:
   - 'registry'
   # The `features` vocabulary, the same (`ifw-vocabulary`). See vocabulary/README.md.
   - 'vocabulary'
+  # The docs site, https://ifw-wg.org/. Never published. See CONTRIBUTING.md.
+  - 'site'

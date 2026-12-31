@@ -9,3 +9,18 @@ plugins/*/.release/
 registry/.release/
 # `pnpm vocabulary:pack` output, too.
 vocabulary/.release/
+# The docs site's build, and the pages and data site/scripts/generate.ts writes.
+/site/dist/
+/site/.astro/
+/site/.cloudflare/
+/site/src/data/
+/site/src/assets/ifw-mark-*.svg
+/site/public/favicon.svg
+/site/public/social.png
+/site/src/content/docs/guides/writing-info-yaml.md
+/site/src/content/docs/guides/site-plugins.md
+/site/src/content/docs/reference/cli/
+/site/src/content/docs/reference/spec.md
+/site/src/content/docs/reference/validation.md
+/site/src/content/docs/reference/schemas.md
+/site/src/content/docs/reference/features.md

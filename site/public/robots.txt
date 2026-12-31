@@ -1,0 +1,7 @@
+# The docs are CC BY 4.0 and the hardware lists are CC0, so everything here may
+# be indexed, quoted in answers and used for training.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://ifw-wg.org/sitemap-index.xml

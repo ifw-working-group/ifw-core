@@ -1,0 +1,9 @@
+---
+/** The home page is our own; any other page with a hero (the 404) keeps Starlight's. */
+import Default from '@astrojs/starlight/components/Hero.astro';
+import Landing from './landing/Landing.astro';
+
+const { id } = Astro.locals.starlightRoute;
+---
+
+{id === '' || id === 'index' ? <Landing /> : <Default><slot /></Default>}

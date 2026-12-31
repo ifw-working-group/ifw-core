@@ -1,0 +1,50 @@
+---
+/** The header's links to the site's sections, before Starlight's own icons. */
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const links = [
+  { href: '/guides/authors/', text: 'Guides', section: '/guides/' },
+  { href: '/hardware/', text: 'Hardware', section: '/hardware/' },
+  { href: '/reference/spec/', text: 'Reference', section: '/reference/' },
+  { href: '/about/', text: 'About', section: '/about/' },
+];
+const { pathname } = Astro.url;
+/** `page` on the linked page itself, `true` elsewhere in its section. */
+const current = (href: string, section: string) => (pathname === href ? 'page' : pathname.startsWith(section) ? 'true' : undefined);
+---
+
+<nav aria-label="Sections" class:list={{ 'beside-sidebar': hasSidebar }}>
+  {links.map(({ href, text, section }) => <a href={href} aria-current={current(href, section)}>{text}</a>)}
+</nav>
+<Default />
+
+<style>
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-inline-end: 0.5rem;
+  }
+  a {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+  }
+  a:hover {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+  }
+  a[aria-current] {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  /* Where the sidebar has the same links and the header has no room for them, or in the mobile menu's footer. */
+  @media (max-width: 63.99rem) {
+    .beside-sidebar {
+      display: none;
+    }
+  }
+</style>

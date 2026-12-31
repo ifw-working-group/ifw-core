@@ -1,0 +1,409 @@
+---
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import { LinkButton } from '@astrojs/starlight/components';
+import mark from '../../assets/ifw-mark-white.svg?url&no-inline';
+import { records } from '../../lib/hardware';
+import Board from './Board.astro';
+
+const { title } = Astro.locals.starlightRoute.entry.data;
+const count = (type: string) => records.filter((record) => record.type === type).length.toLocaleString('en-GB');
+
+const commands = [
+  { run: 'ifw init', text: 'Reads your README, license and git remote, asks you a few questions, and writes <code>info.yaml</code>.', out: 'Wrote info.yaml' },
+  { run: 'ifw check', text: 'Tells you what’s wrong and on which line. If a problem has only one possible fix, <code>ifw fix</code> makes it for you.', out: '✔ info.yaml is valid (info v1)' },
+  { run: 'ifw publish', text: 'Asks you first, then adds a topic to your GitHub repo so that sites and tools can find it.', out: '✔ Added the topic `instrument-firmware` to janedoe/example-firmware.' },
+];
+
+const paths = [
+  {
+    title: 'You write firmware or tools',
+    href: '/guides/authors/',
+    text: 'Add the file to your repo and help sites find your project.',
+    links: [
+      { href: '/guides/writing-info-yaml/', text: 'Fields people get wrong' },
+      { href: '/reference/features/', text: 'Features vocabulary' },
+      { href: '/reference/cli/', text: 'ifw commands' },
+    ],
+  },
+  {
+    title: 'You make the hardware',
+    href: '/guides/brands/',
+    text: 'Check that your products are named correctly, and help the people who write firmware for them.',
+    links: [
+      { href: '/hardware/?type=mfr', text: 'Find your company' },
+      { href: '/guides/brands/#2-describe-your-own-firmware', text: 'Describe official firmware' },
+      { href: '/guides/brands/#4-help-decide-what-comes-next', text: 'Help decide what comes next' },
+    ],
+  },
+  {
+    title: 'You run a site or an installer',
+    href: '/guides/consumers/',
+    text: 'Read the files the same way every other site does, and add fields of your own.',
+    links: [
+      { href: '/reference/library/', text: 'JavaScript library' },
+      { href: '/reference/schemas/', text: 'JSON Schemas and data' },
+      { href: '/guides/site-plugins/', text: 'Add your site to ifw' },
+    ],
+  },
+];
+---
+
+<div class="landing not-content">
+  <div class="hero">
+    <header>
+      <img class="mark" src={mark} alt="IFW" width="420" height="192" />
+      <div class="pitch">
+        <h1 id="_top" data-page-title>{title}</h1>
+        <p>
+          IFW is a shared format for describing custom firmware and tools. You put an <code>info.yaml</code> next to your code that says what the
+          project is, what it runs on and how to install it. Catalog sites and installers can read it from there, so you don’t have to fill in the
+          same form for each of them.
+        </p>
+        <div class="actions">
+          <LinkButton href="/guides/authors/" icon="right-arrow">Write your first file</LinkButton>
+          <LinkButton href="/reference/spec/" variant="minimal">Read the spec</LinkButton>
+        </div>
+      </div>
+    </header>
+
+    <Board />
+  </div>
+
+  <section class="what">
+    <p>
+      <strong>IFW stands for instrument firmware,</strong> the custom kind that people write for synths, pedals, modules and other music hardware,
+      along with the tools that go with it. Besides the file format, there are shared lists of hardware and features for the files to refer to, and a
+      command-line tool that writes and checks them.
+    </p>
+  </section>
+
+  <section>
+    <h2>Get started with three commands</h2>
+    <ol class="commands">
+      {
+        commands.map(({ run, text, out }) => (
+          <li>
+            <code class="run">{run}</code>
+            <p set:html={text} />
+            <code class="out">{out}</code>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="aside">
+      To get <code>ifw</code>, run <code>npm install -g instrument-firmware</code>. You need Node 22 or later.
+    </p>
+  </section>
+
+  <section class="lookup">
+    <div>
+      <h2><label for="lookup">Is your hardware on the list?</label></h2>
+      <p>
+        Probably. There are {count('dev')} devices from {count('mfr')} makers, along with the chips and boards inside them. Files use the names on
+        this list, so every site knows which mk2 you mean.
+      </p>
+    </div>
+    <div>
+      <form action="/hardware/" role="search">
+        <input id="lookup" type="search" name="q" placeholder="NTS-1" autocomplete="off" spellcheck="false" />
+        <button>Search</button>
+      </form>
+      <p class="aside">
+        Or browse <a href="/hardware/?form=eurorack">Eurorack modules</a>, <a href="/hardware/?form=pedal">pedals</a> and
+        <a href="/hardware/?category=synth">synths</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where to start</h2>
+    <div class="paths">
+      {
+        paths.map(({ title, href, text, links }) => (
+          <div>
+            <h3><a href={href}>{title}</a></h3>
+            <p>{text}</p>
+            <ul>
+              {links.map((link) => <li><a href={link.href}>{link.text}</a></li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="state">
+    <div>
+      <h2>Project status</h2>
+      <p>
+        IFW is a draft, but it’s ready to try: the format, its schemas and <code>ifw</code> all work today. Field names may still change before v1
+        is final, and <code>ifw fix</code> can rename the ones from earlier drafts for you.
+      </p>
+    </div>
+    <div>
+      <h2>Join the group</h2>
+      <p>
+        The <a href="/about/#the-working-group">Working Group</a> is for everyone who builds on the format. <a
+          href="https://github.com/ifw-working-group/ifw-core/discussions">Join a discussion on GitHub</a
+        >, or write to <a href="mailto:hello@ifw-wg.org">hello@ifw-wg.org</a>.
+      </p>
+    </div>
+  </section>
+</div>
+
+<style is:global>
+  /* The landing page sets its own widths and spacing, inside Starlight's frame. */
+  :root:has(.landing) {
+    --sl-content-width: 76rem;
+    --display: 'Barlow', var(--__sl-font);
+    --line: var(--sl-color-gray-5);
+    --gold: hsl(42, 84%, 58%);
+  }
+  :root:has(.landing) .content-panel {
+    padding-block: 0;
+  }
+</style>
+
+<style>
+  .landing {
+    padding-bottom: 2rem;
+    color: var(--sl-color-gray-2);
+  }
+  /* Bands of colour run to the edges of the window; what is in them keeps the page's width. */
+  .hero,
+  .lookup {
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+  }
+  /* A black circuit board with gold pads, in either theme. */
+  .hero {
+    --band: hsl(0, 0%, 5%);
+    --sheet: hsl(0, 0%, 9%);
+    --line: hsl(0, 0%, 24%);
+    --trace: hsl(0, 0%, 48%);
+    --gold-wash: hsla(42, 84%, 58%, 0.16);
+    --sl-color-bg: var(--band);
+    --sl-color-white: hsl(0, 0%, 100%);
+    --sl-color-gray-2: hsl(0, 0%, 80%);
+    --sl-color-gray-3: hsl(0, 0%, 64%);
+    --sl-color-black: hsl(0, 0%, 5%);
+    --sl-color-text-accent: hsl(0, 0%, 100%);
+    --sl-color-text-invert: hsl(0, 0%, 5%);
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem);
+    color: var(--sl-color-gray-2);
+  }
+  header {
+    display: grid;
+    gap: 2.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .mark {
+    width: min(100%, 22rem);
+    height: auto;
+  }
+  h1 {
+    margin-bottom: 1.25rem;
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+  .pitch p {
+    max-width: 34rem;
+    font-size: var(--sl-text-lg);
+    line-height: 1.55;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+  }
+  code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.9em;
+  }
+  section a {
+    color: var(--sl-color-white);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  section a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .landing > section {
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+  .landing > .what {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .what p {
+    max-width: 52rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .what strong {
+    font-weight: inherit;
+    color: var(--sl-color-white);
+  }
+  .aside {
+    margin-top: 1rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .commands {
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .commands li {
+    display: grid;
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .run {
+    font-size: 1.375rem;
+    color: var(--sl-color-white);
+  }
+  .out {
+    font-size: var(--sl-text-xs);
+    line-height: 1.6;
+    color: var(--sl-color-gray-3);
+    overflow-wrap: anywhere;
+  }
+
+  .lookup {
+    --band: var(--gold);
+    --sl-color-white: hsl(0, 0%, 5%);
+    --sl-color-black: hsl(0, 0%, 100%);
+    --sl-color-gray-3: hsl(0, 0%, 14%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 4rem;
+    align-items: center;
+    padding-block: clamp(3rem, 6vw, 5rem);
+    color: hsl(0, 0%, 10%);
+  }
+  .lookup div > p:not(.aside),
+  .state p {
+    margin-top: 0.75rem;
+    max-width: 34rem;
+  }
+  form {
+    display: flex;
+    border: 2px solid var(--sl-color-white);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    border: 0;
+    background: hsl(0, 0%, 100%);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: var(--sl-text-xl);
+  }
+  input::placeholder {
+    color: hsl(0, 0%, 42%);
+  }
+  button {
+    padding-inline: 1.5rem;
+    border: 0;
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  form:focus-within {
+    outline: 3px solid var(--sl-color-white);
+    outline-offset: 3px;
+  }
+  input:focus {
+    outline: none;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--sl-color-black);
+    outline-offset: -6px;
+  }
+
+  .paths,
+  .state {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .paths {
+    margin-top: 1.5rem;
+  }
+  .paths > div {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--sl-color-white);
+  }
+  h3 {
+    font-family: var(--display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+  }
+  .paths p {
+    margin-top: 0.5rem;
+  }
+  .paths ul {
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .paths li {
+    padding-block: 0.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .commands li {
+      grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .paths {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lookup,
+    .state {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    header {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .mark {
+      width: 100%;
+    }
+  }
+</style>
