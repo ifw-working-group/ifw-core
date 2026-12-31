@@ -9,6 +9,7 @@ Fixes problems that have a single possible correction, then runs [`ifw check`](/
 - Renames fields from earlier drafts, such as `targets` to `hosts`.
 - Normalizes tags, and moves terms between `features` and `tags`.
 - Writes the current slug for a hardware alias or a merged record.
+- Writes a plain hardware slug in `works_with` as `device: <slug>`.
 
 Problems without a single correction are reported as errors or warnings and left unchanged.
 

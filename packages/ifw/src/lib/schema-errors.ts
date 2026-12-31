@@ -5,6 +5,8 @@
  */
 import type { ErrorObject } from 'ajv';
 import type { Severity } from './diagnostics.js';
+import { resolveHardware } from './hardware.js';
+import { ID_PATTERN } from './id.js';
 import { entryFields, specValidator, type JsonSchema } from './schema.js';
 
 export interface SchemaFinding {
@@ -88,6 +90,20 @@ function describe(error: ErrorObject): string {
   }
 }
 
+/** An item of `works_with`, in an entry, a `versions` override or `.ifw.yaml` defaults. */
+const isWorksWithItem = (pointer: string): boolean => /^(?:\/defaults|\/versions\/[^/]+)?\/works_with\/\d+$/.test(pointer);
+
+/** `hosts` takes a plain slug and `works_with` doesn't, so show the item with the author's own value in it. */
+function describeWorksWith(value: unknown): string {
+  const write =
+    typeof value === 'string' && ID_PATTERN.test(value)
+      ? `\`- entry: ${value}\``
+      : specValidator('info', '#/$defs/hardwareRef')(value)
+        ? `\`- device: ${String(value)}\``
+        : '`- device: <slug>` or `- entry: <ent_ id>`';
+  return `must say whether it is a device or an entry: write ${write}`;
+}
+
 /** Fields an entry may set, for "did you mean" on unknown keys in entries, overrides and defaults. */
 const isFieldLevel = (pointer: string): boolean =>
   pointer === '' || pointer === '/defaults' || /^\/versions\/[^/]+$/.test(pointer);
@@ -121,12 +137,15 @@ export function schemaFindings(errors: ErrorObject[], options: { base?: string; 
       for (const miss of typeMisses) noise.add(miss);
     }
   }
+  // A `works_with` item that isn't a mapping also fails "exactly one of `device` or `entry`", which says less.
+  const notMappings = new Set(errors.filter((error) => error.keyword === 'type' && isWorksWithItem(base + error.instancePath)).map((error) => error.instancePath));
   const findings: SchemaFinding[] = [];
   const seen = new Set<string>();
 
   for (const error of relevant) {
     if (error.keyword === 'if' || noise.has(error)) continue;
     if (replaced.some((prefix) => error.schemaPath.startsWith(prefix))) continue;
+    if (error.keyword !== 'type' && notMappings.has(error.instancePath)) continue;
 
     const params = error.params as Record<string, unknown>;
     const pointer = base + error.instancePath;
@@ -162,6 +181,9 @@ export function schemaFindings(errors: ErrorObject[], options: { base?: string; 
       else if (error.instancePath === '' && /^x[-_]/i.test(name)) {
         message += '; extension namespaces are lowercase and look like `x-name`';
       }
+    } else if (error.keyword === 'type' && notMappings.has(error.instancePath)) {
+      message = describeWorksWith(error.data);
+      fixable = typeof error.data === 'string' && resolveHardware(error.data).ok;
     } else if (error.keyword === 'type' && typeof error.data === 'number' && severity === 'warning') {
       fixable = true;
     } else if (error.keyword === 'required' && params.missingProperty === 'schema' && pointer === '') {
