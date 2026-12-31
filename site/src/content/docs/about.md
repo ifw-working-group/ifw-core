@@ -19,7 +19,7 @@ Authors aren't asked about any of this. Other people describe their work, and wh
 
 A project should only need to be described once, next to its code, where its author can keep the description right. Sites can then spend their time on what makes them different instead of on collecting facts. Musicians can find firmware for the device they own, and see what an install overwrites before they try it.
 
-Authors control what is said about their project. They can also ask every site at once [not to list it](/guides/writing-info-yaml/#not-wanting-to-be-listed).
+Authors control what is said about their project. They can also ask every site at once [not to list it](/guides/writing-info-yaml/#opt-out-of-listings).
 
 ## What belongs in the file
 
